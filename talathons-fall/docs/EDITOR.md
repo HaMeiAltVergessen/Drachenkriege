@@ -41,6 +41,11 @@ können vorziehen). Die **Zeitleiste** rechts zeigt jede Gruppe als Balken, jede
 Vorschau ohne Spielstart. Wirtschaft (Startguthaben, Regeneration, Rückerstattung), Belohnungen,
 Loot-Tabelle, Boss-Flag und Vordialog stehen im Inspector.
 
+## Gebäude-Stufen
+Türme und Kasernen werden im Inspektor gepflegt (`data/towers/`, `data/barracks/`). Die Grundwerte sind
+Stufe 1; unter `upgrades` folgt je Eintrag eine weitere Stufe (`TowerLevel`: Kosten, Schaden,
+Angriffsintervall; `BarracksLevel`: Kosten, Truppen-Faktor). Ein optionales `texture` je Stufe ersetzt den Skin.
+
 ## Validierung
 Fehler (rot) verhindern sinnvolles Spielen: Pfad unterbrochen/diagonal, Pfad-Feld nicht auf Pfad,
 Markierungen doppelt, Pfad-Index ungültig, keine Wellen …

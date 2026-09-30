@@ -34,6 +34,7 @@ func start(p_sim: MatchSim) -> void:
 	sim.unit_attacked.connect(_on_attacked)
 	sim.building_added.connect(_on_building_added)
 	sim.building_removed.connect(_on_building_removed)
+	sim.building_upgraded.connect(_on_building_upgraded)
 	sim.ability_used.connect(_on_ability_used)
 
 
@@ -137,11 +138,19 @@ func _on_attacked(attacker: Object, target: Object, amount: float, is_heal: bool
 func _on_building_added(b: SimBuilding) -> void:
 	var bv := BuildingVisual.new()
 	bv.setup(b.data, b.is_tower)
+	bv.max_level = b.max_level()
 	bv.position = map.grid.to_world(Vector2(b.cell))
 	entities.add_child(bv)
 	building_visuals[b] = bv
 	bv.scale = Vector2(1.0, 0.2)
 	bv.create_tween().tween_property(bv, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _on_building_upgraded(b: SimBuilding) -> void:
+	var bv: BuildingVisual = building_visuals.get(b)
+	if is_instance_valid(bv):
+		bv.set_level(b.level, b.max_level(), b.level_texture())
+	AudioManager.play_sfx("level_up")
 
 
 func _on_building_removed(b: SimBuilding) -> void:

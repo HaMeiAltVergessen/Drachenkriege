@@ -105,6 +105,13 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 		i += 1
 		if sim.can_build(data, c) == MatchSim.DeployError.OK:
 			sim.build(data, c)
+	# spare resource goes into upgrades, towers first
+	for b in sim.buildings:
+		if b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.OK:
+			sim.upgrade(b)
+	for b in sim.buildings:
+		if not b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.OK:
+			sim.upgrade(b)
 
 
 func _routes_through(l: MapLayout, c: Vector2i) -> int:

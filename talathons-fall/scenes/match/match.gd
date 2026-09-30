@@ -169,6 +169,7 @@ func _error_key(err: int) -> String:
 		MatchSim.DeployError.FALLEN: return "UI_ERR_FALLEN"
 		MatchSim.DeployError.ALREADY_DEPLOYED: return "UI_ERR_DEPLOYED"
 		MatchSim.DeployError.NOT_ALLOWED: return "UI_ERR_NOT_ALLOWED"
+		MatchSim.DeployError.MAX_LEVEL: return "UI_MAX_LEVEL"
 	return "UI_ERR_TILE"
 
 
@@ -177,6 +178,12 @@ func _retreat(hero: SimUnit) -> void:
 	_toast_text(tr("UI_RETREATED") % refund)
 	if _selected == hero:
 		_select(null)
+
+
+func _upgrade(b: SimBuilding) -> void:
+	if not sim.upgrade(b):
+		_toast_text(tr(_error_key(sim.can_upgrade(b))))
+	_update_selection_panel()
 
 
 func _set_card(card: Dictionary) -> void:
@@ -427,6 +434,10 @@ func _rebuild_selection_panel() -> void:
 			b.pressed.connect(func(): sim.trigger_tower_ability(bl))
 			b.set_meta("tower", true)
 			_sel_buttons.add_child(b)
+		var up := UITheme.button("", 20)
+		up.pressed.connect(func(): _upgrade(bl))
+		up.set_meta("upgrade", true)
+		_sel_buttons.add_child(up)
 	_update_selection_panel()
 
 
@@ -445,11 +456,18 @@ func _update_selection_panel() -> void:
 		var bl: SimBuilding = _selected
 		var extra := ""
 		if not bl.is_tower:
-			extra = "\n%s %d / %d" % [tr("UI_SQUAD"), bl.squad.size(), (bl.data as BarracksData).squad_size]
-		_sel_info.text = "%s %d / %d%s" % [tr("UI_STAT_HP"), int(ceil(bl.hp)), int(bl.max_hp), extra]
+			extra = "   %s %d / %d" % [tr("UI_SQUAD"), bl.squad.size(), (bl.data as BarracksData).squad_size]
+		else:
+			extra = "   %s %d" % [tr("UI_STAT_ATK"), int(bl.attack())]
+		_sel_info.text = "%s %d / %d\n%s %d / %d%s" % [tr("UI_STAT_HP"), int(ceil(bl.hp)), int(bl.max_hp),
+			tr("UI_LEVEL"), bl.level, bl.max_level(), extra]
 		for b in _sel_buttons.get_children():
 			if b.has_meta("tower"):
 				b.disabled = not bl.ability_ready()
+			elif b.has_meta("upgrade"):
+				var err := sim.can_upgrade(bl)
+				b.disabled = err != MatchSim.DeployError.OK
+				b.text = tr("UI_MAX_LEVEL") if err == MatchSim.DeployError.MAX_LEVEL else tr("UI_UPGRADE") % sim.upgrade_cost(bl)
 
 
 func _toast_text(text: String, secs := 1.8) -> void:

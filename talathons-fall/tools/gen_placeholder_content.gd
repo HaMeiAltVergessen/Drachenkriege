@@ -264,6 +264,7 @@ func _gen_buildings(ab: Dictionary, un: Dictionary) -> Dictionary:
 	ballista.attack_range = 3.5
 	ballista.ability = ab["piercing_bolt"]
 	ballista.color = Color(0.80, 0.66, 0.42)
+	add_tower_levels(ballista)
 	out[ballista.id] = _save(ballista, "res://data/towers/zir_ballista.tres")
 	var spire := TowerData.new()
 	spire.id = "zir_sun_spire"
@@ -277,6 +278,7 @@ func _gen_buildings(ab: Dictionary, un: Dictionary) -> Dictionary:
 	spire.splash_radius = 1.0
 	spire.ability = ab["solar_flare"]
 	spire.color = Color(0.98, 0.85, 0.45)
+	add_tower_levels(spire)
 	out[spire.id] = _save(spire, "res://data/towers/zir_sun_spire.tres")
 	for pair in [["zir_barracks_footman", "zir_footman", 10, 900, 12.0], ["zir_barracks_spear", "zir_spearman", 12, 800, 14.0]]:
 		var b := BarracksData.new()
@@ -288,8 +290,30 @@ func _gen_buildings(ab: Dictionary, un: Dictionary) -> Dictionary:
 		b.max_hp = pair[3]
 		b.respawn_time = pair[4]
 		b.squad_size = 2
+		add_barracks_levels(b)
 		out[b.id] = _save(b, "res://data/barracks/%s.tres" % b.id)
 	return out
+
+
+# Placeholder upgrade curve: level 2 and 3, each ~+35 % damage and -15 % interval.
+static func add_tower_levels(t: TowerData) -> void:
+	t.upgrades.clear()
+	for i in [1, 2]:
+		var lv := TowerLevel.new()
+		lv.cost = roundi(t.cost * (0.4 + 0.4 * i))
+		lv.attack = roundi(t.attack * pow(1.35, i))
+		lv.attack_interval = snappedf(t.attack_interval * pow(0.85, i), 0.01)
+		t.upgrades.append(lv)
+
+
+# Placeholder upgrade curve for barracks: troops x1.3 and x1.65.
+static func add_barracks_levels(b: BarracksData) -> void:
+	b.upgrades.clear()
+	for i in [1, 2]:
+		var lv := BarracksLevel.new()
+		lv.cost = roundi(b.cost * (0.4 + 0.4 * i))
+		lv.troop_mult = 1.0 + 0.325 * i
+		b.upgrades.append(lv)
 
 
 func _item(id: String, slot: int, rarity: int, r: Dictionary) -> EquipmentData:

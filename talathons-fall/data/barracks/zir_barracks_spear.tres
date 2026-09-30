@@ -1,7 +1,18 @@
-[gd_resource type="Resource" script_class="BarracksData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="BarracksData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="1_42wol"]
 [ext_resource type="Resource" path="res://data/units/zir_spearman.tres" id="2_lmk3h"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_level.gd" id="3_lmk3h"]
+
+[sub_resource type="Resource" id="Resource_qvyrs"]
+script = ExtResource("3_lmk3h")
+cost = 10
+troop_mult = 1.325
+
+[sub_resource type="Resource" id="Resource_iwggg"]
+script = ExtResource("3_lmk3h")
+cost = 14
+troop_mult = 1.65
 
 [resource]
 script = ExtResource("1_42wol")
@@ -14,3 +25,4 @@ unit = ExtResource("2_lmk3h")
 squad_size = 2
 respawn_time = 14.0
 color = Color(0.55, 0.7, 0.85, 1)
+upgrades = Array[ExtResource("3_lmk3h")]([SubResource("Resource_qvyrs"), SubResource("Resource_iwggg")])

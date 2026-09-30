@@ -1,7 +1,20 @@
-[gd_resource type="Resource" script_class="TowerData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="TowerData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/solar_flare.tres" id="1_dv26o"]
 [ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="2_lksos"]
+[ext_resource type="Script" path="res://scripts/resources/tower_level.gd" id="3_lksos"]
+
+[sub_resource type="Resource" id="Resource_y718i"]
+script = ExtResource("3_lksos")
+cost = 11
+attack = 54
+attack_interval = 1.02
+
+[sub_resource type="Resource" id="Resource_japcp"]
+script = ExtResource("3_lksos")
+cost = 17
+attack = 73
+attack_interval = 0.87
 
 [resource]
 script = ExtResource("2_lksos")
@@ -18,3 +31,4 @@ can_hit_flyers = true
 target_priority = 1
 ability = ExtResource("1_dv26o")
 color = Color(0.98, 0.85, 0.45, 1)
+upgrades = Array[ExtResource("3_lksos")]([SubResource("Resource_y718i"), SubResource("Resource_japcp")])

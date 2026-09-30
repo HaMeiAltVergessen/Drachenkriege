@@ -11,15 +11,18 @@ signal unit_removed(u: SimUnit, reason: String)
 signal unit_attacked(attacker: Object, target: Object, amount: float, is_heal: bool)
 signal building_added(b: SimBuilding)
 signal building_removed(b: SimBuilding)
+signal building_upgraded(b: SimBuilding)
 signal wave_started(index: int)
 signal ability_used(source: Object, ability: AbilityData, at: Vector2)
 signal lives_changed(lives: int)
 signal ended(victory: bool)
 
 enum Phase { PREP, RUNNING, ENDED }
-enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST, TILE_KIND, OCCUPIED, ENDED, NOT_ALLOWED }
+enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST, TILE_KIND, OCCUPIED, ENDED, NOT_ALLOWED, MAX_LEVEL }
 
 const BLOCK_CONTACT := 0.5
+## Spacing (path distance) at which enemies line up behind a held line.
+const QUEUE_GAP := 0.5
 const TROOP_OFFSETS := [Vector2(0.0, 0.0), Vector2(0.22, -0.22), Vector2(-0.22, 0.22), Vector2(0.22, 0.22)]
 
 var ws: WaveSet
@@ -244,6 +247,7 @@ func deploy_hero(id: String, c: Vector2i) -> SimUnit:
 	u.heals = h.heals
 	u.priority = h.target_priority
 	u.block_capacity = int(st["block"]) if h.placement == Enums.Placement.PATH else 0
+	u.holds_line = h.holds_line and u.block_capacity > 0
 	u.cell = c
 	u.pos = Vector2(c)
 	slot["unit"] = u
@@ -353,6 +357,40 @@ func building_at(c: Vector2i) -> SimBuilding:
 	return null
 
 
+func upgrade_cost(b: SimBuilding) -> int:
+	var up := b.next_upgrade() if b != null else null
+	return int(up.cost) if up != null else 0
+
+
+func can_upgrade(b: SimBuilding) -> int:
+	if phase == Phase.ENDED:
+		return DeployError.ENDED
+	if b == null or not b.alive:
+		return DeployError.UNKNOWN
+	if b.next_upgrade() == null:
+		return DeployError.MAX_LEVEL
+	if resource_int() < upgrade_cost(b):
+		return DeployError.COST
+	return DeployError.OK
+
+
+# Buys the next level. Barracks troops scale up at once (HP ratio kept).
+func upgrade(b: SimBuilding) -> bool:
+	if can_upgrade(b) != DeployError.OK:
+		return false
+	resource -= upgrade_cost(b)
+	var old_mult := b.level_troop_mult()
+	b.level += 1
+	if not b.is_tower:
+		var f := b.level_troop_mult() / old_mult
+		for u in b.squad:
+			u.max_hp *= f
+			u.hp *= f
+			u.attack *= f
+	building_upgraded.emit(b)
+	return true
+
+
 func trigger_tower_ability(b: SimBuilding) -> bool:
 	if phase == Phase.ENDED or b == null or not b.alive or not b.ability_ready():
 		return false
@@ -360,7 +398,7 @@ func trigger_tower_ability(b: SimBuilding) -> bool:
 	var target := Targeting.tower_target(b.pos(), t.attack_range, t.can_hit_flyers, t.target_priority, alive_enemies())
 	b.charge = 0.0
 	var center := target.pos if target != null else b.pos()
-	_apply_ability(b, t.ability, center, float(t.attack), target)
+	_apply_ability(b, t.ability, center, b.attack(), target)
 	return true
 
 
@@ -368,7 +406,7 @@ func _spawn_troop(b: SimBuilding, slot_index: int) -> SimUnit:
 	var bd: BarracksData = b.data
 	if bd.unit == null:
 		return null
-	var u := _make_unit(bd.unit, SimUnit.Kind.TROOP, Enums.Side.PLAYER, b.troop_mult)
+	var u := _make_unit(bd.unit, SimUnit.Kind.TROOP, Enums.Side.PLAYER, b.troop_mult * b.level_troop_mult())
 	u.home = b
 	u.cell = b.rally
 	u.pos = Vector2(b.rally) + TROOP_OFFSETS[slot_index % TROOP_OFFSETS.size()]
@@ -394,13 +432,13 @@ func _tick_buildings(dt: float) -> void:
 			var target := Targeting.tower_target(b.pos(), t.attack_range, t.can_hit_flyers, t.target_priority, enemies)
 			if target == null:
 				continue
-			b.cooldown = t.attack_interval
+			b.cooldown = b.attack_interval()
 			b.last_target = target
-			_hit(b, target, float(t.attack))
+			_hit(b, target, b.attack())
 			if t.splash_radius > 0.0:
 				for e in enemies:
 					if e != target and e.alive and e.pos.distance_to(target.pos) <= t.splash_radius:
-						_hit(b, e, float(t.attack) * 0.5)
+						_hit(b, e, b.attack() * 0.5)
 		else:
 			var bd: BarracksData = b.data
 			for i in range(b.respawn.size() - 1, -1, -1):
@@ -445,7 +483,7 @@ func _tick_units(dt: float) -> void:
 			continue
 		var rule := rules.rule_for(e.target_class)
 		var target := Targeting.enemy_target(e, rules, defenders, live_buildings)
-		var stop := e.blocked_by != null or (target != null and rule != null and rule.stops_to_attack)
+		var stop := e.blocked_by != null or e.queued_at != null or (target != null and rule != null and rule.stops_to_attack)
 		if not stop:
 			_move(e, dt)
 			if not e.alive:
@@ -472,24 +510,63 @@ func _tick_units(dt: float) -> void:
 			_hit(u, t, u.effective_attack())
 
 
+# Blocking + queueing. A blocker with free capacity stops enemies in contact.
+# A full line-holder (hero) lets nobody past: enemies in contact, and enemies
+# closing up behind them on the same path, wait in a queue until it dies,
+# retreats or frees capacity. Other blockers let the surplus walk past.
 func _assign_blocks() -> void:
 	var blockers: Array[SimUnit] = []
 	for u in units:
 		if u.alive and u.can_block():
 			blockers.append(u)
+	var enemies: Array[SimUnit] = []
+	for e in units:
+		if not e.alive or e.side != Enums.Side.ENEMY:
+			continue
+		if e.queued_at != null and (not e.queued_at.alive or e.queued_at.free_capacity() >= e.block_weight):
+			e.queued_at = null
+		if e.blocked_by == null:
+			enemies.append(e)
 	if blockers.is_empty():
 		return
-	for e in units:
-		if not e.alive or e.side != Enums.Side.ENEMY or e.blocked_by != null:
-			continue
+	# front-most first: it takes a freed slot, and queues chain backwards in one pass
+	enemies.sort_custom(func(a: SimUnit, b: SimUnit): return a.progress > b.progress)
+	for e in enemies:
 		var rule := rules.rule_for(e.target_class)
 		if rule != null and not rule.can_be_blocked:
 			continue
+		var holder: SimUnit = null
 		for b in blockers:
-			if b.free_capacity() >= e.block_weight and b.pos.distance_to(e.pos) <= BLOCK_CONTACT:
+			if b.pos.distance_to(e.pos) > BLOCK_CONTACT:
+				continue
+			if b.free_capacity() >= e.block_weight:
+				e.queued_at = null
 				e.blocked_by = b
 				b.blocking.append(e)
 				break
+			if b.holds_line and holder == null:
+				holder = b
+		if e.blocked_by != null or e.queued_at != null:
+			continue
+		if holder == null:
+			holder = _line_ahead(e)
+		e.queued_at = holder
+
+
+# The line-holder whose queue `e` runs into: a held or waiting enemy just ahead on the same path.
+func _line_ahead(e: SimUnit) -> SimUnit:
+	if e.path == null:
+		return null
+	for f in units:
+		if f == e or not f.alive or f.side != Enums.Side.ENEMY or f.path != e.path:
+			continue
+		var gap := f.progress - e.progress
+		if gap < 0.0 or gap >= QUEUE_GAP:
+			continue
+		var holder: SimUnit = f.queued_at if f.queued_at != null else f.blocked_by
+		if holder != null and holder.holds_line and holder.free_capacity() < e.block_weight:
+			return holder
+	return null
 
 
 func _move(e: SimUnit, dt: float) -> void:
@@ -562,6 +639,11 @@ func _remove(u: SimUnit, reason: String) -> void:
 	if u.blocked_by != null:
 		u.blocked_by.blocking.erase(u)
 		u.blocked_by = null
+	u.queued_at = null
+	if u.holds_line:
+		for e in units:
+			if e.queued_at == u:
+				e.queued_at = null
 	if u.kind == SimUnit.Kind.HERO:
 		heroes[u.hero_id]["unit"] = null
 	if u.home != null:
@@ -611,6 +693,7 @@ func dispose() -> void:
 	for u in units:
 		u.blocking.clear()
 		u.blocked_by = null
+		u.queued_at = null
 		u.home = null
 		u.last_target = null
 	for b in buildings:
@@ -681,6 +764,7 @@ func _make_unit(data: UnitData, kind: int, side: int, mult: float) -> SimUnit:
 	u.is_ranged = data.is_ranged
 	u.block_weight = data.block_weight
 	u.block_capacity = data.block_capacity if side == Enums.Side.PLAYER else 0
+	u.holds_line = data.holds_line and side == Enums.Side.PLAYER
 	u.priority = Enums.TargetPriority.BLOCKED_THEN_FIRST
 	return u
 

@@ -29,6 +29,10 @@ var block_capacity := 0
 var block_weight := 1
 var blocking: Array[SimUnit] = []
 var blocked_by: SimUnit = null
+## Heroes: enemies beyond the capacity queue up instead of walking past.
+var holds_line := false
+## Enemy waiting in the queue behind this full line-holder.
+var queued_at: SimUnit = null
 
 ## Grid-space position (float); `cell` is the home tile for defenders.
 var pos := Vector2.ZERO

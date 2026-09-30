@@ -13,6 +13,8 @@ var charge := -1.0
 var selected := false
 var is_tower := true
 var _texture: Texture2D
+var level := 1
+var max_level := 1
 
 
 func setup(data: Resource, tower: bool) -> void:
@@ -28,6 +30,19 @@ func set_state(hp: float, ch: float) -> void:
 		hp_ratio = hp
 		charge = ch
 		queue_redraw()
+
+
+# Level pips + optional per-level skin, with a short pulse.
+func set_level(lv: int, max_lv: int, tex: Texture2D) -> void:
+	level = lv
+	max_level = max_lv
+	_texture = tex
+	queue_redraw()
+	scale = Vector2(1.15, 0.85)
+	modulate = Color(1.5, 1.4, 1.0)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "modulate", Color.WHITE, 0.35)
 
 
 func set_selected(v: bool) -> void:
@@ -65,6 +80,12 @@ func _draw() -> void:
 			draw_circle(top + Vector2(0, -10), 9.0, color.lightened(0.35))
 		else:
 			draw_rect(Rect2(top + Vector2(-9, -16), Vector2(18, 14)), color.lightened(0.3))
+	if max_level > 1:
+		var pip_y := 4.0
+		for i in max_level:
+			var px := (float(i) - float(max_level - 1) * 0.5) * 14.0
+			draw_circle(Vector2(px, pip_y), 5.0, Color(0, 0, 0, 0.6))
+			draw_circle(Vector2(px, pip_y), 3.8, Color(1.0, 0.85, 0.3) if i < level else Color(0.35, 0.35, 0.4))
 	if selected:
 		draw_polyline(PackedVector2Array([n, e, s, w, n]), Color.WHITE, 3.0)
 	if hp_ratio < 0.999:

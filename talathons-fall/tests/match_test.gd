@@ -22,6 +22,11 @@ func _run() -> void:
 	_test_barracks_respawn()
 	_test_tower_ability()
 	_test_summon_blocks()
+	_test_queue_behind_hero()
+	_test_queue_releases_on_death()
+	_test_troops_let_surplus_pass()
+	_test_tower_upgrade()
+	_test_barracks_upgrade()
 	_test_iso_grid()
 	for s in _sims:
 		s.dispose()
@@ -120,14 +125,18 @@ func _test_blocking_capacity() -> void:
 	_run_for(s, 1.5)
 	expect_eq(hero.blocking.size(), 2, "hero with block 2 should hold two enemies")
 	_run_for(s, 8.0)
-	expect_eq(s.leaks, 1, "third enemy should walk past and leak")
+	expect_eq(s.leaks, 0, "nobody walks past a living hero")
 	expect_eq(hero.blocking.size(), 2, "blocked enemies stay blocked")
+	var queued := s.alive_enemies().filter(func(e): return e.queued_at == hero)
+	expect_eq(queued.size(), 1, "third enemy waits in the queue")
 	s.retreat(hero)
 	var freed := 0
 	for e in s.alive_enemies():
-		if e.blocked_by == null:
+		if e.blocked_by == null and e.queued_at == null:
 			freed += 1
-	expect_eq(freed, 2, "retreat must release all blocked enemies")
+	expect_eq(freed, 3, "retreat must release blocked and queued enemies")
+	_run_for(s, 10.0)
+	expect_eq(s.leaks, 3, "released enemies walk on")
 
 
 func _test_flyer_ignores_block() -> void:
@@ -370,3 +379,129 @@ func _test_iso_grid() -> void:
 		expect(g.to_grid(g.to_world(p)).distance_to(p) < 0.001, "iso round trip %s" % str(p))
 	expect_eq(g.to_world(Vector2(1, 0)), Vector2(64, 32), "x axis goes down-right")
 	expect_eq(g.to_cell(g.to_world(Vector2(4, 7))), Vector2i(4, 7), "to_cell")
+
+func _line_up(s: MatchSim, data: UnitData, n: int, front: float, gap := 0.3) -> Array[SimUnit]:
+	var out: Array[SimUnit] = []
+	for i in n:
+		var e := s.spawn_enemy(data)
+		e.progress = front - i * gap
+		e.pos = MatchSim.path_point(e.path, e.progress)
+		out.append(e)
+	return out
+
+
+func _test_queue_behind_hero() -> void:
+	var s := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 1, 0, 100000)])
+	var hero := s.deploy_hero("w", Vector2i(5, 2))
+	var line := _line_up(s, _unit(Enums.TargetClass.MELEE, 300, 10), 3, 4.4, 0.6)
+	var flyer := s.spawn_enemy(_unit(Enums.TargetClass.FLYER, 300, 0))
+	flyer.progress = 6.0
+	_run_for(s, 6.0)
+	expect_eq(hero.blocking.size(), 1, "block 1 holds exactly one enemy")
+	expect(line[1].queued_at == hero and line[2].queued_at == hero, "the others queue behind the hero")
+	expect(line[1].progress > line[2].progress + 0.2, "queue keeps its spacing instead of stacking")
+	expect(line[1].progress < hero.pos.x, "queued enemies stay in front of the hero")
+	expect_eq(s.leaks, 1, "only the flyer passes")
+	expect(not flyer.alive, "flyer leaked")
+	expect(hero.hp >= hero.max_hp - 10.0 * 6.0 / 1.0 - 1.0, "queued melee enemies do not attack")
+	# blocked enemy dies -> front-most queued one takes the slot
+	line[0].hp = 0.0
+	s._kill(line[0])
+	_run_for(s, 1.5)
+	expect(line[1].blocked_by == hero, "front-most queued enemy moves up into the block")
+	expect(line[2].queued_at == hero, "the rest keeps waiting")
+
+
+func _test_queue_releases_on_death() -> void:
+	var s := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 1, 0, 1000)])
+	var hero := s.deploy_hero("w", Vector2i(5, 2))
+	var line := _line_up(s, _unit(Enums.TargetClass.MELEE, 300, 0), 3, 4.4, 0.6)
+	_run_for(s, 4.0)
+	expect_eq(s.leaks, 0, "held while alive")
+	hero.hp = 0.0
+	s._kill(hero)
+	_run_for(s, 12.0)
+	expect_eq(s.leaks, 3, "queue walks on once the hero is dead")
+	expect(line.all(func(e): return e.queued_at == null), "queue references cleared")
+
+
+func _test_troops_let_surplus_pass() -> void:
+	var s := _sim(_ws())
+	var troop := _unit(Enums.TargetClass.MELEE, 100000, 0)
+	troop.block_capacity = 1
+	var bd := BarracksData.new()
+	bd.id = "b"
+	bd.unit = troop
+	bd.squad_size = 1
+	bd.cost = 5
+	var b := s.build(bd, Vector2i(7, 3))
+	expect(not b.squad[0].holds_line, "troops do not hold the line by default")
+	_line_up(s, _unit(Enums.TargetClass.MELEE, 300, 0), 2, 6.0, 0.6)
+	_run_for(s, 12.0)
+	expect_eq(s.leaks, 1, "a troop with block 1 lets the surplus walk past")
+
+
+func _test_tower_upgrade() -> void:
+	var s := _sim(_ws())
+	var ab := AbilityData.new()
+	ab.kind = Enums.AbilityKind.STRIKE
+	ab.power = 1.0
+	ab.cooldown = 1.0
+	var td := TowerData.new()
+	td.id = "t"
+	td.cost = 5
+	td.attack = 100
+	td.attack_interval = 1.0
+	td.attack_range = 3.0
+	td.ability = ab
+	for pair in [[10, 150, 0.8], [20, 200, 0.6]]:
+		var lv := TowerLevel.new()
+		lv.cost = pair[0]
+		lv.attack = pair[1]
+		lv.attack_interval = pair[2]
+		td.upgrades.append(lv)
+	var b := s.build(td, Vector2i(7, 3))
+	expect_eq(b.level, 1, "built at level 1")
+	expect_eq(b.max_level(), 3, "two upgrades = three levels")
+	s.resource = 15.0
+	expect(s.upgrade(b), "upgrade to level 2")
+	expect_eq(s.resource_int(), 5, "upgrade cost paid")
+	expect(b.level == 2 and b.attack() == 150.0 and is_equal_approx(b.attack_interval(), 0.8), "level 2 stats")
+	expect_eq(s.can_upgrade(b), MatchSim.DeployError.COST, "not enough resource for level 3")
+	s.resource = 30.0
+	expect(s.upgrade(b), "upgrade to level 3")
+	expect_eq(s.can_upgrade(b), MatchSim.DeployError.MAX_LEVEL, "maxed at level 3")
+	var e := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100000, 0, 0.0))
+	e.progress = 7.0
+	e.pos = Vector2(7, 2)
+	b.charge = 1.0
+	b.cooldown = 99.0
+	var before := e.hp
+	s.trigger_tower_ability(b)
+	expect_eq(before - e.hp, 200.0, "tower ability uses the upgraded attack")
+	b.cooldown = 0.0
+	s.step(0.01)
+	expect(is_equal_approx(b.cooldown, 0.6), "upgraded attack interval used")
+
+
+func _test_barracks_upgrade() -> void:
+	var s := _sim(_ws())
+	var bd := BarracksData.new()
+	bd.id = "b"
+	bd.unit = _unit(Enums.TargetClass.MELEE, 200, 20)
+	bd.squad_size = 2
+	bd.respawn_time = 1.0
+	bd.cost = 5
+	var lv := BarracksLevel.new()
+	lv.cost = 5
+	lv.troop_mult = 1.5
+	bd.upgrades.append(lv)
+	var b := s.build(bd, Vector2i(3, 1))
+	var t: SimUnit = b.squad[0]
+	t.hp = 100.0
+	expect(s.upgrade(b), "barracks upgrade")
+	expect(t.max_hp == 300.0 and t.hp == 150.0 and t.attack == 30.0, "existing troops scale, HP ratio kept")
+	s._kill(t)
+	_run_for(s, 1.1)
+	var fresh: SimUnit = b.squad[b.squad.size() - 1]
+	expect(fresh != t and fresh.max_hp == 300.0, "respawned troops use the upgraded level")

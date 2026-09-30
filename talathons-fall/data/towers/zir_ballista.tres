@@ -1,7 +1,20 @@
-[gd_resource type="Resource" script_class="TowerData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="TowerData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/piercing_bolt.tres" id="1_yc1la"]
 [ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="2_m2qx1"]
+[ext_resource type="Script" path="res://scripts/resources/tower_level.gd" id="3_m2qx1"]
+
+[sub_resource type="Resource" id="Resource_a2y2p"]
+script = ExtResource("3_m2qx1")
+cost = 10
+attack = 122
+attack_interval = 1.36
+
+[sub_resource type="Resource" id="Resource_mo0hm"]
+script = ExtResource("3_m2qx1")
+cost = 14
+attack = 164
+attack_interval = 1.16
 
 [resource]
 script = ExtResource("2_m2qx1")
@@ -18,3 +31,4 @@ can_hit_flyers = true
 target_priority = 1
 ability = ExtResource("1_yc1la")
 color = Color(0.8, 0.66, 0.42, 1)
+upgrades = Array[ExtResource("3_m2qx1")]([SubResource("Resource_a2y2p"), SubResource("Resource_mo0hm")])

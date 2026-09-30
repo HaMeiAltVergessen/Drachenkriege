@@ -24,6 +24,8 @@ extends Resource
 @export var block_weight: int = 1
 ## Capacity when this unit is an own troop standing on the path.
 @export var block_capacity: int = 1
+## true = enemies beyond the capacity queue up instead of walking past (heroes do this).
+@export var holds_line: bool = false
 ## Lives lost when this enemy leaks.
 @export var leak_damage: int = 1
 ## Match resource granted on kill (enemy only).

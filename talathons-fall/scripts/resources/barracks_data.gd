@@ -15,3 +15,5 @@ extends Resource
 @export var color: Color = Color(0.55, 0.70, 0.85)
 ## Per-troop-type skin later; one placeholder for all for now.
 @export var texture: Texture2D
+## Upgrade steps bought in the match; upgrades[0] is level 2.
+@export var upgrades: Array[BarracksLevel] = []

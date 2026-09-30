@@ -61,6 +61,8 @@ Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eld
 | Zielregel-Matrix | 5 Gegnerklassen: Nahkampf, Fernkampf/Artillerie, Flieger, Attentäter, **Belagerer** (greift Gebäude an) |
 | Kasernen | **Eine Kaserne je Truppentyp** (eigener Skin je Typ später), Sammelpunkt **fix** am nächsten Pfad-Feld |
 | Turmfähigkeit | Manuell, Einstellung „automatisch auslösen" |
+| Gebäude-Upgrades | Türme **und** Kasernen im Match aufwerten (Match-Ressource, gilt nur für das Match), 3 Stufen. Werte je Gebäude und Stufe als Daten (`TowerLevel`: Schaden + Feuerrate, `BarracksLevel`: Truppen-Faktor), Skin je Stufe später |
+| Blocken | **Stau hinter Helden**: an einem lebenden Helden kommt niemand vorbei; so viele wie sein Block-Wert kämpfen, der Rest wartet dahinter. Truppen/Beschwörungen lassen Überzählige vorbei (`holds_line` als Datenfeld), Flieger ignorieren Blocken |
 | Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zireal-Material: **Zireals Zorn** |
 | Sicherheitsventil | Idle-Gold als Grundeinnahme + langsame Gratis-Regeneration in der Basis + **Mindest-Held** (Starter kehrt nie unter X % HP zurück) |
 | Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (M9) |
@@ -160,6 +162,8 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 - [x] 🤖 Kaserne: hält einen Trupp, kostenloser Respawn nach Cooldown, Sammelpunkt-Logik.
 - [x] 🤖 Truppen aus Heldenfähigkeiten (zeitlich begrenzt, zählen beim Blocken mit).
 - [x] 🤖 Teamneutraler Einheiten-Datensatz: gleiche Werte und Darstellung, Verhalten je Seite (halten vs. zum Ziel laufen).
+- [x] 🤖 Gebäude-Upgrades im Match (3 Stufen, Werte je Stufe als Daten, Stufen-Anzeige am Gebäude).
+- [x] 🤖 Stau-Blocken: Gegner kommen nur an toten Helden vorbei (Warteschlange mit Abstand, vorderster rückt nach).
 - [ ] 🤖 Performance-Budget messen: maximale gleichzeitige Einheiten auf dem alten Testgerät, Budget in `CLAUDE.md` festhalten. *(Perf-Szene mit „Mit Verteidigung"-Modus steht; Messung auf dem Gerät fehlt)*
 - [ ] 🤝 Truppen- und Turm-Auswahl für Zireal festlegen.
 - *Done:* Kaserne + Turm + Held verteidigen gemeinsam, das alte Testgerät hält die Bildrate bei voller Welle.

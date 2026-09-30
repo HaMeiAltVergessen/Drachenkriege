@@ -20,3 +20,5 @@ extends Resource
 @export var ability: AbilityData
 @export var color: Color = Color(0.85, 0.80, 0.55)
 @export var texture: Texture2D
+## Upgrade steps bought in the match; upgrades[0] is level 2.
+@export var upgrades: Array[TowerLevel] = []

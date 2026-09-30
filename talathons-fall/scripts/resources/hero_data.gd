@@ -18,6 +18,8 @@ extends Resource
 @export var attack_interval: float = 1.2
 ## How many enemy weight units this hero holds. 0 = never blocks.
 @export var block: int = 2
+## While alive nobody walks past: enemies beyond the block capacity queue up behind.
+@export var holds_line: bool = true
 ## Attack reach as tile offsets from the hero's own tile.
 @export var range_pattern: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 ## Supports with heals == true use `attack` as healing on allies instead of damage.
