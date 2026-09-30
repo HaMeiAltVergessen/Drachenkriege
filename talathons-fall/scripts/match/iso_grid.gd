@@ -1,3 +1,4 @@
+@tool
 # Grid <-> world conversion for the 2:1 isometric map (tile 128×64, diamond-down).
 # Grid coordinates are floats so units can stand between tile centres; the
 # mapping is affine: world = origin + x * axis_x + y * axis_y.

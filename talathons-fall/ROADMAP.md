@@ -10,6 +10,11 @@ Entscheidungen, Playtest-Feedback, Konten/Hosting, Business) · 🤝 gemeinsam (
 > Reihenfolge der Meilensteine = empfohlene Bearbeitung. Die Querschnitt-Tracks unten laufen parallel.
 > **Erstes großes Ziel: spielbare Demo inkl. Meta-Loop mit der Fraktion Zireal (M0–M6).**
 
+> **Stand 2026-09-30:** Alle 🤖-Aufgaben von M0–M6 sind mit Platzhalter-Content umgesetzt (Zireal Akt 1:
+> 3 von 9 Karten spielbar, Basis, Meta-Loop, Editor, Windows-/Android-Demo-Build, 9 Headless-Test-Suiten).
+> Offen sind vor allem 🧑/🤝-Punkte: Playtest, Messung auf dem alten Handy, Asset-Pipeline, Zireal-Roster
+> und Lore, Balance-Zahlen, die übrigen 6 Akt-1-Karten im Editor.
+
 **Schwesterprojekt:** `E:\Fork\Eldmyrdur\eldmyrdur` — **gleiches Universum** (Myrkur ist dieselbe Macht).
 Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur").
 
@@ -132,7 +137,7 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 - [x] 🤖 `UnitVisual`: Standbild + Tween-Animationen (Laufen-Bob, Angriffs-Lunge, Treffer-Flash, Tod-Fade), Richtungswahl aus Bewegungsvektor; `SpriteFrames` optional.
 - [x] 🤖 Performance-Szene (N Einheiten spawnen, FPS anzeigen) für Messungen.
 - [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen und Ergebnis zurückmelden.
-- [ ] 🤝 Pfadführung entlang der Iso-Diagonalen als Map-Regel festhalten (sonst zeigen Sprites sichtbar falsch).
+- [x] 🤝 Pfadführung entlang der Iso-Diagonalen als Map-Regel festhalten (sonst zeigen Sprites sichtbar falsch). *(Validator erzwingt es, `docs/EDITOR.md`)*
 - *Done:* Testkarte mit laufender Gegnerkette, sauber sortiert, flüssig auf dem alten Testgerät.
 
 ## ⚔️ M2 — Kampfkern (Vertical Slice)
@@ -176,10 +181,10 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 
 ## 🛠️ M5 — Map- und Wellen-Editor
 *Ziel: Sebastian baut Maps und Wellen selbst, ohne auf Code zu warten.*
-- [ ] 🤖 Editor-Plugin: Pfad zeichnen, Platzierungsfelder und Turm-Slots setzen, `hero_limit` setzen, Layout als `.tres` speichern.
-- [ ] 🤖 Wellen-Editor: Gegnertypen, Mengen, Abstände, Pfadzuweisung, Vorschau ohne Spielstart.
-- [ ] 🤖 Validierung (Pfad vollständig, Slots erreichbar, Welle spielbar) + Schnelltest-Button.
-- [ ] 🤖 Kurzanleitung für das Tool (`docs/EDITOR.md`).
+- [x] 🤖 Editor-Plugin: Pfad zeichnen, Platzierungsfelder und Turm-Slots setzen, `hero_limit` setzen, Layout als `.tres` speichern.
+- [x] 🤖 Wellen-Editor: Gegnertypen, Mengen, Abstände, Pfadzuweisung, Vorschau ohne Spielstart.
+- [x] 🤖 Validierung (Pfad vollständig, Slots erreichbar, Welle spielbar) + Schnelltest-Button.
+- [x] 🤖 Kurzanleitung für das Tool (`docs/EDITOR.md`).
 - [ ] 🧑 Erste eigene Map damit bauen als Praxistest des Tools.
 - *Done:* Eine komplette Map inklusive Wellen entsteht ohne eine Zeile Code.
 
@@ -190,8 +195,8 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 - [x] 🤖 **Anwerben von Helden** in der Basis gegen Ingame-Währung.
 - [x] 🤖 **Offline-/Idle-Ertrag** (Zeit seit letztem Login → Ressourcen, mit Soft-Cap).
 - [x] 🤖 Loadout-Auswahl vor dem Match (Helden bis `hero_limit`, Truppen, Ausrüstung).
-- [ ] 🤖 Held-Dialoge im Hub (Eldmyrdur-Dialogsystem).
-- [ ] 🤖 Demo-Build: Windows-Export + Android-APK, Anleitung in `README.md`.
+- [x] 🤖 Held-Dialoge im Hub (Eldmyrdur-Dialogsystem).
+- [x] 🤖 Demo-Build: Windows-Export + Android-APK, Anleitung in `README.md`. *(APK debug-signiert; Release-Keystore 🧑)*
 - [ ] 🤝 Ökonomie: Einnahmen pro Map, Preise, Anwerbe-Kosten, Idle-Rate, Sicherheitsventil gegen Sackgassen.
 - [ ] 🧑 Erste Maps für die Demo im Editor bauen (Zireal, Akt-1-Anfang).
 - [ ] 🧑 Demo an Tester:innen geben, Feedback sammeln.
@@ -234,7 +239,7 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 ---
 
 ## 🔄 Querschnitt-Tracks (laufen parallel, nie „fertig")
-- **Lore & Story** 🧑 liefert Lore zu Talathon und den Fraktionen; 🤖 legt `STORY.md` (Dialog-Ledger mit CSV-Keys) und `FACTIONS.md` (Fragen + Platzhalter je Fraktion) als Gerüst an und verknüpft die Eldmyrdur-Lore (Myrkur).
+- **Lore & Story** 🧑 liefert Lore zu Talathon und den Fraktionen; 🤖 hat `STORY.md` (Dialog-Ledger mit CSV-Keys) und `FACTIONS.md` (Fragen + Platzhalter je Fraktion) als Gerüst angelegt ✅.
 - **Assets** 🧑 generiert mit Flux nach `ASSETS.md` (Stilblöcke je Fraktion, wie bei Eldmyrdur); 🤖 schreibt die Prompt-Listen und verdrahtet die Texturfelder. Platzhalter bis dahin.
 - **Performance** 🤖 fortlaufendes Budget für gleichzeitige Einheiten, 🧑 misst auf dem alten Testgerät.
 - **Balancing** 🤝 bei jedem neuen Inhalt.

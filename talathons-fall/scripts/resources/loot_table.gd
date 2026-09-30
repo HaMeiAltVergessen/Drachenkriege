@@ -1,3 +1,4 @@
+@tool
 # Drops after a won map: `rolls` independent draws, each succeeding with
 # `drop_chance`, picking an item template weighted by `weights`.
 class_name LootTable

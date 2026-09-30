@@ -1,3 +1,4 @@
+@tool
 # An active ability, shared by heroes (cooldown) and towers (charge time).
 # All effects are data: kind + power + radius + duration (+ summon fields).
 class_name AbilityData

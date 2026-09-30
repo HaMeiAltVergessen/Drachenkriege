@@ -1,3 +1,4 @@
+@tool
 # Team-neutral unit record: the same data drives enemies (walk the path) and own
 # troops (hold a rally point). Behaviour is decided by the side at spawn time.
 class_name UnitData

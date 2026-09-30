@@ -1,3 +1,4 @@
+@tool
 # An equippable item template. Each owned instance rolls its own values
 # inside the min/max ranges (see GameState.grant_item).
 class_name EquipmentData

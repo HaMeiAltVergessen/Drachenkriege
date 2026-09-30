@@ -1,3 +1,4 @@
+@tool
 # One act of a faction campaign. Act 3 exists twice (NOBLE / CORRUPT variant).
 class_name ActData
 extends Resource

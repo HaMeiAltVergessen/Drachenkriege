@@ -1,3 +1,4 @@
+@tool
 # A sequence of dialog lines. Played by DialogBox (standalone scene or in-battle overlay).
 class_name DialogData
 extends Resource

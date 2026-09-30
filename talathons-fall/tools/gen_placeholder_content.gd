@@ -33,7 +33,7 @@ func _initialize() -> void:
 	var ly := _gen_layouts()
 	var dl := _gen_dialogs()
 	var ws := _gen_wavesets(un, ly, lt, dl)
-	_gen_factions(ws, bu)
+	_gen_factions(ws, bu, dl)
 	print("GEN_DONE created=%d kept=%d" % [created, kept])
 	quit(0)
 
@@ -410,7 +410,15 @@ func _gen_dialogs() -> Dictionary:
 		line.text_key = "DIALOG_ZIR_A1_01_INTRO_%d" % (i + 1)
 		line.portrait = _tex("res://assets/units/heroes/gareth_face.png") if i != 1 else null
 		d.lines.append(line)
-	return { d.id: _save(d, "res://data/dialogs/%s.tres" % d.id) }
+	var hub := DialogData.new()
+	hub.id = "zir_hub_warden_1"
+	for i in 3:
+		var hl := DialogLine.new()
+		hl.speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+		hl.text_key = "DIALOG_ZIR_HUB_WARDEN_1_%d" % (i + 1)
+		hl.portrait = _tex("res://assets/units/heroes/gareth_face.png")
+		hub.lines.append(hl)
+	return { d.id: _save(d, "res://data/dialogs/%s.tres" % d.id), hub.id: _save(hub, "res://data/dialogs/%s.tres" % hub.id) }
 
 
 # groups: [[unit, count, interval, delay, path], ...]
@@ -519,7 +527,7 @@ func _act(id: String, n: int, variant: int, maps: Array, demo: bool) -> ActData:
 	return a
 
 
-func _gen_factions(ws: Dictionary, bu: Dictionary) -> void:
+func _gen_factions(ws: Dictionary, bu: Dictionary, dl: Dictionary) -> void:
 	var S := Enums.CityService
 	var AV := Enums.ActVariant
 	var z := FactionData.new()
@@ -533,7 +541,9 @@ func _gen_factions(ws: Dictionary, bu: Dictionary) -> void:
 	z.acts.append(_act("zir_act2", 2, AV.NONE, [], false))
 	z.acts.append(_act("zir_act3_noble", 3, AV.NOBLE, [], false))
 	z.acts.append(_act("zir_act3_corrupt", 3, AV.CORRUPT, [], false))
-	z.cities.append(_city("zir_citadel", Vector2(0.30, 0.40), [S.HEAL, S.RECRUIT]))
+	var citadel := _city("zir_citadel", Vector2(0.30, 0.40), [S.HEAL, S.RECRUIT])
+	citadel.dialogs.append(dl["zir_hub_warden_1"])
+	z.cities.append(citadel)
 	z.cities.append(_city("zir_warcamp", Vector2(0.62, 0.30), [S.TRAINING]))
 	z.cities.append(_city("zir_armory", Vector2(0.45, 0.70), [S.HEROES]))
 	z.cities.append(_city("zir_war_table", Vector2(0.78, 0.62), [S.CAMPAIGN]))

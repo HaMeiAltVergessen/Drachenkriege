@@ -1,3 +1,4 @@
+@tool
 # One line of dialog: who speaks, what they say (localized), optional portrait.
 class_name DialogLine
 extends Resource

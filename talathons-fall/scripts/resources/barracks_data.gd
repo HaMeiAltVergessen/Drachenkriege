@@ -1,3 +1,4 @@
+@tool
 # A barracks for exactly one troop type. Holds one squad at a fixed rally point
 # (nearest path tile) and respawns fallen members for free after a cooldown.
 class_name BarracksData

@@ -1,3 +1,4 @@
+@tool
 # One wave: parallel spawn groups. The next wave starts automatically
 # `next_delay` seconds after this wave's last spawn (or earlier when called).
 class_name WaveData

@@ -39,6 +39,10 @@ func reload() -> void:
 	target_rules = load(rules_path) if ResourceLoader.exists(rules_path) else TargetRuleSet.make_default()
 	var eco_path := DATA_ROOT + "/rules/economy.tres"
 	economy = load(eco_path) if ResourceLoader.exists(eco_path) else EconomyConfig.new()
+	if factions.is_empty() or wavesets.is_empty():
+		push_error("ContentDB: no content found under %s (export filter / remap?)" % DATA_ROOT)
+	elif OS.is_stdout_verbose() or OS.get_cmdline_user_args().has("--content-report"):
+		print("ContentDB: %d heroes, %d units, %d maps, %d wavesets, %d items" % [heroes.size(), units.size(), layouts.size(), wavesets.size(), items.size()])
 
 
 # All resource file paths below `dir` (recursive). Exported builds list

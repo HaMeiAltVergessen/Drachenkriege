@@ -1,3 +1,4 @@
+@tool
 # One enemy route as a chain of tile coordinates: first = spawn, last = exit.
 # Consecutive cells must be orthogonal neighbours (iso diagonals on screen).
 class_name MapPath

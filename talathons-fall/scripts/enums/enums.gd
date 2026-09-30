@@ -1,3 +1,4 @@
+@tool
 # Central enum definitions for Talathons Fall. Globally available via class_name.
 class_name Enums
 

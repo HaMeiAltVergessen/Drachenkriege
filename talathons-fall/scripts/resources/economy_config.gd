@@ -1,3 +1,4 @@
+@tool
 # Meta-economy tuning values in one inspector-editable resource
 # (data/rules/economy.tres). All numbers are placeholders for playtest balancing.
 class_name EconomyConfig

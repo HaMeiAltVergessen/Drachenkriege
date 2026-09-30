@@ -1,3 +1,4 @@
+@tool
 # A tower built on a build slot. Attacks from range, charges an ability over time.
 class_name TowerData
 extends Resource

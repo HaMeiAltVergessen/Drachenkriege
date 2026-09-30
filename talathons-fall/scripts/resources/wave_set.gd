@@ -1,3 +1,4 @@
+@tool
 # A playable level: layout + waves + match economy + rewards. Belongs to a campaign act.
 class_name WaveSet
 extends Resource

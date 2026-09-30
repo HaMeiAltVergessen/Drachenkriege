@@ -1,3 +1,4 @@
+@tool
 # One row of the target-rule matrix: how a target class behaves in combat.
 class_name TargetRule
 extends Resource

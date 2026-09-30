@@ -1,3 +1,4 @@
+@tool
 # Faction-neutral level geometry, shared by all campaigns (reskinned via tileset).
 # Waves, rewards and enemy faction live in WaveSet.
 class_name MapLayout

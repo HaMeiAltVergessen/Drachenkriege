@@ -1,3 +1,4 @@
+@tool
 # A faction: campaign (acts), base cities, material, buildings and colours.
 # Myrkur is enemy-only (playable == false).
 class_name FactionData

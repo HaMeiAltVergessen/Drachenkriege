@@ -1,3 +1,4 @@
+@tool
 # A hero template. Tier == rarity. Persistent state (HP, items, transform) lives in GameState.
 class_name HeroData
 extends Resource

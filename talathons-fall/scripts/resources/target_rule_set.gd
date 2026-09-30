@@ -1,3 +1,4 @@
+@tool
 # The target-rule matrix as data. Must contain exactly one rule per Enums.TargetClass
 # (enforced by tests/match_test).
 class_name TargetRuleSet

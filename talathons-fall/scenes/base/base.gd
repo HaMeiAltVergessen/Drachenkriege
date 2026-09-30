@@ -85,6 +85,8 @@ func _open_city(c: CityData) -> void:
 	if c == null:
 		return
 	_service_box.add_child(UITheme.label(tr(c.name_key), 28, UITheme.ACCENT))
+	if not c.dialogs.is_empty():
+		_dialog_service(c)
 	for s in c.services:
 		match s:
 			Enums.CityService.HEAL: _heal_service()
@@ -191,3 +193,29 @@ func _training_service() -> void:
 				_refresh())
 		row.add_child(btn)
 		_service_box.add_child(row)
+
+
+# Hub conversations: unseen ones are marked; they play as an overlay in the base.
+func _dialog_service(c: CityData) -> void:
+	_section("UI_SERVICE_TALK")
+	for d in c.dialogs:
+		if d == null or d.lines.is_empty():
+			continue
+		var speaker := tr(d.lines[0].speaker_name_key)
+		var b := UITheme.button((tr("UI_TALK_NEW") if not GameState.has_seen(d.id) else tr("UI_TALK")) % speaker, 18, "ui_confirm")
+		b.pressed.connect(_play_dialog.bind(d))
+		_service_box.add_child(b)
+
+
+func _play_dialog(d: DialogData) -> void:
+	var shade := UITheme.background(Color(0, 0, 0, 0.55))
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(shade)
+	var box := DialogBox.new()
+	shade.add_child(box)
+	box.finished.connect(func():
+		GameState.mark_dialog_seen(d.id)
+		SaveManager.save_game()
+		shade.queue_free()
+		_refresh())
+	box.play(d)

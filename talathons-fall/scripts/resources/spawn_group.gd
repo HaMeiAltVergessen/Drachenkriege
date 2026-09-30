@@ -1,3 +1,4 @@
+@tool
 # `count` units of one type, spawned `interval` seconds apart after `delay`.
 class_name SpawnGroup
 extends Resource
