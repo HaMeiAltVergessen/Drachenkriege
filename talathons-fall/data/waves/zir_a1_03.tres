@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=34 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=33 format=3]
 
 [ext_resource type="Resource" path="res://data/maps/layout_a1_03.tres" id="1_x61kx"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1_boss.tres" id="2_2ig8m"]
@@ -51,8 +51,8 @@ announce_key = ""
 [sub_resource type="Resource" id="Resource_27ijo"]
 script = ExtResource("5_64vs6")
 unit = ExtResource("8_8mam2")
-count = 4
-interval = 2.0
+count = 3
+interval = 2.2
 delay = 0.0
 path_index = 0
 
@@ -117,34 +117,26 @@ announce_key = ""
 [sub_resource type="Resource" id="Resource_22636"]
 script = ExtResource("5_64vs6")
 unit = ExtResource("6_ru0d5")
-count = 10
-interval = 1.0
+count = 7
+interval = 1.2
 delay = 0.0
 path_index = 0
 
 [sub_resource type="Resource" id="Resource_ulwpu"]
 script = ExtResource("5_64vs6")
 unit = ExtResource("8_8mam2")
-count = 3
-interval = 2.0
+count = 2
+interval = 2.5
 delay = 4.0
 path_index = 0
 
 [sub_resource type="Resource" id="Resource_3qmgt"]
-script = ExtResource("5_64vs6")
-unit = ExtResource("10_2tq5e")
-count = 1
-interval = 1.0
-delay = 6.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_jvobo"]
 script = ExtResource("4_bcbyh")
-groups = Array[ExtResource("5_64vs6")]([SubResource("Resource_22636"), SubResource("Resource_ulwpu"), SubResource("Resource_3qmgt")])
+groups = Array[ExtResource("5_64vs6")]([SubResource("Resource_22636"), SubResource("Resource_ulwpu")])
 next_delay = 18.0
 announce_key = ""
 
-[sub_resource type="Resource" id="Resource_opwqr"]
+[sub_resource type="Resource" id="Resource_jvobo"]
 script = ExtResource("5_64vs6")
 unit = ExtResource("11_23aey")
 count = 1
@@ -152,25 +144,25 @@ interval = 1.0
 delay = 2.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_0g7ru"]
+[sub_resource type="Resource" id="Resource_opwqr"]
 script = ExtResource("5_64vs6")
 unit = ExtResource("6_ru0d5")
-count = 8
-interval = 1.5
+count = 5
+interval = 1.8
 delay = 0.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_ccs5h"]
+[sub_resource type="Resource" id="Resource_0g7ru"]
 script = ExtResource("5_64vs6")
 unit = ExtResource("7_ffyqa")
-count = 4
+count = 2
 interval = 3.0
 delay = 3.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_02hap"]
+[sub_resource type="Resource" id="Resource_ccs5h"]
 script = ExtResource("4_bcbyh")
-groups = Array[ExtResource("5_64vs6")]([SubResource("Resource_opwqr"), SubResource("Resource_0g7ru"), SubResource("Resource_ccs5h")])
+groups = Array[ExtResource("5_64vs6")]([SubResource("Resource_jvobo"), SubResource("Resource_opwqr"), SubResource("Resource_0g7ru")])
 next_delay = 0.0
 announce_key = "WAVE_BOSS"
 
@@ -182,11 +174,11 @@ faction_id = "zireal"
 enemy_faction_id = "myrkur"
 act = 1
 layout = ExtResource("1_x61kx")
-waves = Array[ExtResource("4_bcbyh")]([SubResource("Resource_mpayk"), SubResource("Resource_03jy6"), SubResource("Resource_n2btd"), SubResource("Resource_p0h5k"), SubResource("Resource_loh1r"), SubResource("Resource_jvobo"), SubResource("Resource_02hap")])
+waves = Array[ExtResource("4_bcbyh")]([SubResource("Resource_mpayk"), SubResource("Resource_03jy6"), SubResource("Resource_n2btd"), SubResource("Resource_p0h5k"), SubResource("Resource_loh1r"), SubResource("Resource_3qmgt"), SubResource("Resource_ccs5h")])
 hero_limit_override = -1
 is_boss = true
 music_key = "boss"
-start_resource = 14
+start_resource = 20
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0

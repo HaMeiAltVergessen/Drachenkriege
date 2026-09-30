@@ -50,10 +50,39 @@ func _run() -> void:
 			_check(Enums.equip_slot_name_key(s), "slot")
 		for t in Enums.TransformState.values():
 			_check(Enums.transform_state_key(t), "transform")
+		for key in _code_keys():
+			_check(key, "code")
 	TranslationServer.set_locale(Settings.locale)
 	for m in _missing:
 		printerr("  MISSING: ", m)
 	expect(_missing.is_empty(), "%d missing translation keys" % _missing.size())
+
+
+# Every literal key in tr("…") / translate("…") across scenes/ and scripts/.
+func _code_keys() -> Array[String]:
+	var re := RegEx.create_from_string("(?:tr|translate)\\(\"([A-Z][A-Z0-9_]+)\"\\)")
+	var out: Array[String] = []
+	for dir in ["res://scenes", "res://scripts", "res://addons"]:
+		for path in _gd_files(dir):
+			var text := FileAccess.get_file_as_string(path)
+			for m in re.search_all(text):
+				var k := m.get_string(1)
+				if k not in out:
+					out.append(k)
+	return out
+
+
+func _gd_files(dir: String) -> Array[String]:
+	var out: Array[String] = []
+	var d := DirAccess.open(dir)
+	if d == null:
+		return out
+	for sub in d.get_directories():
+		out.append_array(_gd_files(dir.path_join(sub)))
+	for f in d.get_files():
+		if f.ends_with(".gd"):
+			out.append(dir.path_join(f))
+	return out
 
 
 func _check_dialog(d: DialogData) -> void:

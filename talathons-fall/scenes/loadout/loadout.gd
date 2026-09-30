@@ -1,0 +1,129 @@
+# Pre-match loadout: heroes up to the map's hero_limit (fallen heroes cannot go)
+# and the buildings (towers / barracks = troop types) to bring.
+extends Control
+
+const MAX_BUILDINGS := 4
+
+var ws: WaveSet
+var _team: Array[String] = []
+var _buildings: Array[String] = []
+var _hero_box: HFlowContainer
+var _building_box: HFlowContainer
+var _start: Button
+var _count: Label
+
+
+func _ready() -> void:
+	ws = GameState.pending_waveset
+	if ws == null:
+		SceneRouter.goto("campaign")
+		return
+	for id in GameState.team_ids:
+		if GameState.is_owned(id) and not GameState.is_fallen(id) and _team.size() < ws.hero_limit():
+			_team.append(id)
+	var f := ContentDB.get_faction(ws.faction_id)
+	for id in GameState.loadout_buildings:
+		if ContentDB.get_building(id) != null and _buildings.size() < MAX_BUILDINGS:
+			_buildings.append(id)
+
+	var vb := UITheme.screen(self, 12)
+	vb.add_child(UITheme.header(tr("UI_LOADOUT") + " — " + tr(ws.name_key), "campaign"))
+	_count = UITheme.label("", 20)
+	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	vb.add_child(_count)
+	_hero_box = HFlowContainer.new()
+	_hero_box.add_theme_constant_override("h_separation", 10)
+	_hero_box.add_theme_constant_override("v_separation", 10)
+	vb.add_child(_hero_box)
+	var bl := UITheme.label(tr("UI_LOADOUT_BUILDINGS") % MAX_BUILDINGS, 20)
+	bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	vb.add_child(bl)
+	_building_box = HFlowContainer.new()
+	_building_box.add_theme_constant_override("h_separation", 10)
+	vb.add_child(_building_box)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(spacer)
+	var row := UITheme.hbox(12)
+	vb.add_child(row)
+	var heroes := UITheme.button(tr("UI_SERVICE_HEROES"), 22)
+	heroes.pressed.connect(func(): SceneRouter.goto("heroes"))
+	row.add_child(heroes)
+	_start = UITheme.button(tr("UI_START_MATCH"), 26, "ui_confirm")
+	_start.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_start.pressed.connect(_on_start)
+	row.add_child(_start)
+
+	for h in GameState.get_owned(ws.faction_id):
+		_hero_box.add_child(_hero_card(h))
+	if f != null:
+		var all: Array = []
+		all.append_array(f.towers)
+		all.append_array(f.barracks)
+		for b in all:
+			_building_box.add_child(_building_card(b))
+	_refresh()
+
+
+func _hero_card(h: HeroData) -> Button:
+	var b := Button.new()
+	b.toggle_mode = true
+	b.custom_minimum_size = Vector2(190, 110)
+	b.icon = h.token
+	UITheme.style_toggle(b, 72)
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var hp := GameState.hero_current_hp(h.id)
+	var mx := GameState.hero_max_hp(h.id)
+	b.text = "%s\n%s · %s %d\n%s %d%%" % [tr(h.name_key), tr(Enums.class_name_key(h.hero_class)), tr("UI_LEVEL"),
+		GameState.hero_level(h.id), tr("UI_STAT_HP"), int(100.0 * hp / maxf(1.0, mx))]
+	b.add_theme_font_size_override("font_size", 15)
+	b.button_pressed = h.id in _team
+	if GameState.is_fallen(h.id):
+		b.disabled = true
+		b.tooltip_text = tr("UI_FALLEN_HINT")
+		b.text += "\n" + tr("UI_FALLEN")
+	b.set_meta("hero", h.id)
+	b.toggled.connect(func(on):
+		AudioManager.play_sfx("ui_click")
+		if on and h.id not in _team:
+			if _team.size() >= ws.hero_limit():
+				b.set_pressed_no_signal(false)
+				return
+			_team.append(h.id)
+		elif not on:
+			_team.erase(h.id)
+		_refresh())
+	return b
+
+
+func _building_card(data: Resource) -> Button:
+	var b := Button.new()
+	b.toggle_mode = true
+	b.custom_minimum_size = Vector2(200, 64)
+	UITheme.style_toggle(b)
+	b.text = "%s\n%s %d" % [tr(data.name_key), tr("UI_COST"), data.cost]
+	b.add_theme_font_size_override("font_size", 15)
+	b.button_pressed = data.id in _buildings
+	b.toggled.connect(func(on):
+		AudioManager.play_sfx("ui_click")
+		if on and data.id not in _buildings:
+			if _buildings.size() >= MAX_BUILDINGS:
+				b.set_pressed_no_signal(false)
+				return
+			_buildings.append(data.id)
+		elif not on:
+			_buildings.erase(data.id)
+		_refresh())
+	return b
+
+
+func _refresh() -> void:
+	_count.text = tr("UI_LOADOUT_HEROES") % [_team.size(), ws.hero_limit()]
+	_start.disabled = _team.is_empty()
+
+
+func _on_start() -> void:
+	GameState.set_team(_team, ws.hero_limit())
+	GameState.loadout_buildings = _buildings.duplicate()
+	SaveManager.save_game()
+	SceneRouter.goto_match(ws)

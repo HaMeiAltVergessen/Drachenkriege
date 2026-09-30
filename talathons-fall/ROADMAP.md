@@ -126,50 +126,50 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 ## 🗺️ M1 — Iso-Grid, Kamera, Bewegung
 *Ziel: Einheiten laufen sichtbar korrekt über eine isometrische Karte.*
 - [ ] 🤝 **Asset-Pipeline festzurren** (vorgezogen): Flux-Standbild je Einheit (1–2 Winkel, gespiegelt = 4 Facings), Bildgröße, Freistellen, Ablagepfade. Referenz-Einheit als Stiltest.
-- [ ] 🤖 Isometrisches `TileMapLayer`-Setup, Kachelmaß festlegen, Y-Sorting für Einheiten/Gebäude/Deko.
-- [ ] 🤖 Pfad-Definition auf Kachelbasis, Einheiten folgen ohne Navigation-Mesh.
-- [ ] 🤖 Kamera: Pan und Zoom für Touch und Maus, Grenzen, Verhalten bei 16:9 bis 20:9.
-- [ ] 🤖 `UnitVisual`: Standbild + Tween-Animationen (Laufen-Bob, Angriffs-Lunge, Treffer-Flash, Tod-Fade), Richtungswahl aus Bewegungsvektor; `SpriteFrames` optional.
-- [ ] 🤖 Performance-Szene (N Einheiten spawnen, FPS anzeigen) für Messungen.
+- [x] 🤖 Isometrisches `TileMapLayer`-Setup, Kachelmaß festlegen, Y-Sorting für Einheiten/Gebäude/Deko.
+- [x] 🤖 Pfad-Definition auf Kachelbasis, Einheiten folgen ohne Navigation-Mesh.
+- [x] 🤖 Kamera: Pan und Zoom für Touch und Maus, Grenzen, Verhalten bei 16:9 bis 20:9.
+- [x] 🤖 `UnitVisual`: Standbild + Tween-Animationen (Laufen-Bob, Angriffs-Lunge, Treffer-Flash, Tod-Fade), Richtungswahl aus Bewegungsvektor; `SpriteFrames` optional.
+- [x] 🤖 Performance-Szene (N Einheiten spawnen, FPS anzeigen) für Messungen.
 - [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen und Ergebnis zurückmelden.
 - [ ] 🤝 Pfadführung entlang der Iso-Diagonalen als Map-Regel festhalten (sonst zeigen Sprites sichtbar falsch).
 - *Done:* Testkarte mit laufender Gegnerkette, sauber sortiert, flüssig auf dem alten Testgerät.
 
 ## ⚔️ M2 — Kampfkern (Vertical Slice)
 *Ziel: Eine Map, eine Fraktion (Zireal), aber vollständig und schon spaßig.*
-- [ ] 🤖 Match-Ressource: Startguthaben, Regeneration, Kosten beim Setzen.
-- [ ] 🤖 Helden-Limit je Map (`hero_limit`) in Loadout und Platzierung durchsetzen.
-- [ ] 🤖 Blocking-Komponente (geteilt von Helden und eigenen Truppen): Kapazität, Aggro-Zuweisung, Auflösung bei Tod.
-- [ ] 🤖 **Zielregel-Matrix** als Datenfeld je Gegnerklasse (Nahkampf → nur Blocker, Fernkampf/Artillerie → alles in Reichweite, Flieger → ignoriert Blocken, Attentäter → ungeschützte Ziele). Vollständigkeit per Test erzwingen.
-- [ ] 🤖 Reichweiten als Kachelmuster, Angriff, Schaden, Tod, Trefferfeedback.
-- [ ] 🤖 Rückruf mit HP-Erhalt + Redeploy-Cooldown + Kostenregel beim Neusetzen.
-- [ ] 🤖 Wellen-Runner: Ankündigung, Vorziehen, Leaks, 3 Leben, Sieg/Niederlage, Tempo 1×/2×.
-- [ ] 🤖 Headless-Tests: Blocking-Zuweisung, Zielregeln je Klasse, Leak-Zählung, Rückruf/HP-Persistenz.
+- [x] 🤖 Match-Ressource: Startguthaben, Regeneration, Kosten beim Setzen.
+- [x] 🤖 Helden-Limit je Map (`hero_limit`) in Loadout und Platzierung durchsetzen.
+- [x] 🤖 Blocking-Komponente (geteilt von Helden und eigenen Truppen): Kapazität, Aggro-Zuweisung, Auflösung bei Tod.
+- [x] 🤖 **Zielregel-Matrix** als Datenfeld je Gegnerklasse (Nahkampf → nur Blocker, Fernkampf/Artillerie → alles in Reichweite, Flieger → ignoriert Blocken, Attentäter → ungeschützte Ziele). Vollständigkeit per Test erzwingen.
+- [x] 🤖 Reichweiten als Kachelmuster, Angriff, Schaden, Tod, Trefferfeedback.
+- [x] 🤖 Rückruf mit HP-Erhalt + Redeploy-Cooldown + Kostenregel beim Neusetzen.
+- [x] 🤖 Wellen-Runner: Ankündigung, Vorziehen, Leaks, 3 Leben, Sieg/Niederlage, Tempo 1×/2×.
+- [x] 🤖 Headless-Tests: Blocking-Zuweisung, Zielregeln je Klasse, Leak-Zählung, Rückruf/HP-Persistenz.
 - [ ] 🤝 Erste Werte für Kosten, Cooldowns und Blockkapazitäten.
 - [ ] 🧑 Playtest auf PC und Handy, Feedback zum Spielgefühl.
 - *Done:* Eine Map ist gewinn- und verlierbar, Rotation von Blockern fühlt sich taktisch an und ist nicht degeneriert.
 
 ## 🏹 M3 — Türme, Kasernen, Truppen
 *Ziel: Die zweite und dritte Entity-Kategorie stehen.*
-- [ ] 🤖 Turm-Slots, Turmklassen, aufladende Turmfähigkeit.
-- [ ] 🤖 Kaserne: hält einen Trupp, kostenloser Respawn nach Cooldown, Sammelpunkt-Logik.
-- [ ] 🤖 Truppen aus Heldenfähigkeiten (zeitlich begrenzt, zählen beim Blocken mit).
-- [ ] 🤖 Teamneutraler Einheiten-Datensatz: gleiche Werte und Darstellung, Verhalten je Seite (halten vs. zum Ziel laufen).
-- [ ] 🤖 Performance-Budget messen: maximale gleichzeitige Einheiten auf dem alten Testgerät, Budget in `CLAUDE.md` festhalten.
+- [x] 🤖 Turm-Slots, Turmklassen, aufladende Turmfähigkeit.
+- [x] 🤖 Kaserne: hält einen Trupp, kostenloser Respawn nach Cooldown, Sammelpunkt-Logik.
+- [x] 🤖 Truppen aus Heldenfähigkeiten (zeitlich begrenzt, zählen beim Blocken mit).
+- [x] 🤖 Teamneutraler Einheiten-Datensatz: gleiche Werte und Darstellung, Verhalten je Seite (halten vs. zum Ziel laufen).
+- [ ] 🤖 Performance-Budget messen: maximale gleichzeitige Einheiten auf dem alten Testgerät, Budget in `CLAUDE.md` festhalten. *(Perf-Szene mit „Mit Verteidigung"-Modus steht; Messung auf dem Gerät fehlt)*
 - [ ] 🤝 Truppen- und Turm-Auswahl für Zireal festlegen.
 - *Done:* Kaserne + Turm + Held verteidigen gemeinsam, das alte Testgerät hält die Bildrate bei voller Welle.
 
 ## 🦸 M4 — Helden-System, Ausrüstung & Loot
 *Ziel: Helden sind mehr als Blocker mit HP.*
-- [ ] 🤖 Klassen (Nahkampf/Fernkampf/Support + Mischklassen) und Tiers Champion/Legende/Mythos als Heldenrarität.
-- [ ] 🤖 Aktive Fähigkeit mit Cooldown pro Held, UI für Auslösung auf Touch und Maus.
-- [ ] 🤖 Persistente Helden-HP über Maps hinweg im Save, Heilung über Basis, Items und Fähigkeiten.
-- [ ] 🤖 Ausrüstung aus Eldmyrdur übernehmen (Slots, Item-Rarität, Instanzen) + **gerollte Werte je Drop**.
-- [ ] 🤖 **Loot-Drops nach Maps** (Tabelle je Akt/Map als Ressource), Anzeige im Sieg-Screen.
-- [ ] 🤖 Stufen 1–5, an Story-Fortschritt gekoppelt.
-- [ ] 🤖 **Veredelung/Verderbnis** (Eldmyrdur-Transform): Energie verbrauchen → Stat-Bonus + Alignment-Fähigkeit + optisch anderer Zustand.
-- [ ] 🤖 Helden-/Ausrüstungs-Screen (Landscape) mit Live-Vorschau.
-- [ ] 🤖 Headless-Tests: Stat-Summierung, Equip/Unequip, gerollte Werte, Transform, HP-Persistenz, Save-Roundtrip.
+- [x] 🤖 Klassen (Nahkampf/Fernkampf/Support + Mischklassen) und Tiers Champion/Legende/Mythos als Heldenrarität.
+- [x] 🤖 Aktive Fähigkeit mit Cooldown pro Held, UI für Auslösung auf Touch und Maus.
+- [x] 🤖 Persistente Helden-HP über Maps hinweg im Save, Heilung über Basis und Fähigkeiten. *(Heil-Items als Verbrauchsgut noch offen)*
+- [x] 🤖 Ausrüstung aus Eldmyrdur übernehmen (Slots, Item-Rarität, Instanzen) + **gerollte Werte je Drop**.
+- [x] 🤖 **Loot-Drops nach Maps** (Tabelle je Akt/Map als Ressource), Anzeige im Sieg-Screen.
+- [x] 🤖 Stufen 1–5, an Story-Fortschritt gekoppelt.
+- [x] 🤖 **Veredelung/Verderbnis** (Eldmyrdur-Transform): Energie verbrauchen → Stat-Bonus + Alignment-Fähigkeit + optisch anderer Zustand.
+- [x] 🤖 Helden-/Ausrüstungs-Screen (Landscape) mit Live-Vorschau.
+- [x] 🤖 Headless-Tests: Stat-Summierung, Equip/Unequip, gerollte Werte, Transform, HP-Persistenz, Save-Roundtrip.
 - [ ] 🤝 Fähigkeiten-Fantasy je Klasse und für die Zireal-Helden.
 - [ ] 🧑 Zireal-Helden-Roster grob skizzieren (Namen, Klasse, Tier, Fantasy) — Vorlage in `FACTIONS.md`.
 - *Done:* Ein Held wird ausgerüstet, verletzt, geheilt, aufgestuft, veredelt — und alles bleibt nach dem Speichern erhalten.
@@ -185,11 +185,11 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 
 ## 🏰 M6 — Basis, Stadt & Meta-Loop → **Demo**
 *Ziel: Zwischen den Maps passiert etwas — und das Ganze ist als Demo teilbar.*
-- [ ] 🤖 Kontinent-Basis für Zireal mit Stadtauswahl (für weitere Fraktionen vorbereitet).
-- [ ] 🤖 Heilung, Truppen-Verbesserung, Währungsfluss.
-- [ ] 🤖 **Anwerben von Helden** in der Basis gegen Ingame-Währung.
-- [ ] 🤖 **Offline-/Idle-Ertrag** (Zeit seit letztem Login → Ressourcen, mit Soft-Cap).
-- [ ] 🤖 Loadout-Auswahl vor dem Match (Helden bis `hero_limit`, Truppen, Ausrüstung).
+- [x] 🤖 Kontinent-Basis für Zireal mit Stadtauswahl (für weitere Fraktionen vorbereitet).
+- [x] 🤖 Heilung, Truppen-Verbesserung, Währungsfluss.
+- [x] 🤖 **Anwerben von Helden** in der Basis gegen Ingame-Währung.
+- [x] 🤖 **Offline-/Idle-Ertrag** (Zeit seit letztem Login → Ressourcen, mit Soft-Cap).
+- [x] 🤖 Loadout-Auswahl vor dem Match (Helden bis `hero_limit`, Truppen, Ausrüstung).
 - [ ] 🤖 Held-Dialoge im Hub (Eldmyrdur-Dialogsystem).
 - [ ] 🤖 Demo-Build: Windows-Export + Android-APK, Anleitung in `README.md`.
 - [ ] 🤝 Ökonomie: Einnahmen pro Map, Preise, Anwerbe-Kosten, Idle-Rate, Sicherheitsventil gegen Sackgassen.

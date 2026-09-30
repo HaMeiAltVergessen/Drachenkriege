@@ -110,8 +110,8 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_48g76"]
 script = ExtResource("5_cfkqm")
 unit = ExtResource("6_ia5fa")
-count = 6
-interval = 1.3
+count = 4
+interval = 1.5
 delay = 2.0
 path_index = 1
 
@@ -124,23 +124,23 @@ announce_key = "WAVE_SIEGE"
 [sub_resource type="Resource" id="Resource_xo7ax"]
 script = ExtResource("5_cfkqm")
 unit = ExtResource("6_ia5fa")
-count = 8
-interval = 1.2
+count = 5
+interval = 1.4
 delay = 0.0
 path_index = 0
 
 [sub_resource type="Resource" id="Resource_67kvy"]
 script = ExtResource("5_cfkqm")
 unit = ExtResource("8_iwdgv")
-count = 3
-interval = 2.0
+count = 2
+interval = 2.5
 delay = 3.0
 path_index = 1
 
 [sub_resource type="Resource" id="Resource_lfxkp"]
 script = ExtResource("5_cfkqm")
 unit = ExtResource("7_5jgcs")
-count = 3
+count = 2
 interval = 2.5
 delay = 1.0
 path_index = 0

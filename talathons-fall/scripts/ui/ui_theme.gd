@@ -23,13 +23,16 @@ static func background(color := BG) -> ColorRect:
 	return r
 
 
-static func label(text: String, size := 24, color := TEXT) -> Label:
+# wrap: word-wrap for flowing text; needs a container that gives the label a width.
+static func label(text: String, size := 24, color := TEXT, wrap := false) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+	if wrap:
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
 
@@ -118,3 +121,14 @@ static func screen(root: Control, sep := 12) -> VBoxContainer:
 	var vb := vbox(sep)
 	m.add_child(vb)
 	return vb
+
+
+# Card-like toggle button: clear selected state (accent border) and a fixed-size icon.
+static func style_toggle(b: Button, icon_px := 64) -> void:
+	b.add_theme_stylebox_override("normal", stylebox(Color(0.13, 0.12, 0.17), Color(0.25, 0.24, 0.30), 2))
+	b.add_theme_stylebox_override("hover", stylebox(Color(0.17, 0.16, 0.22), Color(0.40, 0.38, 0.46), 2))
+	b.add_theme_stylebox_override("pressed", stylebox(Color(0.22, 0.18, 0.12), ACCENT, 3))
+	b.add_theme_stylebox_override("hover_pressed", stylebox(Color(0.26, 0.21, 0.14), ACCENT, 3))
+	b.add_theme_stylebox_override("disabled", stylebox(Color(0.09, 0.09, 0.11), Color(0.2, 0.2, 0.2), 2))
+	b.add_theme_constant_override("icon_max_width", icon_px)
+	b.expand_icon = false

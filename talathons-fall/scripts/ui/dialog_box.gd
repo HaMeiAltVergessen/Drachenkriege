@@ -52,7 +52,7 @@ func _ready() -> void:
 	head.add_child(_speaker)
 	vb.add_child(head)
 
-	_text = UITheme.label("", 18)
+	_text = UITheme.label("", 18, UITheme.TEXT, true)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL

@@ -1,0 +1,608 @@
+# The playable map: MatchSim (rules) + MatchWorld (visuals) + HUD. Input comes
+# from InputRouter: tap = select/deploy, long-press = retreat hero.
+extends Node2D
+
+const STEP := 1.0 / 30.0
+const QUICKTEST_CFG := "user://quicktest.cfg"
+
+var ws: WaveSet
+var sim: MatchSim
+var world: MatchWorld
+var speed := 1.0
+var paused := false
+var ended := false
+var quicktest := false
+
+## Card chosen in the deploy bar: { "kind": "hero"|"building", "id": String, "data": Resource }
+var _card: Dictionary = {}
+## Selected hero (SimUnit) or building (SimBuilding).
+var _selected: Object = null
+
+var _res_label: Label
+var _lives_label: Label
+var _wave_label: Label
+var _next_btn: Button
+var _speed_btn: Button
+var _pause_btn: Button
+var _toast: Label
+var _toast_tween: Tween
+var _cards: Dictionary = {}   # id -> { "button", "hp", "info" }
+var _sel_panel: PanelContainer
+var _sel_title: Label
+var _sel_info: Label
+var _sel_buttons: VBoxContainer
+var _pause_menu: Control
+var _end_overlay: Control
+var _hud_blockers: Array[Control] = []
+
+
+func _ready() -> void:
+	ws = GameState.pending_waveset
+	if ws == null:
+		ws = _quicktest_waveset()
+	if ws == null:
+		SceneRouter.goto("base")
+		return
+	sim = MatchSim.new()
+	sim.setup(ws, _hero_entries(), ContentDB.target_rules)
+	sim.auto_tower_abilities = Settings.auto_tower_abilities
+	sim.allowed_buildings = GameState.loadout_buildings.duplicate()
+	for bid in ContentDB.barracks:
+		sim.troop_mults[bid] = GameState.troop_mult(bid)
+	world = MatchWorld.new()
+	add_child(world)
+	world.start(sim)
+	sim.ended.connect(_on_ended)
+	sim.wave_started.connect(_on_wave_started)
+	sim.lives_changed.connect(func(_l): _flash_lives())
+	_build_hud()
+	InputRouter.tapped.connect(_on_tap)
+	InputRouter.long_pressed.connect(_on_long_press)
+	Settings.changed.connect(_on_settings_changed)
+	AudioManager.play_music(ws.music_key)
+	_toast_text(tr("UI_PREP_HINT"), 4.0)
+
+
+func _exit_tree() -> void:
+	if sim != null:
+		sim.dispose()
+
+
+func _hero_entries() -> Array:
+	var out := []
+	var limit := ws.hero_limit()
+	for id in GameState.team_ids:
+		var h := ContentDB.get_hero(id)
+		if h == null or out.size() >= limit:
+			continue
+		out.append({ "id": id, "data": h, "stats": GameState.hero_stats(id),
+			"hp": GameState.hero_current_hp(id), "abilities": GameState.hero_abilities(id) })
+	return out
+
+
+# Editor "Schnelltest" / F6: no hand-over state -> temporary game with the whole roster.
+func _quicktest_waveset() -> WaveSet:
+	var path := ""
+	var cfg := ConfigFile.new()
+	if cfg.load(QUICKTEST_CFG) == OK:
+		path = str(cfg.get_value("quicktest", "waveset", ""))
+	var qws: WaveSet = load(path) if path != "" and ResourceLoader.exists(path) else ContentDB.get_waveset("zir_a1_01")
+	if qws == null:
+		return null
+	quicktest = true
+	GameState.start_new_game(qws.faction_id)
+	var team: Array[String] = []
+	for h in ContentDB.heroes_of(qws.faction_id):
+		if h.tier != Enums.HeroTier.MYTH:
+			GameState.own(h.id)
+			team.append(h.id)
+	GameState.set_team(team, qws.hero_limit())
+	return qws
+
+
+func _process(delta: float) -> void:
+	if sim == null:
+		return
+	if not paused and not ended:
+		var remaining := delta * speed
+		while remaining > 0.0001:
+			var dt := minf(STEP, remaining)
+			sim.step(dt)
+			remaining -= dt
+	_update_hud()
+
+
+# ---------------------------------------------------------------------------
+# Input
+# ---------------------------------------------------------------------------
+func _on_tap(p: Vector2) -> void:
+	if ended or paused or _over_hud(p):
+		return
+	var cell := world.cell_at_screen(p)
+	if not _card.is_empty():
+		_try_place(cell)
+		return
+	var hero := sim.hero_at(cell)
+	if hero != null:
+		_select(hero)
+		return
+	var b := sim.building_at(cell)
+	if b != null:
+		_select(b)
+		return
+	_select(null)
+
+
+func _on_long_press(p: Vector2) -> void:
+	if ended or paused or _over_hud(p):
+		return
+	var hero := sim.hero_at(world.cell_at_screen(p))
+	if hero != null:
+		_retreat(hero)
+
+
+func _try_place(cell: Vector2i) -> void:
+	var err: int
+	if _card["kind"] == "hero":
+		err = sim.can_deploy_hero(_card["id"], cell)
+		if err == MatchSim.DeployError.OK:
+			_select(sim.deploy_hero(_card["id"], cell))
+	else:
+		err = sim.can_build(_card["data"], cell)
+		if err == MatchSim.DeployError.OK:
+			_select(sim.build(_card["data"], cell))
+	if err == MatchSim.DeployError.OK:
+		AudioManager.play_sfx("ui_confirm")
+		_set_card({})
+	elif err == MatchSim.DeployError.TILE_KIND:
+		_set_card({})   # tapping elsewhere cancels placement
+	else:
+		_toast_text(tr(_error_key(err)))
+
+
+func _error_key(err: int) -> String:
+	match err:
+		MatchSim.DeployError.COST: return "UI_ERR_COST"
+		MatchSim.DeployError.OCCUPIED: return "UI_ERR_OCCUPIED"
+		MatchSim.DeployError.LIMIT: return "UI_ERR_LIMIT"
+		MatchSim.DeployError.COOLDOWN: return "UI_ERR_COOLDOWN"
+		MatchSim.DeployError.FALLEN: return "UI_ERR_FALLEN"
+		MatchSim.DeployError.ALREADY_DEPLOYED: return "UI_ERR_DEPLOYED"
+		MatchSim.DeployError.NOT_ALLOWED: return "UI_ERR_NOT_ALLOWED"
+	return "UI_ERR_TILE"
+
+
+func _retreat(hero: SimUnit) -> void:
+	var refund := sim.retreat(hero)
+	_toast_text(tr("UI_RETREATED") % refund)
+	if _selected == hero:
+		_select(null)
+
+
+func _set_card(card: Dictionary) -> void:
+	if not card.is_empty() and not _card.is_empty() and card["id"] == _card["id"]:
+		card = {}   # tapping the same card again cancels
+	_card = card
+	if not card.is_empty():
+		_select(null)
+	for id in _cards:
+		_cards[id]["button"].button_pressed = not card.is_empty() and id == card["id"]
+	_refresh_highlight()
+
+
+func _select(obj: Object) -> void:
+	for o in [_selected, obj]:
+		var v := world.visual_of(o) if o != null else null
+		if v != null and is_instance_valid(v):
+			v.set_selected(o == obj)
+	_selected = obj
+	_refresh_highlight()
+	_rebuild_selection_panel()
+
+
+func _refresh_highlight() -> void:
+	var cells := {}
+	if not _card.is_empty():
+		if _card["kind"] == "hero":
+			var h: HeroData = _card["data"]
+			var list: Array[Vector2i] = ws.layout.deploy_path_cells if h.placement == Enums.Placement.PATH else ws.layout.deploy_edge_cells
+			for c in list:
+				if sim.hero_at(c) == null:
+					cells[c] = Color(1.0, 0.85, 0.3, 0.35)
+		else:
+			for c in ws.layout.build_slots:
+				if sim.building_at(c) == null:
+					cells[c] = Color(1.0, 1.0, 1.0, 0.3)
+	elif _selected is SimUnit and _selected.alive:
+		for off in _selected.range_pattern:
+			cells[_selected.cell + off] = Color(0.9, 0.3, 0.3, 0.22) if not _selected.heals else Color(0.3, 0.9, 0.4, 0.22)
+	world.map.highlight(cells)
+
+
+# ---------------------------------------------------------------------------
+# HUD
+# ---------------------------------------------------------------------------
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	var root := Control.new()
+	UITheme.fill(root)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(root)
+
+	# Top bar
+	var top := UITheme.panel(Color(0.05, 0.05, 0.08, 0.82))
+	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	top.offset_bottom = 60
+	root.add_child(top)
+	_hud_blockers.append(top)
+	var row := UITheme.hbox(18)
+	top.add_child(row)
+	_pause_btn = _small_button("II", _toggle_pause)
+	row.add_child(_pause_btn)
+	_res_label = UITheme.label("", 26, Color(0.55, 0.85, 1.0))
+	row.add_child(_res_label)
+	_lives_label = UITheme.label("", 26, Color(1.0, 0.45, 0.45))
+	row.add_child(_lives_label)
+	_wave_label = UITheme.label("", 24)
+	_wave_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(_wave_label)
+	_next_btn = UITheme.button("", 20, "ui_confirm")
+	_next_btn.custom_minimum_size = Vector2(230, 48)
+	_next_btn.pressed.connect(func(): sim.call_next_wave())
+	row.add_child(_next_btn)
+	_speed_btn = _small_button("1×", _toggle_speed)
+	row.add_child(_speed_btn)
+
+	# Deploy bar
+	var bottom := UITheme.panel(Color(0.05, 0.05, 0.08, 0.82))
+	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bottom.offset_top = -132
+	root.add_child(bottom)
+	_hud_blockers.append(bottom)
+	var scroll := ScrollContainer.new()
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	bottom.add_child(scroll)
+	var cards := UITheme.hbox(10)
+	scroll.add_child(cards)
+	for id in sim.heroes:
+		var h: HeroData = sim.heroes[id]["data"]
+		cards.add_child(_make_card(id, tr(h.name_key), h.token, h.deploy_cost, { "kind": "hero", "id": id, "data": h }, true))
+	cards.add_child(VSeparator.new())
+	var f := ContentDB.get_faction(ws.faction_id)
+	if f != null:
+		var buildings: Array = []
+		buildings.append_array(f.towers)
+		buildings.append_array(f.barracks)
+		for b in buildings:
+			if not sim.allowed_buildings.is_empty() and b.id not in sim.allowed_buildings:
+				continue
+			var tex: Texture2D = b.texture if b.texture != null else (b.unit.token if b is BarracksData and b.unit != null else _swatch(b.color))
+			cards.add_child(_make_card(b.id, tr(b.name_key), tex, b.cost, { "kind": "building", "id": b.id, "data": b }, false))
+
+	# Selection panel (right)
+	_sel_panel = UITheme.panel(Color(0.08, 0.07, 0.11, 0.9), UITheme.ACCENT, 2)
+	_sel_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	_sel_panel.offset_left = -280
+	_sel_panel.offset_right = -12
+	_sel_panel.offset_top = -170
+	_sel_panel.offset_bottom = 170
+	_sel_panel.visible = false
+	root.add_child(_sel_panel)
+	_hud_blockers.append(_sel_panel)
+	var sv := UITheme.vbox(8)
+	_sel_panel.add_child(sv)
+	_sel_title = UITheme.label("", 22, UITheme.ACCENT)
+	sv.add_child(_sel_title)
+	_sel_info = UITheme.label("", 18)
+	sv.add_child(_sel_info)
+	_sel_buttons = UITheme.vbox(8)
+	sv.add_child(_sel_buttons)
+
+	# Toast
+	_toast = UITheme.label("", 24, Color(1, 0.95, 0.8), true)
+	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_toast.offset_top = 70
+	_toast.offset_left = -400
+	_toast.offset_right = 400
+	_toast.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_toast.add_theme_constant_override("outline_size", 6)
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast.modulate.a = 0.0
+	root.add_child(_toast)
+
+	_pause_menu = _build_pause_menu()
+	root.add_child(_pause_menu)
+	_end_overlay = Control.new()
+	UITheme.fill(_end_overlay)
+	_end_overlay.visible = false
+	root.add_child(_end_overlay)
+
+
+func _small_button(text: String, cb: Callable) -> Button:
+	var b := UITheme.button(text, 22)
+	b.custom_minimum_size = Vector2(64, 48)
+	b.pressed.connect(cb)
+	return b
+
+
+func _make_card(id: String, title: String, tex: Texture2D, cost: int, card: Dictionary, is_hero: bool) -> Control:
+	var col := UITheme.vbox(2)
+	var b := Button.new()
+	b.toggle_mode = true
+	b.custom_minimum_size = Vector2(96, 92)
+	b.icon = tex
+	UITheme.style_toggle(b, 56)
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	b.text = str(cost)
+	b.add_theme_font_size_override("font_size", 20)
+	b.tooltip_text = title
+	b.pressed.connect(func():
+		AudioManager.play_sfx("ui_click")
+		_set_card(card))
+	col.add_child(b)
+	var hp := ProgressBar.new()
+	hp.custom_minimum_size = Vector2(96, 8)
+	hp.show_percentage = false
+	hp.max_value = 1.0
+	hp.visible = is_hero
+	col.add_child(hp)
+	var info := UITheme.label("", 14, UITheme.MUTED)
+	info.custom_minimum_size = Vector2(96, 0)
+	info.clip_text = true
+	col.add_child(info)
+	_cards[id] = { "button": b, "hp": hp, "info": info, "card": card, "cost": cost }
+	return col
+
+
+func _update_hud() -> void:
+	_res_label.text = "◆ %d" % sim.resource_int()
+	_lives_label.text = "♥ %d" % sim.lives
+	var total := sim.total_waves()
+	if sim.phase == MatchSim.Phase.PREP:
+		_wave_label.text = tr("UI_PREP") % int(ceil(sim.prep_left))
+		_next_btn.text = tr("UI_START_WAVES")
+		_next_btn.disabled = false
+	else:
+		_wave_label.text = tr("UI_WAVE") % [mini(sim.wave_index + 1, total), total]
+		var more := sim.wave_index + 1 < total
+		_next_btn.disabled = not more or ended
+		_next_btn.text = (tr("UI_NEXT_WAVE") % int(ceil(maxf(0.0, sim.next_wave_timer)))) if more else tr("UI_LAST_WAVE")
+	for id in _cards:
+		var c: Dictionary = _cards[id]
+		var b: Button = c["button"]
+		if c["card"]["kind"] == "hero":
+			var slot: Dictionary = sim.heroes[id]
+			var hp_now: float = slot["unit"].hp if slot["unit"] != null else float(slot["hp"])
+			c["hp"].value = hp_now / maxf(1.0, float(slot["max_hp"]))
+			var status := ""
+			if slot["hp"] <= 0 and slot["unit"] == null:
+				status = tr("UI_FALLEN")
+			elif slot["unit"] != null:
+				status = tr("UI_DEPLOYED")
+			elif slot["cooldown_left"] > 0.0:
+				status = "%ds" % int(ceil(slot["cooldown_left"]))
+			c["info"].text = status
+			b.disabled = status != "" or ended
+			b.modulate = Color(1, 1, 1) if sim.resource_int() >= c["cost"] else Color(0.6, 0.6, 0.6)
+		else:
+			b.disabled = ended
+			b.modulate = Color(1, 1, 1) if sim.resource_int() >= c["cost"] else Color(0.6, 0.6, 0.6)
+	if _selected != null:
+		if (_selected is SimUnit or _selected is SimBuilding) and not _selected.alive:
+			_select(null)
+		else:
+			_update_selection_panel()
+
+
+func _rebuild_selection_panel() -> void:
+	for ch in _sel_buttons.get_children():
+		ch.queue_free()
+	_sel_panel.visible = _selected != null
+	if _selected == null:
+		return
+	if _selected is SimUnit:
+		var u: SimUnit = _selected
+		_sel_title.text = tr(u.data.name_key)
+		var abilities: Array = sim.heroes[u.hero_id]["abilities"]
+		for i in abilities.size():
+			var ab: AbilityData = abilities[i]
+			var b := UITheme.button(tr(ab.name_key), 20)
+			b.tooltip_text = tr(ab.desc_key)
+			var idx := i
+			b.pressed.connect(func(): sim.trigger_hero_ability(u.hero_id, idx))
+			b.set_meta("ability", idx)
+			_sel_buttons.add_child(b)
+		var r := UITheme.button(tr("UI_RETREAT") % int(floor(sim.hero_cost(u.hero_id) * ws.retreat_refund_ratio)), 20)
+		r.pressed.connect(func(): _retreat(u))
+		_sel_buttons.add_child(r)
+	else:
+		var bl: SimBuilding = _selected
+		_sel_title.text = tr(bl.data.name_key)
+		if bl.is_tower and bl.data.ability != null:
+			var b := UITheme.button(tr(bl.data.ability.name_key), 20)
+			b.tooltip_text = tr(bl.data.ability.desc_key)
+			b.pressed.connect(func(): sim.trigger_tower_ability(bl))
+			b.set_meta("tower", true)
+			_sel_buttons.add_child(b)
+	_update_selection_panel()
+
+
+func _update_selection_panel() -> void:
+	if _selected is SimUnit:
+		var u: SimUnit = _selected
+		_sel_info.text = "%s %d / %d\n%s %d   %s %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp),
+			tr("UI_STAT_ATK"), int(u.effective_attack()), tr("UI_STAT_BLOCK"), u.block_capacity]
+		var slot: Dictionary = sim.heroes[u.hero_id]
+		for b in _sel_buttons.get_children():
+			if b.has_meta("ability"):
+				var cd: float = slot["ability_cd"][b.get_meta("ability")]
+				b.disabled = cd > 0.0
+				b.text = tr(slot["abilities"][b.get_meta("ability")].name_key) + ("" if cd <= 0.0 else "  (%ds)" % int(ceil(cd)))
+	elif _selected is SimBuilding:
+		var bl: SimBuilding = _selected
+		var extra := ""
+		if not bl.is_tower:
+			extra = "\n%s %d / %d" % [tr("UI_SQUAD"), bl.squad.size(), (bl.data as BarracksData).squad_size]
+		_sel_info.text = "%s %d / %d%s" % [tr("UI_STAT_HP"), int(ceil(bl.hp)), int(bl.max_hp), extra]
+		for b in _sel_buttons.get_children():
+			if b.has_meta("tower"):
+				b.disabled = not bl.ability_ready()
+
+
+func _toast_text(text: String, secs := 1.8) -> void:
+	_toast.text = text
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast.modulate.a = 1.0
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(secs)
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.4)
+
+
+func _flash_lives() -> void:
+	AudioManager.play_sfx("hit")
+	FX.punch(_lives_label, 1.35)
+
+
+func _on_wave_started(i: int) -> void:
+	var wave: WaveData = ws.waves[i]
+	var text := tr("UI_WAVE_INCOMING") % (i + 1)
+	if wave.announce_key != "":
+		text += "\n" + tr(wave.announce_key)
+	_toast_text(text, 2.5)
+
+
+func _toggle_speed() -> void:
+	speed = 2.0 if speed == 1.0 else 1.0
+	_speed_btn.text = "%d×" % int(speed)
+
+
+func _toggle_pause() -> void:
+	if ended:
+		return
+	paused = not paused
+	_pause_menu.visible = paused
+
+
+func _on_settings_changed() -> void:
+	sim.auto_tower_abilities = Settings.auto_tower_abilities
+
+
+func _build_pause_menu() -> Control:
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.55)
+	UITheme.fill(shade)
+	shade.visible = false
+	var box := UITheme.vbox(14)
+	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	box.custom_minimum_size = Vector2(380, 0)
+	box.offset_left = -190
+	box.offset_right = 190
+	box.offset_top = -150
+	shade.add_child(box)
+	box.add_child(UITheme.title(tr("UI_PAUSED")))
+	var resume := UITheme.button(tr("UI_RESUME"))
+	resume.pressed.connect(_toggle_pause)
+	box.add_child(resume)
+	var auto := CheckButton.new()
+	auto.text = tr("UI_AUTO_TOWER_ABILITIES")
+	auto.button_pressed = Settings.auto_tower_abilities
+	auto.toggled.connect(func(v): Settings.set_auto_tower_abilities(v))
+	box.add_child(auto)
+	var give_up := UITheme.button(tr("UI_GIVE_UP"))
+	give_up.pressed.connect(func():
+		paused = false
+		shade.visible = false
+		sim._end(false))
+	box.add_child(give_up)
+	return shade
+
+
+# ---------------------------------------------------------------------------
+# End of match
+# ---------------------------------------------------------------------------
+func _on_ended(victory: bool) -> void:
+	ended = true
+	_set_card({})
+	_select(null)
+	AudioManager.play_sfx("victory" if victory else "defeat")
+	var rewards := {}
+	if not quicktest:
+		rewards = GameState.apply_match_result(ws, sim.result())
+		GameState.last_result = rewards
+		SaveManager.save_game()
+	_show_end(victory, rewards)
+
+
+func _show_end(victory: bool, rewards: Dictionary) -> void:
+	for ch in _end_overlay.get_children():
+		ch.queue_free()
+	var shade := UITheme.background(Color(0, 0, 0, 0.6))
+	_end_overlay.add_child(shade)
+	var panel := UITheme.panel(UITheme.PANEL, UITheme.ACCENT, 2)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.custom_minimum_size = Vector2(560, 0)
+	panel.offset_left = -280
+	panel.offset_right = 280
+	panel.offset_top = -230
+	_end_overlay.add_child(panel)
+	var vb := UITheme.vbox(10)
+	var m := UITheme.margin(20)
+	m.add_child(vb)
+	panel.add_child(m)
+	vb.add_child(UITheme.title(tr("UI_VICTORY") if victory else tr("UI_DEFEAT")))
+	if quicktest:
+		vb.add_child(UITheme.label(tr("UI_QUICKTEST_DONE"), 20, UITheme.MUTED))
+	elif victory:
+		if rewards.get("first_clear", false):
+			vb.add_child(UITheme.label(tr("UI_FIRST_CLEAR"), 20, UITheme.GOOD))
+		vb.add_child(UITheme.label("+%d %s   +%d %s" % [rewards["gold"], tr("CURRENCY_GOLD"), rewards["material"],
+			tr(ContentDB.get_faction(ws.faction_id).material_name_key)], 22))
+		if rewards.get("energy", 0) > 0:
+			vb.add_child(UITheme.label("+%d %s" % [rewards["energy"], tr("CURRENCY_" + rewards["energy_id"].to_upper())], 20))
+		if rewards.get("new_hero", "") != "":
+			vb.add_child(UITheme.label(tr("UI_NEW_HERO") % tr(ContentDB.get_hero(rewards["new_hero"]).name_key), 22, UITheme.ACCENT))
+		if rewards.get("level_up", false):
+			vb.add_child(UITheme.label(tr("UI_STORY_LEVEL_UP") % GameState.story_level(ws.faction_id), 20, UITheme.GOOD))
+		for inst in rewards.get("items", []):
+			var tpl := GameState.item_template(inst)
+			if tpl != null:
+				vb.add_child(UITheme.label(tr("UI_LOOT") % tr(tpl.name_key), 20, Enums.rarity_color(tpl.rarity)))
+	else:
+		vb.add_child(UITheme.label(tr("UI_DEFEAT_HINT"), 20, UITheme.MUTED, true))
+	var row := UITheme.hbox(12)
+	vb.add_child(row)
+	var back := UITheme.button(tr("UI_TO_BASE"), 22, "ui_confirm")
+	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	back.pressed.connect(func(): SceneRouter.goto("main_menu" if quicktest else "base"))
+	row.add_child(back)
+	var again := UITheme.button(tr("UI_RETRY"), 22)
+	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	again.pressed.connect(func():
+		if quicktest:
+			GameState.pending_waveset = null
+			SceneRouter.goto("match")
+		else:
+			SceneRouter.goto_loadout(ws))
+	row.add_child(again)
+	_end_overlay.visible = true
+	_end_overlay.modulate.a = 0.0
+	_end_overlay.create_tween().tween_property(_end_overlay, "modulate:a", 1.0, 0.3)
+
+
+# Touch events that land on HUD panels must not also act on the map below.
+func _over_hud(p: Vector2) -> bool:
+	for c in _hud_blockers:
+		if c.is_visible_in_tree() and c.get_global_rect().has_point(p):
+			return true
+	return false
+
+
+# Plain colour icon for buildings without art yet.
+func _swatch(c: Color) -> Texture2D:
+	var img := Image.create(48, 48, false, Image.FORMAT_RGBA8)
+	img.fill(c)
+	return ImageTexture.create_from_image(img)

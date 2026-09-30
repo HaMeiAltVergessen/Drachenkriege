@@ -170,12 +170,12 @@ func _gen_units() -> Dictionary:
 	garg.bounty = 2
 	var wraith := _unit("myr_wraith", "myrkur", T.ASSASSIN, 380, 90, 10, 1.4, 1.3, 1.3, false, E % "wraith")
 	wraith.bounty = 2
-	var coloss := _unit("myr_colossus", "myrkur", T.SIEGE, 1600, 150, 60, 2.5, 0.5, 1.6, false, E % "bone_colossus")
+	var coloss := _unit("myr_colossus", "myrkur", T.SIEGE, 1300, 150, 30, 2.5, 0.5, 1.6, false, E % "bone_colossus")
 	coloss.leak_damage = 2
 	coloss.block_weight = 2
 	coloss.bounty = 4
 	coloss.visual_scale = 1.3
-	var lord := _unit("myr_demon_lord", "myrkur", T.MELEE, 6000, 220, 80, 2.0, 0.45, 0.9, false, E % "demon_lord")
+	var lord := _unit("myr_demon_lord", "myrkur", T.MELEE, 4500, 180, 40, 2.0, 0.45, 0.9, false, E % "demon_lord")
 	lord.leak_damage = 3
 	lord.block_weight = 3
 	lord.bounty = 10
@@ -462,8 +462,8 @@ func _gen_wavesets(un: Dictionary, ly: Dictionary, lt: Dictionary, dl: Dictionar
 		_wave([[imp, 5, 1.6, 0.0, 0], [hex, 2, 3.0, 2.0, 1]]),
 		_wave([[wra, 3, 2.5, 0.0, 1], [imp, 5, 1.5, 0.0, 0]], 18.0, "WAVE_ASSASSINS"),
 		_wave([[gar, 4, 2.0, 0.0, 0], [imp, 5, 1.5, 0.0, 1]]),
-		_wave([[col, 1, 1.0, 0.0, 0], [imp, 6, 1.3, 2.0, 1]], 20.0, "WAVE_SIEGE"),
-		_wave([[imp, 8, 1.2, 0.0, 0], [wra, 3, 2.0, 3.0, 1], [hex, 3, 2.5, 1.0, 0]], 0.0, "WAVE_FINAL"),
+		_wave([[col, 1, 1.0, 0.0, 0], [imp, 4, 1.5, 2.0, 1]], 20.0, "WAVE_SIEGE"),
+		_wave([[imp, 5, 1.4, 0.0, 0], [wra, 2, 2.5, 3.0, 1], [hex, 2, 2.5, 1.0, 0]], 0.0, "WAVE_FINAL"),
 	] as Array[WaveData]
 	w2.reward_gold = 80
 	w2.reward_material = 2
@@ -475,15 +475,15 @@ func _gen_wavesets(un: Dictionary, ly: Dictionary, lt: Dictionary, dl: Dictionar
 	w3.layout = ly["layout_a1_03"]
 	w3.is_boss = true
 	w3.music_key = "boss"
-	w3.start_resource = 14
+	w3.start_resource = 20
 	w3.waves = [
 		_wave([[imp, 6, 1.5]]),
 		_wave([[imp, 5, 1.4], [hex, 3, 2.5, 2.0]]),
-		_wave([[wra, 4, 2.0], [gar, 3, 2.0, 3.0]]),
+		_wave([[wra, 3, 2.2], [gar, 3, 2.0, 3.0]]),
 		_wave([[col, 2, 6.0], [imp, 6, 1.3, 1.0]], 20.0, "WAVE_SIEGE"),
 		_wave([[gar, 5, 1.6], [hex, 3, 2.2, 2.0]]),
-		_wave([[imp, 10, 1.0], [wra, 3, 2.0, 4.0], [col, 1, 1.0, 6.0]]),
-		_wave([[lord, 1, 1.0, 2.0], [imp, 8, 1.5], [hex, 4, 3.0, 3.0]], 0.0, "WAVE_BOSS"),
+		_wave([[imp, 7, 1.2], [wra, 2, 2.5, 4.0]]),
+		_wave([[lord, 1, 1.0, 2.0], [imp, 5, 1.8], [hex, 2, 3.0, 3.0]], 0.0, "WAVE_BOSS"),
 	] as Array[WaveData]
 	w3.reward_gold = 150
 	w3.reward_material = 4
