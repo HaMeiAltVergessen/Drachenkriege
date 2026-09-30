@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BarracksData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="1_qc715"]
+[ext_resource type="Resource" path="res://data/units/zir_footman.tres" id="2_0np8b"]
+
+[resource]
+script = ExtResource("1_qc715")
+id = "zir_barracks_footman"
+name_key = "BARRACKS_ZIR_BARRACKS_FOOTMAN_NAME"
+faction_id = "zireal"
+cost = 10
+max_hp = 900
+unit = ExtResource("2_0np8b")
+squad_size = 2
+respawn_time = 12.0
+color = Color(0.55, 0.7, 0.85, 1)

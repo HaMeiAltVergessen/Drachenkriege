@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=3 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/piercing_bolt.tres" id="1_yc1la"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="2_m2qx1"]
+
+[resource]
+script = ExtResource("2_m2qx1")
+id = "zir_ballista"
+name_key = "TOWER_ZIR_BALLISTA_NAME"
+faction_id = "zireal"
+cost = 12
+max_hp = 700
+attack = 90
+attack_interval = 1.6
+attack_range = 3.5
+splash_radius = 0.0
+can_hit_flyers = true
+target_priority = 1
+ability = ExtResource("1_yc1la")
+color = Color(0.8, 0.66, 0.42, 1)

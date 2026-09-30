@@ -47,6 +47,22 @@ Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eld
 | Assets | **Flux-Standbilder** + Nachbearbeitung; Bewegung zuerst per Tween (Bob/Lunge/Flash), Spritesheets optional |
 | Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads |
 | PvP | Für v1 **gestrichen**, später asynchron gegen gespeicherte Layouts |
+| Ordner | Eldmyrdur-Spiegel: `scripts/{autoload,resources,match,meta,ui,input}`, `scenes/<name>/`, `data/<typ>/*.tres`, `assets/`, `localization/`, `tests/`, `addons/talathon_editor/`; snake_case-Dateien, PascalCase-Klassen |
+| Auflösung | 1280×720 Landscape, Stretch `canvas_items`/`expand` (16:9–20:9), Iso-Kachel **128×64** |
+| Match-Ressource | **Zeit-Regeneration + Kill-Bonus** (Startguthaben, Rate, Obergrenze und Kopfgeld als Datenfelder) |
+| Feldtypen | **Pfad-Felder** (Nahkampf, blocken dort) und **Rand-Felder** (Fernkampf/Support, blocken nie) + Bau-Slots für Türme/Kasernen. Erlaubter Feldtyp ist ein Datenfeld des Helden |
+| Rückzug | **35 % Rückerstattung**, Neusetzen zum vollen Preis, Redeploy-Cooldown je Held |
+| Zielwahl (eigene) | Blockierte zuerst, dann der am weitesten vorgerückte Gegner; als Prioritäts-Datenfeld erweiterbar |
+| Zielregel-Matrix | 5 Gegnerklassen: Nahkampf, Fernkampf/Artillerie, Flieger, Attentäter, **Belagerer** (greift Gebäude an) |
+| Kasernen | **Eine Kaserne je Truppentyp** (eigener Skin je Typ später), Sammelpunkt **fix** am nächsten Pfad-Feld |
+| Turmfähigkeit | Manuell, Einstellung „automatisch auslösen" |
+| Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zireal-Material: **Zireals Zorn** |
+| Sicherheitsventil | Idle-Gold als Grundeinnahme + langsame Gratis-Regeneration in der Basis + **Mindest-Held** (Starter kehrt nie unter X % HP zurück) |
+| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (M9) |
+| Idle | Gold + Heilung ticken offline, Soft-Cap **8 h** |
+| Demo-Grenze | **Zireal Akt 1** (Flag im Save) |
+| Wellen je Map | Richtwert Akt 1: 5–7, Akt 2: 7–9, Akt 3: 9–12 (Editor-Warnung, kein Fehler) |
+| Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
 
 **Architektur-Konsequenz aus der Map-Entscheidung:** Ein Level besteht aus zwei getrennten Ressourcen.
 `MapLayout` (Pfad, Platzierungsfelder, Turm-Slots, Tileset-Referenz, `hero_limit`) ist fraktionsneutral und wird geteilt,
@@ -86,33 +102,25 @@ Quelle: `E:\Fork\Eldmyrdur\eldmyrdur`. Strategie: **kopieren und anpassen** (kei
 Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 
 ## ❓ Bewusst offene Design-Entscheidungen
-*Keine Blocker für den Start — werden im jeweiligen Meilenstein entschieden.*
-- 🤝 Match-Ökonomie: Startguthaben, Regenerationsrate, Kosten je Tier, Rückerstattung beim Rückzug, Redeploy-Cooldown. *(M2)*
-- 🤝 Truppen-Sammelpunkt: fix am Gebäude oder frei verschiebbar in einem Radius. *(M3)*
-- 🤝 Loadout-Zeitpunkt: Truppentyp vor dem Match wählen oder beim Bauen auf der Map. *(M3/M6)*
-- 🤝 Turmfähigkeit: manuelle oder automatische Auslösung. *(M3)*
-- 🤝 **Sicherheitsventil gegen die Heilungs-Sackgasse**: langsame Gratis-Regeneration, kostenlose Heilung nach Niederlage oder Grundeinnahme. Idle-Ertrag kann das mit abdecken. *(M6)*
-- 🤝 Währungen: welche, woraus, wofür (Heilung, **Anwerben**, Stadt-Upgrades, Truppen-Verbesserung, Ritual, Veredelung). *(M6)*
-- 🤝 **Anwerben**: Welche Helden sind kaufbar, welche nur über die Story, Preise je Tier. *(M6)*
-- 🤝 **Idle-Ökonomie**: Was tickt offline, wie schnell, Soft-Cap. *(M6)*
+*Die Grundsatzfragen für M2–M6 sind entschieden (siehe Design-Fundament). Offen sind nur noch Zahlen und späte Themen.*
+- 🤝 Konkrete Zahlen: Startguthaben, Regenerationsrate, Kosten je Tier, Redeploy-Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten und werden im Playtest justiert. *(M2/M6)*
 - 🤝 Ritual: Materialquelle für Verschmelzung, werden Ausgangshelden verbraucht. *(M9)*
-- 🤝 Wellen pro Map (Zielkorridor) und Wellen-Archetypen je Akt. *(M5/M7)*
-- 🤝 **Demo-Grenze**: Wo endet die Gratis-Version (z. B. nach Akt 1 von Zireal)? *(vor M7)*
+- 🤝 Wellen-Archetypen je Akt. *(M7)*
 - 🤝 Rewarded Ads: Wofür gibt es Belohnungen (Heilung, Idle-Verdopplung, Loot-Reroll) — ohne Pay-to-Win-Gefühl. *(M10)*
 
 ---
 
 ## 🧱 M0 — Projektfundament
 *Ziel: Ein Repo, in dem gebaut werden kann, ohne zweimal anzufangen.*
-- [ ] 🤖 `project.godot`: GL Compatibility, Landscape, Stretch-Modus, Main-Scene (Boot), Touch-Emulation per Maus.
-- [ ] 🤖 Kopier- und Anpassrunde aus Eldmyrdur: `SaveManager`, `SceneRouter`, `Settings`, `AudioManager`, Dialogsystem, Lokalisierung, `fx.gd`/`ui_theme.gd`, Test-Harness.
-- [ ] 🤖 Autoloads: `ContentDB` (lädt `.tres` aus Ordnern), `GameState`, `SaveManager`, `SceneRouter`, `Settings`, `AudioManager`.
-- [ ] 🤖 Resource-Klassen: `UnitData`, `HeroData`, `TowerData`, `WaveSet`, `MapLayout`, `EquipmentData`, `DialogData`.
-- [ ] 🤖 Save/Load (JSON, versioniert von Anfang an) + Lokalisierung DE mit EN-Spalte.
-- [ ] 🤖 Eingabe-Abstraktion (Tap/Klick, Pinch/Scroll, Long-Press/Rechtsklick) statt verstreuter Input-Abfragen.
-- [ ] 🤖 Headless-Test-Harness + `CLAUDE.md` mit Projektkonventionen.
-- [ ] 🤖 Umzug `neues-spiel/` → `talathons-fall/` committen (nach Freigabe).
-- [ ] 🧑 Ordnerstruktur und Namenskonventionen absegnen.
+- [x] 🤖 `project.godot`: GL Compatibility, Landscape, Stretch-Modus, Main-Scene (Boot), Touch-Emulation per Maus.
+- [x] 🤖 Kopier- und Anpassrunde aus Eldmyrdur: `SaveManager`, `SceneRouter`, `Settings`, `AudioManager`, Dialogsystem, Lokalisierung, `fx.gd`/`ui_theme.gd`, Test-Harness.
+- [x] 🤖 Autoloads: `ContentDB` (lädt `.tres` aus Ordnern), `GameState`, `SaveManager`, `SceneRouter`, `Settings`, `AudioManager`.
+- [x] 🤖 Resource-Klassen: `UnitData`, `HeroData`, `TowerData`, `WaveSet`, `MapLayout`, `EquipmentData`, `DialogData`.
+- [x] 🤖 Save/Load (JSON, versioniert von Anfang an) + Lokalisierung DE mit EN-Spalte.
+- [x] 🤖 Eingabe-Abstraktion (Tap/Klick, Pinch/Scroll, Long-Press/Rechtsklick) statt verstreuter Input-Abfragen.
+- [x] 🤖 Headless-Test-Harness + `CLAUDE.md` mit Projektkonventionen.
+- [x] 🤖 Umzug `neues-spiel/` → `talathons-fall/` committen (nach Freigabe).
+- [x] 🧑 Ordnerstruktur und Namenskonventionen absegnen.
 - *Done:* Leere Szene startet auf PC und dem Android-Testgerät, Tests laufen headless grün.
 
 ## 🗺️ M1 — Iso-Grid, Kamera, Bewegung

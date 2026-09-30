@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_gswbp"]
+
+[resource]
+script = ExtResource("1_gswbp")
+id = "dragon_scale"
+name_key = "ITEM_DRAGON_SCALE_NAME"
+slot = 1
+rarity = 2
+hp_min = 280
+hp_max = 380
+attack_min = 0
+attack_max = 0
+defense_min = 22
+defense_max = 32
+haste_min = 0
+haste_max = 0

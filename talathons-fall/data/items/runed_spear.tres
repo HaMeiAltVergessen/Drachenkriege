@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_bwdd0"]
+
+[resource]
+script = ExtResource("1_bwdd0")
+id = "runed_spear"
+name_key = "ITEM_RUNED_SPEAR_NAME"
+slot = 0
+rarity = 1
+hp_min = 0
+hp_max = 0
+attack_min = 16
+attack_max = 24
+defense_min = 0
+defense_max = 0
+haste_min = 0
+haste_max = 5

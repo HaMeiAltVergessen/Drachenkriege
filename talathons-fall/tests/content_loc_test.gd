@@ -1,0 +1,73 @@
+# Every translation key referenced by .tres content (and every Enums key helper)
+# must resolve in German AND English — no raw keys visible in-game.
+extends TestSuite
+
+var _missing: Array[String] = []
+
+
+func _run() -> void:
+	tag = "CONTENT_LOC"
+	for locale in ["de", "en"]:
+		TranslationServer.set_locale(locale)
+		for h in ContentDB.heroes.values():
+			_check(h.name_key, "hero %s" % h.id)
+		for u in ContentDB.units.values():
+			_check(u.name_key, "unit %s" % u.id)
+		for t in ContentDB.towers.values():
+			_check(t.name_key, "tower %s" % t.id)
+		for b in ContentDB.barracks.values():
+			_check(b.name_key, "barracks %s" % b.id)
+		for a in ContentDB.abilities.values():
+			_check(a.name_key, "ability %s name" % a.id)
+			_check(a.desc_key, "ability %s desc" % a.id)
+		for l in ContentDB.layouts.values():
+			_check(l.name_key, "layout %s" % l.id)
+		for w in ContentDB.wavesets.values():
+			_check(w.name_key, "waveset %s" % w.id)
+			for wave in w.waves:
+				_check(wave.announce_key, "waveset %s announce" % w.id)
+			_check_dialog(w.pre_dialog)
+		for i in ContentDB.items.values():
+			_check(i.name_key, "item %s" % i.id)
+		for f in ContentDB.factions.values():
+			_check(f.name_key, "faction %s" % f.id)
+			_check(f.material_name_key, "faction %s material" % f.id)
+			for a in f.acts:
+				_check(a.name_key, "act %s" % a.id)
+			for c in f.cities:
+				_check(c.name_key, "city %s" % c.id)
+		for d in ContentDB.dialogs.values():
+			_check_dialog(d)
+		for t in Enums.HeroTier.values():
+			_check(Enums.tier_name_key(t), "tier")
+		for c in Enums.HeroClass.values():
+			_check(Enums.class_name_key(c), "class")
+		for c in Enums.TargetClass.values():
+			_check(Enums.target_class_key(c), "target class")
+		for r in Enums.Rarity.values():
+			_check(Enums.rarity_name_key(r), "rarity")
+		for s in Enums.equip_slots():
+			_check(Enums.equip_slot_name_key(s), "slot")
+		for t in Enums.TransformState.values():
+			_check(Enums.transform_state_key(t), "transform")
+	TranslationServer.set_locale(Settings.locale)
+	for m in _missing:
+		printerr("  MISSING: ", m)
+	expect(_missing.is_empty(), "%d missing translation keys" % _missing.size())
+
+
+func _check_dialog(d: DialogData) -> void:
+	if d == null:
+		return
+	for line in d.lines:
+		_check(line.speaker_name_key, "dialog %s speaker" % d.id)
+		_check(line.text_key, "dialog %s text" % d.id)
+
+
+func _check(key: String, where: String) -> void:
+	if key == "":
+		return
+	if TranslationServer.translate(key) == key:
+		var entry := "%s [%s] (%s)" % [key, TranslationServer.get_locale(), where]
+		if entry not in _missing:
+			_missing.append(entry)

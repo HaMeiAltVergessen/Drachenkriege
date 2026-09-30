@@ -1,0 +1,189 @@
+# Meta loop: stats, equipment rolls, transform, healing, recruiting, idle,
+# troop upgrades, map locks / demo boundary / side choice, match rewards.
+extends TestSuite
+
+
+func _run() -> void:
+	tag = "META"
+	_test_progression_math()
+	_test_equipment_rolls()
+	_test_transform()
+	_test_heal_and_regen()
+	_test_recruit()
+	_test_idle()
+	_test_troop_upgrades()
+	_test_map_locks()
+	_test_match_result()
+
+
+func _fresh() -> void:
+	GameState.start_new_game("zireal")
+
+
+func _test_progression_math() -> void:
+	var s := Progression.scaled_stats({ "hp": 1000, "attack": 100, "defense": 50 }, 3, Enums.TransformState.NONE)
+	expect_eq(s["hp"], 1300, "level 3 = +30 %")
+	var t := Progression.scaled_stats({ "hp": 1000, "attack": 100, "defense": 50 }, 1, Enums.TransformState.NOBLE)
+	expect_eq(t["attack"], 130, "transform +30 %")
+	expect_eq(Progression.story_level(0), 1, "story level starts at 1")
+	expect_eq(Progression.story_level(9), 5, "story level capped at 5")
+	var h := ContentDB.get_hero("zir_warden")
+	var st := Progression.hero_stats(h, 1, 0, { "hp": 100, "attack": 10, "defense": 0, "haste": 100 })
+	expect_eq(st["max_hp"], h.max_hp + 100, "flat equip HP")
+	expect(is_equal_approx(st["attack_interval"], h.attack_interval / 2.0), "100 % haste halves the interval")
+
+
+func _test_equipment_rolls() -> void:
+	_fresh()
+	var tpl := ContentDB.get_item("wrath_edge")
+	var a := RandomNumberGenerator.new()
+	a.seed = 42
+	var b := RandomNumberGenerator.new()
+	b.seed = 42
+	expect_eq(tpl.roll(a), tpl.roll(b), "rolls deterministic for a seed")
+	for i in 20:
+		var r := tpl.roll(a)
+		expect(r["attack"] >= 26 and r["attack"] <= 36 and r["hp"] == 0, "roll inside range")
+	var inst := GameState.grant_item("wrath_edge", { "hp": 0, "attack": 30, "defense": 0, "haste": 7 })
+	var base_atk: int = GameState.hero_stats("zir_warden")["attack"]
+	expect(GameState.equip("zir_warden", Enums.EquipSlot.WEAPON, inst), "equip weapon")
+	expect(not GameState.equip("zir_warden", Enums.EquipSlot.ARMOR, inst), "wrong slot rejected")
+	expect_eq(GameState.hero_stats("zir_warden")["attack"], base_atk + 30, "rolled attack applied")
+	expect_eq(GameState.equipment_bonus("zir_warden")["haste"], 7, "rolled haste summed")
+	expect(inst not in GameState.inventory_for_slot(Enums.EquipSlot.WEAPON), "equipped item leaves inventory")
+	# Damage is kept in absolute terms when max HP changes.
+	var armor := GameState.grant_item("dragon_scale", { "hp": 300, "attack": 0, "defense": 25, "haste": 0 })
+	GameState.set_hero_hp("zir_warden", GameState.hero_max_hp("zir_warden") - 200)
+	GameState.equip("zir_warden", Enums.EquipSlot.ARMOR, armor)
+	expect_eq(GameState.missing_hp("zir_warden"), 200, "damage kept after equipping armor")
+	GameState.unequip("zir_warden", Enums.EquipSlot.ARMOR)
+	expect_eq(GameState.missing_hp("zir_warden"), 200, "damage kept after unequipping")
+	GameState.unequip("zir_warden", Enums.EquipSlot.WEAPON)
+	expect_eq(GameState.hero_stats("zir_warden")["attack"], base_atk, "unequip removes bonus")
+
+
+func _test_transform() -> void:
+	_fresh()
+	expect(not GameState.can_transform("zir_warden", Enums.TransformState.NOBLE), "no energy, no transform")
+	GameState.add_currency(GameState.ENERGY_NOBLE, 5)
+	var atk: int = GameState.hero_stats("zir_warden")["attack"]
+	expect(GameState.transform("zir_warden", Enums.TransformState.NOBLE), "transform with 5 energy")
+	expect_eq(GameState.get_currency(GameState.ENERGY_NOBLE), 0, "energy spent")
+	expect(GameState.hero_stats("zir_warden")["attack"] > atk, "transform raises stats")
+	expect_eq(GameState.hero_abilities("zir_warden").size(), 2, "transform ability added")
+	GameState.add_currency(GameState.ENERGY_CORRUPT, 5)
+	expect(not GameState.transform("zir_warden", Enums.TransformState.CORRUPT), "only one transform per hero")
+
+
+func _test_heal_and_regen() -> void:
+	_fresh()
+	var mx := GameState.hero_max_hp("zir_warden")
+	GameState.set_hero_hp("zir_warden", mx - 1000)
+	var cost := GameState.heal_cost("zir_warden")
+	expect_eq(cost, 100, "1000 missing HP * 0.1 gold (champion)")
+	GameState.currencies[GameState.GOLD] = 50
+	expect(not GameState.heal("zir_warden"), "cannot heal without gold")
+	GameState.currencies[GameState.GOLD] = 150
+	expect(GameState.heal("zir_warden"), "paid heal")
+	expect_eq(GameState.hero_current_hp("zir_warden"), mx, "fully healed")
+	expect_eq(GameState.get_currency(GameState.GOLD), 50, "gold spent")
+	GameState.set_hero_hp("zir_warden", 0)
+	expect(GameState.is_fallen("zir_warden"), "0 HP = fallen")
+	GameState.regen_all(0.1)
+	expect_eq(GameState.hero_current_hp("zir_warden"), int(ceil(mx * 0.1)), "free regeneration 10 %")
+
+
+func _test_recruit() -> void:
+	_fresh()
+	expect(not GameState.can_recruit("zir_bladesinger"), "legends are story rewards")
+	expect(not GameState.can_recruit("zir_myth"), "myths are faction finales")
+	expect(not GameState.can_recruit("zir_archer"), "cannot afford at start")
+	GameState.currencies[GameState.GOLD] = 1000
+	GameState.currencies[GameState.material_id()] = 10
+	expect(GameState.recruit("zir_archer"), "champion recruited")
+	expect(GameState.is_owned("zir_archer"), "now owned")
+	expect_eq(GameState.get_currency(GameState.GOLD), 750, "gold price paid")
+	expect_eq(GameState.get_currency("mat_zireal"), 8, "material price paid")
+	expect(not GameState.recruit("zir_archer"), "cannot recruit twice")
+
+
+func _test_idle() -> void:
+	_fresh()
+	var cfg := ContentDB.economy
+	expect_eq(Idle.effective_seconds(1000, 1000 + 3600, 8.0), 3600.0, "one hour")
+	expect_eq(Idle.effective_seconds(1000, 1000 + 20 * 3600, 8.0), 8.0 * 3600.0, "soft cap 8 h")
+	expect_eq(Idle.effective_seconds(5000, 1000, 8.0), 0.0, "clock going back gives nothing")
+	expect_eq(Idle.gold_for(3600.0, 0, cfg), int(cfg.idle_gold_base_per_hour), "base gold per hour")
+	var gold := GameState.get_currency(GameState.GOLD)
+	GameState.set_hero_hp("zir_warden", 0)
+	GameState.last_tick_unix = 100000
+	var rep := GameState.apply_elapsed(100000 + 2 * 3600)
+	expect_eq(rep["gold"], int(2 * cfg.idle_gold_base_per_hour), "two idle hours of gold")
+	expect_eq(GameState.get_currency(GameState.GOLD), gold + rep["gold"], "idle gold credited")
+	expect(GameState.hero_current_hp("zir_warden") > 0, "idle regeneration heals fallen heroes")
+
+
+func _test_troop_upgrades() -> void:
+	_fresh()
+	var id := "zir_barracks_footman"
+	expect(not GameState.can_upgrade_troop(id), "not affordable at start without material")
+	GameState.currencies[GameState.GOLD] = 10000
+	GameState.currencies["mat_zireal"] = 100
+	for i in 5:
+		expect(GameState.upgrade_troop(id), "upgrade %d" % (i + 1))
+	expect(not GameState.upgrade_troop(id), "max level 5")
+	expect(is_equal_approx(GameState.troop_mult(id), 1.5), "+10 % per level")
+
+
+func _test_map_locks() -> void:
+	_fresh()
+	var ws1 := ContentDB.get_waveset("zir_a1_01")
+	var ws2 := ContentDB.get_waveset("zir_a1_02")
+	expect(GameState.is_map_unlocked(ws1), "first map open")
+	expect_eq(GameState.map_lock_reason(ws2), "UI_LOCK_PREVIOUS", "second map locked")
+	GameState.campaign()["cleared"].append("zir_a1_01")
+	expect(GameState.is_map_unlocked(ws2), "second map unlocked after first")
+	# Demo boundary: act 2 is not demo-playable.
+	var z := ContentDB.get_faction("zireal")
+	var fake := WaveSet.new()
+	fake.id = "fake_a2"
+	fake.faction_id = "zireal"
+	z.act(2).maps.append(fake)
+	for m in z.act(1).maps:
+		GameState.campaign()["cleared"].append(m.id)
+	expect_eq(GameState.map_lock_reason(fake), "UI_LOCK_DEMO", "act 2 behind demo boundary")
+	GameState.full_unlocked = true
+	expect(GameState.is_map_unlocked(fake), "full version unlocks act 2")
+	expect(not GameState.needs_side_choice(), "no side choice before act 2 is done")
+	GameState.campaign()["cleared"].append("fake_a2")
+	expect(GameState.needs_side_choice(), "side choice after act-2 finale")
+	GameState.choose_side(Enums.ActVariant.CORRUPT)
+	expect(not GameState.needs_side_choice(), "side chosen once")
+	GameState.choose_side(Enums.ActVariant.NOBLE)
+	expect_eq(GameState.chosen_side(), Enums.ActVariant.CORRUPT, "side cannot be changed")
+	z.act(2).maps.erase(fake)
+
+
+func _test_match_result() -> void:
+	_fresh()
+	var ws := ContentDB.get_waveset("zir_a1_03")
+	GameState.own("zir_archer")
+	var mx := GameState.hero_max_hp("zir_warden")
+	var defeat := GameState.apply_match_result(ws, { "victory": false, "hero_hp": { "zir_warden": 0, "zir_archer": 0 } })
+	expect(not defeat["victory"] and defeat["gold"] == 0, "no rewards on defeat")
+	expect_eq(GameState.hero_current_hp("zir_warden"), int(ceil(mx * 0.3)), "starter returns with the 30 % floor")
+	expect(GameState.is_fallen("zir_archer"), "other heroes can fall")
+	var gold := GameState.get_currency(GameState.GOLD)
+	var r := GameState.apply_match_result(ws, { "victory": true, "hero_hp": { "zir_warden": 500 } })
+	expect(r["first_clear"], "first clear")
+	expect_eq(r["gold"], ws.reward_gold, "full gold on first clear")
+	expect_eq(GameState.get_currency(GameState.GOLD), gold + ws.reward_gold, "gold credited")
+	expect_eq(GameState.get_currency("mat_zireal"), ws.reward_material, "material credited")
+	expect_eq(r["new_hero"], "zir_bladesinger", "story hero reward")
+	expect(GameState.is_owned("zir_bladesinger"), "legend owned after boss")
+	expect(r["level_up"], "story level up")
+	expect_eq(GameState.story_level("zireal"), 2, "story level 2")
+	expect(r["items"].size() >= 1, "boss loot drops at least one item")
+	var r2 := GameState.apply_match_result(ws, { "victory": true, "hero_hp": {} })
+	expect(not r2["first_clear"] and r2["new_hero"] == "", "repeat clear")
+	expect_eq(r2["gold"], int(ws.reward_gold * 0.5), "half gold on repeat")

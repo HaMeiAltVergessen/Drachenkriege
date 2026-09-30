@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_llvv5"]
+[ext_resource type="Resource" path="res://data/items/iron_blade.tres" id="2_70jvo"]
+[ext_resource type="Resource" path="res://data/items/runed_spear.tres" id="3_5utwa"]
+[ext_resource type="Resource" path="res://data/items/wrath_edge.tres" id="4_reysf"]
+[ext_resource type="Resource" path="res://data/items/talathons_claw.tres" id="5_1vywi"]
+[ext_resource type="Resource" path="res://data/items/leather_coat.tres" id="6_l7k4k"]
+[ext_resource type="Resource" path="res://data/items/chain_mail.tres" id="7_7m1oc"]
+[ext_resource type="Resource" path="res://data/items/dragon_scale.tres" id="8_rp3cw"]
+[ext_resource type="Resource" path="res://data/items/swift_amulet.tres" id="9_ljk1l"]
+[ext_resource type="Resource" path="res://data/items/ember_charm.tres" id="10_jfrol"]
+[ext_resource type="Resource" path="res://data/items/zireal_sigil.tres" id="11_momao"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="12_qaqet"]
+
+[resource]
+script = ExtResource("12_qaqet")
+id = "loot_act1"
+items = Array[ExtResource("1_llvv5")]([ExtResource("2_70jvo"), ExtResource("3_5utwa"), ExtResource("4_reysf"), ExtResource("5_1vywi"), ExtResource("6_l7k4k"), ExtResource("7_7m1oc"), ExtResource("8_rp3cw"), ExtResource("9_ljk1l"), ExtResource("10_jfrol"), ExtResource("11_momao")])
+weights = Array[float]([6.0, 3.0, 1.0, 0.2, 6.0, 3.0, 1.0, 6.0, 3.0, 1.0])
+rolls = 2
+drop_chance = 0.6

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_h20yh"]
+[ext_resource type="Texture2D" path="res://assets/units/enemies/wraith_face.png" id="2_vylbn"]
+
+[resource]
+script = ExtResource("1_h20yh")
+id = "myr_wraith"
+name_key = "UNIT_MYR_WRAITH_NAME"
+faction_id = "myrkur"
+target_class = 3
+max_hp = 380
+attack = 90
+defense = 10
+attack_interval = 1.4
+move_speed = 1.3
+attack_range = 1.3
+is_ranged = false
+block_weight = 1
+block_capacity = 1
+leak_damage = 1
+bounty = 2
+is_boss = false
+visual_scale = 1.0
+token = ExtResource("2_vylbn")

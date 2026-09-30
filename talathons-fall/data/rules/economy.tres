@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EconomyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/economy_config.gd" id="1_6qpom"]
+
+[resource]
+script = ExtResource("1_6qpom")
+start_gold = 150
+heal_gold_per_hp = 0.1
+heal_tier_mult = Array[float]([1.0, 1.5, 2.5])
+regen_ratio_per_hour = 0.1
+idle_cap_hours = 8.0
+idle_gold_base_per_hour = 30.0
+idle_gold_per_clear = 6.0
+troop_upgrade_gold_base = 60
+troop_upgrade_material = 1
+troop_max_level = 5
+troop_bonus_per_level = 0.1
+transform_cost = 5
+repeat_gold_ratio = 0.5

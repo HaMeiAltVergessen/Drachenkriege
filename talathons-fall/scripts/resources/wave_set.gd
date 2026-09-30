@@ -1,0 +1,46 @@
+# A playable level: layout + waves + match economy + rewards. Belongs to a campaign act.
+class_name WaveSet
+extends Resource
+
+@export var id: String = ""
+@export var name_key: String = ""
+## Player campaign faction.
+@export var faction_id: String = "zireal"
+@export var enemy_faction_id: String = "myrkur"
+@export var act: int = 1
+@export var layout: MapLayout
+@export var waves: Array[WaveData] = []
+## -1 = use layout.hero_limit.
+@export var hero_limit_override: int = -1
+@export var is_boss: bool = false
+@export var music_key: String = "battle"
+@export var pre_dialog: DialogData
+
+@export_group("Match economy")
+@export var start_resource: int = 10
+## Resource per second.
+@export var resource_regen: float = 1.0
+@export var resource_cap: int = 99
+## Multiplier on UnitData.bounty.
+@export var kill_bonus_mult: float = 1.0
+@export var lives: int = 3
+@export var prep_time: float = 60.0
+@export_range(0.0, 1.0) var retreat_refund_ratio: float = 0.35
+
+@export_group("Rewards")
+@export var reward_gold: int = 50
+## Faction material (FactionData.material_id).
+@export var reward_material: int = 1
+## Veredelung/Verderbnis energy for the chosen act-3 side (first clear only).
+@export var reward_energy: int = 0
+@export var loot_table: LootTable
+## First clear raises the faction's story level (hero level 1–5).
+@export var raises_hero_level: bool = false
+## Hero granted on first clear (story reward), "" = none.
+@export var reward_hero_id: String = ""
+
+
+func hero_limit() -> int:
+	if hero_limit_override > 0:
+		return hero_limit_override
+	return layout.hero_limit if layout != null else 4

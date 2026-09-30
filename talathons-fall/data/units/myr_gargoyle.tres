@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_v7rng"]
+[ext_resource type="Texture2D" path="res://assets/units/enemies/gargoyle_face.png" id="2_001sj"]
+
+[resource]
+script = ExtResource("1_v7rng")
+id = "myr_gargoyle"
+name_key = "UNIT_MYR_GARGOYLE_NAME"
+faction_id = "myrkur"
+target_class = 2
+max_hp = 300
+attack = 40
+defense = 10
+attack_interval = 1.5
+move_speed = 1.25
+attack_range = 1.5
+is_ranged = true
+block_weight = 1
+block_capacity = 1
+leak_damage = 1
+bounty = 2
+is_boss = false
+visual_scale = 1.0
+token = ExtResource("2_001sj")

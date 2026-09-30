@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_lwv5p"]
+
+[resource]
+script = ExtResource("1_lwv5p")
+id = "zireal_sigil"
+name_key = "ITEM_ZIREAL_SIGIL_NAME"
+slot = 2
+rarity = 2
+hp_min = 100
+hp_max = 160
+attack_min = 10
+attack_max = 16
+defense_min = 0
+defense_max = 0
+haste_min = 8
+haste_max = 12

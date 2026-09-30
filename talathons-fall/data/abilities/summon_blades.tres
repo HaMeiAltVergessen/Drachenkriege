@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_wdqbe"]
+[ext_resource type="Resource" path="res://data/units/zir_spirit_blade.tres" id="2_3f2df"]
+
+[resource]
+script = ExtResource("1_wdqbe")
+id = "summon_blades"
+name_key = "ABILITY_SUMMON_BLADES_NAME"
+desc_key = "ABILITY_SUMMON_BLADES_DESC"
+kind = 2
+power = 0.0
+radius = 0.0
+duration = 12.0
+cooldown = 30.0
+summon_unit = ExtResource("2_3f2df")
+summon_count = 2

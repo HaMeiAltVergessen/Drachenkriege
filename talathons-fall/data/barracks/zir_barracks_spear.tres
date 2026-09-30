@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BarracksData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="1_42wol"]
+[ext_resource type="Resource" path="res://data/units/zir_spearman.tres" id="2_lmk3h"]
+
+[resource]
+script = ExtResource("1_42wol")
+id = "zir_barracks_spear"
+name_key = "BARRACKS_ZIR_BARRACKS_SPEAR_NAME"
+faction_id = "zireal"
+cost = 12
+max_hp = 800
+unit = ExtResource("2_lmk3h")
+squad_size = 2
+respawn_time = 14.0
+color = Color(0.55, 0.7, 0.85, 1)

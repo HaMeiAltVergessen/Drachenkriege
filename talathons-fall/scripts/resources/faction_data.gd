@@ -1,0 +1,31 @@
+# A faction: campaign (acts), base cities, material, buildings and colours.
+# Myrkur is enemy-only (playable == false).
+class_name FactionData
+extends Resource
+
+@export var id: String = ""
+@export var name_key: String = ""
+@export var playable: bool = true
+@export var color: Color = Color(0.8, 0.8, 0.8)
+## Currency id of this faction's material (e.g. "mat_zireal").
+@export var material_id: String = ""
+@export var material_name_key: String = ""
+@export var starter_hero_id: String = ""
+@export var acts: Array[ActData] = []
+@export var cities: Array[CityData] = []
+@export var towers: Array[TowerData] = []
+@export var barracks: Array[BarracksData] = []
+
+
+func act(number: int, variant := Enums.ActVariant.NONE) -> ActData:
+	for a in acts:
+		if a.act_number == number and (number < 3 or a.variant == variant):
+			return a
+	return null
+
+
+func all_maps() -> Array[WaveSet]:
+	var out: Array[WaveSet] = []
+	for a in acts:
+		out.append_array(a.maps)
+	return out

@@ -1,0 +1,46 @@
+# save -> wipe -> load round-trip of the whole GameState (writes a scratch file).
+extends TestSuite
+
+
+func _run() -> void:
+	tag = "SAVE"
+	GameState.start_new_game("zireal")
+	GameState.own("zir_archer")
+	GameState.set_team(["zir_warden", "zir_archer"] as Array[String], 4)
+	GameState.set_hero_hp("zir_archer", 123)
+	GameState.add_currency(GameState.GOLD, 999)
+	GameState.add_currency("mat_zireal", 7)
+	GameState.add_currency(GameState.ENERGY_NOBLE, 5)
+	GameState.transform("zir_warden", Enums.TransformState.NOBLE)
+	var inst := GameState.grant_item("runed_spear", { "hp": 0, "attack": 20, "defense": 0, "haste": 3 })
+	GameState.equip("zir_warden", Enums.EquipSlot.WEAPON, inst)
+	GameState.campaign()["cleared"].append("zir_a1_01")
+	GameState.choose_side(Enums.ActVariant.NOBLE)
+	GameState.troop_levels["zir_barracks_spear"] = 2
+	GameState.mark_dialog_seen("zir_a1_01_intro")
+	GameState.last_tick_unix = 1234567
+	GameState.full_unlocked = true
+	var before := SaveManager.to_dict()
+	var atk: int = GameState.hero_stats("zir_warden")["attack"]
+	SaveManager.save_game()
+
+	GameState.reset()
+	expect(GameState.faction_id == "", "wiped")
+	expect(SaveManager.load_game(), "load_game returned false")
+	var after := SaveManager.to_dict()
+	for k in before:
+		expect_eq(JSON.stringify(after[k]), JSON.stringify(before[k]), "field '%s' survives round-trip" % k)
+	expect_eq(GameState.hero_current_hp("zir_archer"), 123, "hero HP restored")
+	expect_eq(GameState.hero_stats("zir_warden")["attack"], atk, "stats (transform + rolled item) restored")
+	expect_eq(GameState.item_rolls(inst)["attack"], 20, "rolled values are ints after JSON")
+	expect_eq(typeof(GameState.item_rolls(inst)["attack"]), TYPE_INT, "roll type int")
+	expect(GameState.is_cleared("zir_a1_01"), "campaign progress restored")
+	expect_eq(GameState.chosen_side(), Enums.ActVariant.NOBLE, "side restored")
+	expect_eq(GameState.troop_level("zir_barracks_spear"), 2, "troop level restored")
+	expect(GameState.has_seen("zir_a1_01_intro"), "seen dialogs restored")
+	expect(GameState.full_unlocked, "unlock flag restored")
+
+	# Future-proofing: an unversioned dict still loads (migration hook).
+	var legacy := before.duplicate(true)
+	legacy.erase("version")
+	expect(SaveManager.from_dict(legacy), "unversioned save loads")

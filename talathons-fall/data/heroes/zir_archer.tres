@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/volley.tres" id="1_bknki"]
+[ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_idu62"]
+[ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_5ysm3"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/lyra_face.png" id="4_1xycn"]
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_4eghc"]
+
+[resource]
+script = ExtResource("5_4eghc")
+id = "zir_archer"
+name_key = "HERO_ZIR_ARCHER_NAME"
+faction_id = "zireal"
+tier = 0
+hero_class = 1
+placement = 1
+max_hp = 750
+attack = 85
+defense = 20
+attack_interval = 1.0
+block = 0
+range_pattern = Array[Vector2i]([Vector2i(-3, 0), Vector2i(-2, -1), Vector2i(-2, 0), Vector2i(-2, 1), Vector2i(-1, -2), Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(-1, 2), Vector2i(0, -3), Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3), Vector2i(1, -2), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(1, 2), Vector2i(2, -1), Vector2i(2, 0), Vector2i(2, 1), Vector2i(3, 0)])
+heals = false
+target_priority = 0
+deploy_cost = 9
+redeploy_cooldown = 20.0
+ability = ExtResource("1_bknki")
+ability_noble = ExtResource("3_5ysm3")
+ability_corrupt = ExtResource("2_idu62")
+min_return_hp_ratio = 0.0
+recruitable = true
+recruit_gold = 250
+recruit_material = 2
+token = ExtResource("4_1xycn")
+portrait = ExtResource("4_1xycn")

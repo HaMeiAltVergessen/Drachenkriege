@@ -1,0 +1,39 @@
+# Meta-economy tuning values in one inspector-editable resource
+# (data/rules/economy.tres). All numbers are placeholders for playtest balancing.
+class_name EconomyConfig
+extends Resource
+
+@export var start_gold: int = 150
+
+@export_group("Healing")
+## Gold per missing HP point (before tier multiplier).
+@export var heal_gold_per_hp: float = 0.1
+## Multiplier per Enums.HeroTier (Champion, Legend, Myth).
+@export var heal_tier_mult: Array[float] = [1.0, 1.5, 2.5]
+## Free regeneration in the base: fraction of max HP per real-time hour (also offline).
+@export var regen_ratio_per_hour: float = 0.10
+
+@export_group("Idle")
+@export var idle_cap_hours: float = 8.0
+@export var idle_gold_base_per_hour: float = 30.0
+## Extra gold per hour for every map the player has cleared.
+@export var idle_gold_per_clear: float = 6.0
+
+@export_group("Troops")
+@export var troop_upgrade_gold_base: int = 60
+@export var troop_upgrade_material: int = 1
+@export var troop_max_level: int = 5
+## +HP/+ATK per troop level.
+@export var troop_bonus_per_level: float = 0.10
+
+@export_group("Heroes")
+## Energy needed for Veredelung / Verderbnis.
+@export var transform_cost: int = 5
+
+@export_group("Rewards")
+## Gold fraction on repeat clears.
+@export var repeat_gold_ratio: float = 0.5
+
+
+func heal_mult(tier: int) -> float:
+	return heal_tier_mult[tier] if tier >= 0 and tier < heal_tier_mult.size() else 1.0

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_2qdgs"]
+[ext_resource type="Texture2D" path="res://assets/units/enemies/demon_lord_face.png" id="2_ogdtr"]
+
+[resource]
+script = ExtResource("1_2qdgs")
+id = "myr_demon_lord"
+name_key = "UNIT_MYR_DEMON_LORD_NAME"
+faction_id = "myrkur"
+target_class = 0
+max_hp = 6000
+attack = 220
+defense = 80
+attack_interval = 2.0
+move_speed = 0.45
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+leak_damage = 3
+bounty = 10
+is_boss = true
+visual_scale = 1.6
+token = ExtResource("2_ogdtr")

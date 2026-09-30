@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FactionData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/act_data.gd" id="1_i46jm"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="2_bhqif"]
+[ext_resource type="Script" path="res://scripts/resources/city_data.gd" id="3_qp6kv"]
+[ext_resource type="Script" path="res://scripts/resources/faction_data.gd" id="4_f5qmp"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="5_uu0lb"]
+
+[resource]
+script = ExtResource("4_f5qmp")
+id = "myrkur"
+name_key = "FACTION_MYRKUR_NAME"
+playable = false
+color = Color(0.55, 0.25, 0.7, 1)
+material_id = ""
+material_name_key = ""
+starter_hero_id = ""
+acts = Array[ExtResource("1_i46jm")]([])
+cities = Array[ExtResource("3_qp6kv")]([])
+towers = Array[ExtResource("5_uu0lb")]([])
+barracks = Array[ExtResource("2_bhqif")]([])

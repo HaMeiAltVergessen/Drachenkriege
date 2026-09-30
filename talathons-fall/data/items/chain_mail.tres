@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_plg3c"]
+
+[resource]
+script = ExtResource("1_plg3c")
+id = "chain_mail"
+name_key = "ITEM_CHAIN_MAIL_NAME"
+slot = 1
+rarity = 1
+hp_min = 160
+hp_max = 240
+attack_min = 0
+attack_max = 0
+defense_min = 12
+defense_max = 20
+haste_min = 0
+haste_max = 0
