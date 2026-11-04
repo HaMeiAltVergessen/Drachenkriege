@@ -1,0 +1,358 @@
+# Lore-Bibel — Talathons Fall
+
+Gemeinsames Arbeitsdokument (🧑 Sebastian liefert und korrigiert, 🤖 Claude pflegt). Quelle ist die
+Romanvorlage **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7, Rohfassung,
+`../Die Drachenkriege_ Sonnenfinsternis.md`). Kapitelbelege stehen als *(Kap. n)*.
+
+**Kennzeichnung:** ✅ entschieden · 📖 steht so im Manuskript · 💡 Vorschlag/Deutung von Claude, noch nicht
+bestätigt · ❓ offen.
+
+---
+
+## 1. Grundsatzentscheidungen ✅
+| Thema | Entscheidung |
+|---|---|
+| Welt | **Talathon ist der Planet.** |
+| Feldzüge | Je Fraktion ein Erzählstrang aus Band 1 — **Zirael** (Thorgrimm, Egon, Liliana, Lorin), **Norden/Gol'dagath** (Illya), **Süden/Azar** (Ardavan gegen Harkim). |
+| Weitere Bände | Grundspiel = Band 1. Band 2+ kommen später als **DLC** (neue Feldzüge oder Akte). |
+| Myrkur | **Die Myrks sind Myrkur.** Myrkur ist der Herrscher der „Götter": Finsternis, die als Licht erscheinen kann. Dieselbe Macht wie in Eldmyrdur. |
+| Der Drache | **Chaos und Feuer, eine eigene Fraktion.** |
+| Seitenwahl (Ende Akt 2) | **Finsternis gegen Chaos.** „Licht" (Veredelung) heißt: Avatar und damit Sklave der „Götter" werden — gemeinsam stark genug, um dem Drachen standzuhalten. Die Gegenseite (Verderbnis) ist der Bund mit dem Drachen. Gilt in allen drei Feldzügen. |
+| Mythen | Zirael: **Lorin Rin** · Norden: **Illya** · Süden: **Ardavan** |
+| Schreibweise | **Wie im Roman:** Zirael, Gol'dagath. Code-IDs (`zir_`, …) bleiben unverändert. |
+
+---
+
+## 2. Kosmologie
+
+### Talathon und Nas'pha'dai
+- ✅ Talathon ist der Planet.
+- 📖 **Nas'pha'dai** ist der Name der bekannten Welt bzw. des Reiches, in dem Zirael, der Norden und der Süden
+  liegen („das größte Kolosseum in ganz Nas'pha'dai", Prolog). ❓ Kontinent, Weltgegend oder alter Name?
+- 📖 Großgeografie: **Norden** (Gol'dagath, ewiges Eis, keine Sonne) · **Mitte** (Zirael) · **Süden** (Azar,
+  Feuerberge) · **Ozeana** (Meer/Wasser, Prolog) · das **Reich der Nebel** (verbotenes Land, wohl zwischen
+  Zirael und dem Norden).
+
+### Die „Götter" — Ascharam und die Sechs (Fassade Myrkurs)
+- 📖 **Ascharam**: Götterkönig, „Drachentöter", „Bringer des Lichts allen Lebens". Spricht persönlich mit
+  Sterblichen, hat Lorin versiegelt *(Prolog)* und bietet Egon Heilung und Macht gegen einen Dienst an *(Kap. 22)*.
+- 📖 **Die Sechs**: die Götter, auf die man schwört („bei allen Sechs"). Ihre „Vertreter" hat Lorin besiegt.
+  Erwähnt wird auch **Rognars heiliger Tag** *(Prolog)* — ❓ ist Rognar einer der Sechs?
+- 📖 **Armee des Lichts**: rund zehntausend Wesen aus einer anderen Welt, direkte Untergebene Ascharams
+  *(Prolog)*. Heilige Runen Ascharams leuchten auf den Waffen der Drachenjäger.
+- 📖 Erstes Gebot der heiligen Schrift: Das Reich der Nebel darf nicht betreten werden (Todesstrafe).
+- ✅ Hinter dem „Licht" steht **Myrkur** — Finsternis, die als Licht erscheint.
+  💡 Deutung: Ascharam und die Sechs sind Masken oder Diener Myrkurs, die Armee des Lichts ist Myrkurs
+  „helles" Gesicht und die Myrks sind sein ungeschminktes. ❓ Weiß Ascharam selbst davon?
+
+### Myrkur — die Myrks
+- 📖 Myrks kriechen jeden Monat aus dem **Schwarzen Wasser** jenseits der Spalte. Sie brauchen etwa drei Tage von
+  der Küste bis zur Spalte. Ein Monat im Norden heißt deshalb „Ansturm" *(Kap. 3)*.
+- 📖 Aussehen: massige, tiefschwarze Schleimklumpen mit einem großen Auge, das hart ist wie Eis. Sie bilden
+  Arme aus, ihr Blut ist schwarz, „ohne Wärme, jedoch auch nicht kalt". Ihre Stimme klingt wie Nägel, die über
+  Eis kratzen.
+- 📖 Einige können schwimmen, andere nicht. Sie scheinen aus der Tiefe des Meeres aufzusteigen. Die Urahnen
+  haben sie aus dem gesamten Norden zurückgedrängt, die Spalte gilt als ihr Ursprung *(Kap. 3)*.
+- 📖 Ein Myrk spricht Illya an: *„Unser Herr naht, seine Ankunft ist vorbestimmt … du an seiner [Seite] …"*
+- 📖 Aus dem Schwarzen Wasser stammen auch Waffen und Rüstungen: Illyas schwarzer Kürass, Falas Rüstung und
+  sein Schwert Grimm.
+
+### Der Drache — Chaos und Feuer
+- 📖 Vor rund **1000 Jahren** fiel „der Drache" über Nas'pha'dai her, rang mit Licht und Schatten zugleich,
+  bezwang beide und kämpfte dann gegen die Sechs. Die Welt wurde „für immer verändert" *(Prolog)*.
+- 📖 Lorin fand im Reich der Nebel Steintafeln mit dem Wort **Dracul** und vermutet, dass der Drache einen
+  Grund hatte. Die offizielle Lesart lautet: böser Drache, gute Götter.
+- 📖 Am **Ìsnef** (dem höchsten Berg der Welt) hat Lorin einen Drachen in Menschengestalt gerettet: eine
+  Frau mit eisblauen Augen ohne Pupillen und schwarzem Haar, die von vier Speeren durchbohrt war. Sie
+  „erwachte" und sprang durch Mak'gorax' Portal. *„Niemand konnte den Drachen töten, nicht sobald er erwacht
+  war"* *(Prolog)*.
+- ✅ **Es gibt nur einen Drachen.** Alles andere sind **Splitter** von ihm. Der Drache versucht immer wieder,
+  sich zusammenzusetzen, und man versucht, das zu verhindern.
+- ✅ **Myrkur will die Splitter**, um sich die Macht des Drachen anzueignen. Er ist der „Herr", dessen
+  Ankunft die Myrks Illya verkünden *(Kap. 3)*.
+- ✅ **Drachenmütter:** Menschen, die einen Splitter in sich tragen, sind eine Art Halbdrache. **Illya** ist
+  eine Drachenmutter: „Der Drache im Inneren" knurrt *(Kap. 12)*, sie hat einen **Dracul-Modus** *(Kap. 23)*.
+  Im Epilog bekommt **Yskaria** „das Ei von Illya" und wird zu **Alyria** (💡 damit eine weitere Drachenmutter?).
+- 💡 Folgerungen zur Bestätigung:
+  - Die Drachenfrau vom Ìsnef ist ein besonders großer oder erwachter Splitter.
+  - Lorins Pakt-Aufträge für Mak'gorax („nur noch ein letzter Drache") waren Jagden auf Splitterträger
+    (siehe unten: Mak'gorax ist abtrünnig).
+- ✅ **Mak'gorax ist ein Abtrünniger:** Er hat rebelliert, während der Drache zersplittert war, und fürchtet
+  dessen Rückkehr. 💡 Er hat die Splitter also nicht für den Drachen gejagt, sondern um dessen Rückkehr zu
+  verhindern bzw. die Macht selbst zu nehmen. Darum seine Angst und seine Wut, als die Drachenfrau erwachte und
+  in sein Portal sprang — vermutlich ist er daran gestorben *(Prolog)*. ❓ Gibt es weitere abtrünnige Dämonen?
+  - Ascharams Titel „Drachentöter" heißt in Wahrheit „Splittersammler für Myrkur".
+  - Die Seitenwahl wird damit konkret: *Finsternis* = Splitter an Myrkur ausliefern bzw. als Avatar für ihn
+    tragen, *Chaos* = dem Drachen helfen, sich zusammenzusetzen.
+- ✅ **Ist der Drache vollständig, wiederholt sich der Weltenbrand** von vor 1000 Jahren. Damals haben die
+  „Götter" **nur durch eine List** gewonnen, und **diese List funktioniert kein zweites Mal**.
+- ✅ **Durch die List wurde der Drache zersplittert.** Worin sie bestand, bleibt bewusst ein **Mysterium**
+  (Erzählgeheimnis für spätere Bände). Lorins Fund im Reich der Nebel (Steintafeln mit „Dracul") rührt daran.
+- ✅ Der Drache ist eine eigene Fraktion (Chaos, Feuer).
+
+### Dämonen, Magie und Ebenen
+- 📖 **Mak'gorax**: Dämon, „der alte Skorpion". Mit ihm hat Lorin in seiner Jugend einen Pakt geschlossen und
+  Drachen für ihn getötet. Vermutlich ist er tot, seit sein Portal zusammenbrach *(Prolog)*.
+- 📖 **Uktrasul**: Dämonenmacht oder Ursprungsebene („Kind Uktrasuls"; „die Liebe wird aus Uktrasul
+  geboren"). ❓ Ist Uktrasul ein Wesen, eine Ebene oder eine Urkraft?
+- 📖 **Pakt der fünften Ebene**, **Höllenpforte**, die „tiefsten Ebenen der Hölle", aus denen Lorin jahrelang
+  entkommen musste *(Kap. 15)*. Erwähnt werden auch **Drachenkinder**, die Lorin getötet hat.
+- 📖 **Das Okular**: Magier aus Zirael „betreten" es und sehen dort die Ströme roher Magie. Erwähnt werden
+  „alle Reiche des Okulars" *(Prolog)*.
+- 📖 **Magicka**: rohe magische Macht, die unter dem Reich der Nebel landeinwärts strömt. In Zirael ist Magie
+  verboten bzw. reglementiert (es gibt „Stille-Zauber").
+- 📖 Das **verbotene Zeitalter**: Aus dieser Zeit stammen Kreaturen, die Lorin angreifen, wenn er in die Tiefe
+  „taucht".
+- ✅ **Die Dämonen dienen dem Drachen** und wollen ihm die Splitter überbringen. Sie gehören damit zur
+  Fraktion des Drachen.
+- ✅ **Surt** ist ein Dämon und Illyas Vater.
+
+### Orte zwischen den Reichen
+- 📖 **Reich der Nebel / das verfluchte Land**: seit Jahrhunderten tot, ewiger Nebel, Nässe, Kälte.
+  Die Nordmänner halten es für das Reich der Toten *(Prolog)*.
+- 📖 **Tal von Isora**: Tal mit Fluss und See, von Gipfeln umringt wie von einem Riesengebiss.
+- 📖 **Scolarium Civitas Sepientiae** — „Turm der Magicka", die Stadt der Magie vor 1000 Jahren. Sie ist so
+  groß wie alle Städte Ziraels zusammen, hat gewaltige Mauern und **fünf Türme**, die in den Nebel ragen.
+  Lorins Ziel *(Prolog)*. ❓ Schreibweise: Latein wäre *Sapientiae*.
+- 📖 **Slôd hima drauja**: Grenzgebirge oder Pfad im Norden. Lorin ist ihn vom Ìsnef hinabgestiegen
+  *(Prolog)*. Illya herrscht „jenseits des Slôd hima drauja", das Land darunter gehört Blutsonne *(Kap. 3)*.
+- 📖 **Ìsnef**: der höchste Berg der Welt. Ein großer Eiswall führt dorthin *(Kap. 6)*.
+
+---
+
+## 3. Zirael (Mitte) — erster Feldzug
+
+**Herrschaft:** 📖 ein **Kaiser** („seine erhabene Eminenz", in den Kapitelnotizen auch „Großkönig") und ein
+**Senat** mit Senatoren und einem Gesandten des Kaisers. Darüber steht religiös Ascharam mit seinen
+**Hohenpriestern**. **Grundton:** prunkvoller, korrupter Adel, fromm-selbstgefälliges Volk, Magie verboten
+und gefürchtet.
+
+### Orte
+| Ort | Inhalt | Beleg |
+|---|---|---|
+| **Lassau** | Hauptstadt mit engen, schmutzigen Gassen | Prolog, Kap. 15 |
+| Senatsviertel / Senat | Verhöre, Kriegserklärung an Gol'dagath | Kap. 4, 21 |
+| Akademie / Universität | Thorgrimms letztes Ausbildungsjahr (Schildkampf, Strategie) | Kap. 2, 10, 18 |
+| Kolosseum (zerstört) | einst das größte in Nas'pha'dai, vor fünf Jahren von Lorin zerrissen | Prolog |
+| Großer Tempel des Lichts | heute „nicht mehr als ein großer Krater" | Prolog |
+| Große Ascharam-Statue / großer Platz | Ascharam spricht zu Egon | Kap. 22 |
+| Villa der Lunds | Egons Krankenlager | Kap. 7, 14 |
+| Feldlager der Söldnerarmee | vor Lassau, ein Silber Handgeld pro Söldner | Kap. 15, 18 |
+| Großer Palast von Samron | Ballsaal, Orchester des Senators | Prolog |
+
+### Figuren
+| Figur | Kurzprofil | Beleg |
+|---|---|---|
+| **Thorgrimm Asmund…** | POV. Groß, stark, Schildkampf als „Königsdisziplin". Hasst Magie, zwängt sich in teure Anzüge, will Adliger werden. Lilianas Geliebter. Wird Hauptmann, Lorin wird sein Berater. Bei Gefahr redet er zu viel. | Kap. 2, 10, 15, 21 |
+| **Liliana** | Das „Wunderkind": Laut Prophezeiung wird sie als Magus alle Zweige meistern. Grüne Augen, schulterlange braune Haare. Einst ausgehungert und kränklich, heute die mächtigste Magierin ihrer Zeit. Verabscheut Gewalt. Lorin liebt sie und kennt ihr Geheimnis („wie sie immer mächtiger wird und sich fürchtet"). | Prolog, Kap. 4, 14 |
+| **Egon Lund** | Sohn des Klingenmeisters Lyndon. Als er Lorin angriff, verlor er durch ihn Arme und Beine fast ganz, ein Bein ist taub. Lebt nur noch für die Rache. Ascharam verspricht ihm Genesung und Macht → „Streiter der Menschen". | Kap. 7, 10, 18, 22 |
+| **Etrusial** | Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
+| **Lorin Rin** | Antiheld, siehe Abschnitt 6. | Prolog, Kap. 15, 21, 22 |
+| **Yskaria** | Hohepriesterin oder Priesterin des Lichts. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, bekommt Illyas Ei und wird zu **Alyria**. | Prolog, Epilog |
+| **Lyndon** (†) | Der „größte Schwertkämpfer / Klingenmeister der Welt". Lorin hat ihn im göttlichen Richtkampf enthauptet. | Prolog |
+| **Aldwin** | Aus der Kindheitsgruppe. Ihn zu erwähnen ist „so klug wie Egon zu nennen". ❓ | Kap. 15 |
+| Kaiser, Senat, Gesandter | Der Kopf des Gesandten kommt in einer Truhe aus dem Norden zurück → Krieg. | Kap. 21 |
+
+**Die Kindheitsgruppe** 📖 *(Kap. 15)*: Lorin nennt „ihr vier" — Thorgrimm, Liliana, Egon, Etrusial (❓ und
+Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin sie gerettet hat: der
+**Wärelf**, **die Reiter**, „im **Tempel** selbst", „aus der **Dunkelheit** ans Licht", Etrusial aus dem
+**Abgrund** gezogen. Für sie hat Lorin seine Seele einem Dämon verkauft.
+
+---
+
+## 4. Der Norden — Gol'dagath
+
+**Herrschaft:** 📖 König **Blutsonne** herrscht von **Vatnsborg** aus über den großen Nordkontinent
+Gol'dagath. **Illya** herrscht als „stärkste aller Häuptlinge" über den Norden des Nordens jenseits des
+Slôd hima drauja. **Kultur:** Clans, Häuptlinge, Skalden und Lieder über Taten, Zweikampf im Kreis
+(*Thûr Dråck*), Geister des Eises und der Erde, Schamanen, Grog, **Reykja** (Rauschkraut, goldener Rauch),
+**Gulljurt** (Pfeifenkraut). Die Südländer nennen sie „Barbaren", sie selbst sagen „die Verfluchten aus dem
+Norden". Viele spüren keine Kälte und keinen Schmerz.
+📖 Zeitrechnung: Gezählt wird in **Anstürmen** (ein Myrk-Ansturm pro Monat). ❓ Illya rechnet „120 Anstürme ≈
+20 Südländer-Jahre" — das passt nicht zu einem Ansturm pro Monat.
+
+### Clans des Nordens des Nordens 📖
+| Clan | Häuptling (heute) | Merkmal |
+|---|---|---|
+| **Baraathan a'lendur** | Illya | sitzt direkt an der Spalte, tötet die meisten Myrks |
+| **Wellenbrecher** | Grom „Schwarzwasser" (Unterhäuptling) | schwarzes Banner mit weißen Zacken |
+| **Eisbeißer** | Iskor | „die härtesten Drecksäcke", Männer auf den Eisklippen |
+| **Schneeeulen** | Reithur ej gor (Unterhäuptling) | einst der größte und älteste Stamm des Nordens |
+
+### Orte
+| Ort | Inhalt | Beleg |
+|---|---|---|
+| **Die Spalte** | gigantischer, finsterer Riss, „so breit wie Bergketten", in der Mitte eingekerbt. Kein Schnee, merklich wärmer | Kap. 3 |
+| **Thorg i dalkum** | Illyas Sitz in Höhlen des **Fjöll í Lokins**, Mauern und Tor aus schwarzem Stahl, die **Halle der Feuer** (100 Schritt hoher Holzberg mit Feuern, ganz oben Illyas Knochenthron) | Kap. 3 |
+| **Das Schwarze Wasser** / Küste | Herkunft der Myrks, etwa drei Tage von der Spalte entfernt | Kap. 3 |
+| Eisklippen | Revier der Eisbeißer | Kap. 3 |
+| **Großer Eiswall zum Ìsnef** | Überfall durch Handlanger Feuerkopfs | Kap. 6 |
+| **Holzstadt** | erste Stadt im Süden des Nordens, wärmer, Bettler, arm und reich | Kap. 12 |
+| **Vatnsborg** | Hauptstadt Blutsonnes, gewaltiges Heerlager, Palast, Tisch mit dem „Platz der Märtyrer" | Kap. 17, 23 |
+| **Tempel des Eises** | in seinem Innersten liegt etwas, das den Drachen in Illya weckt | Kap. 23 |
+| **Kloster Furu Borg** | Priesterkloster, Arnoras Gefängnis | Kap. 9, 17 |
+
+### Figuren
+| Figur | Kurzprofil | Beleg |
+|---|---|---|
+| **Illya frá myrkur og eldur** | POV, siehe Abschnitt 6. | Kap. 3, 6, 12, 23, 24 |
+| **Fala** | Riese (einen Kopf größer als Illya), schwarze Haare, matt-violette bzw. pechschwarze Augen, fast nie ein Wort, lacht nie. Bewegt sich unhörbar, spürt offenbar keine Kälte. Zweihänder **Grimm** aus dem Schwarzen Wasser (rote Runen, triefende Finsternis, kreischt wie irres Lachen), Thron aus Wurzelholz. Seltsame Aura. Illya fühlt sich zu ihm hingezogen. | Kap. 3 |
+| **Grom Schwarzwasser** | Klein, aber so breit wie Illya groß ist. Flucht in jedem Satz („Scheiße"), liebt Grog. Zwei Äxte, **Turmschild**, Bank voller Waffen. Ex-Häuptling der Wellenbrecher. Hat im Schwarzen Wasser schwimmend einen Myrk getötet. Treuester Gefolgsmann. | Kap. 3 |
+| **Reithur ej gor** | Alt, fett, narbig, gelbe Augen, Eulengesicht, Schild. „Der Mann, der keine Feinde hat, die leben", einst Herrscher fast des ganzen Nordens. Illya riss ihm ein Auge aus und setzte es wieder ein. Will den Ursprung der Myrks finden und vernichten. | Kap. 3 |
+| **Iskor „Hvitur dautha"** | Weißes Haar, kurzer gepflegter Bart, weißblaue Augen, „gebildeter" Barbar mit Speer und Bogen. Illya hat seinen Streiter getötet (Bruder? „tötet den einen Bruder, verschont den anderen") und ihn trotz Eidbruch verschont. Heute Häuptling der Eisbeißer. | Kap. 3 |
+| **Tjosen** | etwa 14 Jahre, kleinster und schwächster im Clan, Laufbursche, grinst immer | Kap. 3 |
+| **Blutsonne** | König von Gol'dagath, schwört die Namhaften auf den Krieg ein | Kap. 23 |
+| **Arnora** | Blutsonnes Tochter, Priesterin in Furu Borg, wird gemobbt. Ihre Wunden heilen von selbst, eine „eisige Stimme, ihre Stimme" verlangt den Tod einer Priesterin. Die Priesterin ist am Morgen tot (Blutfleck auf Arnoras Robe). Fühlt sich zu Illya hingezogen und nennt sie „Dämon". | Kap. 9, 17, 24 |
+| **Feuerkopf** | kriegslüsterner Fürst. Seine Handlanger überfallen Illya am Eiswall. | Kap. 6, 23 |
+| **Regin Skorrisson** | holt Arnora nach Vatnsborg (Skorrisson = ein Haus oder Gefolge) | Kap. 17 |
+| **„Der Nordmann" / „der boi"** | Gefangener in Lassau, aus Thorg i dalkum, schmerzunempfindlich wie Illya. Verhöhnt den Senat: „Ein Fuchs kämpft auch nicht gegen einen Bären." ❓ Name? | Kap. 4, 6 |
+
+**Waffen mit Eigenleben:** 📖 Illyas Schwerter **Turdrac** (hochnäsig) und **Yrsa** (will Blut, hasst
+schnarchende Männer) und Falas **Grimm** reagieren wie Lebewesen.
+
+---
+
+## 5. Der Süden — Azar
+
+**Herrschaft:** 📖 Der König ist gefallen, sein **Sohn (der Prinz)** herrscht und ist von Harkim besessen.
+**Feuergeist-Schamanen** mit einem Obersten. Der Prinz hält Zirael für den Erzfeind (wer Frieden fordert,
+wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten gegen Zirael.
+📖 Im Süden liegen die **Feuerberge**. Laut Prolog haben einige Südländer das Reich der Nebel erkundet.
+
+### Orte
+| Ort | Inhalt | Beleg |
+|---|---|---|
+| **Die hohe Mauer / der Wall** | Grenzwall, den Harkim angreift und der fällt | Kap. 1, 5 |
+| Hütte des obersten Feuergeist-Schamanen | Ardavan erwacht dort | Kap. 5 |
+| **Hauptstadt Azars** (❓ Name) | feiert ahnungslos, im Palast herrscht der besessene Prinz | Kap. 8, 11 |
+| Kerker der Hauptstadt | Massenausbruch, eine Mauer wird mit einem Feuergeist gesprengt | Kap. 16 |
+| Hafen / Kontrollschiffe | Flucht auf einem Schmugglerschiff, Gefecht, „blutroter Sonnenaufgang" | Kap. 20 |
+
+### Figuren
+| Figur | Kurzprofil | Beleg |
+|---|---|---|
+| **Ardavan** | POV. „Treibt Schabernack", ist am Wall, als Harkim angreift, und flieht. Bricht mit dem Schamanen aus und segelt nach Zirael, um Hilfe zu holen. ❓ Kampfstil, Herkunft, Magie? | Kap. 1, 5, 8, 11, 16, 20 |
+| **Der oberste Feuergeist-Schamane** | ❓ Name. Verleibt sich Feuergeister ein (fällt „ausversehen betrunken" ins Wachfeuer). Durchschaut Harkims Manipulation. | Kap. 5, 8, 11, 16 |
+| **Der Prinz** | Sohn des gefallenen Königs, von Harkim besessen, lässt Ardavan und den Schamanen in Ketten legen | Kap. 8, 11 |
+| **Ehemaliger Kriegsoffizier** | ❓ Name. Mitgefangener, sein in Ungnade gefallenes Regiment hilft beim Ausbruch | Kap. 16 |
+| Ardavans Gefährten | ❓ „siehe Buch": Mitgefangene, die mit ihm fliehen | Kap. 16, 20 |
+| **Harkim** | Antagonist. ✅ Ein **von Myrkur korrumpierter Mensch mit der Macht eines Drachensplitters**. Nimmt Städte ohne Blutvergießen ein und erweckt die Gefallenen, die nahezu willenlos, aber ewig mit den Lebenden zusammenleben. Besetzt Körper (den Prinzen). Lorin hoffte, Harkim und Vargo würden sich gegenseitig töten. | Prolog, Kap. 1, 8, 11 |
+| **Vargo** | ❓ Gegenspieler Harkims und Lorins Feind, den Lorin „nicht töten konnte". Ist er Etrusials Vater oder Meister? | Prolog |
+
+---
+
+## 6. Die drei Mythen
+
+### Lorin Rin (Zirael) ✅ Mythos
+- 📖 Siebeneinhalb Fuß groß und hager, lange verfilzte braune Haare, Bart. Grüne Augen, in denen „goldenes,
+  wildes Feuer" brennt. Er kichert und tanzt allein, schwankt zwischen Wahnsinn und Schmerz.
+- 📖 Waffen: ein verrosteter Zweihänder, ein Schwert und drei Messer. Bis 14 lebte er unter Söldnern, danach
+  im Pakt mit Mak'gorax (Drachentöter).
+- 📖 Am Ìsnef hat er den Drachen gerettet. Danach kamen Prozess und Richtkampf in Lassau (Lyndon †, Egon
+  verstümmelt), er besiegte die Priester, zerstörte das Kolosseum und den Tempel und kämpfte mit Ascharam.
+  Ascharam hat ihm **Siegel ins Fleisch gebrannt** und ihn für fünf Jahre verbannt. Gebrochen hat er die
+  Verbannung trotzdem: Er ging ins Reich der Nebel zum Scolarium.
+- 📖 Seine Kraft: Er bewegt die Magicka „wie tausende Muskeln", anders als gelehrt. Wird er wütend, reißt der
+  Boden, zerspringt Glas, brennt Holz. Beim **„Tauchen"** in tiefes, kaltes „Wasser" (pure Magicka?) wird er
+  immer mächtiger — aber auch die Kreaturen dort, und er verliert sich dabei.
+- 📖 **Die Stimme** in ihm: „Ich bin, was ich will, und mein Wille, das bin ich." Sie behauptet, die 5537
+  Magier überwunden zu haben, will Ascharam vernichten und die Welt in Asche legen.
+- 📖 Er wird Thorgrimms Berater im Feldzug gegen den Norden *(Kap. 21)*.
+- 💡 Spielmechanik: **Siegel** als Stufen. Die aktive Fähigkeit „Tauchen" stapelt Macht, kostet aber eigene LP
+  oder ruft Kreaturen aus dem verbotenen Zeitalter, die auch ihn angreifen.
+
+### Illya frá myrkur og eldur (Norden) ✅ Mythos
+- 📖 Etwa 20 Südländer-Jahre alt, dunkelblaue Haare, bleiche Haut, glühende Augen bei Erregung.
+  Spürt keine Kälte und kein Feuer.
+- 📖 **Eldglodi** („Feuerblut"): Ihr Blut ist „verbrannt/erwacht". „Drei Jahre lang auf dem Weg der Toten und
+  zurückgekehrt" — danach besiegte sie alle drei Stämme. Lieder über sie: *Die Unzerstörbare*, *Eldglodi*.
+- 📖 Kräfte: übermenschliche Kraft und Sprünge über viele Schritt, telekinetische Kontrolle über Schnee, Eis
+  und Wasser („unsichtbare Arme"), eine Donnerstimme, Taschenspielertricks (eiskalte Schauer). Versteht Myrks,
+  und ein Drache lebt in ihr (Dracul-Modus).
+- 📖 Will gegen die Langeweile wieder echte Kämpfe. Erwägt, Blutsonne zu stürzen, weil sie die Armut
+  unerträglich findet *(Kap. 12)*.
+- ✅ **Drachenmutter:** Illya trägt einen Drachen in sich und ist damit eine Art **Halbdrache**. Sie ist nicht
+  der Drache vom Ìsnef. Der Drache in ihr knurrt (Kap. 12) und bricht im Dracul-Modus hervor (Kap. 23).
+  Das „Ei von Illya", das Yskaria im Epilog erhält, stammt aus dieser Mutterschaft.
+- ✅ **Herkunft:** Ihr Vater ist der **Dämon Surt**. Der Drache in ihr ist nur ein **Fragment** (Splitter).
+  Myrkur will diesen Splitter, deshalb sprechen die Myrks zu ihr: „Unser Herr naht … du an seiner Seite".
+- ✅ **Was Illya weiß:** nur, dass alle aus ihrem Dorf (Thorg i dalkum) anders sind als der Rest der Welt.
+  Von Surt und dem Splitter weiß sie nichts.
+- 💡 Folgerungen zur Bestätigung:
+  - Eldglodi (Feuerblut), Kälte- und Schmerzlosigkeit und die drei Jahre auf dem „Weg der Toten" sind Zeichen
+    des Splitters bzw. des dämonischen Erbes. Arnora nennt sie „Dämon" — und hat damit buchstäblich recht.
+  - Das „Anderssein" von Thorg i dalkum zeigt sich auch bei Fala (spürt keine Kälte, unhörbar, seltsame Aura)
+    und beim gefangenen Nordmann in Lassau (schmerzunempfindlich, Kap. 4). ❓ Ist das ganze Dorf dämonischen
+    Blutes, und liegt es deshalb an der Spalte?
+  - Als Diener des Drachen müsste Surt Illyas Splitter eigentlich dem Drachen bringen wollen. Das wäre ein
+    Konflikt für spätere Bände.
+  - ❓ Ist der Splitter angeboren (durch Surt) oder später in sie gekommen?
+- 💡 Spielmechanik: Doppelklingen, Sprungangriff auf Gegner hinter der Blocklinie. Ultimativ: Dracul-Modus
+  (kurzzeitig Drachenmacht, die zur Seitenwahl passt).
+
+### Ardavan (Süden) ✅ Mythos
+- 📖 Bisher nur in Kapitelnotizen vorhanden. ❓ Fantasy, Klasse und Herkunft fehlen noch.
+
+---
+
+## 7. Zeitleiste (Band 1)
+| Wann | Ereignis |
+|---|---|
+| vor ~1000 Jahren | Der Drache greift Nas'pha'dai an, Krieg gegen Licht, Schatten und die Sechs. Scolarium fällt, das Reich der Nebel stirbt. |
+| vor über 10 Jahren | Lorin trifft Liliana zum ersten Mal. Kinderabenteuer der Gruppe (Wärelf, Reiter, Tempel, Abgrund). |
+| vor ~5 Jahren | Lorin rettet den Drachen am Ìsnef. Danach Armee des Lichts, Prozess, Richtkampf, Zerstörung von Kolosseum und Tempel, Kampf mit Ascharam, Versiegelung und Verbannung. |
+| Prolog | Lorin erreicht das Tal von Isora und das Scolarium. |
+| Band 1 | Harkim überrennt den Wall (Süden) · Ein Nordmann wird in Lassau gefoltert · Illya bricht nach Süden auf · Lorin kehrt zurück · Der Kopf des Gesandten kommt im Kasten zurück → **Zirael erklärt Gol'dagath den Krieg** · Egon geht seinen Pakt mit Ascharam ein · Blutsonne ruft zum Krieg · Illya trifft Arnora · Ardavan flieht nach Zirael · Epilog: Yskaria und Lorin im Reich der Träume. |
+
+---
+
+## 8. Glossar & Schreibweisen
+Die kanonische Schreibweise steht vorn. Varianten im Manuskript stehen dahinter, damit sie beim Lektorat
+angeglichen werden können.
+
+| Kanonisch | Varianten im Manuskript | Bedeutung |
+|---|---|---|
+| Zirael | (Code/Doku: Zireal) | Reich der Mitte |
+| Gol'dagath | Golgadat, (Code/Doku: Gol Dargath) | Nordkontinent, Blutsonnes Reich |
+| Azar | — | Südreich |
+| Nas'pha'dai | — | bekannte Welt/Reich |
+| Talathon | — | der Planet |
+| Ascharam | — | Götterkönig |
+| Baraathan a'lendur | a'lanur, Barathaan Al'danur, Barschan almur (?) | Illyas Clan und Schlachtruf |
+| Thorg i dalkum | Thorg i Dalkum | Illyas Sitz |
+| Turdrac | Turdac | Illyas Schwert |
+| Iskor | Iskar, Isko | Häuptling der Eisbeißer |
+| Reithur ej gor | Arthur ej gor, Arthur | einäugige Eule |
+| Tjosen | Tjosn | Laufbursche |
+| Ìsnef | Isnef | höchster Berg, Drache |
+| Eldglodi | — | „Feuerblut" |
+| Hvitur dautha | — | Beiname Iskors („Weißer Tod"?) |
+| Scolarium Civitas Sepientiae | (Latein: Sapientiae) | Stadt der Magie |
+| Reykja / Gulljurt | — | Rauschkraut / Pfeifenkraut |
+| Thûr Dråck | — | Kampfkreis, Zweikampf |
+| Myrk / Myrkur | — | Kreaturen bzw. Macht der Finsternis |
+| Drachenmutter | — | Mensch, der einen Drachensplitter in sich trägt (Halbdrache), z. B. Illya |
+| Drachensplitter | Fragment | Teil des einen Drachen. Er will sich wieder zusammensetzen, Myrkur will die Splitter |
+| Surt | — | Dämon, Illyas Vater |
+
+⚠️ In Kap. 3 sagt Fala „Halt deine dämliche Fresse Schwarzwasser!" zu **Reithur** — eigentlich heißt **Grom**
+Schwarzwasser. Ist der Beiname vertauscht?
+
+---
+
+## 9. Offene Fragen
+1. ✅ ~~Illya und der Drache~~ — Drachenmutter mit Dämonenvater, trägt einen Splitter. Es gibt nur einen
+   Drachen, Myrkur (der „Herr") jagt die Splitter. Vater: Surt. Illya weiß nur, dass ihr Dorf anders ist.
+   Noch offen: Ist der Splitter angeboren? Ist das ganze Dorf dämonischen Blutes?
+2. Ist der Drache als Fraktion spielbar (DLC-Feldzug?) oder nur Gegner und Machtquelle der Verderbnis-Seite?
+   Wie zeigt sich eine Drachen-Gegnerfraktion, wenn alles nur Splitter sind (Splitterträger, erwachte Splitter)?
+3. Ist Ascharam eine Maske Myrkurs, ein Diener, der davon weiß, oder ein getäuschter Diener?
+4. ✅ ~~Dämonen~~ dienen dem Drachen (Mak'gorax ist abtrünnig). ✅ Harkim ist ein von Myrkur korrumpierter
+   Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?
+   Wie kam Harkim an seinen Splitter, und will Myrkur ihn über Harkim ernten?
+5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?
+6. Thorgrimm: Stammt er aus dem Norden (sein Name, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
+7. Wer sind Aldwin, Vargo, Etrusials Vater bzw. Meister und der gefangene Nordmann?
+8. Süden: Wie heißen Hauptstadt, Schamane, Offizier und Ardavans Gefährten? Was zeichnet Ardavan aus?
+9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
+10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?

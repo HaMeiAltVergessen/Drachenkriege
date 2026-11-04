@@ -39,7 +39,7 @@ Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eld
 | Ebenen | Eine Ebene, keine Hoch/Tief-Trennung — Schutz von Fernkampf läuft über die Zielregel-Matrix |
 | Truppen | Eigene **und** gegnerische Einheiten aus demselben Datensatz; Quelle: Kaserne, Turm oder Heldenfähigkeit |
 | Truppen-Zyklus | Kaserne hält einen Trupp, **kostenloser Respawn** nach Cooldown |
-| Fraktionen | Zireal, Gol Dargath, Azar spielbar · Myrkur nur Gegner · **Zireal ist der erste Feldzug (Demo)** |
+| Fraktionen | Zirael, Gol'dagath, Azar spielbar · Myrkur und der Drache nur Gegner (Drache ggf. später spielbar) · **Zirael ist der erste Feldzug (Demo)** |
 | Helden-Tiers | Champion/Legende/Mythos **sind** die Heldenrarität (Items haben eine eigene Item-Rarität) |
 | Helden-Erwerb | Story-Belohnungen **+ Anwerben gegen Ingame-Währung in der Basis** — kein Gacha/Summon |
 | Helden-Stufen | Stufe 1–5 **nur über Story-Fortschritt**; Veredelung/Verderbnis als zweite Säule (M4) |
@@ -70,6 +70,11 @@ Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eld
 | Demo-Grenze | **Zireal Akt 1** (Flag im Save) |
 | Wellen je Map | Richtwert Akt 1: 5–7, Akt 2: 7–9, Akt 3: 9–12 (Editor-Warnung, kein Fehler) |
 | Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
+| Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Band 2+ als DLC.** Details: `LORE.md` |
+| Welt & Mächte | **Talathon = der Planet.** **Myrkur** = Herrscher der „Götter", Finsternis, die als Licht erscheint (Myrks aus dem Schwarzen Wasser gehören dazu). **Der Drache** = Chaos + Feuer, eigene Fraktion |
+| Seitenwahl-Rahmung | **Finsternis vs. Chaos**: Veredelung = Avatar/Sklave der „Götter" (stark genug gegen den Drachen), Verderbnis = Bund mit dem Drachen. Gilt für alle Feldzüge |
+| Mythen | Zirael: Lorin Rin · Norden: Illya · Süden: Ardavan |
+| Schreibweise | Wie im Roman: **Zirael**, **Gol'dagath**, Azar (IDs wie `zir_` bleiben) |
 
 **Architektur-Konsequenz aus der Map-Entscheidung:** Ein Level besteht aus zwei getrennten Ressourcen.
 `MapLayout` (Pfad, Platzierungsfelder, Turm-Slots, Tileset-Referenz, `hero_limit`) ist fraktionsneutral und wird geteilt,
@@ -218,7 +223,7 @@ Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
 - [ ] 🤝 Balance über den gesamten Akt-Bogen.
 - *Done:* Zireal ist von Akt 1 bis zu beiden Akt-3-Enden durchspielbar.
 
-## 🔁 M8 — Kampagnen 2 & 3 (Gol Dargath, Azar)
+## 🔁 M8 — Kampagnen 2 & 3 (Gol'dagath, Azar)
 *Ziel: Die Breite, ohne den Aufwand zu verdreifachen.*
 - [ ] 🤖 Reskin-Pipeline: gleiche Layouts, anderes Tileset, andere Wellensets.
 - [ ] 🤖 Helden-, Truppen- und Turm-Rosters für die beiden übrigen Fraktionen.
