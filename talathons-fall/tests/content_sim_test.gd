@@ -32,9 +32,10 @@ func _run() -> void:
 	var start := _play(ContentDB.get_waveset("zir_a1_01"), ContentDB.get_faction("zireal").starter_hero_id)
 	print("  zir_a1_01 (starter only): %s  lives %d  kills %d  leaks %d" % ["WIN" if start["victory"] else "LOSS", start["lives"], start["kills"], start["leaks"]])
 	expect(start["victory"], "first map must be winnable with only the starter hero")
+	_roster_probes()
 
 
-func _play(ws: WaveSet, only := "") -> Dictionary:
+func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 	# Story level the player has on this map = 1 + level-raising maps before it.
 	var level := 1
 	var owned_later: Array[String] = []
@@ -48,6 +49,8 @@ func _play(ws: WaveSet, only := "") -> Dictionary:
 	for m in ContentDB.wavesets.values():
 		if m.reward_hero_id != "" and (m == ws or ContentDB.get_faction(ws.faction_id).all_maps().find(m) > ContentDB.get_faction(ws.faction_id).all_maps().find(ws)):
 			owned_later.append(m.reward_hero_id)
+	if level_override > 0:
+		level = level_override
 	var entries := []
 	for h in ContentDB.heroes_of(ws.faction_id):
 		if h.tier == Enums.HeroTier.MYTH or h.id in owned_later or (only != "" and h.id != only):
@@ -155,3 +158,59 @@ func _routes_near(l: MapLayout, c: Vector2i) -> int:
 				n += 1
 				break
 	return n
+
+
+# --- roster probes (M8) ---------------------------------------------------------
+## Generated, unsaved test maps: every enemy roster on the same act-2 / act-3 layout
+## with its elites and boss, against Zirael at the story level of that act. Reports
+## outliers between the rosters; only stalemates fail.
+const PROBES := [
+	{ "act": 2, "layout": "layout_a1_06", "level": 3, "step": 0.3 },
+	{ "act": 3, "layout": "layout_a1_06", "level": 4, "step": 0.3 },
+]
+
+
+func _roster_probes() -> void:
+	for pr in PROBES:
+		var scores := {}
+		for rid in ContentDB.rosters:
+			var ws := _probe_waveset(ContentDB.get_roster(rid), pr)
+			var r := _play(ws, "", int(pr["level"]))
+			var planned := 0
+			for w in ws.waves:
+				for g in w.groups:
+					planned += g.count
+			# share of the planned enemies defeated (SPLIT / summons may push it above 1)
+			var score := minf(1.0, float(r["kills"]) / maxf(1.0, float(planned))) + (0.5 if r["victory"] else 0.0)
+			scores[rid] = score
+			print("  probe act %d %s: %s  lives %d/%d  kills %d/%d  t=%ds%s" % [pr["act"], rid, "WIN " if r["victory"] else "LOSS",
+				r["lives"], ws.lives, r["kills"], planned, int(r["time"]), ("  leaked: %s" % str(r["leaked"])) if not r["leaked"].is_empty() else ""])
+			expect(r["time"] < MAX_TIME, "probe act %d %s finishes" % [pr["act"], rid])
+		var vals: Array = scores.values()
+		vals.sort()
+		var median: float = vals[vals.size() / 2]
+		for rid in scores:
+			if absf(float(scores[rid]) - median) >= 0.25:
+				print("    WARN balance: roster %s is an outlier in act %d (score %.2f, median %.2f)" % [rid, pr["act"], scores[rid], median])
+
+
+func _probe_waveset(roster: EnemyRoster, pr: Dictionary) -> WaveSet:
+	var act: int = pr["act"]
+	var ws := WaveSet.new()
+	ws.id = "probe_%s_a%d" % [roster.id, act]
+	ws.faction_id = "zireal"
+	ws.enemy_faction_id = roster.id
+	ws.act = act
+	ws.layout = ContentDB.layouts[pr["layout"]]
+	var flyer := -1
+	for spec in CampaignLayouts.all():
+		if spec["id"] == pr["layout"]:
+			flyer = int(spec.get("flyer", -1))
+	ws.waves = WaveGen.build({
+		"seed": hash(ws.id), "act": act, "step": pr["step"], "waves": WaveGen.wave_count(act, pr["step"], true),
+		"roster": roster, "paths": ws.layout.paths.size(), "flyer_path": flyer, "boss": roster.boss_for(act),
+	})
+	ws.start_resource = 20
+	ws.resource_regen = 1.0
+	ws.prep_time = 20.0
+	return ws

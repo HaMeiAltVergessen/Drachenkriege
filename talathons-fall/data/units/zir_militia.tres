@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_socwy"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_mku63"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_r85cr"]
+
+[resource]
+script = ExtResource("2_mku63")
+id = "zir_militia"
+name_key = "UNIT_ZIR_MILITIA_NAME"
+desc_key = "UNIT_ZIR_MILITIA_DESC"
+faction_id = "zireal"
+target_class = 0
+max_hp = 400
+attack = 45
+defense = 10
+attack_interval = 1.2
+move_speed = 0.95
+attack_range = 0.8
+is_ranged = false
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 1
+is_boss = false
+traits = Array[ExtResource("3_r85cr")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_socwy")]([])
+visual_scale = 1.0

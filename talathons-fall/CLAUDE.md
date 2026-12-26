@@ -18,7 +18,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
@@ -37,6 +37,8 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - `MatchSim.dispose()` beim Verlassen des Matches aufrufen (bricht Referenzzyklen).
 - Wirtschaft je Feldzug: `GameState` hält die Felder des aktiven Feldzugs, die übrigen liegen in `wallets` (`switch_faction`).
 - Bosse, Siegbedingungen, Gast-Helden und Tutorial-Schritte sind Daten (`BossPhase`/`BossAbility`, `WaveSet.victory`, `WaveSet.guest_heroes`, `TutorialStep` + `TutorialRunner`).
+- Gegner: Eigenschaften als `UnitTrait` an `UnitData.traits` (Ausführung in `MatchSim._tick_traits` / `_on_enemy_death`), Aufstellungen als `EnemyRoster` in `data/rosters/` (Basis je Rolle, Elite ab `min_act`, Bosse). `WaveGen` nimmt ein Roster direkt.
+- Gegner-Wissen: `GameState.known_enemies` (feldzugübergreifend) schaltet Gegner-Info im Match und das Bestiarium (`scenes/bestiary/`) frei.
 - Story-Ablauf: `SceneRouter.goto_match` / `goto_after_match` spielen Intro/Outro je Karte und Akt (`CutsceneData`).
 
 ## Tests
@@ -44,7 +46,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 bash tests/run_tests.sh              # alle Suiten, Godot-Pfad per GODOT=... überschreibbar
 "E:/Godot/Godot_v4.4-stable_win64_console.exe" --headless --path . res://tests/match_test.tscn
 ```
-Suiten: `match_test` (Kampfregeln), `meta_test` (Ökonomie/Progression), `save_test`, `content_loc_test`, `campaign_test` (Layouts, Wellen-Generator, Kampagnen-Verdrahtung), `content_sim_test` (Probelauf jeder Karte = Balance-Bericht),
+Suiten: `match_test` (Kampfregeln), `meta_test` (Ökonomie/Progression), `save_test`, `content_loc_test`, `campaign_test` (Layouts, Wellen-Generator, Kampagnen-Verdrahtung), `content_sim_test` (Probelauf jeder Karte + Roster-Probe = Balance-Bericht),
 `validator_test` (Editor-Validierung), `scene_harness` (jede Szene instanziiert), `loc_test.gd` (Script-Modus).
 Jede neue Mechanik bekommt einen Headless-Test. Tests schreiben nie in den echten Spielstand.
 
@@ -52,6 +54,7 @@ Nach neuen/umbenannten Assets einmal `--headless --import` laufen lassen. Platzh
 `--headless --script res://tools/gen_placeholder_content.gd` (überschreibt nichts Bestehendes; `-- --force` erzwingt).
 Kampagnen-Content erzeugen: `--headless --script res://tools/gen_campaign.gd` (überschreibt nie; neue Tileset-PNGs brauchen danach
 `--import` und einen zweiten Lauf). Eine Karte neu würfeln: ihre `.tres` löschen und den Generator erneut starten.
+Gegner erzeugen: `--headless --script res://tools/gen_enemies.gd` (überschreibt nie; einzelne Einheit/Roster neu: Datei löschen).
 
 ## Performance-Budget
 Noch nicht gemessen (🧑 misst auf dem alten Android-Testgerät mit `scenes/perf_test`). Bis dahin: Zielwert

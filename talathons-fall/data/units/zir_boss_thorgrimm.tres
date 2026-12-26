@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_hdiml"]
 [ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_x121k"]
-[ext_resource type="Resource" path="res://data/units/zir_footman.tres" id="3_req43"]
+[ext_resource type="Resource" path="res://data/units/zir_militia.tres" id="3_req43"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_qvty8"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="5_lj8id"]
 [ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_lmu7g"]

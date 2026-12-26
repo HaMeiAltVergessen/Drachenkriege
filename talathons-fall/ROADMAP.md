@@ -83,6 +83,9 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Kampagnenkarte | ✅ **Gezeichneter Weg** je Akt mit Stationen, Sternen, Boss-Symbol und Gabelung zur Seitenwahl |
 | Tutorial | ✅ **Prolog `zir_p_00` = Tutorial-Karte** (Lorin mit voller Macht + Thorgrimm, dann greifen die Siegel) |
 | Heil-Tränke | ✅ Loot/Kauf; heilen in der Basis, **bis zu 2 im Loadout** für den Einsatz im Match |
+| Gegner-Traits | ✅ **Baukasten aus 8 Eigenschaften** (Zerfall, Heilaura, Gepanzert, Regeneration, Brand, Totenruf, Getarnt, Raserei) als Datenfeld je Einheit |
+| Gegner-Roster | ✅ Je Gegnerfraktion **5 Basis-Einheiten (eine je Zielklasse) + 2–3 Elite ab Akt 2/3 + Bosse**; Helden der Spielfraktionen treten als **benannte Bosse** auf |
+| Gegner-Wissen | ✅ **Info beim Antippen + Bestiarium** in der Basis, erst nachdem ein Gegnertyp einmal besiegt wurde; gilt für alle Feldzüge gemeinsam |
 | Layouts | ✅ **Handentworfen als Daten** (je Story-Beat), Akt 3 nutzt **dieselben 7 Layouts** für beide Varianten |
 | Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Band 2+ als DLC.** Details: `LORE.md` |
 | Welt & Mächte | **Talathon = der Planet.** **Myrkur** = Herrscher der „Götter", Finsternis, die als Licht erscheint (Myrks aus dem Schwarzen Wasser gehören dazu). **Der Drache** = Chaos + Feuer, eigene Fraktion |
@@ -131,15 +134,19 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [ ] 🧑 Prolog und Akt 1 anspielen: Tutorial verständlich? Texte (💡-Entwürfe) passend? Thorgrimm im Prolog ok?
 - *Done:* Neues Spiel → Schwierigkeit → Prolog-Tutorial → Kampagnenkarte → Zirael Akt 1 (9 Karten mit Intro/Outro, Boss mit Phasen, Sterne). Alle 24 Layouts bestehen den Validator, alle Tests sind grün.
 
-## 👹 M8 — Gegner-Roster
+## 👹 M8 — Gegner-Roster ✅
 *Ziel: Jeder Feldzug hat glaubwürdige Feinde, die die ganze Zielregel-Matrix abdecken.*
-- [ ] 🤖 **Myrkur nach Band 1** umdeuten (IDs bleiben, Namen/Texte neu): kleiner Myrk (Nahkampf), großer einäugiger Myrk (Belagerer), Schleimwerfer (Fernkampf), Diener der Armee des Lichts (Flieger/Attentäter), Myrk-Fürst (Boss). Weitere Varianten für Akt 2–3.
-- [ ] 🤖 **Drachen-Fraktion `drc_`** (nur Gegner): Dämonen, Splitterträger, Feuerbrut, Drachenkinder; Bosse z. B. Mak'gorax. ✅ `myr_imp`/`myr_demon_lord` ziehen hierher um.
-- [ ] 🤖 **Spielbare Fraktionen als Gegner**: Gol'dagath-Clans gegen Zirael, Zirael-Heer gegen Gol'dagath (aus demselben Einheiten-Datensatz).
-- [ ] 🤖 **Azar-Feinde**: Harkims Erweckte und Besessene, Palastwachen; Harkim als Boss mit Splitter-Phase.
-- [ ] 🤖 Test: Jede Gegnerfraktion deckt alle 5 Zielregel-Klassen ab und hat mindestens einen Boss.
-- [ ] 🤝 Erste Werte (HP, Tempo, Kopfgeld) über den Balance-Bericht justieren.
-- *Done:* Vier Gegner-Rosters (Myrkur, Drache, Nord/Zirael gegenseitig, Harkim) mit Loc-Entwürfen und Platzhalter-Token.
+- [x] 🤖 **Trait-Baukasten** (`UnitTrait`, 8 Eigenschaften) in `MatchSim` mit Darstellung (Tarnung durchscheinend, Brand orange).
+- [x] 🤖 **`EnemyRoster`** als Daten (`data/rosters/`), Elite-Einheiten im Wellen-Generator ab `min_act` (Kosten × `threat`).
+- [x] 🤖 **Myrkur nach Band 1** umgedeutet (IDs bleiben): Myrk, Schleimwerfer, Diener des Lichts, Schemen, Großer Myrk; Elite Myrk-Brut, Lichtpriester, Tiefen-Myrk; Bosse Herold des Lichts, Myrk-Fürst.
+- [x] 🤖 **Drachen-Fraktion `drc_`**: `drc_imp`/`drc_demon_lord` umgezogen, dazu Glutspeier, Drachenkind, Splitterträger, Feuerbrut, Erwachter Splitter, Höllenhund; Bosse Mak'gorax, Surt.
+- [x] 🤖 **Spielbare Fraktionen als Gegner**: Gol'dagath-Clans (Bosse Feuerkopf, Grom, Iskor) und Heer von Zireal (Landwehr statt Spieler-Fußsoldat; Bosse Thorgrimm, Egon, Lorin).
+- [x] 🤖 **Azar-Feinde**: Harkims Erweckte, Palastwache, Totenbeschwörer; Harkim als Boss mit Splitter-Phase.
+- [x] 🤖 **Gegner-Wissen**: Info beim Antippen, Bestiarium, Spielstand v3 (`known_enemies`).
+- [x] 🤖 Test: Jedes Roster deckt alle 5 Zielklassen ab, hat Bosse mit Phasen, jeder Trait wird genutzt.
+- [x] 🤝 Erste Werte über die Roster-Probe im Balance-Bericht justiert (Klingenläufer, Landwehr, Templer). Absolute Akt-2/3-Balance folgt in M9.
+- [ ] 🧑 Namen und Beschreibungen der Gegner prüfen (💡-Entwürfe in `text.csv`, Übersicht in `FACTIONS.md`).
+- *Done:* Fünf Gegner-Roster (Myrkur, Drache, Gol'dagath, Zireal, Harkim) mit Loc-Entwürfen und Platzhalter-Token.
 
 ## 📖 M9 — Feldzug Zirael komplett
 *Ziel: Zirael ist von Akt 1 bis zu beiden Akt-3-Enden durchspielbar.*

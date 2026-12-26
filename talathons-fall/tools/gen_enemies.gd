@@ -286,20 +286,22 @@ func _gen_goldagath() -> void:
 # Zirael's army as enemy (Gol'dagath act 2/3); heroes return as bosses
 # ---------------------------------------------------------------------------
 func _gen_zirael() -> void:
-	var footman: UnitData = load(UNITS % "zir_footman")
+	# The player troop zir_footman (DEF 25) is too tanky against own barracks; the army
+	# fields the lighter militia as its base melee unit.
+	var militia := _u("zir_militia", "zireal", T.MELEE, [400, 45, 10, 1.2, 0.95, 0.8])
 	var spearman: UnitData = load(UNITS % "zir_spearman")
 	var crossbow := _u("zir_crossbow", "zireal", T.RANGED, [300, 60, 5, 2.1, 0.8, 2.8], { "bounty": 2 })
 	var falcon := _u("zir_falcon", "zireal", T.FLYER, [280, 40, 5, 1.4, 1.4, 1.4], { "bounty": 2 })
-	var runner := _u("zir_bladerunner", "zireal", T.ASSASSIN, [400, 90, 10, 1.3, 1.3, 1.2], { "bounty": 2 })
+	var runner := _u("zir_bladerunner", "zireal", T.ASSASSIN, [340, 75, 5, 1.3, 1.15, 1.2], { "bounty": 2 })
 	var ballista := _u("zir_ballista", "zireal", T.SIEGE, [1200, 180, 25, 2.8, 0.45, 2.0], {
 		"bounty": 5, "weight": 2, "leak": 2, "scale": 1.3 })
-	var templar := _u("zir_templar", "zireal", T.MELEE, [1100, 65, 50, 1.4, 0.75, 0.8], {
+	var templar := _u("zir_templar", "zireal", T.MELEE, [1000, 65, 35, 1.4, 0.75, 0.8], {
 		"bounty": 3, "threat": 2.2, "weight": 2, "scale": 1.15, "traits": [_t(TK.ARMORED, 0.4)] })
 	var healer := _u("zir_field_healer", "zireal", T.RANGED, [380, 30, 5, 2.0, 0.75, 2.0], {
 		"bounty": 3, "threat": 2.0, "traits": [_t(TK.HEAL_AURA, 40.0, { "radius": 1.8, "interval": 4.0 })] })
 	var thorgrimm := _u("zir_boss_thorgrimm", "zireal", T.MELEE, [7000, 190, 60, 1.9, 0.4, 0.9], {
 		"bounty": 15, "token": _hero_token("zir_warden"), "boss": [
-			_ph(1.0, [_ab(K.SHIELD, 15.0, 4.0, 0.25, { "duration": 6.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": footman, "count": 3 })]),
+			_ph(1.0, [_ab(K.SHIELD, 15.0, 4.0, 0.25, { "duration": 6.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": militia, "count": 3 })]),
 			_ph(0.5, [_ab(K.SLAM, 10.0, 2.0, 1.4, { "radius": 1.6 })], "BOSS_PHASE_THORGRIMM"),
 		] })
 	var egon := _u("zir_boss_egon", "zireal", T.ASSASSIN, [6000, 220, 30, 1.3, 0.55, 1.1], {
@@ -314,7 +316,7 @@ func _gen_zirael() -> void:
 			_ph(0.25, [_ab(K.ENRAGE, 14.0, 0.5, 0.9, { "duration": 10.0 }), _ab(K.SLAM, 7.0, 2.0, 1.8, { "radius": 2.2 })], "BOSS_PHASE_LORIN_2"),
 		] })
 	_roster("zireal", Color(0.86, 0.62, 0.28),
-		[footman, crossbow, falcon, runner, ballista],
+		[militia, crossbow, falcon, runner, ballista],
 		[_elite("melee", spearman, 1, 0.3), _elite("melee", templar, 2, 0.25), _elite("ranged", healer, 2, 0.3)],
 		[thorgrimm, egon, lorin])
 
