@@ -1,56 +1,244 @@
-# Campaign map: acts of the active faction with their maps (cleared / open / locked).
+# Campaign map: one drawn route per act with a station per map (stars, boss mark,
+# lock state). Act tabs on top, details of the selected station at the bottom.
+# Act 3 shows the chosen side's branch, or both locked branches before the choice.
 extends Control
+
+const STATION := 68.0
+
+var _faction: FactionData
+var _acts: Array[ActData] = []
+var _act: ActData
+var _selected: WaveSet
+
+var _tabs: HBoxContainer
+var _map: Control
+var _info_title: Label
+var _info_sub: Label
+var _info_stars: Label
+var _play: Button
 
 
 func _ready() -> void:
-	var f := ContentDB.get_faction(GameState.faction_id)
-	var vb := UITheme.screen(self, 12)
-	vb.add_child(UITheme.header(tr("UI_SERVICE_CAMPAIGN") + " — " + (tr(f.name_key) if f != null else ""), "base"))
-	if f == null:
+	_faction = ContentDB.get_faction(GameState.faction_id)
+	var vb := UITheme.screen(self, 10)
+	var title := tr("UI_SERVICE_CAMPAIGN") + (" — " + tr(_faction.name_key) if _faction != null else "")
+	var head := UITheme.header(title, "base")
+	vb.add_child(head)
+	if _faction == null:
 		return
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vb.add_child(scroll)
-	var list := UITheme.vbox(16)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	var side := GameState.chosen_side(f.id)
-	for a in f.acts:
+	head.add_child(UITheme.label("★ %d" % GameState.faction_stars(_faction.id), 22, UITheme.ACCENT))
+
+	_tabs = UITheme.hbox(8)
+	vb.add_child(_tabs)
+	_map = Control.new()
+	_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_map.clip_contents = true
+	vb.add_child(_map)
+
+	var info := UITheme.panel(UITheme.PANEL, UITheme.ACCENT, 2)
+	vb.add_child(info)
+	var row := UITheme.hbox(16)
+	info.add_child(row)
+	var col := UITheme.vbox(2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	_info_title = UITheme.label("", 24, UITheme.ACCENT)
+	_info_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	col.add_child(_info_title)
+	_info_sub = UITheme.label("", 17, UITheme.MUTED, true)
+	_info_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	col.add_child(_info_sub)
+	_info_stars = UITheme.label("", 28, UITheme.ACCENT)
+	row.add_child(_info_stars)
+	_play = UITheme.button(tr("UI_PLAY"), 24, "ui_confirm")
+	_play.custom_minimum_size = Vector2(200, 56)
+	_play.pressed.connect(func():
+		if _selected != null:
+			SceneRouter.goto_loadout(_selected))
+	row.add_child(_play)
+
+	_acts = _visible_acts()
+	_build_tabs()
+	_select_act(_current_act())
+
+
+# Acts 1/2 plus act 3: only the chosen branch once the side is picked.
+func _visible_acts() -> Array[ActData]:
+	var out: Array[ActData] = []
+	var side := GameState.chosen_side(_faction.id)
+	for a in _faction.acts:
 		if a.act_number == 3 and side != Enums.ActVariant.NONE and a.variant != side:
-			continue   # only the chosen act-3 branch once decided
-		var panel := UITheme.panel(UITheme.PANEL)
-		list.add_child(panel)
-		var pv := UITheme.vbox(8)
-		panel.add_child(pv)
-		var title := UITheme.label(tr(a.name_key), 24, UITheme.ACCENT)
-		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pv.add_child(title)
-		if a.maps.is_empty():
-			pv.add_child(UITheme.label(tr("UI_ACT_COMING"), 18, UITheme.MUTED, true))
 			continue
-		var row := HFlowContainer.new()
-		row.add_theme_constant_override("h_separation", 10)
-		row.add_theme_constant_override("v_separation", 10)
-		pv.add_child(row)
-		for i in a.maps.size():
-			row.add_child(_map_button(a.maps[i], i + 1))
-		if not a.demo_playable and not GameState.full_unlocked:
-			pv.add_child(UITheme.label(tr("UI_DEMO_END"), 16, UITheme.MUTED, true))
+		out.append(a)
+	return out
 
 
-func _map_button(ws: WaveSet, n: int) -> Button:
+# The act holding the first open, not yet cleared map (else the last act with progress).
+func _current_act() -> ActData:
+	var best: ActData = _acts[0] if not _acts.is_empty() else null
+	for a in _acts:
+		for ws in a.maps:
+			if GameState.is_map_unlocked(ws):
+				best = a
+				if not GameState.is_cleared(ws.id):
+					return a
+	return best
+
+
+func _build_tabs() -> void:
+	for a in _acts:
+		var b := UITheme.button(tr(a.name_key), 18)
+		b.toggle_mode = true
+		b.set_meta("act", a)
+		var act := a
+		b.pressed.connect(func(): _select_act(act))
+		_tabs.add_child(b)
+
+
+func _select_act(a: ActData) -> void:
+	_act = a
+	for b in _tabs.get_children():
+		b.button_pressed = b.get_meta("act") == a
+	for ch in _map.get_children():
+		ch.queue_free()
+	if a == null:
+		return
+	if a.map_texture != null:
+		var t := TextureRect.new()
+		t.texture = a.map_texture
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		UITheme.fill(t)
+		_map.add_child(t)
+	else:
+		var bg := ColorRect.new()
+		bg.color = a.map_color
+		UITheme.fill(bg)
+		_map.add_child(bg)
+	var line := RouteLine.new()
+	UITheme.fill(line)
+	_map.add_child(line)
+	if a.maps.is_empty():
+		var l := UITheme.label(tr("UI_ACT_COMING"), 22, UITheme.MUTED)
+		l.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+		_map.add_child(l)
+		_show_info(null)
+		return
+	var points: Array[Vector2] = []
+	var states: Array[int] = []
+	var first_open: WaveSet = null
+	for i in a.maps.size():
+		var ws := a.maps[i]
+		var p := _station_pos(ws, i, a.maps.size())
+		points.append(p)
+		var cleared := GameState.is_cleared(ws.id)
+		var open := GameState.is_map_unlocked(ws)
+		states.append(2 if cleared else (1 if open else 0))
+		if open and not cleared and first_open == null:
+			first_open = ws
+		_map.add_child(_station(ws, i + 1, p, open, cleared))
+	line.points = points
+	line.states = states
+	line.queue_redraw()
+	if a.act_number == 3 and GameState.chosen_side(_faction.id) == Enums.ActVariant.NONE:
+		var hint := UITheme.label(tr("UI_LOCK_SIDE_PENDING"), 20, UITheme.MUTED, true)
+		hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		hint.offset_top = 12
+		hint.offset_left = -360
+		hint.offset_right = 360
+		_map.add_child(hint)
+	if not a.demo_playable and not GameState.full_unlocked:
+		var demo := UITheme.label(tr("UI_DEMO_END"), 18, UITheme.MUTED, true)
+		demo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		demo.offset_top = -40
+		demo.offset_left = -360
+		demo.offset_right = 360
+		_map.add_child(demo)
+	_show_info(first_open if first_open != null else a.maps[0])
+
+
+# Explicit station_pos, else an even zig-zag across the map.
+func _station_pos(ws: WaveSet, i: int, n: int) -> Vector2:
+	if ws.station_pos != Vector2.ZERO:
+		return ws.station_pos
+	var x := 0.11 + 0.78 * (float(i) / float(maxi(1, n - 1)))
+	var y := 0.5 + 0.28 * sin(float(i) * 1.25)
+	return Vector2(x, y)
+
+
+func _station(ws: WaveSet, n: int, p: Vector2, open: bool, cleared: bool) -> Control:
+	var holder := VBoxContainer.new()
+	holder.alignment = BoxContainer.ALIGNMENT_CENTER
+	holder.add_theme_constant_override("separation", 2)
+	holder.anchor_left = p.x
+	holder.anchor_right = p.x
+	holder.anchor_top = p.y
+	holder.anchor_bottom = p.y
+	holder.offset_left = -95
+	holder.offset_right = 95
+	holder.offset_top = -STATION * 0.5
+	holder.offset_bottom = STATION * 0.5 + 44
+	var b := Button.new()
+	b.text = "★" if ws.is_boss else str(n)
+	b.custom_minimum_size = Vector2(STATION, STATION)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.add_theme_font_size_override("font_size", 26)
+	var col := UITheme.ACCENT if cleared else (Color(0.95, 0.95, 0.95) if open else Color(0.35, 0.35, 0.38))
+	if ws.is_boss and open:
+		col = Color(1.0, 0.45, 0.35) if not cleared else UITheme.ACCENT
+	var sb := UITheme.stylebox(Color(0.08, 0.07, 0.1, 0.92), col, 3)
+	sb.set_corner_radius_all(int(STATION * 0.5))
+	for s in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(s, sb)
+	b.add_theme_color_override("font_color", col)
+	b.add_theme_color_override("font_disabled_color", col)
+	b.pressed.connect(func():
+		AudioManager.play_sfx("ui_click")
+		_show_info(ws))
+	holder.add_child(b)
+	var stars := GameState.map_stars(ws.id, _faction.id)
+	var st := UITheme.label("★".repeat(stars) + "☆".repeat(3 - stars) if cleared else "", 16, UITheme.ACCENT)
+	holder.add_child(st)
+	var name := UITheme.label(tr(ws.name_key), 14, UITheme.TEXT if open else UITheme.MUTED)
+	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name.add_theme_color_override("font_outline_color", Color.BLACK)
+	name.add_theme_constant_override("outline_size", 4)
+	holder.add_child(name)
+	return holder
+
+
+func _show_info(ws: WaveSet) -> void:
+	_selected = ws
+	if ws == null:
+		_info_title.text = ""
+		_info_sub.text = ""
+		_info_stars.text = ""
+		_play.disabled = true
+		return
+	_info_title.text = ("★ " if ws.is_boss else "") + tr(ws.name_key)
 	var reason := GameState.map_lock_reason(ws)
-	var done := GameState.is_cleared(ws.id)
-	var text := "%d. %s" % [n, tr(ws.name_key)]
-	if done:
-		text += "  ✓"
-	elif reason != "":
-		text += "\n" + tr(reason)
-	if ws.is_boss:
-		text = "★ " + text
-	var b := UITheme.button(text, 18, "ui_confirm")
-	b.custom_minimum_size = Vector2(240, 72)
-	b.disabled = reason != ""
-	b.pressed.connect(func(): SceneRouter.goto_loadout(ws))
-	return b
+	var sub := tr(ws.subtitle_key) if ws.subtitle_key != "" else ""
+	if reason != "":
+		sub = tr(reason) + ("\n" + sub if sub != "" else "")
+	_info_sub.text = sub
+	var stars := GameState.map_stars(ws.id, _faction.id)
+	_info_stars.text = "★".repeat(stars) + "☆".repeat(3 - stars)
+	_play.disabled = reason != ""
+	_play.text = tr("UI_REPLAY") if GameState.is_cleared(ws.id) else tr("UI_PLAY")
+
+
+# The route between stations: gold where cleared, light where open, dark ahead.
+class RouteLine extends Control:
+	var points: Array[Vector2] = []
+	var states: Array[int] = []
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		resized.connect(queue_redraw)
+
+	func _draw() -> void:
+		for i in range(points.size() - 1):
+			var a := points[i] * size
+			var b := points[i + 1] * size
+			var col := Color(0.86, 0.62, 0.28) if states[i + 1] == 2 else (Color(0.9, 0.9, 0.9, 0.8) if states[i + 1] == 1 else Color(0.3, 0.3, 0.32, 0.8))
+			draw_dashed_line(a, b, col, 4.0, 14.0)

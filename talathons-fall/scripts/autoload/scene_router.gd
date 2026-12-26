@@ -11,6 +11,7 @@ const SCENES := {
 	"heroes": "res://scenes/heroes/heroes.tscn",
 	"settings": "res://scenes/settings/settings.tscn",
 	"dialog": "res://scenes/dialog/dialog.tscn",
+	"cutscene": "res://scenes/cutscene/cutscene.tscn",
 	"side_choice": "res://scenes/side_choice/side_choice.tscn",
 	"perf_test": "res://scenes/perf_test/perf_test.tscn",
 }
@@ -64,13 +65,43 @@ func goto_loadout(ws: WaveSet) -> void:
 	goto("loadout")
 
 
+# Story before a map: the act intro (first map of an act) and the map intro.
 func goto_match(ws: WaveSet) -> void:
 	GameState.pending_waveset = ws
-	if ws.pre_dialog != null and not GameState.has_seen(ws.pre_dialog.id):
-		GameState.pending_dialog = ws.pre_dialog
-		goto("dialog")
+	var list: Array[CutsceneData] = []
+	var a := GameState.act_of(ws)
+	if a != null and not a.maps.is_empty() and a.maps[0] == ws and a.intro != null:
+		list.append(a.intro)
+	var intro := ws.intro_cutscene()
+	if intro != null:
+		list.append(intro)
+	play_cutscenes(list, "match")
+
+
+# Story after a won map: the map outro and, when the act is now complete, the act outro.
+func goto_after_match(ws: WaveSet, rewards: Dictionary) -> void:
+	var list: Array[CutsceneData] = []
+	if rewards.get("victory", false):
+		if ws.outro != null:
+			list.append(ws.outro)
+		var a := GameState.act_of(ws)
+		if a != null and a.outro != null and not a.maps.is_empty() and a.maps[a.maps.size() - 1] == ws:
+			list.append(a.outro)
+	play_cutscenes(list, "base")
+
+
+## Plays every not-yet-seen cutscene of the list, then switches to then_key.
+func play_cutscenes(list: Array[CutsceneData], then_key: String) -> void:
+	var todo: Array[CutsceneData] = []
+	for c in list:
+		if c != null and not GameState.has_seen(c.id) and not c.panels.is_empty():
+			todo.append(c)
+	if todo.is_empty():
+		goto(then_key)
 		return
-	goto("match")
+	GameState.pending_cutscenes = todo
+	GameState.after_cutscene = then_key
+	goto("cutscene")
 
 
 func _change(path: String) -> void:

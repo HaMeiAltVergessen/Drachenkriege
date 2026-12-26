@@ -52,6 +52,9 @@ var pending_waveset: WaveSet = null
 var pending_dialog: DialogData = null
 ## Potions the loadout takes into the next match (<= economy().potion_loadout_max).
 var match_potions: int = 0
+## Cutscenes queued for the cutscene scene and where to go afterwards.
+var pending_cutscenes: Array[CutsceneData] = []
+var after_cutscene: String = "base"
 var last_result: Dictionary = {}
 var last_idle_report: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -446,7 +449,7 @@ func faction_stars(fid := "") -> int:
 	return n
 
 
-func _act_of(ws: WaveSet) -> ActData:
+func act_of(ws: WaveSet) -> ActData:
 	var f := ContentDB.get_faction(ws.faction_id)
 	if f == null:
 		return null
@@ -472,7 +475,7 @@ func needs_side_choice(fid := "") -> bool:
 
 # "" when playable, otherwise a UI text key explaining the lock.
 func map_lock_reason(ws: WaveSet) -> String:
-	var a := _act_of(ws)
+	var a := act_of(ws)
 	if a == null:
 		return ""
 	if not a.demo_playable and not full_unlocked:
@@ -730,7 +733,7 @@ func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 	add_currency(material_id(ws.faction_id), mat)
 	if first:
 		campaign(ws.faction_id)["cleared"].append(ws.id)
-		var a := _act_of(ws)
+		var a := act_of(ws)
 		if ws.reward_energy > 0 and a != null and a.variant != Enums.ActVariant.NONE:
 			var eid := ENERGY_NOBLE if a.variant == Enums.ActVariant.NOBLE else ENERGY_CORRUPT
 			add_currency(eid, ws.reward_energy)

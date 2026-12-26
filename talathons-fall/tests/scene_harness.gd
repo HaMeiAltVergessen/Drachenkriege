@@ -16,6 +16,14 @@ func _run() -> void:
 		GameState.pending_waveset = ws
 		GameState.pending_dialog = ws.pre_dialog if key == "dialog" else null
 		GameState.team_ids = ["zir_warden", "zir_archer", "zir_mender"] as Array[String]
+		if key == "cutscene":
+			var c := CutsceneData.from_dialog(ws.pre_dialog)
+			var pic := CutscenePanel.new()
+			pic.image_id = "ZIR-TEST"
+			pic.title_key = "UI_TITLE"
+			c.panels.push_front(pic)
+			GameState.pending_cutscenes = [c] as Array[CutsceneData]
+			GameState.after_cutscene = "base"
 		await _try_scene(SceneRouter.SCENES[key], key)
 
 

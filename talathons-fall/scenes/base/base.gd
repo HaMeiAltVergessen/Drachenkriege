@@ -24,6 +24,10 @@ func _ready() -> void:
 	var vb := UITheme.screen(self, 10)
 	var head := UITheme.header(tr(_faction.name_key), "main_menu")
 	head.add_child(CurrencyBar.new())
+	if GameState.unlocked_factions.size() > 1:
+		var sw := UITheme.button(tr("UI_SWITCH_CAMPAIGN"), 20)
+		sw.pressed.connect(_campaign_picker)
+		head.add_child(sw)
 	var settings := UITheme.button(tr("UI_SETTINGS"), 20)
 	settings.pressed.connect(func(): SceneRouter.goto("settings"))
 	head.add_child(settings)
@@ -58,6 +62,38 @@ func _ready() -> void:
 	GameState.roster_changed.connect(_refresh)
 	_open_city(_faction.cities[0] if not _faction.cities.is_empty() else null)
 	_show_idle_report()
+
+
+# Lists every playable campaign; locked ones show why.
+func _campaign_picker() -> void:
+	var shade := UITheme.background(Color(0, 0, 0, 0.6))
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(shade)
+	var panel := UITheme.panel(UITheme.PANEL, UITheme.ACCENT, 2)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.offset_left = -260
+	panel.offset_right = 260
+	panel.offset_top = -200
+	shade.add_child(panel)
+	var vb := UITheme.vbox(10)
+	var m := UITheme.margin(18)
+	m.add_child(vb)
+	panel.add_child(m)
+	vb.add_child(UITheme.label(tr("UI_SWITCH_CAMPAIGN"), 26, UITheme.ACCENT))
+	for f in ContentDB.playable_factions():
+		var open := GameState.is_faction_unlocked(f.id)
+		var text := tr(f.name_key) + ("" if open else "\n" + tr("UI_LOCK_FACTION"))
+		var b := UITheme.button(text, 20, "ui_confirm")
+		b.disabled = not open or f.id == GameState.faction_id
+		var fid := f.id
+		b.pressed.connect(func():
+			GameState.switch_faction(fid)
+			SaveManager.save_game()
+			SceneRouter.goto("base"))
+		vb.add_child(b)
+	var close := UITheme.button(tr("UI_CLOSE"), 20)
+	close.pressed.connect(shade.queue_free)
+	vb.add_child(close)
 
 
 func _show_idle_report() -> void:

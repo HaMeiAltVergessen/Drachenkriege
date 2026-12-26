@@ -17,6 +17,7 @@ func _run() -> void:
 	_test_stars()
 	_test_difficulty()
 	_test_campaign_switch()
+	_test_cutscene_wrap()
 
 
 func _fresh() -> void:
@@ -271,3 +272,17 @@ func _test_campaign_switch() -> void:
 	z.unlocks_faction_id = old_unlock
 	ContentDB.factions.erase(other.id)
 	GameState.start_new_game("zireal")
+
+
+func _test_cutscene_wrap() -> void:
+	var ws := ContentDB.get_waveset("zir_a1_01")
+	var c := ws.intro_cutscene()
+	expect(c != null, "legacy pre_dialog becomes an intro cutscene")
+	expect_eq(c.id, ws.pre_dialog.id, "wrapped cutscene keeps the dialog id (seen flag)")
+	expect_eq(c.panels.size(), 1, "one panel")
+	var own := CutsceneData.new()
+	own.id = "own"
+	ws.intro = own
+	expect_eq(ws.intro_cutscene(), own, "explicit intro wins")
+	ws.intro = null
+	expect(GameState.act_of(ws) != null and GameState.act_of(ws).act_number == 1, "act lookup")

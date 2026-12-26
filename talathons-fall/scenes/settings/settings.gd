@@ -42,6 +42,20 @@ func _ready() -> void:
 		SceneRouter.goto("settings"))
 	grid.add_child(lang)
 
+	if GameState.faction_id != "":
+		grid.add_child(_row_label(tr("UI_DIFFICULTY")))
+		if GameState.can_change_difficulty():
+			var diff := OptionButton.new()
+			diff.add_item(tr("UI_DIFF_EASY"), Enums.Difficulty.EASY)
+			diff.add_item(tr("UI_DIFF_NORMAL"), Enums.Difficulty.NORMAL)
+			diff.selected = diff.get_item_index(GameState.difficulty)
+			diff.item_selected.connect(func(i):
+				GameState.set_difficulty(diff.get_item_id(i))
+				SaveManager.save_game())
+			grid.add_child(diff)
+		else:
+			grid.add_child(UITheme.label(tr("UI_DIFF_LOCKED"), 20, Color(1.0, 0.5, 0.4)))
+
 	grid.add_child(_row_label(tr("UI_AUTO_TOWER_ABILITIES")))
 	var auto := CheckButton.new()
 	auto.button_pressed = Settings.auto_tower_abilities

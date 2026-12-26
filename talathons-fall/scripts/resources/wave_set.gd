@@ -19,7 +19,18 @@ extends Resource
 ## SURVIVE: seconds counted from the first wave.
 @export var survive_seconds: float = 180.0
 @export var music_key: String = "battle"
+## Legacy single dialog before the map (wrapped into a cutscene when intro is empty).
 @export var pre_dialog: DialogData
+
+@export_group("Story")
+## Played before the map (once).
+@export var intro: CutsceneData
+## Played after the first victory.
+@export var outro: CutsceneData
+## One-line story beat shown on the campaign map.
+@export var subtitle_key: String = ""
+## Station on the act map, 0..1 of the map area (Vector2.ZERO = automatic layout).
+@export var station_pos: Vector2 = Vector2.ZERO
 
 @export_group("Match economy")
 @export var start_resource: int = 10
@@ -43,6 +54,12 @@ extends Resource
 @export var raises_hero_level: bool = false
 ## Hero granted on first clear (story reward), "" = none.
 @export var reward_hero_id: String = ""
+
+
+func intro_cutscene() -> CutsceneData:
+	if intro != null:
+		return intro
+	return CutsceneData.from_dialog(pre_dialog) if pre_dialog != null else null
 
 
 func hero_limit() -> int:

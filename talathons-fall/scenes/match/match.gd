@@ -700,7 +700,11 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 	vb.add_child(row)
 	var back := UITheme.button(tr("UI_TO_BASE"), 22, "ui_confirm")
 	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	back.pressed.connect(func(): SceneRouter.goto("main_menu" if quicktest else "base"))
+	back.pressed.connect(func():
+		if quicktest:
+			SceneRouter.goto("main_menu")
+		else:
+			SceneRouter.goto_after_match(ws, rewards))
 	row.add_child(back)
 	var again := UITheme.button(tr("UI_RETRY"), 22)
 	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL

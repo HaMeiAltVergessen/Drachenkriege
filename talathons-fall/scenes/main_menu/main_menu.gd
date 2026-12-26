@@ -29,6 +29,70 @@ func _ready() -> void:
 
 
 func _on_new_game() -> void:
-	GameState.start_new_game("zireal")
+	if GameState.faction_id != "":
+		_confirm(tr("UI_OVERWRITE_SAVE"), _difficulty_picker)
+	else:
+		_difficulty_picker()
+
+
+# Easy / Normal / Hard. Hard needs a second confirmation: it can never be changed.
+func _difficulty_picker() -> void:
+	var shade := _overlay()
+	var vb: VBoxContainer = shade.get_meta("box")
+	vb.add_child(UITheme.label(tr("UI_DIFFICULTY"), 28, UITheme.ACCENT))
+	for d in [Enums.Difficulty.EASY, Enums.Difficulty.NORMAL, Enums.Difficulty.HARD]:
+		var b := UITheme.button(tr(Enums.difficulty_name_key(d)), 24, "ui_confirm")
+		var diff: int = d
+		b.pressed.connect(func():
+			if diff == Enums.Difficulty.HARD:
+				_confirm(tr("UI_DIFF_HARD_WARNING"), func(): _start(diff))
+			else:
+				_start(diff))
+		vb.add_child(b)
+	vb.add_child(UITheme.label(tr("UI_DIFF_HINT"), 16, UITheme.MUTED, true))
+	var cancel := UITheme.button(tr("UI_CLOSE"), 20)
+	cancel.pressed.connect(shade.queue_free)
+	vb.add_child(cancel)
+
+
+func _start(diff: int) -> void:
+	GameState.start_new_game("zireal", diff)
 	SaveManager.save_game()
 	SceneRouter.goto("base")
+
+
+func _confirm(text: String, on_yes: Callable) -> void:
+	var shade := _overlay()
+	var vb: VBoxContainer = shade.get_meta("box")
+	vb.add_child(UITheme.label(text, 20, UITheme.TEXT, true))
+	var row := UITheme.hbox(12)
+	vb.add_child(row)
+	var no := UITheme.button(tr("UI_CANCEL"), 22)
+	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	no.pressed.connect(shade.queue_free)
+	row.add_child(no)
+	var yes := UITheme.button(tr("UI_CONFIRM"), 22, "ui_confirm")
+	yes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	yes.pressed.connect(func():
+		shade.queue_free()
+		on_yes.call())
+	row.add_child(yes)
+
+
+func _overlay() -> Control:
+	var shade := UITheme.background(Color(0, 0, 0, 0.65))
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(shade)
+	var panel := UITheme.panel(UITheme.PANEL, UITheme.ACCENT, 2)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.custom_minimum_size = Vector2(520, 0)
+	panel.offset_left = -260
+	panel.offset_right = 260
+	panel.offset_top = -180
+	shade.add_child(panel)
+	var vb := UITheme.vbox(12)
+	var m := UITheme.margin(20)
+	m.add_child(vb)
+	panel.add_child(m)
+	shade.set_meta("box", vb)
+	return shade

@@ -11,3 +11,14 @@ extends Resource
 @export var maps: Array[WaveSet] = []
 ## Playable without the full-version unlock.
 @export var demo_playable: bool = false
+
+@export_group("Story")
+## Played before the first map of the act (once).
+@export var intro: CutsceneData
+## Played after the act's last map is cleared for the first time.
+@export var outro: CutsceneData
+
+@export_group("Campaign map")
+## Background of the act's campaign map; null = placeholder in map_color.
+@export var map_texture: Texture2D
+@export var map_color: Color = Color(0.16, 0.14, 0.12)
