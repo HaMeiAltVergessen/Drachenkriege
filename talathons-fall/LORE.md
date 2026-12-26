@@ -43,7 +43,9 @@ bestätigt · ❓ offen.
 - 📖 Erstes Gebot der heiligen Schrift: Das Reich der Nebel darf nicht betreten werden (Todesstrafe).
 - ✅ Hinter dem „Licht" steht **Myrkur** — Finsternis, die als Licht erscheint.
   💡 Deutung: Ascharam und die Sechs sind Masken oder Diener Myrkurs, die Armee des Lichts ist Myrkurs
-  „helles" Gesicht und die Myrks sind sein ungeschminktes. ❓ Weiß Ascharam selbst davon?
+  „helles" Gesicht und die Myrks sind sein ungeschminktes.
+- ✅ **Ascharam ist ein Diener Myrkurs.** Im Chaos-Finale bricht seine Maske, er bleibt aber Ascharam (kein Myrk).
+  ❓ Dient er wissentlich seit jeher, oder wurde er gebrochen?
 
 ### Myrkur — die Myrks
 - 📖 Myrks kriechen jeden Monat aus dem **Schwarzen Wasser** jenseits der Spalte. Sie brauchen etwa drei Tage von
@@ -146,7 +148,7 @@ und gefürchtet.
 | **Thorgrimm Asmund…** | POV. Groß, stark, Schildkampf als „Königsdisziplin". Hasst Magie, zwängt sich in teure Anzüge, will Adliger werden. Lilianas Geliebter. Wird Hauptmann, Lorin wird sein Berater. Bei Gefahr redet er zu viel. | Kap. 2, 10, 15, 21 |
 | **Liliana** | Das „Wunderkind": Laut Prophezeiung wird sie als Magus alle Zweige meistern. Grüne Augen, schulterlange braune Haare. Einst ausgehungert und kränklich, heute die mächtigste Magierin ihrer Zeit. Verabscheut Gewalt. Lorin liebt sie und kennt ihr Geheimnis („wie sie immer mächtiger wird und sich fürchtet"). | Prolog, Kap. 4, 14 |
 | **Egon Lund** | Sohn des Klingenmeisters Lyndon. Als er Lorin angriff, verlor er durch ihn Arme und Beine fast ganz, ein Bein ist taub. Lebt nur noch für die Rache. Ascharam verspricht ihm Genesung und Macht → „Streiter der Menschen". | Kap. 7, 10, 18, 22 |
-| **Etrusial** | Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
+| **Etrusial** | ✅ **Lorins Neffe, von ihm aufgezogen, der „schwarze Schwertkämpfer"** (siehe unten). 📖 Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
 | **Lorin Rin** | Antiheld, siehe Abschnitt 6. | Prolog, Kap. 15, 21, 22 |
 | **Yskaria** | Hohepriesterin oder Priesterin des Lichts. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, bekommt Illyas Ei und wird zu **Alyria**. | Prolog, Epilog |
 | **Lyndon** (†) | Der „größte Schwertkämpfer / Klingenmeister der Welt". Lorin hat ihn im göttlichen Richtkampf enthauptet. | Prolog |
@@ -157,6 +159,21 @@ und gefürchtet.
 Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin sie gerettet hat: der
 **Wärelf**, **die Reiter**, „im **Tempel** selbst", „aus der **Dunkelheit** ans Licht", Etrusial aus dem
 **Abgrund** gezogen. Für sie hat Lorin seine Seele einem Dämon verkauft.
+
+### Etrusial — die versiegelte Waffe ✅
+- Etrusial ist eine der **mächtigsten Waffen Myrkurs**, versiegelt und verschmolzen mit einem jungen Mann. Myrkur jagt ihn.
+- Er wuchs in einem **geschützten Hain** auf. Lorin und Myrkur fanden ihn dort **gleichzeitig**. Seine **Mutter opferte sich**,
+  damit Lorin und Etrusial entkommen konnten. Danach zog Lorin ihn auf.
+- 💡 Der „Meister", den Etrusial laut der Stimme finden wird, bevor er Lorin töten will *(Prolog)*, ist damit **Myrkur**.
+  Seine Abwesenheit *(Kap. 14)* wäre das Rufen des Meisters.
+- ❓ Seine Mutter ist als Mutter von Lorins Neffen vermutlich Lorins Schwester (oder Schwägerin). Name?
+- ❓ Wie passt „von Lorin aufgezogen" zur Kindheitsgruppe *(Kap. 15: „ihr vier")* und zu Lorins Jugend unter Söldnern bis 14
+  mit anschließendem Pakt? 💡 Lorin ist einige Jahre älter und hat den Neffen selbst noch als Junge zu den anderen gebracht.
+
+### Die Drachenfrau vom Ìsnef — der Leviathan ✅
+- Die Frau mit den eisblauen Augen, die Lorin gerettet hat, erwartet Ziraels Heer an der Küste des Nordens. Sie verwandelt sich
+  in ein gewaltiges Meeresungeheuer (**Leviathan**) und zieht sich ins Meer zurück. Seitdem fürchtet jeder die Überfahrt.
+- Finsternis: Das Heer jagt sie, Ascharam will ihren Splitter. Chaos: Lorin gewinnt sie als Verbündete.
 
 ---
 
@@ -346,13 +363,13 @@ Schwarzwasser. Ist der Beiname vertauscht?
    Noch offen: Ist der Splitter angeboren? Ist das ganze Dorf dämonischen Blutes?
 2. Ist der Drache als Fraktion spielbar (DLC-Feldzug?) oder nur Gegner und Machtquelle der Verderbnis-Seite?
    Wie zeigt sich eine Drachen-Gegnerfraktion, wenn alles nur Splitter sind (Splitterträger, erwachte Splitter)?
-3. Ist Ascharam eine Maske Myrkurs, ein Diener, der davon weiß, oder ein getäuschter Diener?
+3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?
 4. ✅ ~~Dämonen~~ dienen dem Drachen (Mak'gorax ist abtrünnig). ✅ Harkim ist ein von Myrkur korrumpierter
    Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?
    Wie kam Harkim an seinen Splitter, und will Myrkur ihn über Harkim ernten?
 5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?
 6. Thorgrimm: Stammt er aus dem Norden (sein Name, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
-7. Wer sind Aldwin, Vargo, Etrusials Vater bzw. Meister und der gefangene Nordmann?
+7. Wer sind Aldwin, Vargo, Etrusials Vater (💡 Meister = Myrkur), seine Mutter und der gefangene Nordmann?
 8. Süden: Wie heißen Hauptstadt, Schamane, Offizier und Ardavans Gefährten? Was zeichnet Ardavan aus?
 9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
 10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?

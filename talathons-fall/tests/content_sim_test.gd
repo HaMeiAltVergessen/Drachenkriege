@@ -13,7 +13,15 @@ var _built := {}
 
 func _run() -> void:
 	tag = "CONTENT_SIM"
+	if "--probes" in OS.get_cmdline_user_args():
+		_roster_probes()
+		return
+	var part := _shard()
+	var n := -1
 	for id in ContentDB.wavesets:
+		n += 1
+		if n % part.y != part.x:
+			continue
 		var ws: WaveSet = ContentDB.wavesets[id]
 		expect(ws.layout != null, "%s has a layout" % id)
 		if ws.layout == null:
@@ -28,11 +36,23 @@ func _run() -> void:
 		expect(r["time"] < MAX_TIME, "%s finishes" % id)
 		if id == "zir_a1_01":
 			expect(r["victory"], "first map must be winnable by the naive bot")
+	if part.x != 0:
+		return
 	# A new player owns only the starter hero: map 1 must be winnable with it + buildings.
 	var start := _play(ContentDB.get_waveset("zir_a1_01"), ContentDB.get_faction("zireal").starter_hero_id)
 	print("  zir_a1_01 (starter only): %s  lives %d  kills %d  leaks %d" % ["WIN" if start["victory"] else "LOSS", start["lives"], start["kills"], start["leaks"]])
 	expect(start["victory"], "first map must be winnable with only the starter hero")
-	_roster_probes()
+	if part.y == 1:
+		_roster_probes()
+
+
+# "--shard=i/n": only every n-th map (run_tests.sh runs the parts in parallel).
+func _shard() -> Vector2i:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shard="):
+			var p := a.trim_prefix("--shard=").split("/")
+			return Vector2i(int(p[0]), maxi(1, int(p[1])))
+	return Vector2i(0, 1)
 
 
 func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:

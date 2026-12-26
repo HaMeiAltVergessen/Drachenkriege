@@ -10,7 +10,8 @@ var failures := 0
 
 func _ready() -> void:
 	# Never touch a real savegame from tests.
-	SaveManager.save_path = "user://test_savegame.json"
+	# One file per process: the suites run in parallel (tests/run_tests.sh).
+	SaveManager.save_path = "user://test_savegame_%d.json" % OS.get_process_id()
 	await get_tree().process_frame
 	await _run()
 	SaveManager.delete_save()

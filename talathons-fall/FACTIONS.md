@@ -22,18 +22,20 @@ Texte werden ersetzt** (in `localization/text.csv`). 💡 = Vorschlag von Claude
 ## Zirael (erster Feldzug, Demo)
 **Farbe:** Gold `#DB9E47` · **Material:** *Ziraels Zorn* (`mat_zireal`; 💡 Splitter geweihter Waffen bzw.
 Runen Ascharams) · **Starter:** `zir_warden`
-**Basis-Städte** 💡: Lassau (Hauptstadt) · Samron · ❓ · ❓
+**Basis-Städte** (✅ nur Orte aus dem Roman): Lassau (Heilen, Anwerben) · Feldlager (Truppen) · Samron (Rüstkammer) · 💡 Senatsviertel (Kartentisch)
 
 ### Helden (Entwurf)
 | ID (bleibt) | Figur | Tier | Klasse / Feld | Fähigkeit (bestehend → Fantasy) | Erwerb |
 |---|---|---|---|---|---|
 | `zir_warden` | **Thorgrimm** | Champion | Nahkampf, Block 3 / Pfad | Schildstoß (Betäubung) — Akademie-Schildkämpfer | Starter, kehrt nie unter 30 % LP zurück |
-| `zir_archer` | 💡 Söldnerschützin aus dem Feldlager `[PH]` | Champion | Fernkampf / Rand | Salve (Fläche) | Anwerben |
+| `zir_archer` | 💡 **Kessa**, Söldnerschützin aus dem Feldlager | Champion | Fernkampf / Rand | Salve (Fläche) | Anwerben |
 | `zir_mender` | **Yskaria** (Priesterin des Lichts) | Champion | Support (Heilung) / Rand | Heilendes Licht | Anwerben 💡 oder Story |
-| `zir_herald` | **Etrusial** ❓ (Kräfte unklar) — sonst 💡 Magier des Okulars `[PH]` | Champion | Support (Beschwörung) / Rand | Klingenruf | Anwerben |
-| `zir_bladesinger` | **Egon Lund** — Sohn des Klingenmeisters, Streiter Ascharams | Legende | Mischklasse, Block 2 / Pfad | Klingentanz | Story: nach dem Pakt mit Ascharam (✅ nach `zir_a1_09`) |
-| *neu* `zir_liliana` | **Liliana** — Wunderkind-Magierin | Legende | Fernkampf (Fläche) / Rand | 💡 Arkane Entladung, die mit jeder Welle stärker wird („sie wird immer mächtiger") | Story |
-| `zir_myth` | **Lorin Rin** | Mythos | Nahkampf (Zweihänder) / Pfad | Drachenschwur → 💡 **Tauchen**: stapelt Macht, kostet LP. Siegel als Stufen | Feldzug-Finale |
+| `zir_etrusial` | **Etrusial** — der schwarze Schwertkämpfer, Myrkurs versiegelte Waffe | Legende | Nahkampf, Block 1 / Pfad | ✅ **Seelenklinge**: ein sehr harter Treffer, heilt ihn um einen Teil des Schadens | Story: Gast in den Rückblenden, fest nach `zir_a1_05`. Geht bei Finsternis verloren (Boss) |
+| `zir_bladesinger` | **Egon Lund** — Sohn des Klingenmeisters, Streiter Ascharams | Legende | Mischklasse, Block 2 / Pfad | Klingentanz | Story: nach dem Pakt mit Ascharam (✅ nach `zir_a1_09`). Verlässt das Team bei Chaos (Boss) |
+| `zir_liliana` | **Liliana** — Wunderkind-Magierin | Legende | Fernkampf (Fläche) / Rand | ✅ Schaden **wächst mit jeder Welle** auf dem Feld. Bleibt sie zu lange, **überlädt** sie und schadet auch Verbündeten. Rückzug setzt alles zurück | Story: nach `zir_a2_04`. Geht bei Finsternis |
+| `zir_myth` | **Lorin Rin** | Mythos | Nahkampf (Zweihänder) / Pfad | ✅ **Tauchen**: stapelt Angriff für die ganze Karte, jeder Einsatz kostet LP | Feldzug-Finale (Finsternis: als veredelter Avatar) |
+
+✅ Die Klingenruferin (`zir_herald`) ist gestrichen, ohne Ersatz.
 
 **Seitenwahl-Optik** 💡: Veredelt = goldene Runen und ein starres Leuchten, „Avatar" mit leerem Blick ·
 Verderbt = Glut, Risse und Drachenfeuer.
@@ -45,7 +47,6 @@ Verderbt = Glut, Risse und Drachenfeuer.
 | `zir_barracks_spear` → `zir_spearman` | Kaserne | mehr Schaden, etwas Reichweite | Akademie-Speerträger |
 | `zir_ballista` | Turm | Einzelziel, lange Reichweite · *Durchschlag* | Ballista der Stadtwache |
 | `zir_sun_spire` | Turm | Fläche · *Sonneneruption* (Betäubung) | Lichtturm mit Runen Ascharams |
-| `zir_spirit_blade` | Beschwörung | kurzlebiger Blocker | — |
 
 ---
 
@@ -96,8 +97,8 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 
 | Roster | Nahkampf / Fernkampf / Flieger / Attentäter / Belagerer | Elite | Bosse |
 |---|---|---|---|
-| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst |
-| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt |
+| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Maske bricht) |
+| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan |
 | **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt) |
 | **Heer von Zireal** `zir_` | Landwehr, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin |
 | **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Harkim (Phase 2: Drachensplitter) |

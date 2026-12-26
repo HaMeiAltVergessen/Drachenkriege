@@ -89,6 +89,9 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Layouts | ✅ **Handentworfen als Daten** (je Story-Beat), Akt 3 nutzt **dieselben 7 Layouts** für beide Varianten |
 | Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Band 2+ als DLC.** Details: `LORE.md` |
 | Welt & Mächte | **Talathon = der Planet.** **Myrkur** = Herrscher der „Götter", Finsternis, die als Licht erscheint (Myrks aus dem Schwarzen Wasser gehören dazu). **Der Drache** = Chaos + Feuer, eigene Fraktion |
+| Andere Seite | ✅ Nach dem Finale der gewählten Seite öffnet sich **auch die andere Akt-3-Variante** im selben Spielstand |
+| Helden, die gehen | ✅ Zirael: Egon geht bei Chaos, Liliana und Etrusial bei Finsternis. Umgesetzt je Karte (`WaveSet.absent_heroes`), Ausrüstung kommt ins Inventar zurück |
+| Testen | ✅ **Entwickler-Schalter** in den Einstellungen, nur in Debug-Builds (Vollversion, Karte abschließen) |
 | Seitenwahl-Rahmung | **Finsternis vs. Chaos**: Veredelung = Avatar/Sklave der „Götter", Verderbnis = Bund mit dem Drachen. Gilt für alle Feldzüge |
 | Mythen | Zirael: Lorin Rin · Norden: Illya · Süden: Ardavan |
 | Schreibweise | Wie im Roman: **Zirael**, **Gol'dagath**, Azar (IDs `zir_`, `gol_`, `aza_`; bestehende IDs wie `zireal` bleiben) |

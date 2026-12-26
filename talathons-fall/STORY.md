@@ -48,8 +48,8 @@ Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 | `zir_a1_01` Grenzwacht → 💡 *Der Wärelf* (Rückblende) | Die Kinder geraten an den Wärelf, Lorin greift ein | 📖 Kap. 15 | `zir_a1_01_intro` · `DIALOG_ZIR_A1_01_INTRO_1..3` |
 | `zir_a1_02` Zwei Pfade → 💡 *Die Reiter* (Rückblende) | Flucht vor den Reitern, der Weg teilt sich | 📖 Kap. 15 | – |
 | `zir_a1_03` Der Fürst erwacht → 💡 *Im Tempel* (Rückblende) | Erster Boss im Tempel | 📖 Kap. 15 | – |
-| `zir_a1_04` 💡 *Der Abgrund* | Etrusial stürzt, Lorin zieht ihn hoch | 📖 Kap. 15 | – |
-| `zir_a1_05` 💡 *Aus der Dunkelheit* | Ausbruch ans Licht, Lorins Pakt mit dem Dämon wird angedeutet | 📖 Kap. 15 | – |
+| `zir_a1_04` 💡 *Der Abgrund* | ✅ Etrusial ist Gast-Held, stürzt mitten im Kampf, Lorin zieht ihn hoch | 📖 Kap. 15 | – |
+| `zir_a1_05` 💡 *Aus der Dunkelheit* | Ausbruch ans Licht, Lorins Pakt mit dem Dämon wird angedeutet → ✅ **Etrusial (Legende) schließt sich an** | 📖 Kap. 15 | – |
 | `zir_a1_06` 💡 *Die Akademie* | Gegenwart: Thorgrimms letztes Jahr, Übung im Schildkampf | 📖 Kap. 2, 10 | – |
 | `zir_a1_07` 💡 *Die Gassen* | Unruhe in Lassau, Lorin ist zurück | 📖 Kap. 15 | – |
 | `zir_a1_08` 💡 *Das Feldlager* | Söldner strömen nach Lassau, Egon trifft auf Lorin | 📖 Kap. 18 | – |
@@ -57,15 +57,34 @@ Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 
 ✅ Egon schließt sich erst nach `zir_a1_09` an, wie im Roman. Der bisherige Platzhalter-Boss auf `zir_a1_03` schaltet ihn nicht mehr frei.
 
-### Akt 2 — Der Marsch nach Norden (8 Karten) 💡
-Thorgrimm wird Hauptmann, Lorin sein Berater. Das Heer zieht an Reich der Nebel und Slôd hima drauja vorbei
-gegen Gol'dagath. Etrusials Warnung „Im Norden wartet ein Drache" bewahrheitet sich. Liliana schließt sich
-an (Legende). **Akt-Boss** 💡: erste Begegnung mit dem Drachen bzw. Illya.
-→ **Seitenwahl:** Thorgrimm und Egon vor der Frage — Ascharam (Avatar) oder Lorins Weg (Drache).
+### Akt 2 — Der Marsch nach Norden (8 Karten)
+✅ Akt 2 spielt schon im Norden. Thorgrimm ist Hauptmann, Lorin sein Berater. Beats sind 💡, Namen und Texte in `text.csv`.
 
-### Akt 3 — zwei Varianten (7 Karten) 💡
-- *Finsternis:* Ziraels Heer als Werkzeug der „Götter" gegen den Drachen. Lorin wird zum Feind.
-- *Chaos:* Bruch mit Ascharam, Lorin entfesselt die Siegel. Finale: **Lorin (Mythos)**.
+| Karte | Beat 💡 | Gegner / Besonderes |
+|---|---|---|
+| `zir_a2_01` *Aufbruch* | Über die Pässe, Thorgrimm führt zum ersten Mal | Gol'dagath |
+| `zir_a2_02` *Reich der Nebel* | Das verbotene Land, Lorin kennt den Weg | Myrkur, ✅ Gast Lorin |
+| `zir_a2_03` *Slôd hima drauja* | Drei Pfade ins ewige Eis | Gol'dagath |
+| `zir_a2_04` *Der Grenzfluss* | Liliana folgt dem Heer | ✅ **Liliana** schließt sich an |
+| `zir_a2_05` *Die Heerstraße* | Der Nachschub muss durch | Überleben |
+| `zir_a2_06` *Der große Eiswall* | Feuerkopfs Festung | Boss Feuerkopf |
+| `zir_a2_07` *Die Holzstadt* | Bettler statt Barbaren, Zweifel am Krieg | Gol'dagath |
+| `zir_a2_08` *Im Norden wartet ein Drache* | Küste. Lorin erkennt die Frau vom Ìsnef wieder | ✅ Boss **Drachenfrau → Leviathan**, flieht ins Meer. Gast Lorin |
+
+→ **Seitenwahl** ✅: Ascharam (Avatar) oder Lorins Weg (Drache). Nach dem Finale öffnet sich auch die andere Seite.
+
+### Akt 3 — zwei Varianten (je 7 Karten)
+💡 Die Überfahrt führt über den Fjord nach Vatnsborg.
+
+| | Finsternis `zir_a3n_*` | Chaos `zir_a3c_*` |
+|---|---|---|
+| 01 | *Die leeren Augen*: Das Heer wird zum Werkzeug. ✅ **Liliana geht** | *Fahnenflucht*: Bruch mit Ascharam. ✅ **Egon geht** |
+| 02 | *Die Jagd*: ✅ Boss **Leviathan**, Ascharam nimmt den Splitter | *Die Überfahrt*: ✅ Der Leviathan ist Verbündeter, Myrkur greift an (überleben) |
+| 03 | *Vatnsborg* fällt | *Vatnsborg*: durch die Stadt, nicht gegen sie |
+| 04 | *Tempel des Eises*: Boss Grom | *Der Streiter der Menschen*: ✅ Boss **Egon** |
+| 05 | *Die letzte Wache*: letzte Nacht mit Etrusial (überleben) | *Das Schwarze Wasser*: Etrusial gegen seinen Meister |
+| 06 | *Die Waffe erwacht*: ✅ Boss **Etrusial** | *Die Siegel brechen*: Armee des Lichts |
+| 07 | *Dann wird Geschichte geschrieben*: ✅ Boss **Lorin** → Mythos als veredelter Avatar | *Der Drachentöter*: ✅ Boss **Ascharam**, die Maske bricht → **Lorin (Mythos)** |
 
 ---
 
@@ -126,7 +145,8 @@ Yskaria trifft Lorin im Reich der Träume. Teaser auf Band 2 und Alyria (DLC).
 | Zitadelle → 💡 Lassau | `zir_hub_warden_1` — Thorgrimm erklärt Heilung und Anwerben | `DIALOG_ZIR_HUB_WARDEN_1_1..3` |
 
 ## Offene Fragen an dich
-- Wer erzählt? 💡 Der jeweilige POV-Held des Feldzugs spricht Intro und Outro, Hub-Dialoge kommen von den Gefährten.
-- Ton: 📖 Der Roman ist derb, humorvoll und düster (Grom, Lorin) — so übernehmen?
+- ✅ Ton: **eins zu eins wie im Roman** (derb, humorvoll, düster). In den Rückblenden sind die Figuren Kinder, dort keine sexuellen Sprüche.
+- ✅ Textmenge: Intro 4–6 Zeilen, Outro 2–3, lange Szenen bei Bossen, Akt-Grenzen und der Seitenwahl.
+- Wer erzählt? 💡 Thorgrimm trägt den Zirael-Feldzug, ein Erzähler rahmt. Hub-Dialoge kommen von den Gefährten.
 - Verbindung zu Eldmyrdur: Welche Figuren oder Ereignisse dürfen als Cameo auftauchen (Myrkur ist dieselbe Macht)?
 - Weitere offene Lore-Fragen stehen in `LORE.md`, Abschnitt 9.
