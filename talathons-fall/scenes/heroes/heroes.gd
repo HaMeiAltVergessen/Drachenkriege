@@ -134,6 +134,8 @@ func _build_detail() -> void:
 	_detail.add_child(_left(UITheme.label(tr("UI_ABILITIES"), 22, UITheme.ACCENT)))
 	if h.blood_rage > 0.0:
 		_detail.add_child(_left(UITheme.label(tr("UI_BLOOD_RAGE") % int(round(h.blood_rage * 100.0)), 16, Color(1.0, 0.6, 0.5), true)))
+	if h.burn_power > 0.0:
+		_detail.add_child(_left(UITheme.label(tr("UI_BURN_HINT") % [int(round(h.burn_power * 100.0)), int(round(h.burn_time))], 16, Color(1.0, 0.7, 0.4), true)))
 	for ab in GameState.hero_abilities(h.id):
 		_detail.add_child(_left(UITheme.label("%s — %s" % [tr(ab.name_key), tr(ab.desc_key)], 16, UITheme.TEXT, true)))
 	if GameState.get_transform(h.id) == Enums.TransformState.NONE:

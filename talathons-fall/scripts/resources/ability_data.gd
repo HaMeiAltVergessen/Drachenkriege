@@ -23,9 +23,12 @@ extends Resource
 @export_group("Special")
 ## STRIKE: share of the dealt damage the user gets back as HP (soul blade).
 @export_range(0.0, 1.0) var lifesteal: float = 0.0
+## STRIKE: sets everyone it hits on fire (see HeroData.burn_power).
+@export var burn_power: float = 0.0
+@export var burn_time: float = 0.0
 ## DIVE: every use adds +power attack for the rest of the match (up to max_stacks) ...
 @export var max_stacks: int = 5
-## ... and costs this share of the user's max HP (never kills).
+## ... and costs this share of the user's max HP (never kills). STRIKE can have a price too.
 @export_range(0.0, 1.0) var self_cost: float = 0.0
 ## Charged by this many kills while the hero stands on the field, instead of by time (0 = time).
 ## FORM: for `duration` seconds +power attack, `radius` splash and `lifesteal` on every hit.

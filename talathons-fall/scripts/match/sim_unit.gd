@@ -101,6 +101,8 @@ var revealed := false
 var berserk := false
 ## Raised by RAISE_DEAD (cannot be raised again).
 var raised := false
+## Fire spirit of a fallen own unit (see MatchSim._leave_spirit).
+var spirit := false
 
 
 func get_trait(kind: int) -> UnitTrait:

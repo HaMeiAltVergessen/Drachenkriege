@@ -23,6 +23,8 @@ signal boss_ability_used(u: SimUnit, ability: BossAbility)
 signal story_event(dialog: DialogData)
 signal potion_used(hero_id: String, amount: int)
 signal guests_left(ids: Array)
+## Guests that join mid-match (WaveData.guests_arrive) can be deployed from now on.
+signal guests_arrived(ids: Array)
 ## A hero overloads: started = first wave of it, else a damage pulse on her allies.
 signal hero_overload(u: SimUnit, started: bool)
 ## A unit trait fired (SPLIT, HEAL_AURA, RAISE_DEAD, BERSERK) - for visuals.
@@ -36,6 +38,11 @@ const BLOCK_CONTACT := 0.5
 const QUEUE_GAP := 0.5
 ## Burn damage is applied in steps of this many seconds.
 const BURN_STEP := 0.5
+## A burning enemy that dies sets its neighbours on fire.
+const BURN_SPREAD_RADIUS := 1.2
+const BURN_SPREAD_TIME := 2.0
+## Fire spirits of fallen own units (WaveSet.spirit_melee / spirit_ranged).
+const MAX_SPIRITS := 6
 const TROOP_OFFSETS := [Vector2(0.0, 0.0), Vector2(0.22, -0.22), Vector2(-0.22, 0.22), Vector2(0.22, 0.22)]
 
 var ws: WaveSet
@@ -63,6 +70,7 @@ var potion_heal_ratio := 0.5
 ## SURVIVE maps: seconds left once the first wave started.
 var survive_left := 0.0
 var bosses_killed := 0
+var spirits_risen := 0
 ## Enemy unit id -> kills this match (bestiary knowledge).
 var killed_types: Dictionary = {}
 
@@ -98,8 +106,12 @@ func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) ->
 			"data": e["data"], "stats": stats, "max_hp": int(stats["max_hp"]),
 			"hp": clampi(int(e.get("hp", stats["max_hp"])), 0, int(stats["max_hp"])),
 			"unit": null, "cooldown_left": 0.0, "abilities": abilities, "ability_cd": cds,
-			"guest": bool(e.get("guest", false)), "gone": false, "stacks": 0, "charge": 0,
+			"guest": bool(e.get("guest", false)), "gone": false, "away": false, "stacks": 0, "charge": 0,
 		}
+	for w in ws.waves:
+		for id in w.guests_arrive:
+			if heroes.has(id) and heroes[id]["guest"]:
+				heroes[id]["away"] = true
 
 
 # ---------------------------------------------------------------------------
@@ -190,6 +202,7 @@ func _start_wave(i: int) -> void:
 	wave_started.emit(i)
 	if wave.guests_leave:
 		dismiss_guests()
+	_welcome_guests(wave.guests_arrive)
 	if wave.event_dialog != null:
 		story_event.emit(wave.event_dialog)
 
@@ -207,6 +220,19 @@ func dismiss_guests() -> void:
 		ids.append(id)
 	if not ids.is_empty():
 		guests_left.emit(ids)
+
+
+# Guests that were fighting elsewhere arrive. They bring their deploy cost along, so the
+# rescue never fails for lack of resource.
+func _welcome_guests(who: Array[String]) -> void:
+	var ids := []
+	for id in who:
+		if heroes.has(id) and heroes[id]["away"]:
+			heroes[id]["away"] = false
+			resource = minf(float(ws.resource_cap), resource + (heroes[id]["data"] as HeroData).deploy_cost)
+			ids.append(id)
+	if not ids.is_empty():
+		guests_arrived.emit(ids)
 
 
 func _tick_spawns() -> void:
@@ -262,7 +288,7 @@ func can_deploy_hero(id: String, c: Vector2i) -> int:
 		return DeployError.UNKNOWN
 	var slot: Dictionary = heroes[id]
 	var h: HeroData = slot["data"]
-	if slot["hp"] <= 0 or slot["gone"]:
+	if slot["hp"] <= 0 or slot["gone"] or slot["away"]:
 		return DeployError.FALLEN
 	if slot["unit"] != null:
 		return DeployError.ALREADY_DEPLOYED
@@ -766,8 +792,11 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 		attacker.revealed = true   # striking breaks stealth
 		var burn: UnitTrait = attacker.get_trait(Enums.TraitKind.BURN)
 		if burn != null:
-			target.burn_dps = maxf(target.burn_dps, burn.value)
-			target.burn_left = burn.duration
+			_ignite(target, burn.value, burn.duration)
+		elif attacker.kind == SimUnit.Kind.HERO:
+			_ignite(target, atk * (attacker.data as HeroData).burn_power, (attacker.data as HeroData).burn_time)
+	elif attacker is SimBuilding and attacker.is_tower:
+		_ignite(target, atk * (attacker.data as TowerData).burn_power, (attacker.data as TowerData).burn_time)
 	if target is SimUnit and target.shield_hp > 0.0:
 		var absorbed := minf(target.shield_hp, amount)
 		target.shield_hp -= absorbed
@@ -780,6 +809,14 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 		else:
 			_destroy_building(target)
 	return amount
+
+
+# Sets a unit or building on fire (dps ignores defense); the hotter fire wins.
+func _ignite(target: Object, dps: float, time_left: float) -> void:
+	if dps <= 0.0 or time_left <= 0.0:
+		return
+	target.burn_dps = maxf(target.burn_dps, dps)
+	target.burn_left = maxf(target.burn_left, time_left)
 
 
 func _heal(source: Object, target: SimUnit, amount: float) -> void:
@@ -805,6 +842,25 @@ func _kill(u: SimUnit) -> void:
 	elif u.kind == SimUnit.Kind.HERO:
 		heroes[u.hero_id]["hp"] = 0
 	_remove(u, "fled" if u.is_boss() and (u.data as UnitData).flees else "died")
+	if u.side == Enums.Side.PLAYER:
+		_leave_spirit(u)
+
+
+# Azar: a fallen own unit leaves a fire spirit that fights on for a few seconds, as a
+# blocker on the path or as a shooter at its edge. Spirits leave nothing behind.
+func _leave_spirit(u: SimUnit) -> void:
+	if u.spirit or phase == Phase.ENDED:
+		return
+	var data := ws.spirit_ranged if u.is_ranged else ws.spirit_melee
+	if data == null or units.filter(func(x): return x.alive and x.spirit).size() >= MAX_SPIRITS:
+		return
+	var s := _make_unit(data, SimUnit.Kind.SUMMON, Enums.Side.PLAYER, 1.0 + ws.spirit_growth * u.max_hp / 1000.0)
+	s.spirit = true
+	s.cell = u.cell
+	s.pos = u.pos
+	s.lifetime = ws.spirit_time
+	spirits_risen += 1
+	_add_unit(s)
 
 
 func _destroy_building(b: SimBuilding) -> void:
@@ -950,13 +1006,17 @@ func _apply_ability(source: Object, ab: AbilityData, center: Vector2, atk: float
 			var dealt := 0.0
 			if ab.radius <= 0.0:
 				if target != null:
+					_ignite(target, atk * ab.burn_power, ab.burn_time)
 					dealt = _hit(source, target, atk * ab.power)
 			else:
 				for e in alive_enemies():
 					if e.pos.distance_to(center) <= ab.radius:
+						_ignite(e, atk * ab.burn_power, ab.burn_time)
 						dealt += _hit(source, e, atk * ab.power)
 			if ab.lifesteal > 0.0 and source is SimUnit and source.alive:
 				_heal(source, source, dealt * ab.lifesteal)
+			if ab.self_cost > 0.0 and source is SimUnit:
+				source.hp = maxf(1.0, source.hp - source.max_hp * ab.self_cost)
 		Enums.AbilityKind.DIVE:
 			if source is SimUnit and source.kind == SimUnit.Kind.HERO:
 				var slot: Dictionary = heroes[source.hero_id]
@@ -985,8 +1045,12 @@ func _apply_ability(source: Object, ab: AbilityData, center: Vector2, atk: float
 				return
 			var from := Vector2i(roundi(center.x), roundi(center.y))
 			var rally := layout.nearest_path_cell(from)
+			# a hero's followers grow with him (level, gear)
+			var mult := 1.0
+			if source is SimUnit and source.kind == SimUnit.Kind.HERO:
+				mult = source.max_hp / maxf(1.0, float((source.data as HeroData).max_hp))
 			for i in ab.summon_count:
-				var s := _make_unit(ab.summon_unit, SimUnit.Kind.SUMMON, Enums.Side.PLAYER, 1.0)
+				var s := _make_unit(ab.summon_unit, SimUnit.Kind.SUMMON, Enums.Side.PLAYER, mult)
 				s.cell = rally
 				s.pos = Vector2(rally) + TROOP_OFFSETS[i % TROOP_OFFSETS.size()]
 				s.lifetime = ab.duration
@@ -1125,15 +1189,15 @@ func _tick_burn(target: Object, dt: float) -> void:
 		return
 	var amount: float = target.burn_dps * target.burn_tick
 	target.burn_tick = 0.0
-	if target.burn_left <= 0.0:
-		target.burn_dps = 0.0
 	target.hp -= amount
 	unit_attacked.emit(null, target, amount, false)
 	if target.hp <= 0.0:
 		if target is SimUnit:
-			_kill(target)
+			_kill(target)   # still counts as burning (burn_dps > 0)
 		else:
 			_destroy_building(target)
+	if target.burn_left <= 0.0:
+		target.burn_dps = 0.0
 
 
 func _heal_aura(u: SimUnit, t: UnitTrait) -> bool:
@@ -1160,7 +1224,11 @@ func _on_enemy_death(u: SimUnit) -> void:
 				s.progress = maxf(0.0, u.progress - 0.2 * float(k))
 				s.pos = path_point(s.path, s.progress)
 		trait_triggered.emit(u, split)
-	if u.is_boss() or u.raised:
+	if u.burn_dps > 0.0:
+		for e in alive_enemies():
+			if e != u and e.pos.distance_to(u.pos) <= BURN_SPREAD_RADIUS:
+				_ignite(e, u.burn_dps, BURN_SPREAD_TIME)
+	if u.is_boss() or u.raised or u.burn_dps > 0.0:   # nobody calls ashes back
 		return
 	for r in units:
 		if r == u or not r.alive or r.side != Enums.Side.ENEMY:

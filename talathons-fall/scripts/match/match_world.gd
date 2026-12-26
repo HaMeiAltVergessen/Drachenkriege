@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 		v.position = target
 		v.set_hp(u.hp_ratio())
 		v.set_status(u.stealthed(), u.burn_left > 0.0, u.overloaded(),
-			u.rage_bonus() / maxf(0.01, u.blood_rage) if u.blood_rage > 0.0 else 0.0, u.form != null)
+			u.rage_bonus() / maxf(0.01, u.blood_rage) if u.blood_rage > 0.0 else 0.0, u.form != null, u.spirit)
 		if u.kind == SimUnit.Kind.HERO:
 			v.set_charge(_hero_charge(u))
 	for b in building_visuals:

@@ -48,6 +48,9 @@ func _run() -> void:
 	_test_dracul_form()
 	_test_boss_escorts()
 	_test_enemy_strength()
+	_test_fire_spirits()
+	_test_player_fire()
+	_test_guests_arrive()
 	for s in _sims:
 		s.dispose()
 
@@ -1211,3 +1214,152 @@ func _test_enemy_strength() -> void:
 	expect(is_equal_approx(u.max_hp, 300.0) and is_equal_approx(u.hp, 300.0), "map strength multiplies with the difficulty")
 	expect(is_equal_approx(u.effective_attack(), 15.0), "attack grows with the map strength")
 	expect(is_equal_approx(s.deploy_hero("h", Vector2i(5, 2)).effective_attack(), 100.0), "own heroes are not affected")
+
+
+# --- M11: fire spirits, player fire, guests who arrive mid-match -----------------
+# A running match whose only wave never arrives.
+func _open_match(entries: Array, ws: WaveSet = null) -> MatchSim:
+	var later := WaveData.new()
+	var g := SpawnGroup.new()
+	g.unit = _unit(Enums.TargetClass.MELEE)
+	g.count = 1
+	g.delay = 99999.0
+	later.groups.append(g)
+	if ws == null:
+		ws = _ws([later] as Array[WaveData])
+	var s := _sim(ws, entries)
+	s.call_next_wave()
+	s.resource = 99.0
+	return s
+
+
+func _spirits(s: MatchSim) -> Array:
+	return s.units.filter(func(u): return u.alive and u.spirit)
+
+
+func _test_fire_spirits() -> void:
+	var melee := _unit(Enums.TargetClass.MELEE, 200, 30)
+	var ranged := _unit(Enums.TargetClass.RANGED, 100, 30)
+	ranged.is_ranged = true
+	ranged.block_capacity = 0
+	var entries := [_hero("p", Enums.Placement.PATH), _hero("e", Enums.Placement.EDGE, 0), _hero("r", Enums.Placement.PATH)]
+	var s := _open_match(entries)
+	s.ws.spirit_melee = melee
+	s.ws.spirit_ranged = ranged
+	s.ws.spirit_time = 2.0
+	s.ws.spirit_growth = 0.0
+	var p := s.deploy_hero("p", Vector2i(5, 2))
+	s.retreat(s.deploy_hero("r", Vector2i(8, 2)))
+	expect(_spirits(s).is_empty(), "a retreat leaves no spirit")
+	s._hit(null, p, 99999.0)
+	var got := _spirits(s)
+	expect_eq(got.size(), 1, "a fallen hero leaves a spirit")
+	expect(got[0].data == melee and got[0].can_block() and got[0].pos == Vector2(5, 2), "on the path it blocks where he fell")
+	expect_eq(s.heroes["p"]["hp"], 0, "the hero himself stays fallen")
+	s._hit(null, got[0], 99999.0)
+	expect(_spirits(s).is_empty(), "a spirit leaves no spirit")
+	var edge: Vector2i = s.layout.deploy_edge_cells[0]
+	s._hit(null, s.deploy_hero("e", edge), 99999.0)
+	got = _spirits(s)
+	expect(got.size() == 1 and got[0].data == ranged and not got[0].can_block(), "at the edge it shoots")
+	_run_for(s, 2.2)
+	expect(_spirits(s).is_empty(), "it burns out")
+	for i in MatchSim.MAX_SPIRITS + 3:
+		var t := s._make_unit(melee, SimUnit.Kind.TROOP, Enums.Side.PLAYER, 1.0)
+		s._add_unit(t)
+		s._kill(t)
+	expect_eq(_spirits(s).size(), MatchSim.MAX_SPIRITS, "never more than the cap")
+	s._kill(s.spawn_enemy(_unit(Enums.TargetClass.MELEE)))
+	expect_eq(_spirits(s).size(), MatchSim.MAX_SPIRITS, "enemies leave none")
+	var plain := _open_match([_hero("p", Enums.Placement.PATH)])
+	plain._hit(null, plain.deploy_hero("p", Vector2i(5, 2)), 99999.0)
+	expect_eq(plain.alive_defenders().size(), 0, "other campaigns have no spirits")
+
+
+func _test_player_fire() -> void:
+	var e := _hero("f", Enums.Placement.PATH)
+	e["data"].burn_power = 0.5
+	e["data"].burn_time = 3.0
+	var s := _open_match([e])
+	var u := s.deploy_hero("f", Vector2i(5, 2))
+	var foe := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 5000, 0))
+	s._hit(u, foe, 100.0)
+	expect(is_equal_approx(foe.burn_dps, 50.0) and is_equal_approx(foe.burn_left, 3.0), "hits set fire to the enemy")
+	var before := foe.hp
+	for i in 30:
+		s._tick_burn(foe, 0.1)
+	expect(is_equal_approx(before - foe.hp, 150.0), "burns for its share of the attack (%.1f)" % (before - foe.hp))
+	expect(foe.burn_dps == 0.0, "then it is out")
+	# towers
+	var t := TowerData.new()
+	t.id = "bowl"
+	t.burn_power = 1.0
+	t.burn_time = 2.0
+	var b := s.build(t, s.layout.build_slots[0])
+	s._hit(b, foe, 20.0)
+	expect(is_equal_approx(foe.burn_dps, 20.0), "towers burn too")
+	# abilities, with a price for the caster
+	var ab := AbilityData.new()
+	ab.kind = Enums.AbilityKind.STRIKE
+	ab.radius = 30.0
+	ab.power = 1.0
+	ab.burn_power = 2.0
+	ab.burn_time = 4.0
+	ab.self_cost = 0.25
+	u.hp = u.max_hp
+	s._apply_ability(u, ab, u.pos, 100.0, null)
+	expect(is_equal_approx(foe.burn_dps, 200.0), "an ability can set fire")
+	expect(is_equal_approx(u.hp, u.max_hp * 0.75), "and cost the caster HP")
+	# spreading: only when the burning enemy dies, only to its neighbours
+	s._kill(foe)
+	var a := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100, 0))
+	var near := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 1000, 0))
+	var far := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 1000, 0))
+	a.pos = Vector2(4, 2)
+	near.pos = Vector2(4.8, 2)
+	far.pos = Vector2(9, 2)
+	s._ignite(a, 400.0, 0.5)
+	s._tick_burn(a, 0.5)
+	expect(not a.alive, "fire kills")
+	expect(near.burn_dps > 0.0 and far.burn_dps == 0.0, "and jumps to the neighbours")
+	# ashes cannot be raised
+	var caller := _unit(Enums.TargetClass.MELEE, 1000, 0)
+	var raise := UnitTrait.new()
+	raise.kind = Enums.TraitKind.RAISE_DEAD
+	raise.radius = 50.0
+	raise.interval = 0.0
+	caller.traits = [raise] as Array[UnitTrait]
+	var s2 := _open_match([])
+	s2.spawn_enemy(caller)
+	var burning := s2.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100, 0))
+	s2._ignite(burning, 10.0, 5.0)
+	s2._kill(burning)
+	expect_eq(s2.alive_enemies().size(), 1, "the burning dead stay dead")
+	s2._kill(s2.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100, 0)))
+	expect_eq(s2.alive_enemies().size(), 2, "the others are raised")
+
+
+func _test_guests_arrive() -> void:
+	var early := _hero("a", Enums.Placement.PATH)
+	var late := _hero("l", Enums.Placement.PATH)
+	early["guest"] = true
+	late["guest"] = true
+	var waves: Array[WaveData] = []
+	for i in 2:
+		var w := WaveData.new()
+		var g := SpawnGroup.new()
+		g.unit = _unit(Enums.TargetClass.MELEE)
+		g.count = 1
+		g.delay = 9999.0
+		w.groups.append(g)
+		waves.append(w)
+	waves[1].guests_arrive = ["l"] as Array[String]
+	var s := _open_match([early, late], _ws(waves))
+	var came := []
+	s.guests_arrived.connect(func(ids): came.append_array(ids))
+	expect(s.deploy_hero("a", Vector2i(5, 2)) != null, "the other guest is there from the start")
+	expect_eq(s.can_deploy_hero("l", Vector2i(8, 2)), MatchSim.DeployError.FALLEN, "he is still on his way")
+	s.resource = 0.0
+	s.call_next_wave()
+	expect_eq(came, ["l"], "he arrives with his wave")
+	expect(s.deploy_hero("l", Vector2i(8, 2)) != null, "and can be deployed at once, even without resource")

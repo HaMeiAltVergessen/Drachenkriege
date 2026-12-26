@@ -52,6 +52,13 @@ extends Resource
 ## lever: more enemies also bring more bounty, stronger ones do not.
 @export var enemy_strength: float = 1.0
 @export var lives: int = 3
+## Fire spirits (Azar): what a fallen own unit leaves behind on the path / at the edge (null = nothing).
+@export var spirit_melee: UnitData
+@export var spirit_ranged: UnitData
+## Seconds a spirit burns.
+@export var spirit_time: float = 8.0
+## Stronger units leave stronger spirits: +this share per 1000 max HP of the fallen.
+@export var spirit_growth: float = 0.5
 @export var prep_time: float = 60.0
 @export_range(0.0, 1.0) var retreat_refund_ratio: float = 0.35
 

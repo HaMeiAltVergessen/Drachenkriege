@@ -83,6 +83,9 @@ func _ready() -> void:
 		if why == "fled":
 			_toast_text(tr("UI_BOSS_FLED") % tr(u.display_name_key()), 3.0))
 	sim.guests_left.connect(func(_ids): _toast_text(tr("UI_GUESTS_LEFT"), 3.0))
+	sim.guests_arrived.connect(func(ids):
+		AudioManager.play_sfx("level_up")
+		_toast_text(tr("UI_GUEST_ARRIVED") % ", ".join(PackedStringArray(ids.map(func(id): return tr(sim.heroes[id]["data"].name_key)))), 4.0))
 	_build_hud()
 	InputRouter.tapped.connect(_on_tap)
 	InputRouter.long_pressed.connect(_on_long_press)
@@ -570,6 +573,8 @@ func _update_hud() -> void:
 			var status := ""
 			if slot["gone"]:
 				status = tr("UI_SEALED")
+			elif slot["away"]:
+				status = tr("UI_ON_THE_WAY")
 			elif slot["hp"] <= 0 and slot["unit"] == null:
 				status = tr("UI_FALLEN")
 			elif slot["unit"] != null:

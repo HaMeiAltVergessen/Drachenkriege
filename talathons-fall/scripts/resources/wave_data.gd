@@ -12,6 +12,8 @@ extends Resource
 @export var event_dialog: DialogData
 ## Guest heroes leave the field when this wave starts (e.g. Lorin's seals close).
 @export var guests_leave: bool = false
+## Ids of guest heroes who only arrive with this wave (greyed out until then).
+@export var guests_arrive: Array[String] = []
 
 
 func duration() -> float:

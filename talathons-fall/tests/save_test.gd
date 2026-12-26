@@ -105,6 +105,15 @@ func _run() -> void:
 	var undecided := v4.duplicate(true)
 	expect(SaveManager.from_dict(v4), "v4 save loads")
 	expect(GameState.is_faction_unlocked("goldagath"), "Gol'dagath opens for finished side choices")
+	expect(not GameState.is_faction_unlocked("azar"), "Azar waits for the north")
 	undecided["campaigns"]["zireal"]["side"] = Enums.ActVariant.NONE
 	expect(SaveManager.from_dict(undecided), "v4 save without a side loads")
 	expect(not GameState.is_faction_unlocked("goldagath"), "stays locked before the side choice")
+
+	# v5 save (before M11): the same step for Azar after Gol'dagath's side choice.
+	var v5 := before.duplicate(true)
+	v5["version"] = 5
+	v5["unlocked_factions"] = ["zireal", "goldagath"]
+	v5["campaigns"]["goldagath"] = { "cleared": [], "side": Enums.ActVariant.CORRUPT, "stars": {} }
+	expect(SaveManager.from_dict(v5), "v5 save loads")
+	expect(GameState.is_faction_unlocked("azar"), "Azar opens for finished side choices")

@@ -14,6 +14,10 @@ extends Resource
 @export var attack_range: float = 3.0
 ## Area damage radius around the target (0 = single target).
 @export var splash_radius: float = 0.0
+## Fire: hits burn the target for this share of the attack per second ...
+@export var burn_power: float = 0.0
+## ... over this many seconds. Burning enemies spread it when they die and cannot be raised.
+@export var burn_time: float = 0.0
 @export var can_hit_flyers: bool = true
 ## Enums.TargetPriority
 @export var target_priority: int = Enums.TargetPriority.FIRST

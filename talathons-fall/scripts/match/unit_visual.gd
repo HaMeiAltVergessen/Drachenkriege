@@ -99,7 +99,7 @@ func set_charge(v: float) -> void:
 
 # States: stealthed units are translucent, burning ones glow orange, overloaded heroes violet.
 # rage 0..1 = fire blood boiling (red); form = the dragon has broken out.
-func set_status(stealthed: bool, burning: bool, overloaded := false, rage := 0.0, form := false) -> void:
+func set_status(stealthed: bool, burning: bool, overloaded := false, rage := 0.0, form := false, spirit := false) -> void:
 	var node: CanvasItem = _anim if _anim != null else _sprite
 	if node == null:
 		return
@@ -107,7 +107,9 @@ func set_status(stealthed: bool, burning: bool, overloaded := false, rage := 0.0
 	if form:
 		var pulse := 0.5 + 0.5 * sin(_t * 9.0)
 		c = Color(1.5, 0.85, 0.5).lerp(Color(1.9, 0.6, 0.35), pulse)
-	c.a = 0.4 if stealthed else 1.0
+	if spirit:   # fire spirit: a flickering ember of the fallen
+		c = Color(1.6, 0.95, 0.5).lerp(Color(1.7, 0.6, 0.3), 0.5 + 0.5 * sin(_t * 12.0))
+	c.a = 0.4 if stealthed else (0.7 if spirit else 1.0)
 	node.modulate = c
 
 

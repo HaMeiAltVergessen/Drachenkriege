@@ -3,7 +3,7 @@
 extends Node
 
 const SAVE_PATH := "user://savegame.json"
-const VERSION := 5
+const VERSION := 6
 
 ## Tests point this at a scratch file so a real savegame is never touched.
 var save_path: String = SAVE_PATH
@@ -101,8 +101,11 @@ func _migrate(d: Dictionary) -> Dictionary:
 		d = _v3_to_v4(d)
 		v = 4
 	if v < 5:
-		d = _v4_to_v5(d)
+		d = _open_after_side(d, "zireal", "goldagath")
 		v = 5
+	if v < 6:
+		d = _open_after_side(d, "goldagath", "azar")
+		v = 6
 	d["version"] = v
 	return d
 
@@ -146,13 +149,13 @@ func _v3_to_v4(d: Dictionary) -> Dictionary:
 	return d
 
 
-# v5: Gol'dagath opens with Zirael's side choice; games that already chose get it now.
-func _v4_to_v5(d: Dictionary) -> Dictionary:
+# v5 / v6: a campaign opens with the side choice of the one before; games that already chose get it now.
+func _open_after_side(d: Dictionary, fid: String, next: String) -> Dictionary:
 	var camp = d.get("campaigns", {})
 	var open = d.get("unlocked_factions")
-	if open is Array and "goldagath" not in open and camp is Dictionary and camp.get("zireal") is Dictionary \
-			and int(camp["zireal"].get("side", 0)) != Enums.ActVariant.NONE:
-		open.append("goldagath")
+	if open is Array and next not in open and camp is Dictionary and camp.get(fid) is Dictionary \
+			and int(camp[fid].get("side", 0)) != Enums.ActVariant.NONE:
+		open.append(next)
 	return d
 
 

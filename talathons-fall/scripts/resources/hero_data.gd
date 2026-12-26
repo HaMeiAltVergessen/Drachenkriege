@@ -38,6 +38,10 @@ extends Resource
 @export var blood_rage: float = 0.0
 ## Splash of the normal attack in tiles (half damage around the target), 0 = none.
 @export var splash_radius: float = 0.0
+## Fire: hits burn the target for this share of the attack per second ...
+@export var burn_power: float = 0.0
+## ... over this many seconds. Burning enemies spread it when they die and cannot be raised.
+@export var burn_time: float = 0.0
 ## +attack per wave started while the hero stands on the field, up to wave_growth_max.
 @export var wave_growth: float = 0.0
 @export var wave_growth_max: float = 1.0
