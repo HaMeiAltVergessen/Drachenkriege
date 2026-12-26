@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_jbnbf"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_6tb26"]
+[ext_resource type="Resource" path="res://data/units/hrk_palace_guard.tres" id="3_xht47"]
+[ext_resource type="Resource" path="res://data/units/hrk_possessed.tres" id="4_ulj6k"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_tjxl3"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_c30pu"]
+
+[sub_resource type="Resource" id="Resource_5hprk"]
+script = ExtResource("2_6tb26")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 4.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_xht47")
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_42qn2"]
+script = ExtResource("1_jbnbf")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_6tb26")]([SubResource("Resource_5hprk")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_gydhl"]
+script = ExtResource("2_6tb26")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 14.0
+first_delay = 1.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("4_ulj6k")
+summon_count = 3
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_gj0g2"]
+script = ExtResource("2_6tb26")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 18.0
+first_delay = 4.0
+power = 0.5
+radius = 1.5
+duration = 8.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_u041l"]
+script = ExtResource("1_jbnbf")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_6tb26")]([SubResource("Resource_gydhl"), SubResource("Resource_gj0g2")])
+announce_key = "BOSS_PHASE_PRINCE"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("5_tjxl3")
+id = "hrk_boss_prince_freed"
+name_key = "UNIT_HRK_BOSS_PRINCE_NAME"
+desc_key = "UNIT_HRK_BOSS_PRINCE_DESC"
+faction_id = "harkim"
+target_class = 1
+max_hp = 9000
+attack = 180
+defense = 35
+attack_interval = 1.6
+move_speed = 0.4
+attack_range = 2.0
+is_ranged = true
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("6_c30pu")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_jbnbf")]([SubResource("Resource_42qn2"), SubResource("Resource_u041l")])
+flees = true
+visual_scale = 1.5

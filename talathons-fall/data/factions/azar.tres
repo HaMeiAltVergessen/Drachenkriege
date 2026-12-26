@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="FactionData" load_steps=67 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/act_data.gd" id="1_3mapd"]
+[ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="2_5ujdq"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act1_intro.tres" id="2_fk6c0"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="3_e4klj"]
+[ext_resource type="Resource" path="res://data/barracks/aza_barracks_regiment.tres" id="4_7v36o"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_01.tres" id="4_l0s4w"]
+[ext_resource type="Resource" path="res://data/barracks/aza_barracks_ember.tres" id="5_655om"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_02.tres" id="5_eh6m6"]
+[ext_resource type="Script" path="res://scripts/resources/city_data.gd" id="6_bkrts"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_03.tres" id="6_pbsao"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_04.tres" id="6_si5v4"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_05.tres" id="7_1tfwt"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="7_35wf0"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_06.tres" id="8_il6p1"]
+[ext_resource type="Script" path="res://scripts/resources/faction_data.gd" id="8_s002i"]
+[ext_resource type="TileSet" path="res://assets/tiles/azar_iso_tileset.tres" id="9_laeng"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_07.tres" id="9_qkgeu"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_08.tres" id="10_c2nth"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="10_wh1el"]
+[ext_resource type="Resource" path="res://data/towers/aza_wall_bow.tres" id="11_4we6v"]
+[ext_resource type="Resource" path="res://data/waves/aza_a1_09.tres" id="11_jodcu"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act2_intro.tres" id="12_7femd"]
+[ext_resource type="Resource" path="res://data/towers/aza_fire_bowl.tres" id="12_jhbjf"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_01.tres" id="13_jxiv4"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_02.tres" id="14_m34xq"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_03.tres" id="15_0so5r"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_04.tres" id="16_pbsao"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_05.tres" id="17_rgyms"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act2_outro.tres" id="18_kjuwx"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act3_noble_intro.tres" id="19_e4fgg"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_06.tres" id="19_rgyms"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_07.tres" id="20_kjuwx"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_01.tres" id="20_mnaxg"]
+[ext_resource type="Resource" path="res://data/waves/aza_a2_08.tres" id="21_e4fgg"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_02.tres" id="21_jtjhr"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_05.tres" id="22_26hq4"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act3_noble_outro.tres" id="23_pmn7e"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act3_corrupt_intro.tres" id="24_1wp11"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_01.tres" id="25_sqpww"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_03.tres" id="26_mnaxg"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_02.tres" id="26_y5yfp"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_act3_corrupt_outro.tres" id="27_cmhiw"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_04.tres" id="27_jtjhr"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_06.tres" id="29_26hq4"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3n_07.tres" id="30_pmn7e"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_nar_1.tres" id="33_oc5gu"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_nar_2.tres" id="34_8t2dn"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_03.tres" id="35_1wp11"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_sur_1.tres" id="35_dxfi8"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_sur_2.tres" id="36_1ou8y"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_04.tres" id="36_sqpww"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_ramad_1.tres" id="37_xhoyh"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_05.tres" id="37_y5yfp"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_06.tres" id="38_cmhiw"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_ramad_2.tres" id="38_k7nid"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_bahr_1.tres" id="39_degn7"]
+[ext_resource type="Resource" path="res://data/waves/aza_a3c_07.tres" id="39_oc5gu"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_hub_bahr_2.tres" id="40_31hdo"]
+
+[sub_resource type="Resource" id="Resource_6415x"]
+script = ExtResource("1_3mapd")
+id = "aza_act1"
+name_key = "ACT_AZA_ACT1_NAME"
+act_number = 1
+variant = 0
+maps = Array[ExtResource("2_5ujdq")]([ExtResource("4_l0s4w"), ExtResource("5_eh6m6"), ExtResource("6_pbsao"), ExtResource("6_si5v4"), ExtResource("7_1tfwt"), ExtResource("8_il6p1"), ExtResource("9_qkgeu"), ExtResource("10_c2nth"), ExtResource("11_jodcu")])
+demo_playable = false
+intro = ExtResource("2_fk6c0")
+map_color = Color(0.21, 0.13, 0.1, 1)
+
+[sub_resource type="Resource" id="Resource_8x8vh"]
+script = ExtResource("1_3mapd")
+id = "aza_act2"
+name_key = "ACT_AZA_ACT2_NAME"
+act_number = 2
+variant = 0
+maps = Array[ExtResource("2_5ujdq")]([ExtResource("13_jxiv4"), ExtResource("14_m34xq"), ExtResource("15_0so5r"), ExtResource("16_pbsao"), ExtResource("17_rgyms"), ExtResource("19_rgyms"), ExtResource("20_kjuwx"), ExtResource("21_e4fgg")])
+demo_playable = false
+intro = ExtResource("12_7femd")
+outro = ExtResource("18_kjuwx")
+map_color = Color(0.14, 0.17, 0.2, 1)
+
+[sub_resource type="Resource" id="Resource_p0bfm"]
+script = ExtResource("1_3mapd")
+id = "aza_act3_noble"
+name_key = "ACT_AZA_ACT3_NOBLE_NAME"
+act_number = 3
+variant = 1
+maps = Array[ExtResource("2_5ujdq")]([ExtResource("20_mnaxg"), ExtResource("21_jtjhr"), ExtResource("26_mnaxg"), ExtResource("27_jtjhr"), ExtResource("22_26hq4"), ExtResource("29_26hq4"), ExtResource("30_pmn7e")])
+demo_playable = false
+intro = ExtResource("19_e4fgg")
+outro = ExtResource("23_pmn7e")
+map_color = Color(0.22, 0.2, 0.13, 1)
+
+[sub_resource type="Resource" id="Resource_l0ll8"]
+script = ExtResource("1_3mapd")
+id = "aza_act3_corrupt"
+name_key = "ACT_AZA_ACT3_CORRUPT_NAME"
+act_number = 3
+variant = 2
+maps = Array[ExtResource("2_5ujdq")]([ExtResource("25_sqpww"), ExtResource("26_y5yfp"), ExtResource("35_1wp11"), ExtResource("36_sqpww"), ExtResource("37_y5yfp"), ExtResource("38_cmhiw"), ExtResource("39_oc5gu")])
+demo_playable = false
+intro = ExtResource("24_1wp11")
+outro = ExtResource("27_cmhiw")
+map_color = Color(0.24, 0.12, 0.09, 1)
+
+[sub_resource type="Resource" id="Resource_0xvla"]
+script = ExtResource("6_bkrts")
+id = "aza_nar"
+name_key = "CITY_AZA_NAR_NAME"
+map_pos = Vector2(0.5, 0.3)
+services = Array[int]([0, 1])
+dialogs = Array[ExtResource("7_35wf0")]([ExtResource("33_oc5gu"), ExtResource("34_8t2dn")])
+
+[sub_resource type="Resource" id="Resource_h1bw5"]
+script = ExtResource("6_bkrts")
+id = "aza_sur"
+name_key = "CITY_AZA_SUR_NAME"
+map_pos = Vector2(0.26, 0.58)
+services = Array[int]([2])
+dialogs = Array[ExtResource("7_35wf0")]([ExtResource("35_dxfi8"), ExtResource("36_1ou8y")])
+
+[sub_resource type="Resource" id="Resource_sowy3"]
+script = ExtResource("6_bkrts")
+id = "aza_ramad"
+name_key = "CITY_AZA_RAMAD_NAME"
+map_pos = Vector2(0.74, 0.56)
+services = Array[int]([3])
+dialogs = Array[ExtResource("7_35wf0")]([ExtResource("37_xhoyh"), ExtResource("38_k7nid")])
+
+[sub_resource type="Resource" id="Resource_xowuk"]
+script = ExtResource("6_bkrts")
+id = "aza_bahr"
+name_key = "CITY_AZA_BAHR_NAME"
+map_pos = Vector2(0.5, 0.78)
+services = Array[int]([4])
+dialogs = Array[ExtResource("7_35wf0")]([ExtResource("39_degn7"), ExtResource("40_31hdo")])
+
+[resource]
+script = ExtResource("8_s002i")
+id = "azar"
+name_key = "FACTION_AZAR_NAME"
+playable = true
+color = Color(0.92, 0.42, 0.22, 1)
+tileset = ExtResource("9_laeng")
+material_id = "mat_azar"
+material_name_key = "MATERIAL_AZAR_NAME"
+starter_hero_id = "aza_ibraham"
+unlocks_faction_id = ""
+acts = Array[ExtResource("1_3mapd")]([SubResource("Resource_6415x"), SubResource("Resource_8x8vh"), SubResource("Resource_p0bfm"), SubResource("Resource_l0ll8")])
+cities = Array[ExtResource("6_bkrts")]([SubResource("Resource_0xvla"), SubResource("Resource_h1bw5"), SubResource("Resource_sowy3"), SubResource("Resource_xowuk")])
+towers = Array[ExtResource("10_wh1el")]([ExtResource("11_4we6v"), ExtResource("12_jhbjf")])
+barracks = Array[ExtResource("3_e4klj")]([ExtResource("4_7v36o"), ExtResource("5_655om")])

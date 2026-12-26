@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/agamoths_flame.tres" id="1_bcut6"]
+[ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_g7few"]
+[ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_xr1pv"]
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_slq8m"]
+
+[resource]
+script = ExtResource("4_slq8m")
+id = "aza_ardavan"
+name_key = "HERO_AZA_ARDAVAN_NAME"
+faction_id = "azar"
+tier = 2
+hero_class = 0
+placement = 0
+max_hp = 2100
+attack = 180
+defense = 52
+attack_interval = 1.05
+block = 2
+holds_line = true
+range_pattern = Array[Vector2i]([Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1)])
+heals = false
+target_priority = 0
+deploy_cost = 20
+redeploy_cooldown = 20.0
+ability = ExtResource("1_bcut6")
+ability_noble = ExtResource("3_xr1pv")
+ability_corrupt = ExtResource("2_g7few")
+blood_rage = 0.0
+splash_radius = 0.9
+burn_power = 0.25
+burn_time = 3.0
+wave_growth = 0.0
+wave_growth_max = 1.0
+overload_waves = 0
+overload_power = 0.2
+overload_radius = 1.5
+overload_interval = 4.0
+min_return_hp_ratio = 0.0
+recruitable = false
+recruit_gold = 0
+recruit_material = 0

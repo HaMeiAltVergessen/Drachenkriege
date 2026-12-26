@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_6lm2q"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_gq2jq"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="3_84hwp"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_1cajn"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_5s7uu"]
+
+[sub_resource type="Resource" id="Resource_ac0st"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A3N_01_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_8yjy5"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_AZA_A3N_01_INTRO_2"
+portrait = ExtResource("3_84hwp")
+
+[sub_resource type="Resource" id="Resource_0x7mx"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A3N_01_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_qo5cy"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_AZA_A3N_01_INTRO_4"
+portrait = ExtResource("3_84hwp")
+
+[sub_resource type="Resource" id="Resource_5wfo8"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "CS_AZA_A3N_01_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_4j0px"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "CS_AZA_A3N_01_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_fdp1y"]
+script = ExtResource("2_gq2jq")
+speaker_name_key = "HERO_AZA_AZAGOR_NAME"
+text_key = "CS_AZA_A3N_01_INTRO_7"
+
+[sub_resource type="Resource" id="Resource_s0bs1"]
+script = ExtResource("4_1cajn")
+id = "aza_a3n_01_intro_1"
+lines = Array[ExtResource("2_gq2jq")]([SubResource("Resource_ac0st"), SubResource("Resource_8yjy5"), SubResource("Resource_0x7mx"), SubResource("Resource_qo5cy"), SubResource("Resource_5wfo8"), SubResource("Resource_4j0px"), SubResource("Resource_fdp1y")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_wl8fx"]
+script = ExtResource("1_6lm2q")
+image_id = "cs_aza_a3n_01_1"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = "MAP_AZA_A3N_01_NAME"
+dialog = SubResource("Resource_s0bs1")
+zoom = true
+
+[resource]
+script = ExtResource("5_5s7uu")
+id = "aza_a3n_01_intro"
+panels = Array[ExtResource("1_6lm2q")]([SubResource("Resource_wl8fx")])
+music_key = ""

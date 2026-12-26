@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_y0kad"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_4ihbx"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_cpwbo"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="4_kr2f1"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_4gffm"]
+
+[sub_resource type="Resource" id="Resource_f5b6c"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_natkk"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_afmaw"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_n8p8p"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_f3lll"]
+script = ExtResource("3_cpwbo")
+id = "aza_act3_corrupt_outro_1"
+lines = Array[ExtResource("2_4ihbx")]([SubResource("Resource_f5b6c"), SubResource("Resource_natkk"), SubResource("Resource_afmaw"), SubResource("Resource_n8p8p")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_rfxwx"]
+script = ExtResource("1_y0kad")
+image_id = "cs_aza_a3c_end"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_f3lll")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_j0jt7"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_5"
+
+[sub_resource type="Resource" id="Resource_hs1ng"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_6"
+portrait = ExtResource("4_kr2f1")
+
+[sub_resource type="Resource" id="Resource_3yb4d"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_7"
+portrait = ExtResource("4_kr2f1")
+
+[sub_resource type="Resource" id="Resource_pkdt1"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_8"
+
+[sub_resource type="Resource" id="Resource_8qjgn"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_9"
+portrait = ExtResource("4_kr2f1")
+
+[sub_resource type="Resource" id="Resource_q70po"]
+script = ExtResource("3_cpwbo")
+id = "aza_act3_corrupt_outro_2"
+lines = Array[ExtResource("2_4ihbx")]([SubResource("Resource_j0jt7"), SubResource("Resource_hs1ng"), SubResource("Resource_3yb4d"), SubResource("Resource_pkdt1"), SubResource("Resource_8qjgn")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_fi7ns"]
+script = ExtResource("1_y0kad")
+image_id = "cs_aza_a3c_lorin"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = ""
+dialog = SubResource("Resource_q70po")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_ykxem"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_10"
+
+[sub_resource type="Resource" id="Resource_isosd"]
+script = ExtResource("2_4ihbx")
+speaker_name_key = "SPEAKER_SHARD"
+text_key = "CS_AZA_ACT3_CORRUPT_OUTRO_11"
+
+[sub_resource type="Resource" id="Resource_c3eda"]
+script = ExtResource("3_cpwbo")
+id = "aza_act3_corrupt_outro_3"
+lines = Array[ExtResource("2_4ihbx")]([SubResource("Resource_ykxem"), SubResource("Resource_isosd")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_so3ad"]
+script = ExtResource("1_y0kad")
+image_id = "cs_aza_a3c_harbour"
+color = Color(0.07, 0.17, 0.24, 1)
+title_key = ""
+dialog = SubResource("Resource_c3eda")
+zoom = true
+
+[resource]
+script = ExtResource("5_4gffm")
+id = "aza_act3_corrupt_outro"
+panels = Array[ExtResource("1_y0kad")]([SubResource("Resource_rfxwx"), SubResource("Resource_fi7ns"), SubResource("Resource_so3ad")])
+music_key = ""

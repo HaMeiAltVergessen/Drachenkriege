@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_2wcn6"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_qx5d8"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_34ox2"]
+
+[resource]
+script = ExtResource("2_qx5d8")
+id = "aza_regiment"
+name_key = "UNIT_AZA_REGIMENT_NAME"
+desc_key = "UNIT_AZA_REGIMENT_DESC"
+faction_id = "azar"
+target_class = 0
+max_hp = 520
+attack = 32
+defense = 24
+attack_interval = 1.2
+move_speed = 0.0
+attack_range = 0.8
+is_ranged = false
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 1
+is_boss = false
+traits = Array[ExtResource("3_34ox2")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_2wcn6")]([])
+flees = false
+visual_scale = 1.0

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_jq1rm"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_3vejs"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="3_hnkjw"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_d1a8h"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_1pqv5"]
+
+[sub_resource type="Resource" id="Resource_i45y1"]
+script = ExtResource("2_3vejs")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A3C_05_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_c5t86"]
+script = ExtResource("2_3vejs")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A3C_05_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_qkh43"]
+script = ExtResource("2_3vejs")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_AZA_A3C_05_INTRO_3"
+portrait = ExtResource("3_hnkjw")
+
+[sub_resource type="Resource" id="Resource_578jb"]
+script = ExtResource("2_3vejs")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "CS_AZA_A3C_05_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_enjq1"]
+script = ExtResource("2_3vejs")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A3C_05_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_5jjmv"]
+script = ExtResource("4_d1a8h")
+id = "aza_a3c_05_intro_1"
+lines = Array[ExtResource("2_3vejs")]([SubResource("Resource_i45y1"), SubResource("Resource_c5t86"), SubResource("Resource_qkh43"), SubResource("Resource_578jb"), SubResource("Resource_enjq1")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_nlwte"]
+script = ExtResource("1_jq1rm")
+image_id = "cs_aza_a3c_05_1"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = "MAP_AZA_A3C_05_NAME"
+dialog = SubResource("Resource_5jjmv")
+zoom = true
+
+[resource]
+script = ExtResource("5_1pqv5")
+id = "aza_a3c_05_intro"
+panels = Array[ExtResource("1_jq1rm")]([SubResource("Resource_nlwte")])
+music_key = ""

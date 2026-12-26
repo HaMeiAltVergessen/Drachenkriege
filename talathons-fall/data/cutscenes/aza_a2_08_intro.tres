@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_f0wnb"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_upfr2"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_y1b1n"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_44vqb"]
+
+[sub_resource type="Resource" id="Resource_amde0"]
+script = ExtResource("2_upfr2")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A2_08_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_0w2ed"]
+script = ExtResource("2_upfr2")
+speaker_name_key = "UNIT_HRK_HARKIM_NAME"
+text_key = "CS_AZA_A2_08_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_n8oop"]
+script = ExtResource("2_upfr2")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A2_08_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_oeh63"]
+script = ExtResource("2_upfr2")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A2_08_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_fa64b"]
+script = ExtResource("2_upfr2")
+speaker_name_key = "HERO_AZA_SHANYI_NAME"
+text_key = "CS_AZA_A2_08_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_nsf08"]
+script = ExtResource("2_upfr2")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "CS_AZA_A2_08_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_7quof"]
+script = ExtResource("3_y1b1n")
+id = "aza_a2_08_intro_1"
+lines = Array[ExtResource("2_upfr2")]([SubResource("Resource_amde0"), SubResource("Resource_0w2ed"), SubResource("Resource_n8oop"), SubResource("Resource_oeh63"), SubResource("Resource_fa64b"), SubResource("Resource_nsf08")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_3ew0p"]
+script = ExtResource("1_f0wnb")
+image_id = "cs_aza_a2_08_1"
+color = Color(0.07, 0.17, 0.24, 1)
+title_key = "MAP_AZA_A2_08_NAME"
+dialog = SubResource("Resource_7quof")
+zoom = true
+
+[resource]
+script = ExtResource("4_44vqb")
+id = "aza_a2_08_intro"
+panels = Array[ExtResource("1_f0wnb")]([SubResource("Resource_3ew0p")])
+music_key = ""

@@ -30,6 +30,7 @@ func _initialize() -> void:
 	_gen_harkim()
 	_gen_m9_bosses()
 	_gen_m10_bosses()
+	_gen_m11()
 	print("GEN_ENEMIES_DONE created=%d kept=%d patched=%d" % [created, kept, patched])
 	quit()
 
@@ -485,6 +486,80 @@ func _gen_m10_bosses() -> void:
 			_ph(1.0, [_ab(K.SHIELD, 15.0, 4.0, 0.2, { "duration": 6.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": militia, "count": 3 })]),
 			_ph(0.5, [_ab(K.SLAM, 10.0, 2.0, 1.4, { "radius": 1.6 })], "BOSS_PHASE_CAPTAIN_T")] })
 	_add_bosses("zireal", [captain])
+
+
+# ---------------------------------------------------------------------------
+# The Azar campaign (M11): the Alar and its bosses. The Alar are almost bosses themselves,
+# so the wave generator never draws them; maps place them one by one ("guards").
+# ---------------------------------------------------------------------------
+func _gen_m11() -> void:
+	var risen: UnitData = load(UNITS % "hrk_risen")
+	var archer: UnitData = load(UNITS % "hrk_grave_archer")
+	var possessed: UnitData = load(UNITS % "hrk_possessed")
+	var palace: UnitData = load(UNITS % "hrk_palace_guard")
+	var ember: UnitData = load(UNITS % "drc_ember")
+	var blade := _u("hrk_alar_blade", "harkim", T.MELEE, [2600, 125, 50, 1.2, 0.6, 0.9], {
+		"bounty": 8, "threat": 6.0, "weight": 2, "leak": 2, "scale": 1.25, "traits": [_t(TK.ARMORED, 0.4), _t(TK.BERSERK, 0.4, { "power": 0.5 })] })
+	var judge := _u("hrk_alar_judge", "harkim", T.RANGED, [1600, 150, 30, 2.0, 0.6, 2.8], {
+		"bounty": 8, "threat": 6.0, "leak": 2, "scale": 1.2, "traits": [_t(TK.BURN, 18.0, { "duration": 4.0 })] })
+	var monk := _u("hrk_alar_monk", "harkim", T.RANGED, [1900, 70, 30, 1.8, 0.6, 2.2], {
+		"bounty": 8, "threat": 6.0, "leak": 2, "scale": 1.2, "traits": [_t(TK.HEAL_AURA, 120.0, { "radius": 2.2, "interval": 4.0 }), _t(TK.REGEN, 15.0)] })
+
+	var lord := _u("hrk_boss_bone_lord", "harkim", T.MELEE, [3800, 145, 30, 2.1, 0.4, 1.0], {
+		"bounty": 10, "scale": 1.6, "token": _tex(ENEMY_ART % "bone_colossus"), "boss": [
+			_ph(1.0, [_ab(K.SLAM, 13.0, 5.0, 1.2, { "radius": 1.6 })]),
+			_ph(0.45, [_ab(K.SUMMON, 15.0, 1.0, 1.0, { "unit": risen, "count": 4 }), _ab(K.SHIELD, 18.0, 4.0, 0.2, { "duration": 6.0 })], "BOSS_PHASE_BONE_LORD")] })
+	# Harkim before Zirael: Lorin drives him back into the sea.
+	var coast := _u("hrk_boss_harkim_coast", "harkim", T.RANGED, [9000, 190, 35, 1.8, 0.35, 2.0], {
+		"bounty": 18, "flees": true, "scale": 1.8, "texts_of": "hrk_harkim", "traits": [_t(TK.RAISE_DEAD, 0.0, { "radius": 3.0, "interval": 8.0 })], "boss": [
+			_ph(1.0, [_ab(K.SUMMON, 13.0, 3.0, 1.0, { "unit": risen, "count": 5 }), _ab(K.SHIELD, 18.0, 6.0, 0.2, { "duration": 6.0 })]),
+			_ph(0.5, [_ab(K.SUMMON, 12.0, 0.5, 1.0, { "unit": archer, "count": 4 }), _ab(K.SLAM, 11.0, 3.0, 1.4, { "radius": 2.0 })], "BOSS_PHASE_HARKIM_COAST")] })
+	# Sahir walks away laughing the first time. In front of the temple he does not.
+	var sahirs := []
+	for spec in [["hrk_boss_sahir", 6500, 185, true], ["hrk_boss_sahir_last", 8000, 210, false]]:
+		sahirs.append(_u(spec[0], "harkim", T.MELEE, [spec[1], spec[2], 50, 1.4, 0.42, 1.0], {
+			"bounty": 14, "flees": spec[3], "scale": 1.5, "texts_of": "hrk_boss_sahir", "boss": [
+				_ph(1.0, [_ab(K.LEAP, 14.0, 5.0, 1.5), _ab(K.SHIELD, 18.0, 8.0, 0.15, { "duration": 5.0 })]),
+				_ph(0.5, [_ab(K.ENRAGE, 16.0, 0.5, 0.6, { "duration": 8.0 }), _ab(K.SLAM, 11.0, 3.0, 1.4, { "radius": 1.8 })], "BOSS_PHASE_SAHIR")] }))
+	# The prince dies on the Darkness path and is freed on the other.
+	var princes := []
+	for spec in [["hrk_boss_prince", false], ["hrk_boss_prince_freed", true]]:
+		princes.append(_u(spec[0], "harkim", T.RANGED, [9000, 180, 35, 1.6, 0.4, 2.0], {
+			"bounty": 15, "flees": spec[1], "scale": 1.5, "texts_of": "hrk_boss_prince", "boss": [
+				_ph(1.0, [_ab(K.SUMMON, 15.0, 4.0, 1.0, { "unit": palace, "count": 2 })]),
+				_ph(0.5, [_ab(K.SUMMON, 14.0, 1.0, 1.0, { "unit": possessed, "count": 3 }), _ab(K.ENRAGE, 18.0, 4.0, 0.5, { "duration": 8.0 })], "BOSS_PHASE_PRINCE")] }))
+	var kevthar := _u("hrk_boss_kevthar", "harkim", T.MELEE, [8500, 220, 45, 1.0, 0.45, 1.0], {
+		"bounty": 15, "scale": 1.5, "token": _hero_token("aza_kevthar"), "boss": [
+			_ph(1.0, [_ab(K.LEAP, 13.0, 4.0, 1.5)]),
+			_ph(0.5, [_ab(K.SHIELD, 16.0, 0.5, 0.25, { "duration": 6.0 }), _ab(K.ENRAGE, 17.0, 6.0, 0.6, { "duration": 8.0 })], "BOSS_PHASE_KEVTHAR")] })
+	_add_bosses("harkim", [coast, lord] + sahirs + princes + [kevthar])
+	_add_summons("harkim", [blade, judge, monk])
+
+	var azagor := _u("drc_boss_azagor", "dragon", T.RANGED, [11000, 220, 35, 1.9, 0.36, 2.2], {
+		"bounty": 18, "scale": 1.6, "token": _hero_token("aza_azagor"), "traits": [_t(TK.BURN, 22.0, { "duration": 4.0 })], "boss": [
+			_ph(1.0, [_ab(K.SUMMON, 14.0, 3.0, 1.0, { "unit": ember, "count": 4 })]),
+			_ph(0.6, [_ab(K.SLAM, 10.0, 2.0, 1.5, { "radius": 2.2 }), _ab(K.SHIELD, 18.0, 5.0, 0.15, { "duration": 5.0 })], "BOSS_PHASE_AZAGOR"),
+			_ph(0.25, [_ab(K.ENRAGE, 14.0, 0.5, 0.7, { "duration": 9.0 }), _ab(K.SLAM, 8.0, 3.0, 1.6, { "radius": 2.6 })], "BOSS_PHASE_AZAGOR_2")] })
+	_add_bosses("dragon", [azagor])
+
+	# The two bosses from M8 get their scenes.
+	var captain: UnitData = load(UNITS % "hrk_palace_captain")
+	if captain.boss_phases[1].dialog == null:
+		captain.boss_phases[1].dialog = _story_dialog("aza_a1_09_boss")
+		_patch(captain, "dialog")
+	var harkim: UnitData = load(UNITS % "hrk_harkim")
+	if harkim.boss_phases.size() == 2:
+		harkim.boss_phases[1].dialog = _story_dialog("aza_a3_boss")
+		harkim.boss_phases.append(_ph(0.2, [_ab(K.ENRAGE, 14.0, 0.5, 0.8, { "duration": 10.0 }), _ab(K.SUMMON, 12.0, 2.0, 1.0, { "unit": risen, "count": 5 })], "BOSS_PHASE_HARKIM_LAST"))
+		_patch(harkim, "dialog, last phase")
+
+
+func _add_summons(roster_id: String, list: Array) -> void:
+	var r: EnemyRoster = load(ROSTERS % roster_id)
+	var fresh := list.filter(func(u): return u not in r.summons)
+	if not fresh.is_empty():
+		r.summons.append_array(fresh)
+		_patch(r, "summons")
 
 
 func _add_bosses(roster_id: String, bosses: Array) -> void:

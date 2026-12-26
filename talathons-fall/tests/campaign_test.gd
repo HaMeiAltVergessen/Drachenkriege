@@ -12,6 +12,7 @@ func _run() -> void:
 	_test_zirael()
 	_test_zirael_acts()
 	_test_goldagath_acts()
+	_test_azar_acts()
 	_test_story_structure()
 	_test_bosses()
 	_test_placeholder_tokens()
@@ -276,12 +277,58 @@ func _test_goldagath_acts() -> void:
 		expect(h.blood_rage > 0.0, "%s has hot blood" % h.id)
 
 
+func _test_azar_acts() -> void:
+	var a := ContentDB.get_faction("azar")
+	var V := Enums.ActVariant
+	_check_campaign(a, "aza")
+	expect(a.playable and a.tileset != null and a.material_id == "mat_azar", "playable with its own look and material")
+	expect_eq(ContentDB.get_faction("goldagath").unlocks_faction_id, "azar", "the north's side choice opens the south")
+	expect_eq(a.starter_hero_id, "aza_ibraham", "Ibraham is the starter")
+	var services := {}
+	for c in a.cities:
+		for s in c.services:
+			services[s] = true
+	expect_eq(services.size(), Enums.CityService.size(), "the base offers every service")
+	var rewards := {}
+	var arrivals := {}
+	for ws in a.all_maps():
+		expect_eq(ws.faction_id, "azar", "%s belongs to the south" % ws.id)
+		expect(ws.loot_table.id.begins_with("loot_aza"), "%s has southern loot" % ws.id)
+		expect(ws.spirit_melee != null and ws.spirit_ranged != null, "%s: the fallen leave spirits" % ws.id)
+		if ws.reward_hero_id != "":
+			rewards[ws.id] = ws.reward_hero_id
+		for w in ws.waves:
+			for id in w.guests_arrive:
+				arrivals[ws.id] = id
+				expect(w.event_dialog != null and ws.guest_heroes.any(func(h): return h.id == id), "%s: %s is a guest and says something" % [ws.id, id])
+	expect_eq(rewards, { "aza_a1_03": "aza_azagor", "aza_a2_02": "aza_etrusial", "aza_a2_03": "aza_liliana",
+		"aza_a3n_07": "aza_ardavan", "aza_a3c_07": "aza_ardavan" }, "heroes join")
+	expect_eq(arrivals, { "aza_a1_07": "aza_ardavan", "aza_a2_04": "aza_ardavan", "aza_a2_08": "zir_myth", "aza_a3c_07": "zir_myth" }, "rescues mid-match")
+	var noble := a.act(3, V.NOBLE).maps
+	var corrupt := a.act(3, V.CORRUPT).maps
+	for i in 7:
+		expect("aza_liliana" in noble[i].absent_heroes and "aza_etrusial" in noble[i].absent_heroes, "%s: both leave him" % noble[i].id)
+		expect_eq("aza_azagor" in noble[i].absent_heroes, i >= 5, "%s: Azagor leaves before he becomes the boss" % noble[i].id)
+		expect_eq(corrupt[i].absent_heroes, ["aza_kevthar"], "%s: Kevthar leaves" % corrupt[i].id)
+	expect_eq(noble[6].reward_hero_transform, Enums.TransformState.NOBLE, "Ardavan joins ennobled")
+	expect_eq(corrupt[6].reward_hero_transform, Enums.TransformState.CORRUPT, "or corrupted")
+	expect(not ContentDB.get_unit("hrk_boss_prince").flees and ContentDB.get_unit("hrk_boss_prince_freed").flees, "the prince dies or is freed")
+	for id in ["hrk_alar_blade", "hrk_alar_judge", "hrk_alar_monk"]:
+		var u := ContentDB.get_unit(id)
+		expect(u != null and not u.is_boss and u.threat >= 5.0, "%s: elite without a boss bar" % id)
+	for id in CampaignAza.COPIES:
+		var own: HeroData = ContentDB.heroes[id]
+		var model: HeroData = ContentDB.heroes[CampaignAza.COPIES[id]]
+		expect(own.name_key == model.name_key and own.max_hp == model.max_hp and own.faction_id == "azar", "%s is the same person" % id)
+
+
 # Every scene of the story structure is used by a map, an act, a boss or a city.
 func _test_story_structure() -> void:
 	var z := ContentDB.get_faction("zireal")
 	var g := ContentDB.get_faction("goldagath")
+	var s := ContentDB.get_faction("azar")
 	var used := {}
-	var maps := z.all_maps() + g.all_maps()
+	var maps := z.all_maps() + g.all_maps() + s.all_maps()
 	maps.append(z.prologue)
 	for ws in maps:
 		for c in [ws.intro, ws.outro]:
@@ -290,11 +337,11 @@ func _test_story_structure() -> void:
 		for w in ws.waves:
 			if w.event_dialog != null:
 				used[w.event_dialog.id] = true
-	for a in z.acts + g.acts:
+	for a in z.acts + g.acts + s.acts:
 		for c in [a.intro, a.outro]:
 			if c != null:
 				used[c.id] = true
-	for c in z.cities + g.cities:
+	for c in z.cities + g.cities + s.cities:
 		expect(c.dialogs.size() >= 2, "%s: conversations" % c.id)
 		for d in c.dialogs:
 			used[d.id] = true
@@ -304,6 +351,7 @@ func _test_story_structure() -> void:
 			if ph.dialog != null:
 				used[ph.dialog.id] = true
 	for table in [CampaignStory.CUTSCENES, CampaignStory.DIALOGS, CampaignStory.HUB,
-			CampaignStoryGol.CUTSCENES, CampaignStoryGol.DIALOGS, CampaignStoryGol.HUB]:
+			CampaignStoryGol.CUTSCENES, CampaignStoryGol.DIALOGS, CampaignStoryGol.HUB,
+			CampaignStoryAza.CUTSCENES, CampaignStoryAza.DIALOGS, CampaignStoryAza.HUB]:
 		for id in table:
 			expect(used.has(id), "story scene %s is used" % id)

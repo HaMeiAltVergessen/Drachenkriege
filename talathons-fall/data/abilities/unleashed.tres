@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_8288u"]
+
+[resource]
+script = ExtResource("1_8288u")
+id = "unleashed"
+name_key = "ABILITY_UNLEASHED_NAME"
+desc_key = "ABILITY_UNLEASHED_DESC"
+kind = 0
+power = 2.8
+radius = 2.6
+duration = 0.0
+cooldown = 26.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.5
+burn_time = 6.0
+max_stacks = 5
+self_cost = 0.2
+charge_kills = 0

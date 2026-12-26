@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_u8vt5"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_52k0o"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_dgp07"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_5n35q"]
+
+[sub_resource type="Resource" id="Resource_esujc"]
+script = ExtResource("2_52k0o")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A3N_04_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_7k7rm"]
+script = ExtResource("2_52k0o")
+speaker_name_key = "UNIT_HRK_BOSS_PRINCE_NAME"
+text_key = "CS_AZA_A3N_04_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_8dixr"]
+script = ExtResource("2_52k0o")
+speaker_name_key = "HERO_AZA_SHANYI_NAME"
+text_key = "CS_AZA_A3N_04_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_4px16"]
+script = ExtResource("2_52k0o")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A3N_04_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_q7ad4"]
+script = ExtResource("2_52k0o")
+speaker_name_key = "UNIT_HRK_BOSS_PRINCE_NAME"
+text_key = "CS_AZA_A3N_04_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_2ujyn"]
+script = ExtResource("3_dgp07")
+id = "aza_a3n_04_intro_1"
+lines = Array[ExtResource("2_52k0o")]([SubResource("Resource_esujc"), SubResource("Resource_7k7rm"), SubResource("Resource_8dixr"), SubResource("Resource_4px16"), SubResource("Resource_q7ad4")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_u1kmv"]
+script = ExtResource("1_u8vt5")
+image_id = "cs_aza_a3n_04_1"
+color = Color(0.26, 0.2, 0.14, 1)
+title_key = "MAP_AZA_A3N_04_NAME"
+dialog = SubResource("Resource_2ujyn")
+zoom = true
+
+[resource]
+script = ExtResource("4_5n35q")
+id = "aza_a3n_04_intro"
+panels = Array[ExtResource("1_u8vt5")]([SubResource("Resource_u1kmv")])
+music_key = ""

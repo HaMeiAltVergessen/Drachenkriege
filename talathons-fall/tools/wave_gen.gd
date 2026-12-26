@@ -8,6 +8,7 @@
 #   "waves": int, "roster": EnemyRoster or { "melee", "ranged", "flyer", "assassin", "siege": UnitData },
 #   "paths": int, "flyer_path": int (-1 = none), "boss": UnitData or null,
 #   "escorts": [[UnitData, waves before the last], ...] (optional further bosses, on the main boss's side)
+#   "guards": [[UnitData, count, waves before the last], ...] (optional elite squads on top of the budget)
 #   "budget": float (optional base override)
 # }
 # An EnemyRoster also brings elites: from their min_act on they take their share
@@ -87,6 +88,11 @@ static func build(spec: Dictionary) -> Array[WaveData]:
 				budget *= 0.7
 				w.groups.append(_group(e[0], 1, 1.0, 2.0, _main_path(spec, rng)))
 				w.announce_key = "WAVE_BOSS_GENERIC"
+		for e in spec.get("guards", []):
+			if i == n - 1 - int(e[2]):
+				w.groups.append(_group(e[0], int(e[1]), 3.0, 6.0, _main_path(spec, rng)))
+				if w.announce_key != "WAVE_BOSS_GENERIC":
+					w.announce_key = "WAVE_GUARDS"
 		for role in weights:
 			var share: float = budget * float(weights[role])
 			for pick in _units_for(spec["roster"], role, act, share):

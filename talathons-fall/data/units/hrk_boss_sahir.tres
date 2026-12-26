@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_3utp4"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_eagme"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="3_2f284"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="4_l1b1u"]
+
+[sub_resource type="Resource" id="Resource_cfby4"]
+script = ExtResource("2_eagme")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 14.0
+first_delay = 5.0
+power = 1.5
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_el6om"]
+script = ExtResource("2_eagme")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 8.0
+power = 0.15
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_ujihh"]
+script = ExtResource("1_3utp4")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_eagme")]([SubResource("Resource_cfby4"), SubResource("Resource_el6om")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_x3rfh"]
+script = ExtResource("2_eagme")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 16.0
+first_delay = 0.5
+power = 0.6
+radius = 1.5
+duration = 8.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_podd6"]
+script = ExtResource("2_eagme")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 11.0
+first_delay = 3.0
+power = 1.4
+radius = 1.8
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_7tq0a"]
+script = ExtResource("1_3utp4")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_eagme")]([SubResource("Resource_x3rfh"), SubResource("Resource_podd6")])
+announce_key = "BOSS_PHASE_SAHIR"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("3_2f284")
+id = "hrk_boss_sahir"
+name_key = "UNIT_HRK_BOSS_SAHIR_NAME"
+desc_key = "UNIT_HRK_BOSS_SAHIR_DESC"
+faction_id = "harkim"
+target_class = 0
+max_hp = 6500
+attack = 185
+defense = 50
+attack_interval = 1.4
+move_speed = 0.42
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 14
+is_boss = true
+traits = Array[ExtResource("4_l1b1u")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_3utp4")]([SubResource("Resource_ujihh"), SubResource("Resource_7tq0a")])
+flees = true
+visual_scale = 1.5

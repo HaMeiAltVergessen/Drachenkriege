@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=6 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/wall_bolt.tres" id="1_3f6rv"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="2_2xb5c"]
+[ext_resource type="Script" path="res://scripts/resources/tower_level.gd" id="3_2p3n3"]
+
+[sub_resource type="Resource" id="Resource_kxed6"]
+script = ExtResource("3_2p3n3")
+cost = 10
+attack = 111
+attack_interval = 1.27
+
+[sub_resource type="Resource" id="Resource_07oem"]
+script = ExtResource("3_2p3n3")
+cost = 14
+attack = 149
+attack_interval = 1.08
+
+[resource]
+script = ExtResource("2_2xb5c")
+id = "aza_wall_bow"
+name_key = "TOWER_AZA_WALL_BOW_NAME"
+faction_id = "azar"
+cost = 12
+max_hp = 750
+attack = 82
+attack_interval = 1.5
+attack_range = 3.3
+splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
+can_hit_flyers = true
+target_priority = 1
+ability = ExtResource("1_3f6rv")
+color = Color(0.7, 0.5, 0.32, 1)
+upgrades = Array[ExtResource("3_2p3n3")]([SubResource("Resource_kxed6"), SubResource("Resource_07oem")])

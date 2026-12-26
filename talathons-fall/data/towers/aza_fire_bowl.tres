@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=6 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/fire_bowl.tres" id="1_pqnvk"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="2_1ir4u"]
+[ext_resource type="Script" path="res://scripts/resources/tower_level.gd" id="3_jrkpr"]
+
+[sub_resource type="Resource" id="Resource_mh0ty"]
+script = ExtResource("3_jrkpr")
+cost = 11
+attack = 51
+attack_interval = 1.19
+
+[sub_resource type="Resource" id="Resource_53syb"]
+script = ExtResource("3_jrkpr")
+cost = 17
+attack = 69
+attack_interval = 1.01
+
+[resource]
+script = ExtResource("2_1ir4u")
+id = "aza_fire_bowl"
+name_key = "TOWER_AZA_FIRE_BOWL_NAME"
+faction_id = "azar"
+cost = 14
+max_hp = 700
+attack = 38
+attack_interval = 1.4
+attack_range = 2.5
+splash_radius = 1.1
+burn_power = 0.3
+burn_time = 3.0
+can_hit_flyers = true
+target_priority = 1
+ability = ExtResource("1_pqnvk")
+color = Color(1, 0.45, 0.15, 1)
+upgrades = Array[ExtResource("3_jrkpr")]([SubResource("Resource_mh0ty"), SubResource("Resource_53syb")])

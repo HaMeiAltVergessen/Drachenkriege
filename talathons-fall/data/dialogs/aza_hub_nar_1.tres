@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_e5eir"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="2_nklp5"]
+
+[sub_resource type="Resource" id="Resource_ttyxq"]
+script = ExtResource("1_e5eir")
+speaker_name_key = "SPEAKER_WOMAN"
+text_key = "DIALOG_AZA_HUB_NAR_1_1"
+
+[sub_resource type="Resource" id="Resource_gmb8j"]
+script = ExtResource("1_e5eir")
+speaker_name_key = "HERO_AZA_SHANYI_NAME"
+text_key = "DIALOG_AZA_HUB_NAR_1_2"
+
+[resource]
+script = ExtResource("2_nklp5")
+id = "aza_hub_nar_1"
+lines = Array[ExtResource("1_e5eir")]([SubResource("Resource_ttyxq"), SubResource("Resource_gmb8j")])
+requires_cleared = ""

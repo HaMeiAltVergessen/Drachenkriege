@@ -1,0 +1,561 @@
+[gd_resource type="Resource" script_class="WaveSet" load_steps=83 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_hbijk"]
+[ext_resource type="Resource" path="res://data/maps/layout_a2_07.tres" id="2_5kk33"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_a2_07_intro.tres" id="2_g6tpy"]
+[ext_resource type="Resource" path="res://data/loot/loot_aza_act2.tres" id="3_g6tpy"]
+[ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="4_hm26b"]
+[ext_resource type="Resource" path="res://data/units/aza_spirit_blade.tres" id="5_133sr"]
+[ext_resource type="Resource" path="res://data/cutscenes/aza_a2_07_outro.tres" id="5_hm26b"]
+[ext_resource type="Resource" path="res://data/units/aza_spirit_spark.tres" id="6_8d6gm"]
+[ext_resource type="TileSet" path="res://assets/tiles/zireal_iso_tileset.tres" id="7_svo4o"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="8_jf3y5"]
+[ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="9_4eyy4"]
+[ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="10_k8rog"]
+[ext_resource type="Resource" path="res://data/units/hrk_risen.tres" id="11_vesrq"]
+[ext_resource type="Resource" path="res://data/units/hrk_palace_guard.tres" id="12_xa3vc"]
+[ext_resource type="Resource" path="res://data/units/hrk_grave_archer.tres" id="13_5ckl5"]
+[ext_resource type="Resource" path="res://data/units/hrk_necromancer.tres" id="14_wr4vs"]
+[ext_resource type="Resource" path="res://data/units/hrk_possessed.tres" id="15_ktnef"]
+[ext_resource type="Resource" path="res://data/units/hrk_carrion.tres" id="16_prxkk"]
+[ext_resource type="Resource" path="res://data/units/hrk_bone_giant.tres" id="17_7uvht"]
+[ext_resource type="Resource" path="res://data/units/hrk_alar_blade.tres" id="18_iy8e1"]
+
+[sub_resource type="Resource" id="Resource_34dif"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 7
+interval = 1.0
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_qu822"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 6
+interval = 1.0
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_laiu2"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_cgnxx"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_34dif"), SubResource("Resource_qu822"), SubResource("Resource_laiu2")])
+next_delay = 20.0
+announce_key = ""
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_qkjy3"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 5
+interval = 1.0
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_fnooy"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 4
+interval = 1.0
+delay = 0.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_er0q1"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_3h3ll"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 2
+interval = 1.8
+delay = 2.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_gm2q4"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 2
+interval = 1.8
+delay = 2.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_glh0c"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("14_wr4vs")
+count = 1
+interval = 2.8
+delay = 2.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_0xh5i"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_qkjy3"), SubResource("Resource_fnooy"), SubResource("Resource_er0q1"), SubResource("Resource_3h3ll"), SubResource("Resource_gm2q4"), SubResource("Resource_glh0c")])
+next_delay = 20.0
+announce_key = ""
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_wcdfh"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("15_ktnef")
+count = 3
+interval = 1.8
+delay = 4.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_fj52f"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("15_ktnef")
+count = 3
+interval = 1.8
+delay = 4.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_meg8h"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 5
+interval = 1.0
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_ultvd"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 4
+interval = 1.0
+delay = 0.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_y3hsy"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_qxdek"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_wcdfh"), SubResource("Resource_fj52f"), SubResource("Resource_meg8h"), SubResource("Resource_ultvd"), SubResource("Resource_y3hsy")])
+next_delay = 20.0
+announce_key = "WAVE_ASSASSINS"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_b1buu"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("16_prxkk")
+count = 5
+interval = 1.4
+delay = 3.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_e6gue"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("16_prxkk")
+count = 5
+interval = 1.4
+delay = 3.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_eh0sj"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 5
+interval = 1.0
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_a44hc"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 4
+interval = 1.0
+delay = 0.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_r40oc"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_2h8og"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_b1buu"), SubResource("Resource_e6gue"), SubResource("Resource_eh0sj"), SubResource("Resource_a44hc"), SubResource("Resource_r40oc")])
+next_delay = 20.0
+announce_key = "WAVE_AIR"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_0j61y"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("17_7uvht")
+count = 3
+interval = 4.0
+delay = 1.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_pkpa2"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 4
+interval = 1.0
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_nt2sx"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 4
+interval = 1.0
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_7re6l"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_m7nge"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 3
+interval = 1.8
+delay = 2.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_jw7le"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_0j61y"), SubResource("Resource_pkpa2"), SubResource("Resource_nt2sx"), SubResource("Resource_7re6l"), SubResource("Resource_m7nge")])
+next_delay = 20.0
+announce_key = "WAVE_SIEGE"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_wnlt2"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("15_ktnef")
+count = 5
+interval = 1.8
+delay = 4.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_nmt4y"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("15_ktnef")
+count = 4
+interval = 1.8
+delay = 4.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_ek5oi"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 7
+interval = 1.0
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_a6f5d"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 6
+interval = 1.0
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_p2mq3"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_fq73a"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_wnlt2"), SubResource("Resource_nmt4y"), SubResource("Resource_ek5oi"), SubResource("Resource_a6f5d"), SubResource("Resource_p2mq3")])
+next_delay = 20.0
+announce_key = "WAVE_ASSASSINS"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_5a1vk"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("16_prxkk")
+count = 7
+interval = 1.4
+delay = 3.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_vh5eq"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("16_prxkk")
+count = 7
+interval = 1.4
+delay = 3.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_wqxre"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 7
+interval = 1.0
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_18o7g"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 6
+interval = 1.0
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_3r4tb"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_pxuwd"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_5a1vk"), SubResource("Resource_vh5eq"), SubResource("Resource_wqxre"), SubResource("Resource_18o7g"), SubResource("Resource_3r4tb")])
+next_delay = 20.0
+announce_key = "WAVE_AIR"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_7b0uw"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 9
+interval = 1.0
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_rajns"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 9
+interval = 1.0
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_kp11s"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_1cvnv"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_30hxw"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 4
+interval = 1.8
+delay = 2.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_rw25h"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 3
+interval = 1.8
+delay = 2.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_j14yl"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("14_wr4vs")
+count = 2
+interval = 2.8
+delay = 2.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_p6qfk"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_7b0uw"), SubResource("Resource_rajns"), SubResource("Resource_kp11s"), SubResource("Resource_1cvnv"), SubResource("Resource_30hxw"), SubResource("Resource_rw25h"), SubResource("Resource_j14yl")])
+next_delay = 20.0
+announce_key = ""
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_5t4aq"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("18_iy8e1")
+count = 1
+interval = 3.0
+delay = 6.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_unnrt"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 6
+interval = 1.0
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_y1txw"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("11_vesrq")
+count = 6
+interval = 1.0
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_6x06o"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("12_xa3vc")
+count = 2
+interval = 1.5
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_3mhgk"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 2
+interval = 1.8
+delay = 2.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_pak82"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("13_5ckl5")
+count = 2
+interval = 1.8
+delay = 2.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_flta5"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("14_wr4vs")
+count = 1
+interval = 2.8
+delay = 2.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_w8tm5"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("16_prxkk")
+count = 2
+interval = 1.4
+delay = 3.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_nyabq"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("16_prxkk")
+count = 2
+interval = 1.4
+delay = 3.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_glbm4"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("15_ktnef")
+count = 2
+interval = 1.8
+delay = 4.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_qr8g0"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("15_ktnef")
+count = 2
+interval = 1.8
+delay = 4.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_qrouq"]
+script = ExtResource("10_k8rog")
+unit = ExtResource("17_7uvht")
+count = 1
+interval = 4.0
+delay = 1.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_qla5y"]
+script = ExtResource("9_4eyy4")
+groups = Array[ExtResource("10_k8rog")]([SubResource("Resource_5t4aq"), SubResource("Resource_unnrt"), SubResource("Resource_y1txw"), SubResource("Resource_6x06o"), SubResource("Resource_3mhgk"), SubResource("Resource_pak82"), SubResource("Resource_flta5"), SubResource("Resource_w8tm5"), SubResource("Resource_nyabq"), SubResource("Resource_glbm4"), SubResource("Resource_qr8g0"), SubResource("Resource_qrouq")])
+next_delay = 0.0
+announce_key = "WAVE_GUARDS"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[resource]
+script = ExtResource("4_hm26b")
+id = "aza_a2_07"
+name_key = "MAP_AZA_A2_07_NAME"
+faction_id = "azar"
+enemy_faction_id = "harkim"
+act = 2
+layout = ExtResource("2_5kk33")
+waves = Array[ExtResource("9_4eyy4")]([SubResource("Resource_cgnxx"), SubResource("Resource_0xh5i"), SubResource("Resource_qxdek"), SubResource("Resource_2h8og"), SubResource("Resource_jw7le"), SubResource("Resource_fq73a"), SubResource("Resource_pxuwd"), SubResource("Resource_p6qfk"), SubResource("Resource_qla5y")])
+hero_limit_override = -1
+is_boss = false
+victory = 0
+survive_seconds = 180.0
+music_key = "battle"
+intro = ExtResource("2_g6tpy")
+outro = ExtResource("5_hm26b")
+subtitle_key = "MAP_AZA_A2_07_SUB"
+station_pos = Vector2(0, 0)
+tutorial = Array[ExtResource("8_jf3y5")]([])
+guest_heroes = Array[ExtResource("1_hbijk")]([])
+absent_heroes = Array[String]([])
+guest_level = 5
+tileset = ExtResource("7_svo4o")
+start_resource = 18
+resource_regen = 1.0
+resource_cap = 99
+kill_bonus_mult = 1.0
+enemy_strength = 1.0
+lives = 3
+spirit_melee = ExtResource("5_133sr")
+spirit_ranged = ExtResource("6_8d6gm")
+spirit_time = 8.0
+spirit_growth = 0.5
+prep_time = 60.0
+retreat_refund_ratio = 0.35
+reward_gold = 240
+reward_material = 4
+reward_energy = 0
+loot_table = ExtResource("3_g6tpy")
+raises_hero_level = false
+reward_hero_id = ""
+reward_hero_transform = 0

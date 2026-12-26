@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_jt2av"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_0p7ss"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_g5iq3"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_t26m0"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_bame0"]
+
+[sub_resource type="Resource" id="Resource_a4hkg"]
+script = ExtResource("2_0p7ss")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A3C_01_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_vc8q0"]
+script = ExtResource("2_0p7ss")
+speaker_name_key = "HERO_AZA_KEVTHAR_NAME"
+text_key = "CS_AZA_A3C_01_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_m7jid"]
+script = ExtResource("2_0p7ss")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A3C_01_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_um1an"]
+script = ExtResource("2_0p7ss")
+speaker_name_key = "HERO_AZA_KEVTHAR_NAME"
+text_key = "CS_AZA_A3C_01_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_b0fau"]
+script = ExtResource("2_0p7ss")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A3C_01_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_38h3h"]
+script = ExtResource("2_0p7ss")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_AZA_A3C_01_INTRO_6"
+portrait = ExtResource("3_g5iq3")
+
+[sub_resource type="Resource" id="Resource_bndnd"]
+script = ExtResource("4_t26m0")
+id = "aza_a3c_01_intro_1"
+lines = Array[ExtResource("2_0p7ss")]([SubResource("Resource_a4hkg"), SubResource("Resource_vc8q0"), SubResource("Resource_m7jid"), SubResource("Resource_um1an"), SubResource("Resource_b0fau"), SubResource("Resource_38h3h")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_gjccm"]
+script = ExtResource("1_jt2av")
+image_id = "cs_aza_a3c_01_1"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = "MAP_AZA_A3C_01_NAME"
+dialog = SubResource("Resource_bndnd")
+zoom = true
+
+[resource]
+script = ExtResource("5_bame0")
+id = "aza_a3c_01_intro"
+panels = Array[ExtResource("1_jt2av")]([SubResource("Resource_gjccm")])
+music_key = ""

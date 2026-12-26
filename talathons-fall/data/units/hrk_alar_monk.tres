@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_dr81u"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_6pmt2"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_0kp6j"]
+
+[sub_resource type="Resource" id="Resource_b167n"]
+script = ExtResource("3_0kp6j")
+kind = 1
+value = 120.0
+power = 0.5
+radius = 2.2
+interval = 4.0
+duration = 3.0
+count = 2
+
+[sub_resource type="Resource" id="Resource_61iqk"]
+script = ExtResource("3_0kp6j")
+kind = 3
+value = 15.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("2_6pmt2")
+id = "hrk_alar_monk"
+name_key = "UNIT_HRK_ALAR_MONK_NAME"
+desc_key = "UNIT_HRK_ALAR_MONK_DESC"
+faction_id = "harkim"
+target_class = 1
+max_hp = 1900
+attack = 70
+defense = 30
+attack_interval = 1.8
+move_speed = 0.6
+attack_range = 2.2
+is_ranged = true
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 2
+bounty = 8
+is_boss = false
+traits = Array[ExtResource("3_0kp6j")]([SubResource("Resource_b167n"), SubResource("Resource_61iqk")])
+threat = 6.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_dr81u")]([])
+flees = false
+visual_scale = 1.2

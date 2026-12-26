@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_pmfls"]
+
+[resource]
+script = ExtResource("1_pmfls")
+id = "spirit_lamp"
+name_key = "ITEM_SPIRIT_LAMP_NAME"
+slot = 2
+rarity = 2
+hp_min = 150
+hp_max = 220
+attack_min = 11
+attack_max = 17
+defense_min = 0
+defense_max = 0
+haste_min = 4
+haste_max = 8

@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_0bbcr"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_gec63"]
+[ext_resource type="Resource" path="res://data/units/drc_ember.tres" id="3_00f6r"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_ypjrq"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_qwv1x"]
+
+[sub_resource type="Resource" id="Resource_fm4lq"]
+script = ExtResource("2_gec63")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 14.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_00f6r")
+summon_count = 4
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_nycrv"]
+script = ExtResource("1_0bbcr")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_gec63")]([SubResource("Resource_fm4lq")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_vt7ql"]
+script = ExtResource("2_gec63")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 2.0
+power = 1.5
+radius = 2.2
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_ie2ij"]
+script = ExtResource("2_gec63")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 5.0
+power = 0.15
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_eobh4"]
+script = ExtResource("1_0bbcr")
+hp_threshold = 0.6
+abilities = Array[ExtResource("2_gec63")]([SubResource("Resource_vt7ql"), SubResource("Resource_ie2ij")])
+announce_key = "BOSS_PHASE_AZAGOR"
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_3waed"]
+script = ExtResource("2_gec63")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 14.0
+first_delay = 0.5
+power = 0.7
+radius = 1.5
+duration = 9.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_h3nah"]
+script = ExtResource("2_gec63")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 8.0
+first_delay = 3.0
+power = 1.6
+radius = 2.6
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_ijacd"]
+script = ExtResource("1_0bbcr")
+hp_threshold = 0.25
+abilities = Array[ExtResource("2_gec63")]([SubResource("Resource_3waed"), SubResource("Resource_h3nah")])
+announce_key = "BOSS_PHASE_AZAGOR_2"
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_4ym2o"]
+script = ExtResource("5_qwv1x")
+kind = 4
+value = 22.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 4.0
+count = 2
+
+[resource]
+script = ExtResource("4_ypjrq")
+id = "drc_boss_azagor"
+name_key = "UNIT_DRC_BOSS_AZAGOR_NAME"
+desc_key = "UNIT_DRC_BOSS_AZAGOR_DESC"
+faction_id = "dragon"
+target_class = 1
+max_hp = 11000
+attack = 220
+defense = 35
+attack_interval = 1.9
+move_speed = 0.36
+attack_range = 2.2
+is_ranged = true
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 18
+is_boss = true
+traits = Array[ExtResource("5_qwv1x")]([SubResource("Resource_4ym2o")])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_0bbcr")]([SubResource("Resource_nycrv"), SubResource("Resource_eobh4"), SubResource("Resource_ijacd")])
+flees = false
+visual_scale = 1.6

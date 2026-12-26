@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_xa4oh"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_abtup"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="3_rsegd"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_6kxoa"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_hf67j"]
+
+[sub_resource type="Resource" id="Resource_kof0a"]
+script = ExtResource("2_abtup")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A2_04_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_rfcrr"]
+script = ExtResource("2_abtup")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_AZA_A2_04_OUTRO_2"
+portrait = ExtResource("3_rsegd")
+
+[sub_resource type="Resource" id="Resource_72hve"]
+script = ExtResource("2_abtup")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A2_04_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_porir"]
+script = ExtResource("4_6kxoa")
+id = "aza_a2_04_outro_1"
+lines = Array[ExtResource("2_abtup")]([SubResource("Resource_kof0a"), SubResource("Resource_rfcrr"), SubResource("Resource_72hve")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_xt4qe"]
+script = ExtResource("1_xa4oh")
+image_id = "cs_aza_a2_04_2"
+color = Color(0.24, 0.18, 0.1, 1)
+title_key = ""
+dialog = SubResource("Resource_porir")
+zoom = true
+
+[resource]
+script = ExtResource("5_hf67j")
+id = "aza_a2_04_outro"
+panels = Array[ExtResource("1_xa4oh")]([SubResource("Resource_xt4qe")])
+music_key = ""

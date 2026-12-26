@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_vvek7"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="2_qj04f"]
+
+[sub_resource type="Resource" id="Resource_1sj16"]
+script = ExtResource("1_vvek7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_AZA_A1_09_BOSS_1"
+
+[sub_resource type="Resource" id="Resource_fsimb"]
+script = ExtResource("1_vvek7")
+speaker_name_key = "HERO_AZA_NADARIN_NAME"
+text_key = "DIALOG_AZA_A1_09_BOSS_2"
+
+[resource]
+script = ExtResource("2_qj04f")
+id = "aza_a1_09_boss"
+lines = Array[ExtResource("1_vvek7")]([SubResource("Resource_1sj16"), SubResource("Resource_fsimb")])
+requires_cleared = ""

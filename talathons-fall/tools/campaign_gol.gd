@@ -2,6 +2,8 @@
 # Built by gen_campaign.gd; map fields are explained there, story beats in STORY.md.
 class_name CampaignGol
 
+const FACTION := { "id": "goldagath", "starter": "gol_grom", "color": Color(0.45, 0.72, 0.9) }
+
 const ILLYA := ["gol_illya"]
 const GONE := ["gol_grom", "gol_iskor", "gol_reithur"]
 const ACTS := [

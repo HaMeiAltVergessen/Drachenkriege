@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_w60fq"]
+
+[resource]
+script = ExtResource("1_w60fq")
+id = "agamoths_flame"
+name_key = "ABILITY_AGAMOTHS_FLAME_NAME"
+desc_key = "ABILITY_AGAMOTHS_FLAME_DESC"
+kind = 0
+power = 2.2
+radius = 2.5
+duration = 0.0
+cooldown = 20.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.5
+burn_time = 8.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

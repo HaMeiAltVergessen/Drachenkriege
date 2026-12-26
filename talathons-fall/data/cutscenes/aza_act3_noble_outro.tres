@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_g8f8b"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_snoxa"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_honqy"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_r0mt3"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_k4geq"]
+
+[sub_resource type="Resource" id="Resource_g84ha"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_3ny2m"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_2"
+portrait = ExtResource("3_honqy")
+
+[sub_resource type="Resource" id="Resource_ej2at"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_7e3us"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_thyd6"]
+script = ExtResource("4_r0mt3")
+id = "aza_act3_noble_outro_1"
+lines = Array[ExtResource("2_snoxa")]([SubResource("Resource_g84ha"), SubResource("Resource_3ny2m"), SubResource("Resource_ej2at"), SubResource("Resource_7e3us")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_udyai"]
+script = ExtResource("1_g8f8b")
+image_id = "cs_aza_a3n_lorin"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_thyd6")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_u0ww7"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_5"
+
+[sub_resource type="Resource" id="Resource_ijja7"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_6"
+
+[sub_resource type="Resource" id="Resource_twpef"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_7"
+
+[sub_resource type="Resource" id="Resource_s7ta2"]
+script = ExtResource("2_snoxa")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_ACT3_NOBLE_OUTRO_8"
+
+[sub_resource type="Resource" id="Resource_nybfk"]
+script = ExtResource("4_r0mt3")
+id = "aza_act3_noble_outro_2"
+lines = Array[ExtResource("2_snoxa")]([SubResource("Resource_u0ww7"), SubResource("Resource_ijja7"), SubResource("Resource_twpef"), SubResource("Resource_s7ta2")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ne2tc"]
+script = ExtResource("1_g8f8b")
+image_id = "cs_aza_a3n_end"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_nybfk")
+zoom = true
+
+[resource]
+script = ExtResource("5_k4geq")
+id = "aza_act3_noble_outro"
+panels = Array[ExtResource("1_g8f8b")]([SubResource("Resource_udyai"), SubResource("Resource_ne2tc")])
+music_key = ""

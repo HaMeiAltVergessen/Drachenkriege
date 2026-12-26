@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_f3hnb"]
+[ext_resource type="Resource" path="res://data/units/aza_regiment.tres" id="2_alu1e"]
+
+[resource]
+script = ExtResource("1_f3hnb")
+id = "to_me_regiment"
+name_key = "ABILITY_TO_ME_REGIMENT_NAME"
+desc_key = "ABILITY_TO_ME_REGIMENT_DESC"
+kind = 2
+power = 1.0
+radius = 0.0
+duration = 14.0
+cooldown = 26.0
+summon_unit = ExtResource("2_alu1e")
+summon_count = 3
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

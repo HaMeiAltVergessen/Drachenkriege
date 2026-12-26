@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_3cle8"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_ee5l8"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_37ml7"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_eqvle"]
+
+[sub_resource type="Resource" id="Resource_o6tj6"]
+script = ExtResource("2_ee5l8")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A1_05_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_wf8w2"]
+script = ExtResource("2_ee5l8")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A1_05_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_tope8"]
+script = ExtResource("2_ee5l8")
+speaker_name_key = "SPEAKER_WATCH"
+text_key = "CS_AZA_A1_05_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_24xqi"]
+script = ExtResource("3_37ml7")
+id = "aza_a1_05_outro_1"
+lines = Array[ExtResource("2_ee5l8")]([SubResource("Resource_o6tj6"), SubResource("Resource_wf8w2"), SubResource("Resource_tope8")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_kncko"]
+script = ExtResource("1_3cle8")
+image_id = "cs_aza_a1_05_2"
+color = Color(0.26, 0.2, 0.14, 1)
+title_key = ""
+dialog = SubResource("Resource_24xqi")
+zoom = true
+
+[resource]
+script = ExtResource("4_eqvle")
+id = "aza_a1_05_outro"
+panels = Array[ExtResource("1_3cle8")]([SubResource("Resource_kncko")])
+music_key = ""

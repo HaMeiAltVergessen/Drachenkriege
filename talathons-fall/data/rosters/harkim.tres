@@ -1,17 +1,27 @@
-[gd_resource type="Resource" script_class="EnemyRoster" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=25 format=3]
 
 [ext_resource type="Resource" path="res://data/units/hrk_possessed.tres" id="1_k55f7"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_iv33f"]
 [ext_resource type="Resource" path="res://data/units/hrk_palace_captain.tres" id="3_k6cnt"]
 [ext_resource type="Resource" path="res://data/units/hrk_harkim.tres" id="4_yl1w6"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_harkim_coast.tres" id="5_j7wtu"]
 [ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="5_rh3cn"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_bone_lord.tres" id="6_6ajai"]
 [ext_resource type="Resource" path="res://data/units/hrk_palace_guard.tres" id="6_y8puu"]
 [ext_resource type="Resource" path="res://data/units/hrk_necromancer.tres" id="7_7j7in"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_sahir.tres" id="7_euqlj"]
 [ext_resource type="Resource" path="res://data/units/hrk_carrion.tres" id="8_j7wtu"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_sahir_last.tres" id="8_kmp4n"]
 [ext_resource type="Resource" path="res://data/units/hrk_risen.tres" id="9_6ajai"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_prince.tres" id="9_8s2ks"]
 [ext_resource type="Resource" path="res://data/units/hrk_grave_archer.tres" id="10_euqlj"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_prince_freed.tres" id="10_l7vpv"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_kevthar.tres" id="11_cskh7"]
 [ext_resource type="Script" path="res://scripts/resources/enemy_roster.gd" id="11_kmp4n"]
 [ext_resource type="Resource" path="res://data/units/hrk_bone_giant.tres" id="12_8s2ks"]
+[ext_resource type="Resource" path="res://data/units/hrk_alar_blade.tres" id="20_kmp4n"]
+[ext_resource type="Resource" path="res://data/units/hrk_alar_judge.tres" id="21_8s2ks"]
+[ext_resource type="Resource" path="res://data/units/hrk_alar_monk.tres" id="22_l7vpv"]
 
 [sub_resource type="Resource" id="Resource_l7vpv"]
 script = ExtResource("5_rh3cn")
@@ -38,5 +48,5 @@ flyer = ExtResource("8_j7wtu")
 assassin = ExtResource("1_k55f7")
 siege = ExtResource("12_8s2ks")
 elites = Array[ExtResource("5_rh3cn")]([SubResource("Resource_l7vpv"), SubResource("Resource_cskh7")])
-bosses = Array[ExtResource("2_iv33f")]([ExtResource("3_k6cnt"), ExtResource("4_yl1w6")])
-summons = Array[ExtResource("2_iv33f")]([])
+bosses = Array[ExtResource("2_iv33f")]([ExtResource("3_k6cnt"), ExtResource("4_yl1w6"), ExtResource("5_j7wtu"), ExtResource("6_6ajai"), ExtResource("7_euqlj"), ExtResource("8_kmp4n"), ExtResource("9_8s2ks"), ExtResource("10_l7vpv"), ExtResource("11_cskh7")])
+summons = Array[ExtResource("2_iv33f")]([ExtResource("20_kmp4n"), ExtResource("21_8s2ks"), ExtResource("22_l7vpv")])

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_ws3pe"]
+
+[resource]
+script = ExtResource("1_ws3pe")
+id = "blood_oath"
+name_key = "ABILITY_BLOOD_OATH_NAME"
+desc_key = "ABILITY_BLOOD_OATH_DESC"
+kind = 0
+power = 5.5
+radius = 0.0
+duration = 0.0
+cooldown = 14.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.12
+charge_kills = 0

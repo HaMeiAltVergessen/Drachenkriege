@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_kt06e"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_wmd53"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="3_tsj7e"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="4_cljxy"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_d1lmh"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_hlnlo"]
+
+[sub_resource type="Resource" id="Resource_gwuke"]
+script = ExtResource("2_wmd53")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_AZA_A2_08_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_id8du"]
+script = ExtResource("2_wmd53")
+speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
+text_key = "CS_AZA_A2_08_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_01mr1"]
+script = ExtResource("2_wmd53")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_AZA_A2_08_OUTRO_3"
+portrait = ExtResource("3_tsj7e")
+
+[sub_resource type="Resource" id="Resource_5be0l"]
+script = ExtResource("2_wmd53")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_AZA_A2_08_OUTRO_4"
+portrait = ExtResource("4_cljxy")
+
+[sub_resource type="Resource" id="Resource_m7ug6"]
+script = ExtResource("5_d1lmh")
+id = "aza_a2_08_outro_1"
+lines = Array[ExtResource("2_wmd53")]([SubResource("Resource_gwuke"), SubResource("Resource_id8du"), SubResource("Resource_01mr1"), SubResource("Resource_5be0l")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_byfe5"]
+script = ExtResource("1_kt06e")
+image_id = "cs_aza_a2_08_2"
+color = Color(0.07, 0.17, 0.24, 1)
+title_key = ""
+dialog = SubResource("Resource_m7ug6")
+zoom = true
+
+[resource]
+script = ExtResource("6_hlnlo")
+id = "aza_a2_08_outro"
+panels = Array[ExtResource("1_kt06e")]([SubResource("Resource_byfe5")])
+music_key = ""

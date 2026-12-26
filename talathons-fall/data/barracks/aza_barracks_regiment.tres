@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BarracksData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="1_e62dx"]
+[ext_resource type="Resource" path="res://data/units/aza_regiment.tres" id="2_e5dul"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_level.gd" id="3_chnhy"]
+
+[sub_resource type="Resource" id="Resource_76o88"]
+script = ExtResource("3_chnhy")
+cost = 8
+troop_mult = 1.325
+
+[sub_resource type="Resource" id="Resource_u0mgt"]
+script = ExtResource("3_chnhy")
+cost = 12
+troop_mult = 1.65
+
+[resource]
+script = ExtResource("1_e62dx")
+id = "aza_barracks_regiment"
+name_key = "BARRACKS_AZA_BARRACKS_REGIMENT_NAME"
+faction_id = "azar"
+cost = 10
+max_hp = 900
+unit = ExtResource("2_e5dul")
+squad_size = 2
+respawn_time = 12.0
+color = Color(0.55, 0.7, 0.85, 1)
+upgrades = Array[ExtResource("3_chnhy")]([SubResource("Resource_76o88"), SubResource("Resource_u0mgt")])

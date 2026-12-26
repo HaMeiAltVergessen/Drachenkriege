@@ -1,6 +1,6 @@
 # Campaign content generator (M7): the 24 shared map layouts + prologue layout,
-# the Zirael prologue (tutorial) and the campaigns of Zirael (below) and Gol'dagath
-# (campaign_gol.gd): waves by WaveGen, story structure in campaign_story*.gd. On an empty project run this script, then
+# the Zirael prologue (tutorial) and the campaigns of Zirael (below), Gol'dagath
+# (campaign_gol.gd) and Azar (campaign_aza.gd): waves by WaveGen, story structure in campaign_story*.gd. On an empty project run this script, then
 # gen_enemies.gd (it needs the heroes), then this one again (it needs the bosses).
 # Like gen_placeholder_content.gd it never overwrites existing files (-- --force
 # does); a few explicit, logged patches fill in fields that are still empty.
@@ -85,18 +85,21 @@ func _initialize() -> void:
 	var errors := _gen_layouts()
 	_gen_bosses()
 	_gen_zirael_heroes()
-	_gen_goldagath()
+	_gen_faction(CampaignGol)
+	_gen_faction(CampaignAza)
 	# Maps first, the faction last: it references them (and fails to load while any is missing).
 	var prologue := _gen_prologue()
 	_gen_loot()
 	_patch_first_maps()
 	var maps := {}   # act id -> Array[WaveSet]
-	for act in ZIR_ACTS + CampaignGol.ACTS:
+	for act in ZIR_ACTS + CampaignGol.ACTS + CampaignAza.ACTS:
 		maps[act["id"]] = _gen_act(act)
 	_fill_story(prologue)
 	_patch_faction("zireal", ZIR_ACTS, ZIR_HUB, maps, prologue)
 	_patch_faction("goldagath", CampaignGol.ACTS, CampaignGol.HUB, maps)
+	_patch_faction("azar", CampaignAza.ACTS, CampaignAza.HUB, maps)
 	_unlock("zireal", "goldagath")
+	_unlock("goldagath", "azar")
 	_gen_tilesets()
 	print("GEN_CAMPAIGN_DONE created=%d kept=%d patched=%d layout_errors=%d" % [created, kept, patched, errors])
 	quit(1 if errors > 0 else 0)
@@ -325,44 +328,26 @@ func _gen_zirael_heroes() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Gol'dagath: heroes, buildings, items and the faction itself (numbers in campaign_gol.gd)
+# Gol'dagath and Azar: heroes, buildings, items and the faction itself. C is the script
+# with the numbers (campaign_gol.gd, campaign_aza.gd).
 # ---------------------------------------------------------------------------
-func _gen_goldagath() -> void:
-	for a in CampaignGol.ABILITIES:
-		_hero_ability(a[0], a[1], a[2], a[3], a[4], a[5] if a.size() > 5 else {})
-	for id in CampaignGol.HEROES:
-		var f: Dictionary = CampaignGol.HEROES[id].duplicate()
-		f["faction_id"] = "goldagath"
-		f["ability"] = load("res://data/abilities/%s.tres" % f["ability"])
-		f["range_pattern"] = _pattern(f["reach"][0], f["reach"][1])
-		f.erase("reach")
-		_hero(id, f)
-	var towers := []
-	for id in CampaignGol.TOWERS:
-		var t := TowerData.new()
-		t.id = id
-		t.name_key = "TOWER_%s_NAME" % id.to_upper()
-		t.faction_id = "goldagath"
-		for k in CampaignGol.TOWERS[id]:
-			t.set(k, CampaignGol.TOWERS[id][k])
-		t.ability = load("res://data/abilities/%s.tres" % CampaignGol.TOWERS[id]["ability"])
-		Placeholder.add_tower_levels(t)
-		towers.append(_save(t, "res://data/towers/%s.tres" % id))
+func _gen_faction(C: GDScript) -> void:
+	var fid: String = C.FACTION["id"]
+	var consts := C.get_script_constant_map()
 	var barracks := []
-	for id in CampaignGol.BARRACKS:
-		var s: Dictionary = CampaignGol.BARRACKS[id]
-		var u := UnitData.new()
-		u.id = s["unit"]
-		u.name_key = "UNIT_%s_NAME" % u.id.to_upper()
-		u.desc_key = "UNIT_%s_DESC" % u.id.to_upper()
-		u.faction_id = "goldagath"
-		u.target_class = Enums.TargetClass.MELEE
-		for k in s["stats"]:
-			u.set(k, s["stats"][k])
+	for id in C.BARRACKS:
+		var s: Dictionary = C.BARRACKS[id]
+		var u := _own_unit(s["unit"], fid, s["stats"])
+		if s.has("burn"):
+			var burn := UnitTrait.new()
+			burn.kind = Enums.TraitKind.BURN
+			burn.value = s["burn"][0]
+			burn.duration = s["burn"][1]
+			u.traits.append(burn)
 		var b := BarracksData.new()
 		b.id = id
 		b.name_key = "BARRACKS_%s_NAME" % id.to_upper()
-		b.faction_id = "goldagath"
+		b.faction_id = fid
 		b.unit = _save(u, UNITS % u.id)
 		b.cost = s["cost"]
 		b.max_hp = s["max_hp"]
@@ -370,29 +355,59 @@ func _gen_goldagath() -> void:
 		b.squad_size = 2
 		Placeholder.add_barracks_levels(b)
 		barracks.append(_save(b, "res://data/barracks/%s.tres" % id))
-	for id in CampaignGol.ITEMS:
+	for id in consts.get("SPIRITS", {}):
+		_save(_own_unit(id, fid, C.SPIRITS[id]), UNITS % id)
+	for a in C.ABILITIES:
+		var opt: Dictionary = a[5].duplicate() if a.size() > 5 else {}
+		if opt.has("summon_unit"):
+			opt["summon_unit"] = load(UNITS % opt["summon_unit"])
+		_hero_ability(a[0], a[1], a[2], a[3], a[4], opt)
+	for id in C.HEROES:
+		var f: Dictionary = C.HEROES[id].duplicate()
+		f["faction_id"] = fid
+		f["ability"] = load("res://data/abilities/%s.tres" % f["ability"])
+		f["range_pattern"] = _pattern(f["reach"][0], f["reach"][1])
+		f.erase("reach")
+		_hero(id, f)
+	for id in consts.get("COPIES", {}):
+		var h: HeroData = load("res://data/heroes/%s.tres" % C.COPIES[id]).duplicate()
+		h.id = id
+		h.faction_id = fid
+		_save(h, "res://data/heroes/%s.tres" % id)
+	var towers := []
+	for id in C.TOWERS:
+		var t := TowerData.new()
+		t.id = id
+		t.name_key = "TOWER_%s_NAME" % id.to_upper()
+		t.faction_id = fid
+		for k in C.TOWERS[id]:
+			t.set(k, C.TOWERS[id][k])
+		t.ability = load("res://data/abilities/%s.tres" % C.TOWERS[id]["ability"])
+		Placeholder.add_tower_levels(t)
+		towers.append(_save(t, "res://data/towers/%s.tres" % id))
+	for id in C.ITEMS:
 		var e := EquipmentData.new()
 		e.id = id
 		e.name_key = "ITEM_%s_NAME" % id.to_upper()
-		for k in CampaignGol.ITEMS[id]:
-			e.set(k, CampaignGol.ITEMS[id][k])
+		for k in C.ITEMS[id]:
+			e.set(k, C.ITEMS[id][k])
 		_save(e, "res://data/items/%s.tres" % id)
 	var g := FactionData.new()
-	g.id = "goldagath"
-	g.name_key = "FACTION_GOLDAGATH_NAME"
-	g.color = Color(0.45, 0.72, 0.9)
-	g.material_id = "mat_goldagath"
-	g.material_name_key = "MATERIAL_GOLDAGATH_NAME"
-	g.starter_hero_id = "gol_grom"
-	g.tileset = _tileset("goldagath")
-	for spec in CampaignGol.ACTS:
+	g.id = fid
+	g.name_key = "FACTION_%s_NAME" % fid.to_upper()
+	g.color = C.FACTION["color"]
+	g.material_id = "mat_" + fid
+	g.material_name_key = "MATERIAL_%s_NAME" % fid.to_upper()
+	g.starter_hero_id = C.FACTION["starter"]
+	g.tileset = _tileset(fid)
+	for spec in C.ACTS:
 		var act := ActData.new()
 		act.id = spec["id"]
 		act.name_key = "ACT_%s_NAME" % act.id.to_upper()
 		act.act_number = spec["act"]
 		act.variant = spec.get("variant", Enums.ActVariant.NONE)
 		g.acts.append(act)
-	for spec in CampaignGol.CITIES:
+	for spec in C.CITIES:
 		var c := CityData.new()
 		c.id = spec[0]
 		c.name_key = "CITY_%s_NAME" % c.id.to_upper()
@@ -401,7 +416,19 @@ func _gen_goldagath() -> void:
 		g.cities.append(c)
 	g.towers.assign(towers)
 	g.barracks.assign(barracks)
-	_save(g, "res://data/factions/goldagath.tres")
+	_save(g, "res://data/factions/%s.tres" % fid)
+
+
+func _own_unit(id: String, fid: String, stats: Dictionary) -> UnitData:
+	var u := UnitData.new()
+	u.id = id
+	u.name_key = "UNIT_%s_NAME" % id.to_upper()
+	u.desc_key = "UNIT_%s_DESC" % id.to_upper()
+	u.faction_id = fid
+	u.target_class = Enums.TargetClass.MELEE
+	for k in stats:
+		u.set(k, stats[k])
+	return u
 
 
 func _tileset(skin: String) -> TileSet:
@@ -617,11 +644,12 @@ func _gen_loot() -> void:
 	var ids := ["iron_blade", "leather_coat", "swift_amulet", "runed_spear", "chain_mail", "ember_charm",
 		"wrath_edge", "dragon_scale", "zireal_sigil", "talathons_claw"]
 	_loot_tables(ids, "loot")
-	# The north finds its own things.
-	var gol := ids.duplicate()
-	for id in CampaignGol.REPLACES:
-		gol[gol.find(CampaignGol.REPLACES[id])] = id
-	_loot_tables(gol, "loot_gol")
+	# The north and the south find their own things.
+	for spec in [["loot_gol", CampaignGol.REPLACES], ["loot_aza", CampaignAza.REPLACES]]:
+		var own := ids.duplicate()
+		for id in spec[1]:
+			own[own.find(spec[1][id])] = id
+		_loot_tables(own, spec[0])
 
 
 func _loot_tables(ids: Array, prefix: String) -> void:
@@ -652,7 +680,7 @@ func _gen_act(act: Dictionary) -> Array[WaveSet]:
 	for i in act["maps"].size():
 		var spec: Dictionary = act.duplicate()
 		spec.merge(act["maps"][i], true)   # map fields win over the act's defaults
-		var missing: Array = ([spec["boss"]] if spec.has("boss") else []) + spec.get("escorts", []).map(func(e): return e[0])
+		var missing: Array = ([spec["boss"]] if spec.has("boss") else []) + spec.get("escorts", []).map(func(e): return e[0]) + spec.get("guards", []).map(func(e): return e[0])
 		missing = missing.filter(func(id): return not ResourceLoader.exists(UNITS % id))
 		if not missing.is_empty():
 			print("  %s waits for %s: run gen_enemies.gd, then this generator again" % [spec["id"], str(missing)])
@@ -689,6 +717,7 @@ func _build_map(spec: Dictionary, idx: int) -> WaveSet:
 		"waves": WaveGen.wave_count(act, step, boss != null), "roster": roster,
 		"paths": layout.paths.size(), "flyer_path": _flyer_path(spec["layout"]), "boss": boss,
 		"escorts": spec.get("escorts", []).map(func(e): return [load(UNITS % e[0]), e[1]]),
+		"guards": spec.get("guards", []).map(func(e): return [load(UNITS % e[0]), e[1], e[2]]),
 		"budget": WaveGen.BASE_BUDGET[act] * float(spec.get("difficulty", 1.0)),
 	})
 	if spec.has("tileset"):
@@ -716,6 +745,9 @@ func _build_map(spec: Dictionary, idx: int) -> WaveSet:
 	ws.reward_hero_transform = spec.get("hero_transform", Enums.TransformState.NONE)
 	ws.absent_heroes.assign(spec.get("absent", []))
 	ws.enemy_strength = spec.get("strength", 1.0)
+	if spec.has("spirits"):
+		ws.spirit_melee = load(UNITS % spec["spirits"][0])
+		ws.spirit_ranged = load(UNITS % spec["spirits"][1])
 	return ws
 
 
@@ -727,6 +759,15 @@ func _patch_guests(ws: WaveSet, spec: Dictionary) -> void:
 			ws.guest_heroes.append(load("res://data/heroes/%s.tres" % id))
 		ws.guest_level = spec["guest_level"]
 		why.append("guests")
+	if spec.has("hint") and ws.tutorial.is_empty():
+		ws.tutorial.append(_step(spec["hint"], Enums.TutorialUntil.ACK, Enums.TutorialFocus.NONE, "", Enums.TutorialShow.WAVE, 0.0))
+		why.append("hint")
+	if spec.has("arrive") and not ws.waves.any(func(w): return not w.guests_arrive.is_empty()):
+		var a: Array = spec["arrive"]
+		var w: WaveData = ws.waves[ws.waves.size() - 1 - int(a[1])]
+		w.guests_arrive.assign([a[0]])
+		w.event_dialog = _save(CampaignStory.build_dialog(a[2]), DIALOGS % a[2])
+		why.append(a[0] + " arrives")
 	if ws.enemy_strength == 1.0 and spec.get("strength", 1.0) != 1.0:
 		ws.enemy_strength = spec["strength"]   # maps from before M10
 		why.append("strength %.1f" % ws.enemy_strength)

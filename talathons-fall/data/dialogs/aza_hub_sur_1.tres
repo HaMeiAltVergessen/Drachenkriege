@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_3yv5i"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="2_geogu"]
+
+[sub_resource type="Resource" id="Resource_ludjg"]
+script = ExtResource("1_3yv5i")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "DIALOG_AZA_HUB_SUR_1_1"
+
+[sub_resource type="Resource" id="Resource_pe0om"]
+script = ExtResource("1_3yv5i")
+speaker_name_key = "SPEAKER_WATCH"
+text_key = "DIALOG_AZA_HUB_SUR_1_2"
+
+[resource]
+script = ExtResource("2_geogu")
+id = "aza_hub_sur_1"
+lines = Array[ExtResource("1_3yv5i")]([SubResource("Resource_ludjg"), SubResource("Resource_pe0om")])
+requires_cleared = "aza_a1_02"

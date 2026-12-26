@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_adblp"]
 [ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_qmicu"]
 [ext_resource type="Resource" path="res://data/units/hrk_palace_guard.tres" id="3_aqpap"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_m2kpk"]
+[ext_resource type="Resource" path="res://data/dialogs/aza_a1_09_boss.tres" id="4_qmicu"]
 [ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_8r5t5"]
 
 [sub_resource type="Resource" id="Resource_e2r2w"]
@@ -16,6 +17,7 @@ power = 0.2
 radius = 1.5
 duration = 6.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_ngqrr"]
 script = ExtResource("2_qmicu")
@@ -28,12 +30,15 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("3_aqpap")
 summon_count = 1
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_30xh4"]
 script = ExtResource("1_adblp")
 hp_threshold = 1.0
 abilities = Array[ExtResource("2_qmicu")]([SubResource("Resource_e2r2w"), SubResource("Resource_ngqrr")])
 announce_key = ""
+form_name_key = ""
+form_scale = 0.0
 
 [sub_resource type="Resource" id="Resource_363xe"]
 script = ExtResource("2_qmicu")
@@ -45,12 +50,16 @@ power = 1.3
 radius = 1.6
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_nu20o"]
 script = ExtResource("1_adblp")
 hp_threshold = 0.5
 abilities = Array[ExtResource("2_qmicu")]([SubResource("Resource_363xe")])
 announce_key = "BOSS_PHASE_CAPTAIN"
+dialog = ExtResource("4_qmicu")
+form_name_key = ""
+form_scale = 0.0
 
 [resource]
 script = ExtResource("4_m2kpk")
@@ -74,5 +83,7 @@ bounty = 12
 is_boss = true
 traits = Array[ExtResource("5_8r5t5")]([])
 threat = 1.0
+blood_rage = 0.0
 boss_phases = Array[ExtResource("1_adblp")]([SubResource("Resource_30xh4"), SubResource("Resource_nu20o")])
+flees = false
 visual_scale = 1.6

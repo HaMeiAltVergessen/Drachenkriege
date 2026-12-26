@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BarracksData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="1_xxiub"]
+[ext_resource type="Resource" path="res://data/units/aza_emberblade.tres" id="2_55gna"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_level.gd" id="3_ceva3"]
+
+[sub_resource type="Resource" id="Resource_kiwi2"]
+script = ExtResource("3_ceva3")
+cost = 10
+troop_mult = 1.325
+
+[sub_resource type="Resource" id="Resource_g8o28"]
+script = ExtResource("3_ceva3")
+cost = 14
+troop_mult = 1.65
+
+[resource]
+script = ExtResource("1_xxiub")
+id = "aza_barracks_ember"
+name_key = "BARRACKS_AZA_BARRACKS_EMBER_NAME"
+faction_id = "azar"
+cost = 12
+max_hp = 800
+unit = ExtResource("2_55gna")
+squad_size = 2
+respawn_time = 13.0
+color = Color(0.55, 0.7, 0.85, 1)
+upgrades = Array[ExtResource("3_ceva3")]([SubResource("Resource_kiwi2"), SubResource("Resource_g8o28")])

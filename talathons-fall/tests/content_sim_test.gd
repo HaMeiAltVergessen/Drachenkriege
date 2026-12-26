@@ -41,16 +41,16 @@ func _run() -> void:
 		var stars := Progression.stars_for(r["lives"], ws.lives) if r["victory"] else 0
 		print("  %s: %s %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)  gold %d heal %d" % [id, "WIN " if r["victory"] else "LOSS",
 			"★".repeat(stars) + "☆".repeat(3 - stars), r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"], ws.reward_gold, r["heal"]]
-			+ ("  leaked: %s" % str(r["leaked"]) if not r["leaked"].is_empty() else ""))
+			+ ("  spirits %d" % r["spirits"] if ws.spirit_melee != null else "") + ("  leaked: %s" % str(r["leaked"]) if not r["leaked"].is_empty() else ""))
 		if not r["victory"]:
 			print("    WARN balance: the reference bot loses %s - check difficulty / layout" % id)
 		expect(r["time"] < MAX_TIME, "%s finishes" % id)
-		if id in ["zir_a1_01", "gol_a1_01"]:
+		if id in ["zir_a1_01", "gol_a1_01", "aza_a1_01"]:
 			expect(r["victory"], "first map must be winnable by the naive bot")
 	if part.x != 0 or not only_maps.is_empty():
 		return
 	# A new player owns only the starter hero: map 1 must be winnable with it + buildings.
-	for id in ["zir_a1_01", "gol_a1_01"]:
+	for id in ["zir_a1_01", "gol_a1_01", "aza_a1_01"]:
 		var ws := ContentDB.get_waveset(id)
 		var start := _play(ws, ContentDB.get_faction(ws.faction_id).starter_hero_id)
 		print("  %s (starter only): %s  lives %d  kills %d  leaks %d" % [id, "WIN" if start["victory"] else "LOSS", start["lives"], start["kills"], start["leaks"]])
@@ -181,6 +181,7 @@ func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 	r["time"] = t
 	r["level"] = level
 	r["leaked"] = leaked
+	r["spirits"] = sim.spirits_risen
 	var heal := 0.0
 	for e in entries:
 		if not e.get("guest", false):

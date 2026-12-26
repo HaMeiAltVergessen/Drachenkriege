@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/arcane_discharge.tres" id="1_g2v7p"]
+[ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_ce32s"]
+[ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_513y2"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="4_pqrov"]
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_61aok"]
+
+[resource]
+script = ExtResource("5_61aok")
+id = "aza_liliana"
+name_key = "HERO_ZIR_LILIANA_NAME"
+faction_id = "azar"
+tier = 1
+hero_class = 1
+placement = 1
+max_hp = 650
+attack = 80
+defense = 10
+attack_interval = 1.6
+block = 0
+holds_line = true
+range_pattern = Array[Vector2i]([Vector2i(-3, 0), Vector2i(-2, -1), Vector2i(-2, 0), Vector2i(-2, 1), Vector2i(-1, -2), Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(-1, 2), Vector2i(0, -3), Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3), Vector2i(1, -2), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(1, 2), Vector2i(2, -1), Vector2i(2, 0), Vector2i(2, 1), Vector2i(3, 0)])
+heals = false
+target_priority = 0
+deploy_cost = 16
+redeploy_cooldown = 20.0
+ability = ExtResource("1_g2v7p")
+ability_noble = ExtResource("3_513y2")
+ability_corrupt = ExtResource("2_ce32s")
+blood_rage = 0.0
+splash_radius = 1.1
+burn_power = 0.0
+burn_time = 0.0
+wave_growth = 0.12
+wave_growth_max = 0.96
+overload_waves = 6
+overload_power = 0.35
+overload_radius = 1.6
+overload_interval = 4.0
+min_return_hp_ratio = 0.0
+recruitable = false
+recruit_gold = 0
+recruit_material = 0
+token = ExtResource("4_pqrov")
+portrait = ExtResource("4_pqrov")
