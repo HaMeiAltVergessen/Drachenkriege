@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
-[ext_resource type="Resource" path="res://data/abilities/dragon_oath.tres" id="1_21l0w"]
+[ext_resource type="Resource" path="res://data/abilities/dive.tres" id="1_21l0w"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_eqpan"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_7r58y"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="4_o18mx"]

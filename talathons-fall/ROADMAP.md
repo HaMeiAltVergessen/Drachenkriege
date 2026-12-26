@@ -151,18 +151,17 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [ ] 🧑 Namen und Beschreibungen der Gegner prüfen (💡-Entwürfe in `text.csv`, Übersicht in `FACTIONS.md`).
 - *Done:* Fünf Gegner-Roster (Myrkur, Drache, Gol'dagath, Zireal, Harkim) mit Loc-Entwürfen und Platzhalter-Token.
 
-## 📖 M9 — Feldzug Zirael komplett
+## 📖 M9 — Feldzug Zirael komplett ✅
 *Ziel: Zirael ist von Akt 1 bis zu beiden Akt-3-Enden durchspielbar.*
-- [ ] 🤖 Akt 1: Karten `zir_a1_04`–`09` nach `STORY.md` (Rückblenden + Gegenwart in Lassau), bestehende 1–3 an die Beats anpassen.
-- [ ] 🤖 Akt 2 (8 Karten, Marsch nach Norden) und Akt 3 in **zwei Varianten** (je 7 Karten, Finsternis/Chaos) mit eigener Energie.
-- [ ] 🤖 Neuer Held `zir_liliana` (Legende, Fläche, skaliert mit den Wellen), Rollen der übrigen Helden nach `FACTIONS.md` umbenennen.
-- [ ] 🤖 ✅ Egon (Legende) schließt sich erst nach `zir_a1_09` an (wie im Roman).
-- [ ] 🤖 Akt-Bosse je Akt, **Lorin (Mythos)** als Finale der Chaos-Variante bzw. Belohnung nach Feldzug-Ende.
-- [ ] 🤖 Dialog- und Cutscene-Entwürfe für alle Karten (Intro/Outro, Seitenwahl-Szene), Hub-Dialoge in allen 4 Städten.
-- [ ] 🤖 Fehlende Städte benennen (💡-Entwurf), Demo-Grenze nach Akt 1 prüfen.
-- [ ] 🧑 Texte korrigieren, Story-Beats für Akt 2/3 absegnen.
-- [ ] 🤝 Balance über den gesamten Akt-Bogen (Ökonomie, Heilkosten, Anwerben).
-- *Done:* Zirael ist auf PC und Android vollständig durchspielbar, beide Enden sind erreichbar.
+- [x] 🤖 **Systeme**: Tauchen, Seelenklinge, Lilianas Wachstum und Überladung, abwesende Helden (`WaveSet.absent_heroes`), Boss-Verwandlung und -Flucht, zweite Seite nach dem Finale, Spielstand v4 (Klingenruferin erstattet), Entwickler-Schalter in den Einstellungen (nur Debug-Build).
+- [x] 🤖 **Helden und Bosse**: `zir_liliana`, `zir_etrusial`, Lorin mit Tauchen; Drachenfrau → Leviathan, Leviathan, Etrusial, Ascharam, Lorin auf der Seite des Drachen (`drc_boss_lorin`). Klingenruferin gestrichen.
+- [x] 🤖 **Akt 2 (8 Karten) und Akt 3 in zwei Varianten (je 7)** aus `gen_campaign.gd` (Akte als Daten), Etrusial als Gast in Akt 1, Verwandlungsenergie für 4 Helden je Seite.
+- [x] 🤖 ✅ Egon (Legende) schließt sich erst nach `zir_a1_09` an (wie im Roman).
+- [x] 🤖 **Texte**: Intro und Outro für alle 31 Karten, Akt-Szenen, Seitenwahl, Boss-Dialoge, 8 Gespräche in 4 Städten (Lassau, Feldlager, Samron, Senatsviertel). Struktur in `tools/campaign_story.gd`, Texte in `text.csv`.
+- [x] 🤖 **Balance**: Der Referenz-Bot spielt mit Gästen, Ausrüstung, Stufen und Verwandlungen des jeweiligen Akts und gewinnt alle 32 Karten. Der Bericht zeigt Gold gegen Heilkosten.
+- [x] 🤖 **Regelfehler behoben**, die Matches endlos machten: Schützen rücken nach 12 s vor (`TargetRule.stand_time`), ein freier Linienhalter nimmt auch zu schwere Gegner an, Bosse rufen nur begrenzt Nachschub (`BossAbility.max_alive`).
+- [ ] 🧑 Akt 2 und beide Enden anspielen, Texte korrigieren (alle Entwürfe 💡), Schwierigkeit einschätzen (der Bot holt überall 3 Sterne).
+- *Done:* Zirael ist auf PC durchspielbar, beide Enden sind erreichbar. Android-Build folgt in M12.
 
 ## ❄️ M10 — Feldzug Gol'dagath
 *Ziel: Zweiter Feldzug auf denselben 24 Layouts, eigenes Spielgefühl.*
@@ -227,7 +226,7 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 ## 🙋 Wo ich (Claude) deinen Input brauche
 | Wann | Was | Form |
 |---|---|---|
-| M9 | Korrektur der Zirael-Texte, Story-Beats Akt 2/3 | Antworten / Anmerkungen in `STORY.md` |
+| M9 | Zirael anspielen (Einstellungen → [Entwickler]), Texte korrigieren | direkt in `localization/text.csv` oder als Anmerkung |
 | M10 | Korrektur der Gol'dagath-Texte | Antworten / Anmerkungen |
 | M11 | Süd-Lore (Namen, Ardavans Kampfstil) — oder OK zu meinen Entwürfen | `LORE.md` §9 |
 | M12 | Messung auf dem alten Handy, Playtest-Feedback, Tester:innen | Zahlen + Notizen |

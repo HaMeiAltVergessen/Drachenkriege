@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_uupoi"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_vjwbf"]
+[ext_resource type="Resource" path="res://data/units/myr_wraith.tres" id="3_77g3x"]
+[ext_resource type="Resource" path="res://data/dialogs/zir_a3n_06_boss.tres" id="4_l2kk2"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_ywvgj"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_e3uge"]
+
+[sub_resource type="Resource" id="Resource_ju1fr"]
+script = ExtResource("2_vjwbf")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 13.0
+first_delay = 5.0
+power = 1.6
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_x060h"]
+script = ExtResource("2_vjwbf")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_77g3x")
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_22kld"]
+script = ExtResource("1_uupoi")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_vjwbf")]([SubResource("Resource_ju1fr"), SubResource("Resource_x060h")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_s7ob4"]
+script = ExtResource("2_vjwbf")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 16.0
+first_delay = 1.0
+power = 0.6
+radius = 1.5
+duration = 8.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_edb05"]
+script = ExtResource("2_vjwbf")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 11.0
+first_delay = 4.0
+power = 1.8
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_xm7aa"]
+script = ExtResource("1_uupoi")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_vjwbf")]([SubResource("Resource_s7ob4"), SubResource("Resource_edb05")])
+announce_key = "BOSS_PHASE_ETRUSIAL"
+dialog = ExtResource("4_l2kk2")
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_j4cpg"]
+script = ExtResource("6_e3uge")
+kind = 3
+value = 15.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("5_ywvgj")
+id = "myr_boss_etrusial"
+name_key = "UNIT_MYR_BOSS_ETRUSIAL_NAME"
+desc_key = "UNIT_MYR_BOSS_ETRUSIAL_DESC"
+faction_id = "myrkur"
+target_class = 3
+max_hp = 10000
+attack = 240
+defense = 35
+attack_interval = 1.3
+move_speed = 0.5
+attack_range = 1.1
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 18
+is_boss = true
+traits = Array[ExtResource("6_e3uge")]([SubResource("Resource_j4cpg")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_uupoi")]([SubResource("Resource_22kld"), SubResource("Resource_xm7aa")])
+flees = false
+visual_scale = 1.5

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_0g7g8"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_p0d3s"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_42o8l"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="4_mxark"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_l5a6b"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_v1c4h"]
+
+[sub_resource type="Resource" id="Resource_ewq85"]
+script = ExtResource("2_p0d3s")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3N_06_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_j8ykc"]
+script = ExtResource("2_p0d3s")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A3N_06_INTRO_2"
+portrait = ExtResource("3_42o8l")
+
+[sub_resource type="Resource" id="Resource_gp5lf"]
+script = ExtResource("2_p0d3s")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "CS_ZIR_A3N_06_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_qou0q"]
+script = ExtResource("2_p0d3s")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_A3N_06_INTRO_4"
+portrait = ExtResource("4_mxark")
+
+[sub_resource type="Resource" id="Resource_r1pxu"]
+script = ExtResource("2_p0d3s")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "CS_ZIR_A3N_06_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_rltwn"]
+script = ExtResource("5_l5a6b")
+id = "zir_a3n_06_intro_1"
+lines = Array[ExtResource("2_p0d3s")]([SubResource("Resource_ewq85"), SubResource("Resource_j8ykc"), SubResource("Resource_gp5lf"), SubResource("Resource_qou0q"), SubResource("Resource_r1pxu")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_8g7fx"]
+script = ExtResource("1_0g7g8")
+image_id = "cs_zir_a3n_06_1"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = "MAP_ZIR_A3N_06_NAME"
+dialog = SubResource("Resource_rltwn")
+zoom = true
+
+[resource]
+script = ExtResource("6_v1c4h")
+id = "zir_a3n_06_intro"
+panels = Array[ExtResource("1_0g7g8")]([SubResource("Resource_8g7fx")])
+music_key = ""

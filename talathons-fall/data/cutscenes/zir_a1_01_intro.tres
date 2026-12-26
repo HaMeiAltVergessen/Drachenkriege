@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_p0pnh"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_j5upu"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="3_i47w3"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="4_3pmft"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="5_m1ecj"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="6_5ssqa"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="7_bcv3g"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="8_ywn43"]
+
+[sub_resource type="Resource" id="Resource_wecrh"]
+script = ExtResource("2_j5upu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A1_01_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_brb6a"]
+script = ExtResource("2_j5upu")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_A1_01_INTRO_2"
+portrait = ExtResource("3_i47w3")
+
+[sub_resource type="Resource" id="Resource_3x2js"]
+script = ExtResource("2_j5upu")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A1_01_INTRO_3"
+portrait = ExtResource("4_3pmft")
+
+[sub_resource type="Resource" id="Resource_sbcao"]
+script = ExtResource("2_j5upu")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_ZIR_A1_01_INTRO_4"
+portrait = ExtResource("5_m1ecj")
+
+[sub_resource type="Resource" id="Resource_qx4ry"]
+script = ExtResource("2_j5upu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_A1_01_INTRO_5"
+portrait = ExtResource("6_5ssqa")
+
+[sub_resource type="Resource" id="Resource_o486f"]
+script = ExtResource("2_j5upu")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A1_01_INTRO_6"
+portrait = ExtResource("4_3pmft")
+
+[sub_resource type="Resource" id="Resource_kbs1b"]
+script = ExtResource("7_bcv3g")
+id = "zir_a1_01_intro_1"
+lines = Array[ExtResource("2_j5upu")]([SubResource("Resource_wecrh"), SubResource("Resource_brb6a"), SubResource("Resource_3x2js"), SubResource("Resource_sbcao"), SubResource("Resource_qx4ry"), SubResource("Resource_o486f")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_f602a"]
+script = ExtResource("1_p0pnh")
+image_id = "cs_zir_a1_01_1"
+color = Color(0.1, 0.17, 0.12, 1)
+title_key = "MAP_ZIR_A1_01_NAME"
+dialog = SubResource("Resource_kbs1b")
+zoom = true
+
+[resource]
+script = ExtResource("8_ywn43")
+id = "zir_a1_01_intro"
+panels = Array[ExtResource("1_p0pnh")]([SubResource("Resource_f602a")])
+music_key = ""

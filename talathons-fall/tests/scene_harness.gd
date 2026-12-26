@@ -15,10 +15,10 @@ func _run() -> void:
 		if key == "boot":
 			continue   # boot immediately routes to the menu
 		GameState.pending_waveset = ws
-		GameState.pending_dialog = ws.pre_dialog if key == "dialog" else null
+		GameState.pending_dialog = ContentDB.dialogs["zir_hub_warden_1"] if key == "dialog" else null
 		GameState.team_ids = ["zir_warden", "zir_archer", "zir_mender"] as Array[String]
 		if key == "cutscene":
-			var c := CutsceneData.from_dialog(ws.pre_dialog)
+			var c := ws.intro.duplicate(true)
 			var pic := CutscenePanel.new()
 			pic.image_id = "ZIR-TEST"
 			pic.title_key = "UI_TITLE"

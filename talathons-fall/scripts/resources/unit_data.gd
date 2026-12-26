@@ -39,6 +39,8 @@ extends Resource
 @export var threat: float = 1.0
 ## Boss phases (HP thresholds, descending). Empty = boss without skills.
 @export var boss_phases: Array[BossPhase] = []
+## Defeated bosses with this flag flee instead of dying (story: they return later).
+@export var flees: bool = false
 ## Visual size multiplier of the token.
 @export var visual_scale: float = 1.0
 @export var token: Texture2D

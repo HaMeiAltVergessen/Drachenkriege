@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=38 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_eblhx"]
+[ext_resource type="Resource" path="res://data/heroes/zir_etrusial.tres" id="2_872qf"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_05.tres" id="2_atbr0"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_a1_05_intro.tres" id="3_1olch"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1.tres" id="3_872qf"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="4_1olch"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="5_dis34"]
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="6_8kx0t"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_a1_05_outro.tres" id="6_dis34"]
 [ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="7_a0quv"]
 [ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="8_h62sb"]
 [ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="9_fh60e"]
@@ -228,11 +231,14 @@ is_boss = false
 victory = 0
 survive_seconds = 180.0
 music_key = "battle"
+intro = ExtResource("3_1olch")
+outro = ExtResource("6_dis34")
 subtitle_key = "MAP_ZIR_A1_05_SUB"
 station_pos = Vector2(0, 0)
 tutorial = Array[ExtResource("5_dis34")]([])
-guest_heroes = Array[ExtResource("1_eblhx")]([])
-guest_level = 5
+guest_heroes = Array[ExtResource("1_eblhx")]([ExtResource("2_872qf")])
+absent_heroes = Array[String]([])
+guest_level = 1
 start_resource = 14
 resource_regen = 1.0
 resource_cap = 99
@@ -245,4 +251,5 @@ reward_material = 2
 reward_energy = 0
 loot_table = ExtResource("3_872qf")
 raises_hero_level = false
-reward_hero_id = ""
+reward_hero_id = "zir_etrusial"
+reward_hero_transform = 0

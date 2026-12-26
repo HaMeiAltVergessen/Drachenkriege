@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_srl0x"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="2_slsda"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_lbr4q"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_n2f0k"]
+
+[sub_resource type="Resource" id="Resource_r4uy8"]
+script = ExtResource("1_srl0x")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "DIALOG_ZIR_HUB_LASSAU_2_1"
+portrait = ExtResource("2_slsda")
+
+[sub_resource type="Resource" id="Resource_tvc2v"]
+script = ExtResource("1_srl0x")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "DIALOG_ZIR_HUB_LASSAU_2_2"
+portrait = ExtResource("3_lbr4q")
+
+[sub_resource type="Resource" id="Resource_uiuyb"]
+script = ExtResource("1_srl0x")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "DIALOG_ZIR_HUB_LASSAU_2_3"
+portrait = ExtResource("2_slsda")
+
+[resource]
+script = ExtResource("4_n2f0k")
+id = "zir_hub_lassau_2"
+lines = Array[ExtResource("1_srl0x")]([SubResource("Resource_r4uy8"), SubResource("Resource_tvc2v"), SubResource("Resource_uiuyb")])
+requires_cleared = "zir_a1_09"

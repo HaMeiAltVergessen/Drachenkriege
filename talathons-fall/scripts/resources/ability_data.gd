@@ -19,3 +19,11 @@ extends Resource
 @export var cooldown: float = 20.0
 @export var summon_unit: UnitData
 @export var summon_count: int = 0
+
+@export_group("Special")
+## STRIKE: share of the dealt damage the user gets back as HP (soul blade).
+@export_range(0.0, 1.0) var lifesteal: float = 0.0
+## DIVE: every use adds +power attack for the rest of the match (up to max_stacks) ...
+@export var max_stacks: int = 5
+## ... and costs this share of the user's max HP (never kills).
+@export_range(0.0, 1.0) var self_cost: float = 0.0

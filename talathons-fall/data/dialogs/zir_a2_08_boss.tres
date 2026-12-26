@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_6etjj"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="2_o6sna"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_5a8l0"]
+
+[sub_resource type="Resource" id="Resource_qvub8"]
+script = ExtResource("1_6etjj")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_ZIR_A2_08_BOSS_1"
+
+[sub_resource type="Resource" id="Resource_4qdf5"]
+script = ExtResource("1_6etjj")
+speaker_name_key = "UNIT_DRC_DRAGON_WOMAN_NAME"
+text_key = "DIALOG_ZIR_A2_08_BOSS_2"
+
+[sub_resource type="Resource" id="Resource_7jtwj"]
+script = ExtResource("1_6etjj")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "DIALOG_ZIR_A2_08_BOSS_3"
+portrait = ExtResource("2_o6sna")
+
+[resource]
+script = ExtResource("3_5a8l0")
+id = "zir_a2_08_boss"
+lines = Array[ExtResource("1_6etjj")]([SubResource("Resource_qvub8"), SubResource("Resource_4qdf5"), SubResource("Resource_7jtwj")])
+requires_cleared = ""

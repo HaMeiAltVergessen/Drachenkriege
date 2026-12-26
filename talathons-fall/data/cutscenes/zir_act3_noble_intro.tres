@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_k67se"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_po67y"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_5q1sl"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_yyp25"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_o5q6n"]
+
+[sub_resource type="Resource" id="Resource_dfhd4"]
+script = ExtResource("2_po67y")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT3_NOBLE_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_oyl1s"]
+script = ExtResource("2_po67y")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "CS_ZIR_ACT3_NOBLE_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_3b543"]
+script = ExtResource("2_po67y")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_ACT3_NOBLE_INTRO_3"
+portrait = ExtResource("3_5q1sl")
+
+[sub_resource type="Resource" id="Resource_ts5gq"]
+script = ExtResource("2_po67y")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT3_NOBLE_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_aeu52"]
+script = ExtResource("4_yyp25")
+id = "zir_act3_noble_intro_1"
+lines = Array[ExtResource("2_po67y")]([SubResource("Resource_dfhd4"), SubResource("Resource_oyl1s"), SubResource("Resource_3b543"), SubResource("Resource_ts5gq")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_wq08e"]
+script = ExtResource("1_k67se")
+image_id = "cs_zir_a3_dark"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_aeu52")
+zoom = true
+
+[resource]
+script = ExtResource("5_o5q6n")
+id = "zir_act3_noble_intro"
+panels = Array[ExtResource("1_k67se")]([SubResource("Resource_wq08e")])
+music_key = ""

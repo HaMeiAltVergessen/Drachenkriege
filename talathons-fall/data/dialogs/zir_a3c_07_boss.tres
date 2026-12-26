@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_jt7pi"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="2_v17gj"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_7mwjq"]
+
+[sub_resource type="Resource" id="Resource_4vho0"]
+script = ExtResource("1_jt7pi")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_ZIR_A3C_07_BOSS_1"
+
+[sub_resource type="Resource" id="Resource_he26l"]
+script = ExtResource("1_jt7pi")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "DIALOG_ZIR_A3C_07_BOSS_2"
+
+[sub_resource type="Resource" id="Resource_i3g8f"]
+script = ExtResource("1_jt7pi")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_ZIR_A3C_07_BOSS_3"
+portrait = ExtResource("2_v17gj")
+
+[sub_resource type="Resource" id="Resource_7gmyn"]
+script = ExtResource("1_jt7pi")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "DIALOG_ZIR_A3C_07_BOSS_4"
+
+[resource]
+script = ExtResource("3_7mwjq")
+id = "zir_a3c_07_boss"
+lines = Array[ExtResource("1_jt7pi")]([SubResource("Resource_4vho0"), SubResource("Resource_he26l"), SubResource("Resource_i3g8f"), SubResource("Resource_7gmyn")])
+requires_cleared = ""

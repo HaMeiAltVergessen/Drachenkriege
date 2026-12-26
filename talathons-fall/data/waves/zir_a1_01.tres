@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_i7f76"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_01.tres" id="1_k2ga2"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1.tres" id="2_j1on1"]
-[ext_resource type="Resource" path="res://data/dialogs/zir_a1_01_intro.tres" id="3_i7f76"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_a1_01_intro.tres" id="2_jl0op"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="4_jl0op"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_a1_01_outro.tres" id="5_1jj4m"]
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="5_yxvam"]
 [ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="6_1jj4m"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="6_jl0op"]
@@ -125,11 +126,13 @@ is_boss = false
 victory = 0
 survive_seconds = 180.0
 music_key = "battle"
-pre_dialog = ExtResource("3_i7f76")
+intro = ExtResource("2_jl0op")
+outro = ExtResource("5_1jj4m")
 subtitle_key = "MAP_ZIR_A1_01_SUB"
 station_pos = Vector2(0, 0)
 tutorial = Array[ExtResource("6_jl0op")]([])
 guest_heroes = Array[ExtResource("1_i7f76")]([])
+absent_heroes = Array[String]([])
 guest_level = 5
 start_resource = 10
 resource_regen = 1.0
@@ -144,3 +147,4 @@ reward_energy = 0
 loot_table = ExtResource("2_j1on1")
 raises_hero_level = false
 reward_hero_id = ""
+reward_hero_transform = 0

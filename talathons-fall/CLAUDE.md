@@ -18,12 +18,12 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
 - Dateien/Ordner `snake_case`, Klassen `PascalCase` (`class_name`), Konstanten `UPPER_CASE`.
-- Content-IDs: `<fraktion>_<name>` (`zir_warden`, `drc_imp`); Karten `zir_a<akt>_<nr>`; Layouts `layout_a<akt>_<nr>`.
+- Content-IDs: `<fraktion>_<name>` (`zir_warden`, `drc_imp`); Karten `zir_a<akt>_<nr>`, Akt 3 je Seite `zir_a3n_<nr>` (Finsternis, noble) und `zir_a3c_<nr>` (Chaos, corrupt); Layouts `layout_a<akt>_<nr>`.
 - Loc-Keys: `HERO_<ID>_NAME`, `UNIT_<ID>_NAME`, `ABILITY_<ID>_NAME/_DESC`, `ITEM_<ID>_NAME`, `MAP_<ID>_NAME`, `UI_*`.
   Platzhaltertexte beginnen mit `[PH]`. Neue Texte immer in `localization/text.csv` (Spalten `keys,de,en`).
 
@@ -40,10 +40,15 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Gegner: Eigenschaften als `UnitTrait` an `UnitData.traits` (Ausführung in `MatchSim._tick_traits` / `_on_enemy_death`), Aufstellungen als `EnemyRoster` in `data/rosters/` (Basis je Rolle, Elite ab `min_act`, Bosse). `WaveGen` nimmt ein Roster direkt.
 - Gegner-Wissen: `GameState.known_enemies` (feldzugübergreifend) schaltet Gegner-Info im Match und das Bestiarium (`scenes/bestiary/`) frei.
 - Story-Ablauf: `SceneRouter.goto_match` / `goto_after_match` spielen Intro/Outro je Karte und Akt (`CutsceneData`).
+- Helden je Karte: `WaveSet.guest_heroes` (geliehen, zählen zum Heldenlimit) und `WaveSet.absent_heroes` (gehören dem Spieler, sind hier aber nicht dabei). Nie aus dem Roster löschen, sonst brechen alte Karten und die zweite Seite.
+- Die zweite Akt-3-Seite öffnet nach dem Finale der gewählten (`GameState.is_side_open`, aus `cleared` abgeleitet).
+- `AbilityKind` und andere gespeicherte Enums nur am Ende erweitern (`.tres` speichert die Zahl).
 
 ## Tests
 ```
 bash tests/run_tests.sh              # alle Suiten, Godot-Pfad per GODOT=... überschreibbar
+REPORT=bericht.txt bash tests/run_tests.sh   # zusätzlich Balance-Bericht speichern; JOBS=n begrenzt die Prozesse
+"...console.exe" --headless --path . res://tests/content_sim_test.tscn -- --only=zir_a2_06,zir_a3c_07   # einzelne Karten
 "E:/Godot/Godot_v4.4-stable_win64_console.exe" --headless --path . res://tests/match_test.tscn
 ```
 Suiten: `match_test` (Kampfregeln), `meta_test` (Ökonomie/Progression), `save_test`, `content_loc_test`, `campaign_test` (Layouts, Wellen-Generator, Kampagnen-Verdrahtung), `content_sim_test` (Probelauf jeder Karte + Roster-Probe = Balance-Bericht),
@@ -55,6 +60,7 @@ Nach neuen/umbenannten Assets einmal `--headless --import` laufen lassen. Platzh
 Kampagnen-Content erzeugen: `--headless --script res://tools/gen_campaign.gd` (überschreibt nie; neue Tileset-PNGs brauchen danach
 `--import` und einen zweiten Lauf). Eine Karte neu würfeln: ihre `.tres` löschen und den Generator erneut starten.
 Gegner erzeugen: `--headless --script res://tools/gen_enemies.gd` (überschreibt nie; einzelne Einheit/Roster neu: Datei löschen).
+Bei leerem Projekt: `gen_campaign` (Helden) → `gen_enemies` (Bosse) → `gen_campaign` (Karten mit diesen Bossen). Neue Szene: Eintrag in `campaign_story.gd` + Texte `CS_<ID>_<n>`.
 
 ## Performance-Budget
 Noch nicht gemessen (🧑 misst auf dem alten Android-Testgerät mit `scenes/perf_test`). Bis dahin: Zielwert

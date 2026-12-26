@@ -259,7 +259,7 @@ func _training_service() -> void:
 func _dialog_service(c: CityData) -> void:
 	_section("UI_SERVICE_TALK")
 	for d in c.dialogs:
-		if d == null or d.lines.is_empty():
+		if d == null or d.lines.is_empty() or (d.requires_cleared != "" and not GameState.is_cleared(d.requires_cleared)):
 			continue
 		var speaker := tr(d.lines[0].speaker_name_key)
 		var b := UITheme.button((tr("UI_TALK_NEW") if not GameState.has_seen(d.id) else tr("UI_TALK")) % speaker, 18, "ui_confirm")

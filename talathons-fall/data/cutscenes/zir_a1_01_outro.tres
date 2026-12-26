@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_83jao"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_eulax"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_0ckla"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="4_u04af"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_83fuj"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_0hc1v"]
+
+[sub_resource type="Resource" id="Resource_h3cbn"]
+script = ExtResource("2_eulax")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A1_01_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_qyhe6"]
+script = ExtResource("2_eulax")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_A1_01_OUTRO_2"
+portrait = ExtResource("3_0ckla")
+
+[sub_resource type="Resource" id="Resource_gn63i"]
+script = ExtResource("2_eulax")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_ZIR_A1_01_OUTRO_3"
+portrait = ExtResource("4_u04af")
+
+[sub_resource type="Resource" id="Resource_8ts4x"]
+script = ExtResource("5_83fuj")
+id = "zir_a1_01_outro_1"
+lines = Array[ExtResource("2_eulax")]([SubResource("Resource_h3cbn"), SubResource("Resource_qyhe6"), SubResource("Resource_gn63i")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_kw6a2"]
+script = ExtResource("1_83jao")
+image_id = "cs_zir_a1_01_2"
+color = Color(0.1, 0.17, 0.12, 1)
+title_key = ""
+dialog = SubResource("Resource_8ts4x")
+zoom = true
+
+[resource]
+script = ExtResource("6_0hc1v")
+id = "zir_a1_01_outro"
+panels = Array[ExtResource("1_83jao")]([SubResource("Resource_kw6a2")])
+music_key = ""

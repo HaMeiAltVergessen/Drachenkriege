@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_iq2aa"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_ed7mj"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_8k5q1"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_kjd61"]
+
+[sub_resource type="Resource" id="Resource_ediid"]
+script = ExtResource("2_ed7mj")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3N_02_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_of0rg"]
+script = ExtResource("2_ed7mj")
+speaker_name_key = "UNIT_DRC_DRAGON_WOMAN_NAME"
+text_key = "CS_ZIR_A3N_02_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_8w3nc"]
+script = ExtResource("2_ed7mj")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3N_02_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_n8brx"]
+script = ExtResource("3_8k5q1")
+id = "zir_a3n_02_outro_1"
+lines = Array[ExtResource("2_ed7mj")]([SubResource("Resource_ediid"), SubResource("Resource_of0rg"), SubResource("Resource_8w3nc")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ubn5g"]
+script = ExtResource("1_iq2aa")
+image_id = "cs_zir_a3n_02_2"
+color = Color(0.07, 0.17, 0.24, 1)
+title_key = ""
+dialog = SubResource("Resource_n8brx")
+zoom = true
+
+[resource]
+script = ExtResource("4_kjd61")
+id = "zir_a3n_02_outro"
+panels = Array[ExtResource("1_iq2aa")]([SubResource("Resource_ubn5g")])
+music_key = ""

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_bcise"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_ht054"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="3_a06kl"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="4_pf17t"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_t2upe"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_ucp6a"]
+
+[sub_resource type="Resource" id="Resource_xnq35"]
+script = ExtResource("2_ht054")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A2_04_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_qrc8k"]
+script = ExtResource("2_ht054")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_ZIR_A2_04_OUTRO_2"
+portrait = ExtResource("3_a06kl")
+
+[sub_resource type="Resource" id="Resource_opw25"]
+script = ExtResource("2_ht054")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A2_04_OUTRO_3"
+portrait = ExtResource("4_pf17t")
+
+[sub_resource type="Resource" id="Resource_4bxun"]
+script = ExtResource("2_ht054")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_ZIR_A2_04_OUTRO_4"
+portrait = ExtResource("3_a06kl")
+
+[sub_resource type="Resource" id="Resource_0vn6e"]
+script = ExtResource("5_t2upe")
+id = "zir_a2_04_outro_1"
+lines = Array[ExtResource("2_ht054")]([SubResource("Resource_xnq35"), SubResource("Resource_qrc8k"), SubResource("Resource_opw25"), SubResource("Resource_4bxun")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_70g18"]
+script = ExtResource("1_bcise")
+image_id = "cs_zir_a2_04_2"
+color = Color(0.16, 0.24, 0.32, 1)
+title_key = ""
+dialog = SubResource("Resource_0vn6e")
+zoom = true
+
+[resource]
+script = ExtResource("6_ucp6a")
+id = "zir_a2_04_outro"
+panels = Array[ExtResource("1_bcise")]([SubResource("Resource_70g18")])
+music_key = ""

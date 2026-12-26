@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_4a1yt"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_4xcbs"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_02aix"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="4_krd0k"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="5_tgo7c"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="6_g3nj6"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="7_vnyv6"]
+
+[sub_resource type="Resource" id="Resource_8o14s"]
+script = ExtResource("2_4xcbs")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A1_09_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_c8y8o"]
+script = ExtResource("2_4xcbs")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A1_09_OUTRO_2"
+portrait = ExtResource("3_02aix")
+
+[sub_resource type="Resource" id="Resource_cga1u"]
+script = ExtResource("2_4xcbs")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_A1_09_OUTRO_3"
+portrait = ExtResource("4_krd0k")
+
+[sub_resource type="Resource" id="Resource_gkdyf"]
+script = ExtResource("2_4xcbs")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_A1_09_OUTRO_4"
+portrait = ExtResource("5_tgo7c")
+
+[sub_resource type="Resource" id="Resource_6tfe0"]
+script = ExtResource("2_4xcbs")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A1_09_OUTRO_5"
+portrait = ExtResource("3_02aix")
+
+[sub_resource type="Resource" id="Resource_5spop"]
+script = ExtResource("6_g3nj6")
+id = "zir_a1_09_outro_1"
+lines = Array[ExtResource("2_4xcbs")]([SubResource("Resource_8o14s"), SubResource("Resource_c8y8o"), SubResource("Resource_cga1u"), SubResource("Resource_gkdyf"), SubResource("Resource_6tfe0")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_v6bug"]
+script = ExtResource("1_4a1yt")
+image_id = "cs_zir_a1_09_2"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_5spop")
+zoom = true
+
+[resource]
+script = ExtResource("7_vnyv6")
+id = "zir_a1_09_outro"
+panels = Array[ExtResource("1_4a1yt")]([SubResource("Resource_v6bug")])
+music_key = ""

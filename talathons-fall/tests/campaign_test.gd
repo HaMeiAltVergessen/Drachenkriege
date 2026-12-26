@@ -10,6 +10,8 @@ func _run() -> void:
 	_test_wave_gen_elites()
 	_test_rosters()
 	_test_zirael()
+	_test_zirael_acts()
+	_test_story_structure()
 	_test_bosses()
 	_test_placeholder_tokens()
 
@@ -102,7 +104,7 @@ func _test_zirael() -> void:
 
 
 func _test_bosses() -> void:
-	for id in ["drc_demon_lord", "myr_light_herald"]:
+	for id in ["drc_demon_lord", "myr_light_herald", "drc_dragon_woman", "drc_leviathan", "drc_boss_lorin", "myr_boss_etrusial", "myr_ascharam"]:
 		var u := ContentDB.get_unit(id)
 		expect(u != null and u.is_boss, "%s is a boss" % id)
 		expect(u.boss_phases.size() >= 2, "%s has phases" % id)
@@ -192,3 +194,69 @@ func _test_rosters() -> void:
 			for t in u.traits:
 				traits[t.kind] = true
 	expect_eq(traits.size(), Enums.TraitKind.size(), "every trait is used by some enemy")
+
+
+func _test_zirael_acts() -> void:
+	var z := ContentDB.get_faction("zireal")
+	var V := Enums.ActVariant
+	for spec in [[2, V.NONE, "zir_a2_%02d", 8], [3, V.NOBLE, "zir_a3n_%02d", 7], [3, V.CORRUPT, "zir_a3c_%02d", 7]]:
+		var act := z.act(spec[0], spec[1])
+		expect_eq(act.maps.size(), spec[3], "%s: map count" % act.id)
+		for i in act.maps.size():
+			expect_eq(act.maps[i].id, spec[2] % (i + 1), "%s: order" % act.id)
+		expect(act.maps[act.maps.size() - 1].is_boss, "%s ends with a boss" % act.id)
+		expect(act.intro != null and act.outro != null, "%s has an intro and an outro" % act.id)
+		expect_eq(act.maps.filter(func(m): return m.raises_hero_level).size(), 1, "%s raises the level once" % act.id)
+	for ws in z.all_maps():
+		expect(ws.intro != null and ws.outro != null, "%s has an intro and an outro" % ws.id)
+		var r := MapValidator.validate_waveset(ws)
+		expect(r["errors"].is_empty(), "%s valid: %s" % [ws.id, str(r["errors"])])
+		expect(ws.guest_heroes.size() < ws.hero_limit(), "%s: room for own heroes" % ws.id)
+		if ws.victory == Enums.Victory.KILL_BOSS:
+			var has_boss := false
+			for w in ws.waves:
+				for g in w.groups:
+					has_boss = has_boss or g.unit.is_boss
+			expect(has_boss, "%s has a boss to kill" % ws.id)
+	var a1 := z.act(1).maps
+	expect_eq(a1[3].guest_heroes.map(func(h): return h.id), ["zir_etrusial"], "Etrusial is a guest on zir_a1_04")
+	expect_eq(a1[3].waves.filter(func(w): return w.guests_leave and w.event_dialog != null).size(), 1, "and falls once")
+	expect_eq(a1[4].reward_hero_id, "zir_etrusial", "Etrusial joins after zir_a1_05")
+	expect_eq(z.act(2).maps[3].reward_hero_id, "zir_liliana", "Liliana joins after zir_a2_04")
+	for m in z.act(3, V.NOBLE).maps:
+		expect("zir_liliana" in m.absent_heroes, "%s without Liliana" % m.id)
+	for m in z.act(3, V.CORRUPT).maps:
+		expect("zir_bladesinger" in m.absent_heroes and m.guest_heroes.size() == 1, "%s: Lorin instead of Egon" % m.id)
+	var woman := ContentDB.get_unit("drc_dragon_woman")
+	expect(woman.flees and woman.boss_phases[1].form_name_key == "UNIT_DRC_LEVIATHAN_NAME", "the dragon woman becomes the leviathan")
+
+
+# Every scene of the story structure is used by a map, an act, a boss or a city.
+func _test_story_structure() -> void:
+	var z := ContentDB.get_faction("zireal")
+	var used := {}
+	var maps := z.all_maps()
+	maps.append(z.prologue)
+	for ws in maps:
+		for c in [ws.intro, ws.outro]:
+			if c != null:
+				used[c.id] = true
+		for w in ws.waves:
+			if w.event_dialog != null:
+				used[w.event_dialog.id] = true
+	for a in z.acts:
+		for c in [a.intro, a.outro]:
+			if c != null:
+				used[c.id] = true
+	for c in z.cities:
+		expect(c.dialogs.size() >= 2, "%s: conversations" % c.id)
+		for d in c.dialogs:
+			used[d.id] = true
+			expect(d.requires_cleared == "" or ContentDB.get_waveset(d.requires_cleared) != null, "%s: condition exists" % d.id)
+	for u in ContentDB.units.values():
+		for ph in u.boss_phases:
+			if ph.dialog != null:
+				used[ph.dialog.id] = true
+	for table in [CampaignStory.CUTSCENES, CampaignStory.DIALOGS, CampaignStory.HUB]:
+		for id in table:
+			expect(used.has(id), "story scene %s is used" % id)

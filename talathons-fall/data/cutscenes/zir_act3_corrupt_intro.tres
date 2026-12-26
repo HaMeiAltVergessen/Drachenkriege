@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_byb8j"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_xbclw"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_jxdfi"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="4_x2xnn"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_hjfsn"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_3bwc5"]
+
+[sub_resource type="Resource" id="Resource_kla8g"]
+script = ExtResource("2_xbclw")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_ACT3_CORRUPT_INTRO_1"
+portrait = ExtResource("3_jxdfi")
+
+[sub_resource type="Resource" id="Resource_yb54d"]
+script = ExtResource("2_xbclw")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT3_CORRUPT_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_natlk"]
+script = ExtResource("2_xbclw")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_ACT3_CORRUPT_INTRO_3"
+portrait = ExtResource("4_x2xnn")
+
+[sub_resource type="Resource" id="Resource_mab4e"]
+script = ExtResource("2_xbclw")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_ACT3_CORRUPT_INTRO_4"
+portrait = ExtResource("3_jxdfi")
+
+[sub_resource type="Resource" id="Resource_l1exc"]
+script = ExtResource("2_xbclw")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_ACT3_CORRUPT_INTRO_5"
+portrait = ExtResource("4_x2xnn")
+
+[sub_resource type="Resource" id="Resource_sr2po"]
+script = ExtResource("5_hjfsn")
+id = "zir_act3_corrupt_intro_1"
+lines = Array[ExtResource("2_xbclw")]([SubResource("Resource_kla8g"), SubResource("Resource_yb54d"), SubResource("Resource_natlk"), SubResource("Resource_mab4e"), SubResource("Resource_l1exc")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_i6vvp"]
+script = ExtResource("1_byb8j")
+image_id = "cs_zir_a3_chaos"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_sr2po")
+zoom = true
+
+[resource]
+script = ExtResource("6_3bwc5")
+id = "zir_act3_corrupt_intro"
+panels = Array[ExtResource("1_byb8j")]([SubResource("Resource_i6vvp")])
+music_key = ""

@@ -68,6 +68,31 @@ func _ready() -> void:
 	auto.toggled.connect(func(v): Settings.set_auto_tower_abilities(v))
 	grid.add_child(auto)
 
+	if OS.is_debug_build() and GameState.faction_id != "":
+		_dev_tools(grid)
+
+
+# Debug builds only: unlock the full version and skip through the campaign.
+func _dev_tools(grid: GridContainer) -> void:
+	grid.add_child(_row_label(tr("UI_DEV_FULL")))
+	var full := CheckButton.new()
+	full.button_pressed = GameState.full_unlocked
+	full.toggled.connect(func(v):
+		GameState.full_unlocked = v
+		SaveManager.save_game())
+	grid.add_child(full)
+	grid.add_child(_row_label(tr("UI_DEV_SKIP")))
+	var skip := UITheme.button("", 18)
+	var label := func():
+		var ws := GameState.next_story_map()
+		skip.disabled = ws == null or GameState.needs_side_choice()
+		skip.text = tr("UI_DEV_SKIP_NONE") if skip.disabled else tr("UI_DEV_SKIP_MAP") % tr(ws.name_key)
+	skip.pressed.connect(func():
+		GameState.dev_clear_next_map()
+		SaveManager.save_game()
+		label.call())
+	label.call()
+	grid.add_child(skip)
 
 func _row_label(text: String) -> Label:
 	var l := UITheme.label(text, 22)

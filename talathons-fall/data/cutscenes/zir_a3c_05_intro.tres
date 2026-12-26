@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_pboy1"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_mhpn2"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_km4nq"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_8saqc"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_1wdes"]
+
+[sub_resource type="Resource" id="Resource_ahjua"]
+script = ExtResource("2_mhpn2")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3C_05_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_7wi8b"]
+script = ExtResource("2_mhpn2")
+speaker_name_key = "UNIT_MYR_MYRK_NAME"
+text_key = "CS_ZIR_A3C_05_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_cvqu6"]
+script = ExtResource("2_mhpn2")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "CS_ZIR_A3C_05_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_ogk6t"]
+script = ExtResource("2_mhpn2")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_A3C_05_INTRO_4"
+portrait = ExtResource("3_km4nq")
+
+[sub_resource type="Resource" id="Resource_jyxx5"]
+script = ExtResource("2_mhpn2")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "CS_ZIR_A3C_05_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_2a60r"]
+script = ExtResource("4_8saqc")
+id = "zir_a3c_05_intro_1"
+lines = Array[ExtResource("2_mhpn2")]([SubResource("Resource_ahjua"), SubResource("Resource_7wi8b"), SubResource("Resource_cvqu6"), SubResource("Resource_ogk6t"), SubResource("Resource_jyxx5")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_34xqm"]
+script = ExtResource("1_pboy1")
+image_id = "cs_zir_a3c_05_1"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = "MAP_ZIR_A3C_05_NAME"
+dialog = SubResource("Resource_2a60r")
+zoom = true
+
+[resource]
+script = ExtResource("5_1wdes")
+id = "zir_a3c_05_intro"
+panels = Array[ExtResource("1_pboy1")]([SubResource("Resource_34xqm")])
+music_key = ""

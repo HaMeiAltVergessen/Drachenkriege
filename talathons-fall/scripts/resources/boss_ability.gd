@@ -18,3 +18,6 @@ extends Resource
 @export var duration: float = 5.0
 @export var summon_unit: UnitData
 @export var summon_count: int = 2
+## SUMMON: the boss waits while this many of its minions are alive (0 = 3 x summon_count).
+## Keeps a boss stuck in a queue from feeding the line forever.
+@export var max_alive: int = 0

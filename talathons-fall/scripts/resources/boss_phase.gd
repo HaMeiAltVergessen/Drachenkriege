@@ -9,3 +9,9 @@ extends Resource
 @export var announce_key: String = ""
 ## Optional story beat: the match pauses and plays this dialog when the phase starts.
 @export var dialog: DialogData
+
+@export_group("Transformation")
+## New name / token / size from this phase on ("" / null / 0 = unchanged).
+@export var form_name_key: String = ""
+@export var form_token: Texture2D
+@export var form_scale: float = 0.0

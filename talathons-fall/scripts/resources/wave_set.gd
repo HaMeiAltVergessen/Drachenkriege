@@ -35,6 +35,8 @@ extends Resource
 @export var tutorial: Array[TutorialStep] = []
 ## Heroes lent for this map only (not owned, HP not kept), e.g. Lorin in the prologue.
 @export var guest_heroes: Array[HeroData] = []
+## Owned heroes that cannot be taken along (they left or stand on the other side).
+@export var absent_heroes: Array[String] = []
 @export_range(1, 5) var guest_level: int = 5
 ## Tileset override for this map (e.g. the grey fog of the prologue); null = faction tileset.
 @export var tileset: TileSet
@@ -61,6 +63,8 @@ extends Resource
 @export var raises_hero_level: bool = false
 ## Hero granted on first clear (story reward), "" = none.
 @export var reward_hero_id: String = ""
+## Enums.TransformState the granted hero arrives with (Lorin as an avatar).
+@export var reward_hero_transform: int = Enums.TransformState.NONE
 
 
 func intro_cutscene() -> CutsceneData:

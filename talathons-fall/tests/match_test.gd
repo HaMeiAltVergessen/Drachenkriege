@@ -39,6 +39,11 @@ func _run() -> void:
 	_test_traits_split_regen_berserk()
 	_test_traits_heal_armor_burn()
 	_test_traits_stealth_raise()
+	_test_dive()
+	_test_lifesteal()
+	_test_growth_and_overload()
+	_test_boss_transformation()
+	_test_no_stalemates()
 	for s in _sims:
 		s.dispose()
 
@@ -917,3 +922,159 @@ func _test_traits_stealth_raise() -> void:
 	expect_eq(s2.alive_enemies().filter(func(x): return x.raised).size(), 1, "cooldown: second death stays dead")
 	s2._hit(null, risen[0], 1000.0)
 	expect_eq(s2.alive_enemies().filter(func(x): return x.raised).size(), 0, "the risen do not rise twice")
+
+
+# --- M9 systems -----------------------------------------------------------------
+func _hero_ability(kind: int, power: float) -> AbilityData:
+	var a := AbilityData.new()
+	a.id = "a_%d" % kind
+	a.kind = kind
+	a.power = power
+	a.radius = 0.0
+	a.cooldown = 1.0
+	return a
+
+
+func _test_dive() -> void:
+	var dive := _hero_ability(Enums.AbilityKind.DIVE, 0.25)
+	dive.max_stacks = 5
+	dive.self_cost = 0.12
+	var e := _hero("w", Enums.Placement.PATH, 2, 100, 1000)
+	e["abilities"] = [dive]
+	var s := _sim(_ws(), [e])
+	var u := s.deploy_hero("w", Vector2i(5, 2))
+	s.phase = MatchSim.Phase.RUNNING
+	s.heroes["w"]["ability_cd"][0] = 0.0   # skills start half charged
+	expect(s.trigger_hero_ability("w"), "first dive")
+	expect(is_equal_approx(u.effective_attack(), 125.0), "+25 % per stack")
+	expect(is_equal_approx(u.hp, 880.0), "a dive costs 12 % of max HP")
+	s.heroes["w"]["ability_cd"][0] = 0.0
+	s.trigger_hero_ability("w")
+	expect(is_equal_approx(u.effective_attack(), 150.0), "stacks add up")
+	s.retreat(u)
+	s.heroes["w"]["cooldown_left"] = 0.0
+	s.resource = 50.0
+	u = s.deploy_hero("w", Vector2i(5, 2))
+	expect(u != null and is_equal_approx(u.effective_attack(), 150.0), "stacks last for the whole map")
+	for i in 3:
+		s.heroes["w"]["ability_cd"][0] = 0.0
+		u.hp = 50.0
+		expect(s.trigger_hero_ability("w"), "dive %d" % (i + 3))
+		expect(is_equal_approx(u.hp, 1.0), "a dive never kills")
+	s.heroes["w"]["ability_cd"][0] = 0.0
+	expect(not s.hero_ability_ready("w"), "at most 5 stacks")
+	expect(is_equal_approx(u.effective_attack(), 225.0), "full depth")
+
+
+func _test_lifesteal() -> void:
+	var blade := _hero_ability(Enums.AbilityKind.STRIKE, 4.0)
+	blade.lifesteal = 0.5
+	var e := _hero("w", Enums.Placement.PATH, 2, 100, 1000)
+	e["abilities"] = [blade]
+	var s := _sim(_ws(), [e])
+	var u := s.deploy_hero("w", Vector2i(5, 2))
+	s.phase = MatchSim.Phase.RUNNING
+	s.heroes["w"]["ability_cd"][0] = 0.0   # skills start half charged
+	u.hp = 300.0
+	expect(not s.trigger_hero_ability("w"), "no target, no strike")
+	expect(s.hero_ability_ready("w"), "and no cooldown spent")
+	var foe := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 5000, 0, 0.0))
+	foe.pos = Vector2(5, 2)
+	expect(s.trigger_hero_ability("w"), "strike with a target")
+	expect(is_equal_approx(foe.hp, 4600.0), "four times the attack")
+	expect(is_equal_approx(u.hp, 500.0), "half of the damage heals")
+
+
+func _test_growth_and_overload() -> void:
+	var e := _hero("lili", Enums.Placement.EDGE, 0, 100, 1000)
+	var h: HeroData = e["data"]
+	h.wave_growth = 0.1
+	h.wave_growth_max = 0.25
+	h.overload_waves = 2
+	h.overload_power = 0.5
+	h.overload_radius = 1.5
+	h.overload_interval = 1.0
+	var waves: Array[WaveData] = []
+	for i in 5:
+		waves.append(WaveData.new())
+	var s := _sim(_ws(waves), [e, _hero("w", Enums.Placement.PATH, 2, 0, 1000)])
+	var started := []
+	s.hero_overload.connect(func(_u, first): if first: started.append(1))
+	var u := s.deploy_hero("lili", Vector2i(5, 1))
+	var ally := s.deploy_hero("w", Vector2i(5, 2))
+	s.call_next_wave()
+	expect(is_equal_approx(u.effective_attack(), 110.0), "+10 % per wave")
+	expect(not u.overloaded(), "not yet overloaded")
+	s.call_next_wave()
+	expect(u.overloaded() and started.size() == 1, "overloaded after two waves, reported once")
+	s.call_next_wave()
+	expect(is_equal_approx(u.effective_attack(), 125.0), "growth is capped")
+	ally.hp = 100.0
+	s._tick_overload(u, 5.0)
+	expect(ally.hp < 100.0, "overload hurts allies nearby")
+	for i in 5:
+		s._tick_overload(u, 5.0)
+	expect(ally.alive and is_equal_approx(ally.hp, 1.0), "but never kills a hero")
+	expect(is_equal_approx(u.hp, u.max_hp), "she does not hurt herself")
+	s.retreat(u)
+	s.heroes["lili"]["cooldown_left"] = 0.0
+	s.resource = 50.0
+	u = s.deploy_hero("lili", Vector2i(5, 1))
+	expect(u != null and is_equal_approx(u.effective_attack(), 100.0) and not u.overloaded(), "a retreat resets everything")
+
+
+func _test_boss_transformation() -> void:
+	var second := _phase(0.5, [] as Array[BossAbility])
+	second.form_name_key = "UNIT_DRC_LEVIATHAN_NAME"
+	var data := _boss([_phase(1.0, [] as Array[BossAbility]), second] as Array[BossPhase], 1000, 0.0)
+	data.flees = true
+	var ws := _ws([WaveData.new()] as Array[WaveData])
+	ws.victory = Enums.Victory.KILL_BOSS
+	var s := _sim(ws)
+	s.call_next_wave()
+	var reasons := []
+	s.unit_removed.connect(func(_u, why): reasons.append(why))
+	var b := s.spawn_enemy(data)
+	expect_eq(b.display_name_key(), data.name_key, "first form keeps its name")
+	b.hp = 400.0
+	s.step(DT)
+	expect_eq(b.display_name_key(), "UNIT_DRC_LEVIATHAN_NAME", "second form has a new name")
+	s._hit(null, b, 9999.0)
+	expect_eq(reasons, ["fled"], "the boss flees instead of dying")
+	s.step(DT)
+	expect(s.phase == MatchSim.Phase.ENDED and s.result()["victory"], "a fled boss counts as defeated")
+
+
+func _test_no_stalemates() -> void:
+	# A shooter stands for a while, then advances into the blocker while shooting.
+	var s := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 2, 0, 100000)])
+	var hero := s.deploy_hero("w", Vector2i(8, 2))
+	s.phase = MatchSim.Phase.RUNNING
+	var shooter := s.spawn_enemy(_unit(Enums.TargetClass.RANGED, 300, 10, 1.0, 3.0, true))
+	_run_for(s, 14.0)
+	expect(shooter.progress > 4.5 and shooter.progress < 5.5, "stops at its range first (%.1f)" % shooter.progress)
+	_run_for(s, 14.0)
+	expect(shooter.blocked_by == hero, "then walks into the line")
+	# A boss stops summoning while enough of its minions live.
+	var minion := _unit(Enums.TargetClass.MELEE, 5000, 0, 0.0)
+	var summon := _ability(Enums.BossAbilityKind.SUMMON, 1.0, 0.0)
+	summon.summon_unit = minion
+	summon.summon_count = 2
+	s = _sim(_ws())
+	s.phase = MatchSim.Phase.RUNNING
+	s.spawn_enemy(_boss([_phase(1.0, [summon] as Array[BossAbility])] as Array[BossPhase], 5000, 0.0))
+	_run_for(s, 20.0)
+	expect_eq(s.alive_enemies().size(), 7, "one boss and at most three summons at a time")
+	# A hero with little block still engages a heavy enemy instead of holding it off forever.
+	var heavy := _unit(Enums.TargetClass.MELEE, 300, 10)
+	heavy.block_weight = 3
+	s = _sim(_ws(), [_hero("w", Enums.Placement.PATH, 1, 100, 100000)])
+	hero = s.deploy_hero("w", Vector2i(5, 2))
+	s.phase = MatchSim.Phase.RUNNING
+	var first := s.spawn_enemy(heavy)
+	var second := s.spawn_enemy(heavy)
+	first.progress = 0.6
+	_run_for(s, 5.0)
+	expect(first.blocked_by == hero and second.blocked_by == null, "one heavy enemy at a time")
+	_run_for(s, 15.0)
+	expect(not first.alive and not second.alive and s.leaks == 0, "both are fought, none leaks")

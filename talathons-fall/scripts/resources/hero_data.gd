@@ -33,6 +33,20 @@ extends Resource
 @export var ability_noble: AbilityData
 @export var ability_corrupt: AbilityData
 
+@export_group("Growth")
+## Splash of the normal attack in tiles (half damage around the target), 0 = none.
+@export var splash_radius: float = 0.0
+## +attack per wave started while the hero stands on the field, up to wave_growth_max.
+@export var wave_growth: float = 0.0
+@export var wave_growth_max: float = 1.0
+## From this many waves on the field she overloads and hurts allies nearby (0 = never).
+## A retreat resets growth and overload.
+@export var overload_waves: int = 0
+## Damage per pulse as a share of the attack value.
+@export var overload_power: float = 0.2
+@export var overload_radius: float = 1.5
+@export var overload_interval: float = 4.0
+
 @export_group("Meta")
 ## Safety valve: after a match this hero never returns below this HP fraction (starter hero).
 @export_range(0.0, 1.0) var min_return_hp_ratio: float = 0.0

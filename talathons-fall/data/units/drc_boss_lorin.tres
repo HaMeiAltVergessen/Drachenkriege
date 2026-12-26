@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_ciukw"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_kvjlc"]
+[ext_resource type="Resource" path="res://data/units/drc_awakened_shard.tres" id="3_r460n"]
+[ext_resource type="Resource" path="res://data/units/drc_ember.tres" id="4_0oqcc"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_2r3od"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="6_pmy3s"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="7_ow65w"]
+
+[sub_resource type="Resource" id="Resource_ixdds"]
+script = ExtResource("2_kvjlc")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 4.0
+power = 1.4
+radius = 1.8
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_0brrx"]
+script = ExtResource("2_kvjlc")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 15.0
+first_delay = 7.0
+power = 1.5
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_gewcy"]
+script = ExtResource("1_ciukw")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_kvjlc")]([SubResource("Resource_ixdds"), SubResource("Resource_0brrx")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_k20ws"]
+script = ExtResource("2_kvjlc")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 14.0
+first_delay = 2.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_r460n")
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_ugvmm"]
+script = ExtResource("2_kvjlc")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 5.0
+power = 0.2
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_sr1pj"]
+script = ExtResource("1_ciukw")
+hp_threshold = 0.6
+abilities = Array[ExtResource("2_kvjlc")]([SubResource("Resource_k20ws"), SubResource("Resource_ugvmm")])
+announce_key = "BOSS_PHASE_LORIN_DIVE"
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_ke6qm"]
+script = ExtResource("2_kvjlc")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 14.0
+first_delay = 0.5
+power = 0.8
+radius = 1.5
+duration = 10.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_na0vt"]
+script = ExtResource("2_kvjlc")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 12.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("4_0oqcc")
+summon_count = 5
+
+[sub_resource type="Resource" id="Resource_fno1i"]
+script = ExtResource("1_ciukw")
+hp_threshold = 0.25
+abilities = Array[ExtResource("2_kvjlc")]([SubResource("Resource_ke6qm"), SubResource("Resource_na0vt")])
+announce_key = "BOSS_PHASE_LORIN_FREE"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("5_2r3od")
+id = "drc_boss_lorin"
+name_key = "UNIT_DRC_BOSS_LORIN_NAME"
+desc_key = "UNIT_DRC_BOSS_LORIN_DESC"
+faction_id = "dragon"
+target_class = 0
+max_hp = 15000
+attack = 250
+defense = 55
+attack_interval = 1.7
+move_speed = 0.4
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 20
+is_boss = true
+traits = Array[ExtResource("7_ow65w")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_ciukw")]([SubResource("Resource_gewcy"), SubResource("Resource_sr1pj"), SubResource("Resource_fno1i")])
+flees = false
+visual_scale = 1.8
+token = ExtResource("6_pmy3s")

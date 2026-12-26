@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_aqc1m"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_2l6mn"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_pcslb"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="4_ie5sh"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="5_0ow2j"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="6_4h1ga"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="7_6ukx8"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="8_skt1e"]
+
+[sub_resource type="Resource" id="Resource_cwdeb"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT2_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_dydcs"]
+script = ExtResource("3_pcslb")
+id = "zir_act2_outro_1"
+lines = Array[ExtResource("2_2l6mn")]([SubResource("Resource_cwdeb")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_req5i"]
+script = ExtResource("1_aqc1m")
+image_id = "cs_zir_a2_choice"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = ""
+dialog = SubResource("Resource_dydcs")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_fw206"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_da4aq"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_3"
+portrait = ExtResource("4_ie5sh")
+
+[sub_resource type="Resource" id="Resource_7og0d"]
+script = ExtResource("3_pcslb")
+id = "zir_act2_outro_2"
+lines = Array[ExtResource("2_2l6mn")]([SubResource("Resource_fw206"), SubResource("Resource_da4aq")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ng6tn"]
+script = ExtResource("1_aqc1m")
+image_id = "cs_zir_a2_choice_light"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_7og0d")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_c5mj3"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_4"
+portrait = ExtResource("5_0ow2j")
+
+[sub_resource type="Resource" id="Resource_hqloq"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_5"
+portrait = ExtResource("5_0ow2j")
+
+[sub_resource type="Resource" id="Resource_i3465"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_6"
+portrait = ExtResource("6_4h1ga")
+
+[sub_resource type="Resource" id="Resource_nd2jw"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_7"
+portrait = ExtResource("5_0ow2j")
+
+[sub_resource type="Resource" id="Resource_giqvb"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "HERO_ZIR_LILIANA_NAME"
+text_key = "CS_ZIR_ACT2_OUTRO_8"
+portrait = ExtResource("7_6ukx8")
+
+[sub_resource type="Resource" id="Resource_hvuwm"]
+script = ExtResource("2_2l6mn")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT2_OUTRO_9"
+
+[sub_resource type="Resource" id="Resource_gd48n"]
+script = ExtResource("3_pcslb")
+id = "zir_act2_outro_3"
+lines = Array[ExtResource("2_2l6mn")]([SubResource("Resource_c5mj3"), SubResource("Resource_hqloq"), SubResource("Resource_i3465"), SubResource("Resource_nd2jw"), SubResource("Resource_giqvb"), SubResource("Resource_hvuwm")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_wv64x"]
+script = ExtResource("1_aqc1m")
+image_id = "cs_zir_a2_choice_fire"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_gd48n")
+zoom = true
+
+[resource]
+script = ExtResource("8_skt1e")
+id = "zir_act2_outro"
+panels = Array[ExtResource("1_aqc1m")]([SubResource("Resource_req5i"), SubResource("Resource_ng6tn"), SubResource("Resource_wv64x")])
+music_key = ""

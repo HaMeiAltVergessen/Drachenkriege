@@ -97,14 +97,28 @@ func set_charge(v: float) -> void:
 		queue_redraw()
 
 
-# Trait states: stealthed units are translucent, burning ones glow orange.
-func set_status(stealthed: bool, burning: bool) -> void:
+# States: stealthed units are translucent, burning ones glow orange, overloaded heroes violet.
+func set_status(stealthed: bool, burning: bool, overloaded := false) -> void:
 	var node: CanvasItem = _anim if _anim != null else _sprite
 	if node == null:
 		return
-	var c := Color(1.0, 0.62, 0.35) if burning else Color.WHITE
+	var c := Color(1.0, 0.62, 0.35) if burning else (Color(0.9, 0.55, 1.0) if overloaded else Color.WHITE)
 	c.a = 0.4 if stealthed else 1.0
 	node.modulate = c
+
+
+# New shape of the same unit: other picture (null = keep) and size, with a flash.
+func set_form(texture: Texture2D, mult: float) -> void:
+	if _sprite == null:
+		return
+	if texture != null:
+		_sprite.texture = texture
+	size_mult = mult
+	var side := maxf(1.0, float(maxi(_sprite.texture.get_width(), _sprite.texture.get_height())))
+	var target := Vector2.ONE * (TOKEN_SIZE * size_mult / side)
+	create_tween().tween_property(_sprite, "scale", target, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	flash(Color(1.6, 1.8, 2.2))
+	queue_redraw()
 
 
 func set_selected(v: bool) -> void:
@@ -140,7 +154,7 @@ func die(reason := "died") -> void:
 	queue_redraw()
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(self, "modulate:a", 0.0, 0.35)
-	if reason == "retreated":
+	if reason in ["retreated", "fled"]:
 		tw.tween_property(self, "position:y", position.y - 40.0, 0.35)
 	else:
 		tw.tween_property(self, "scale", Vector2(0.6, 0.6), 0.35)

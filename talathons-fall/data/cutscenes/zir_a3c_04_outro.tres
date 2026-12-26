@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_5fca4"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_cd2g7"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="3_8m6nb"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="4_y6fch"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_ivpp5"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_2yql6"]
+
+[sub_resource type="Resource" id="Resource_lkreq"]
+script = ExtResource("2_cd2g7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3C_04_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_dxyhr"]
+script = ExtResource("2_cd2g7")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_A3C_04_OUTRO_2"
+portrait = ExtResource("3_8m6nb")
+
+[sub_resource type="Resource" id="Resource_7u35v"]
+script = ExtResource("2_cd2g7")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_A3C_04_OUTRO_3"
+portrait = ExtResource("4_y6fch")
+
+[sub_resource type="Resource" id="Resource_6rhqn"]
+script = ExtResource("2_cd2g7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3C_04_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_mv3tu"]
+script = ExtResource("5_ivpp5")
+id = "zir_a3c_04_outro_1"
+lines = Array[ExtResource("2_cd2g7")]([SubResource("Resource_lkreq"), SubResource("Resource_dxyhr"), SubResource("Resource_7u35v"), SubResource("Resource_6rhqn")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_7iwte"]
+script = ExtResource("1_5fca4")
+image_id = "cs_zir_a3c_04_2"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_mv3tu")
+zoom = true
+
+[resource]
+script = ExtResource("6_2yql6")
+id = "zir_a3c_04_outro"
+panels = Array[ExtResource("1_5fca4")]([SubResource("Resource_7iwte")])
+music_key = ""

@@ -67,3 +67,32 @@ func _run() -> void:
 	expect(SaveManager.from_dict(v2), "v2 save loads")
 	expect(GameState.known_enemies.is_empty(), "v2 starts with an empty bestiary")
 	expect(GameState.is_cleared("zir_a1_01"), "v2 progress kept")
+
+	# v3 save (before M9): the cut herald is refunded, in the active campaign and in wallets.
+	var v3 := before.duplicate(true)
+	v3["version"] = 3
+	v3["owned_heroes"].append("zir_herald")
+	v3["team_ids"].append("zir_herald")
+	v3["equipped"]["zir_herald"] = v3["equipped"]["zir_warden"]
+	v3["equipped"].erase("zir_warden")
+	v3["campaigns"]["zireal"]["cleared"].append("zir_a1_05")
+	var other := v3.duplicate(true)
+	expect(SaveManager.from_dict(v3), "v3 save loads")
+	expect(not GameState.is_owned("zir_herald") and "zir_herald" not in GameState.team_ids, "herald removed")
+	expect_eq(GameState.get_currency(GameState.GOLD), int(before["currencies"]["gold"]) + 350, "gold refunded")
+	expect_eq(GameState.get_currency("mat_zireal"), int(before["currencies"]["mat_zireal"]) + 4, "material refunded")
+	expect(inst in GameState.inventory_for_slot(Enums.EquipSlot.WEAPON), "the herald's item is free again")
+	expect(GameState.is_owned("zir_etrusial"), "Etrusial joins games that are past his map")
+	expect(not GameState.has_seen("zir_a1_01_intro"), "the rewritten intro plays again")
+	var wallet := {}
+	for k in ["owned_heroes", "team_ids", "currencies", "equipped", "item_instances"]:
+		wallet[k] = other[k]
+	other["wallets"] = { "zireal": wallet }
+	other["faction_id"] = "goldagath"
+	for k in ["owned_heroes", "team_ids"]:
+		other[k] = []
+	other["currencies"] = { "gold": 5 }
+	expect(SaveManager.from_dict(other), "v3 save with a stashed campaign loads")
+	expect_eq(GameState.get_currency(GameState.GOLD), 5, "no refund without the herald")
+	expect_eq(int(GameState.wallets["zireal"]["currencies"]["gold"]), int(before["currencies"]["gold"]) + 350, "refund in the stashed wallet")
+	expect("zir_etrusial" in GameState.wallets["zireal"]["owned_heroes"], "Etrusial in the stashed wallet")

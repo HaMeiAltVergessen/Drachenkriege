@@ -98,7 +98,7 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 | Roster | Nahkampf / Fernkampf / Flieger / Attentäter / Belagerer | Elite | Bosse |
 |---|---|---|---|
 | **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Maske bricht) |
-| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan |
+| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Lorin (`drc_boss_lorin`, Finsternis-Finale) |
 | **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt) |
 | **Heer von Zireal** `zir_` | Landwehr, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin |
 | **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Harkim (Phase 2: Drachensplitter) |

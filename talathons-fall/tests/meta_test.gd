@@ -13,6 +13,8 @@ func _run() -> void:
 	_test_idle()
 	_test_troop_upgrades()
 	_test_map_locks()
+	_test_leaving_heroes()
+	_test_dev_skip()
 	_test_match_result()
 	_test_stars()
 	_test_difficulty()
@@ -150,23 +152,80 @@ func _test_map_locks() -> void:
 	expect(GameState.is_map_unlocked(ws2), "second map unlocked after first")
 	# Demo boundary: act 2 is not demo-playable.
 	var z := ContentDB.get_faction("zireal")
-	var fake := WaveSet.new()
-	fake.id = "fake_a2"
-	fake.faction_id = "zireal"
-	z.act(2).maps.append(fake)
+	var a2 := z.act(2).maps
 	for m in z.act(1).maps:
 		GameState.campaign()["cleared"].append(m.id)
-	expect_eq(GameState.map_lock_reason(fake), "UI_LOCK_DEMO", "act 2 behind demo boundary")
+	expect_eq(GameState.map_lock_reason(a2[0]), "UI_LOCK_DEMO", "act 2 behind demo boundary")
 	GameState.full_unlocked = true
-	expect(GameState.is_map_unlocked(fake), "full version unlocks act 2")
+	expect(GameState.is_map_unlocked(a2[0]), "full version unlocks act 2")
 	expect(not GameState.needs_side_choice(), "no side choice before act 2 is done")
-	GameState.campaign()["cleared"].append("fake_a2")
+	for m in a2:
+		GameState.campaign()["cleared"].append(m.id)
 	expect(GameState.needs_side_choice(), "side choice after act-2 finale")
 	GameState.choose_side(Enums.ActVariant.CORRUPT)
 	expect(not GameState.needs_side_choice(), "side chosen once")
 	GameState.choose_side(Enums.ActVariant.NOBLE)
 	expect_eq(GameState.chosen_side(), Enums.ActVariant.CORRUPT, "side cannot be changed")
-	z.act(2).maps.erase(fake)
+	# The other side opens after the finale of the chosen one.
+	var noble := z.act(3, Enums.ActVariant.NOBLE).maps
+	var chaos := z.act(3, Enums.ActVariant.CORRUPT).maps
+	expect(GameState.is_map_unlocked(chaos[0]), "chosen side open")
+	expect_eq(GameState.map_lock_reason(noble[0]), "UI_LOCK_SIDE", "other side closed")
+	for m in chaos:
+		GameState.campaign()["cleared"].append(m.id)
+	expect(GameState.is_side_open(Enums.ActVariant.NOBLE) and GameState.is_map_unlocked(noble[0]), "other side opens after the finale")
+	expect(not GameState.is_map_unlocked(noble[1]), "and is played in order")
+
+
+func _test_leaving_heroes() -> void:
+	_fresh()
+	GameState.full_unlocked = true
+	for id in ["zir_bladesinger", "zir_liliana", "zir_etrusial"]:
+		GameState.own(id)
+	var blade := GameState.grant_item("iron_blade")
+	var spear := GameState.grant_item("runed_spear")
+	GameState.equip("zir_bladesinger", Enums.EquipSlot.WEAPON, blade)
+	GameState.equip("zir_warden", Enums.EquipSlot.WEAPON, spear)
+	expect(not GameState.is_away("zir_bladesinger"), "nobody is away before the choice")
+	GameState.choose_side(Enums.ActVariant.CORRUPT)
+	expect(GameState.is_away("zir_bladesinger") and not GameState.is_away("zir_liliana"), "Chaos: Egon leaves")
+	expect(blade in GameState.inventory_for_slot(Enums.EquipSlot.WEAPON), "the gear of the leaving hero is free again")
+	expect(GameState.is_equipped(spear), "others keep theirs")
+	expect(GameState.is_owned("zir_bladesinger"), "still in the roster for older maps")
+	# Darkness: Liliana leaves at once, Etrusial after the fifth map.
+	_fresh()
+	GameState.full_unlocked = true
+	GameState.own("zir_liliana")
+	GameState.own("zir_etrusial")
+	blade = GameState.grant_item("iron_blade")
+	GameState.equip("zir_etrusial", Enums.EquipSlot.WEAPON, blade)
+	GameState.choose_side(Enums.ActVariant.NOBLE)
+	expect(GameState.is_away("zir_liliana") and not GameState.is_away("zir_etrusial"), "Darkness: Liliana leaves first")
+	var maps := ContentDB.get_faction("zireal").act(3, Enums.ActVariant.NOBLE).maps
+	for i in 5:
+		expect(GameState.is_equipped(blade), "Etrusial keeps the blade until map 5")
+		GameState.apply_match_result(maps[i], { "victory": true })
+	expect(GameState.is_away("zir_etrusial") and not GameState.is_equipped(blade), "Etrusial is gone after the last watch")
+	GameState.apply_match_result(maps[5], { "victory": true })
+	var r := GameState.apply_match_result(maps[6], { "victory": true })
+	expect_eq(r["new_hero"], "zir_myth", "Lorin after the finale")
+	expect_eq(GameState.get_transform("zir_myth"), Enums.TransformState.NOBLE, "as an ennobled avatar")
+	expect(not GameState.is_away("zir_liliana"), "nobody is away once the path is finished")
+	expect(GameState.get_currency(GameState.ENERGY_NOBLE) >= 4 * GameState.economy().transform_cost, "energy for four transformations")
+
+
+func _test_dev_skip() -> void:
+	_fresh()
+	GameState.full_unlocked = true
+	var n := 0
+	while GameState.dev_clear_next_map() != "":
+		n += 1
+	expect_eq(n, 17, "skips to the side choice")
+	expect(GameState.needs_side_choice(), "and stops there")
+	GameState.choose_side(Enums.ActVariant.NOBLE)
+	while GameState.dev_clear_next_map() != "" and n < 100:
+		n += 1
+	expect_eq(n, 31, "then clears both sides")
 
 
 func _test_match_result() -> void:
@@ -276,7 +335,9 @@ func _test_campaign_switch() -> void:
 
 
 func _test_cutscene_wrap() -> void:
-	var ws := ContentDB.get_waveset("zir_a1_01")
+	var ws := WaveSet.new()
+	expect(ws.intro_cutscene() == null, "no story, no intro")
+	ws.pre_dialog = ContentDB.dialogs["zir_hub_warden_1"]
 	var c := ws.intro_cutscene()
 	expect(c != null, "legacy pre_dialog becomes an intro cutscene")
 	expect_eq(c.id, ws.pre_dialog.id, "wrapped cutscene keeps the dialog id (seen flag)")
@@ -286,7 +347,8 @@ func _test_cutscene_wrap() -> void:
 	ws.intro = own
 	expect_eq(ws.intro_cutscene(), own, "explicit intro wins")
 	ws.intro = null
-	expect(GameState.act_of(ws) != null and GameState.act_of(ws).act_number == 1, "act lookup")
+	var first := GameState.act_of(ContentDB.get_waveset("zir_a1_01"))
+	expect(first != null and first.act_number == 1, "act lookup")
 
 
 func _test_known_enemies() -> void:

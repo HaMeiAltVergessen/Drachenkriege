@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_3ud06"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="2_2jw1y"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_j8y55"]
+
+[sub_resource type="Resource" id="Resource_pi2hj"]
+script = ExtResource("1_3ud06")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_ZIR_HUB_SAMRON_1_1"
+
+[sub_resource type="Resource" id="Resource_w7fm0"]
+script = ExtResource("1_3ud06")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "DIALOG_ZIR_HUB_SAMRON_1_2"
+
+[sub_resource type="Resource" id="Resource_bjhof"]
+script = ExtResource("1_3ud06")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "DIALOG_ZIR_HUB_SAMRON_1_3"
+portrait = ExtResource("2_2jw1y")
+
+[resource]
+script = ExtResource("3_j8y55")
+id = "zir_hub_samron_1"
+lines = Array[ExtResource("1_3ud06")]([SubResource("Resource_pi2hj"), SubResource("Resource_w7fm0"), SubResource("Resource_bjhof")])
+requires_cleared = "zir_a1_03"

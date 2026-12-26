@@ -11,5 +11,8 @@ extends Resource
 @export var attack_mode: int = Enums.AttackMode.BLOCKER_ONLY
 ## Stops walking while it has a target in range (blocked units always stop).
 @export var stops_to_attack: bool = true
+## With stops_to_attack: after this many seconds of standing the enemy advances while
+## attacking (0 = stands forever). Prevents stalemates against healed heroes.
+@export var stand_time: float = 12.0
 ## Can melee defenders hit this unit? (false for flyers)
 @export var hittable_by_melee: bool = true

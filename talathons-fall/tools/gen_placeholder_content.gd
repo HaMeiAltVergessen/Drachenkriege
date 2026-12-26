@@ -25,7 +25,7 @@ func _initialize() -> void:
 	_save(TargetRuleSet.make_default(), "res://data/rules/target_rules.tres")
 	_save(EconomyConfig.new(), "res://data/rules/economy.tres")
 	var un := _gen_units()
-	var ab := _gen_abilities(un)
+	var ab := _gen_abilities()
 	var he := _gen_heroes(ab)
 	var bu := _gen_buildings(ab, un)
 	var it := _gen_items()
@@ -118,19 +118,18 @@ func _ability(id: String, kind: int, power: float, radius: float, duration: floa
 	return a
 
 
-func _gen_abilities(un: Dictionary) -> Dictionary:
+func _gen_abilities() -> Dictionary:
 	var K := Enums.AbilityKind
 	var out := {}
-	var summon := _ability("summon_blades", K.SUMMON, 0.0, 0.0, 12.0, 30.0)
-	summon.summon_unit = un["zir_spirit_blade"]
-	summon.summon_count = 2
+	var dive := _ability("dive", K.DIVE, 0.25, 0.0, 0.0, 14.0)
+	dive.max_stacks = 5
+	dive.self_cost = 0.12
 	for a in [
 		_ability("shield_bash", K.STUN, 0.0, 1.3, 2.0, 18.0),
 		_ability("volley", K.STRIKE, 1.5, 2.0, 0.0, 20.0),
 		_ability("mending_light", K.HEAL, 2.5, 2.5, 0.0, 22.0),
-		summon,
 		_ability("blade_dance", K.STRIKE, 2.5, 1.5, 0.0, 22.0),
-		_ability("dragon_oath", K.BUFF_ATTACK, 0.5, 3.0, 10.0, 35.0),
+		dive,
 		_ability("radiant_blessing", K.BUFF_ATTACK, 0.4, 2.0, 8.0, 30.0),
 		_ability("consuming_ember", K.STRIKE, 2.0, 2.0, 0.0, 30.0),
 		_ability("piercing_bolt", K.STRIKE, 5.0, 0.0, 0.0, 15.0),
@@ -183,8 +182,7 @@ func _gen_units() -> Dictionary:
 	lord.visual_scale = 1.6
 	var foot := _unit("zir_footman", "zireal", T.MELEE, 450, 35, 25, 1.2, 0.0, 0.8, false, P % "crusader")
 	var spear := _unit("zir_spearman", "zireal", T.MELEE, 380, 55, 15, 1.3, 0.0, 1.2, false, P % "inquisitor")
-	var blade := _unit("zir_spirit_blade", "zireal", T.MELEE, 300, 45, 10, 1.0, 0.0, 0.8, false, P % "the_seraph")
-	list = [imp, hexer, garg, wraith, coloss, lord, foot, spear, blade]
+	list = [imp, hexer, garg, wraith, coloss, lord, foot, spear]
 	var out := {}
 	for u in list:
 		out[u.id] = _save(u, "res://data/units/%s.tres" % u.id)
@@ -237,14 +235,10 @@ func _gen_heroes(ab: Dictionary) -> Dictionary:
 	mender.recruitable = true
 	mender.recruit_gold = 300
 	mender.recruit_material = 3
-	var herald := _hero("zir_herald", T.CHAMPION, C.SUPPORT, P.EDGE, 700, 50, 15, 1.5, 0, 12, _pattern(2), ab["summon_blades"], "seraphine")
-	herald.recruitable = true
-	herald.recruit_gold = 350
-	herald.recruit_material = 4
 	var singer := _hero("zir_bladesinger", T.LEGEND, C.HYBRID, P.PATH, 1300, 140, 45, 1.0, 2, 16, _pattern(1, true), ab["blade_dance"], "kaelen")
-	var myth := _hero("zir_myth", T.MYTH, C.MELEE, P.PATH, 2600, 220, 90, 1.1, 3, 22, _pattern(1, true), ab["dragon_oath"], "auriel")
+	var myth := _hero("zir_myth", T.MYTH, C.MELEE, P.PATH, 2600, 220, 90, 1.1, 3, 22, _pattern(1, true), ab["dive"], "auriel")
 	var out := {}
-	for h in [warden, archer, mender, herald, singer, myth]:
+	for h in [warden, archer, mender, singer, myth]:
 		h.ability_noble = ab["radiant_blessing"]
 		h.ability_corrupt = ab["consuming_ember"]
 		out[h.id] = _save(h, "res://data/heroes/%s.tres" % h.id)
@@ -426,14 +420,6 @@ func _gen_layouts() -> Dictionary:
 
 
 func _gen_dialogs() -> Dictionary:
-	var d := DialogData.new()
-	d.id = "zir_a1_01_intro"
-	for i in 3:
-		var line := DialogLine.new()
-		line.speaker_name_key = "HERO_ZIR_WARDEN_NAME" if i != 1 else "DIALOG_SPEAKER_SCOUT"
-		line.text_key = "DIALOG_ZIR_A1_01_INTRO_%d" % (i + 1)
-		line.portrait = _tex("res://assets/units/heroes/gareth_face.png") if i != 1 else null
-		d.lines.append(line)
 	var hub := DialogData.new()
 	hub.id = "zir_hub_warden_1"
 	for i in 3:
@@ -442,7 +428,7 @@ func _gen_dialogs() -> Dictionary:
 		hl.text_key = "DIALOG_ZIR_HUB_WARDEN_1_%d" % (i + 1)
 		hl.portrait = _tex("res://assets/units/heroes/gareth_face.png")
 		hub.lines.append(hl)
-	return { d.id: _save(d, "res://data/dialogs/%s.tres" % d.id), hub.id: _save(hub, "res://data/dialogs/%s.tres" % hub.id) }
+	return { hub.id: _save(hub, "res://data/dialogs/%s.tres" % hub.id) }
 
 
 # groups: [[unit, count, interval, delay, path], ...]
@@ -473,7 +459,6 @@ func _gen_wavesets(un: Dictionary, ly: Dictionary, lt: Dictionary, dl: Dictionar
 	var w1 := WaveSet.new()
 	w1.id = "zir_a1_01"
 	w1.layout = ly["layout_a1_01"]
-	w1.pre_dialog = dl["zir_a1_01_intro"]
 	w1.waves = [
 		_wave([[imp, 4, 2.0]]),
 		_wave([[imp, 6, 1.6]]),

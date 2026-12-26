@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_fbmau"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_3gebo"]
+[ext_resource type="Resource" path="res://data/units/myr_light_priest.tres" id="3_sdru1"]
+[ext_resource type="Resource" path="res://data/units/myr_myrk.tres" id="4_kh5cg"]
+[ext_resource type="Resource" path="res://data/dialogs/zir_a3c_07_boss.tres" id="5_i5y4a"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="6_706ri"]
+[ext_resource type="Texture2D" path="res://assets/units/troops/the_seraph_face.png" id="7_iw5ye"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="8_7sngs"]
+
+[sub_resource type="Resource" id="Resource_uwmm2"]
+script = ExtResource("2_3gebo")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 17.0
+first_delay = 5.0
+power = 0.15
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_dw1jd"]
+script = ExtResource("2_3gebo")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 16.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_sdru1")
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_hjyf7"]
+script = ExtResource("1_fbmau")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_3gebo")]([SubResource("Resource_uwmm2"), SubResource("Resource_dw1jd")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_ntc0y"]
+script = ExtResource("2_3gebo")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 9.0
+first_delay = 2.0
+power = 1.4
+radius = 2.2
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_oiqjd"]
+script = ExtResource("2_3gebo")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 16.0
+first_delay = 6.0
+power = 1.5
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_y3lsn"]
+script = ExtResource("1_fbmau")
+hp_threshold = 0.7
+abilities = Array[ExtResource("2_3gebo")]([SubResource("Resource_ntc0y"), SubResource("Resource_oiqjd")])
+announce_key = "BOSS_PHASE_ASCHARAM_LIGHT"
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_r8c0k"]
+script = ExtResource("2_3gebo")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 15.0
+first_delay = 1.0
+power = 0.7
+radius = 1.5
+duration = 9.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_kh4os"]
+script = ExtResource("2_3gebo")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 13.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("4_kh5cg")
+summon_count = 5
+
+[sub_resource type="Resource" id="Resource_8ilrw"]
+script = ExtResource("1_fbmau")
+hp_threshold = 0.35
+abilities = Array[ExtResource("2_3gebo")]([SubResource("Resource_r8c0k"), SubResource("Resource_kh4os")])
+announce_key = "BOSS_PHASE_ASCHARAM_MASK"
+dialog = ExtResource("5_i5y4a")
+form_name_key = "UNIT_MYR_ASCHARAM_UNMASKED_NAME"
+form_scale = 2.2
+
+[resource]
+script = ExtResource("6_706ri")
+id = "myr_ascharam"
+name_key = "UNIT_MYR_ASCHARAM_NAME"
+desc_key = "UNIT_MYR_ASCHARAM_DESC"
+faction_id = "myrkur"
+target_class = 0
+max_hp = 16000
+attack = 260
+defense = 55
+attack_interval = 1.8
+move_speed = 0.36
+attack_range = 1.2
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 20
+is_boss = true
+traits = Array[ExtResource("8_7sngs")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_fbmau")]([SubResource("Resource_hjyf7"), SubResource("Resource_y3lsn"), SubResource("Resource_8ilrw")])
+flees = false
+visual_scale = 1.8
+token = ExtResource("7_iw5ye")

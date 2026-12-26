@@ -5,7 +5,7 @@ class_name MatchSim
 extends RefCounted
 
 signal unit_spawned(u: SimUnit)
-## reason: "died", "leaked", "retreated", "expired"
+## reason: "died", "leaked", "retreated", "expired", "fled" (boss)
 signal unit_removed(u: SimUnit, reason: String)
 ## attacker: SimUnit or SimBuilding; target: SimUnit or SimBuilding.
 signal unit_attacked(attacker: Object, target: Object, amount: float, is_heal: bool)
@@ -23,6 +23,8 @@ signal boss_ability_used(u: SimUnit, ability: BossAbility)
 signal story_event(dialog: DialogData)
 signal potion_used(hero_id: String, amount: int)
 signal guests_left(ids: Array)
+## A hero overloads: started = first wave of it, else a damage pulse on her allies.
+signal hero_overload(u: SimUnit, started: bool)
 ## A unit trait fired (SPLIT, HEAL_AURA, RAISE_DEAD, BERSERK) - for visuals.
 signal trait_triggered(u: SimUnit, t: UnitTrait)
 
@@ -96,7 +98,7 @@ func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) ->
 			"data": e["data"], "stats": stats, "max_hp": int(stats["max_hp"]),
 			"hp": clampi(int(e.get("hp", stats["max_hp"])), 0, int(stats["max_hp"])),
 			"unit": null, "cooldown_left": 0.0, "abilities": abilities, "ability_cd": cds,
-			"guest": bool(e.get("guest", false)), "gone": false,
+			"guest": bool(e.get("guest", false)), "gone": false, "stacks": 0,
 		}
 
 
@@ -184,6 +186,7 @@ func _start_wave(i: int) -> void:
 			_spawn_queue.append({ "t": time + g.delay + g.interval * k, "unit": g.unit, "path": g.path_index })
 	_spawn_queue.sort_custom(func(a, b): return a["t"] < b["t"])
 	next_wave_timer = wave.duration() + wave.next_delay
+	_grow_heroes()
 	wave_started.emit(i)
 	if wave.guests_leave:
 		dismiss_guests()
@@ -303,6 +306,7 @@ func deploy_hero(id: String, c: Vector2i) -> SimUnit:
 	u.holds_line = h.holds_line and u.block_capacity > 0
 	u.cell = c
 	u.pos = Vector2(c)
+	u.power_mult = _dive_mult(slot)   # DIVE stacks outlast a retreat
 	slot["unit"] = u
 	_add_unit(u)
 	return u
@@ -334,7 +338,10 @@ func hero_ability_ready(id: String, index := 0) -> bool:
 	if not heroes.has(id):
 		return false
 	var slot: Dictionary = heroes[id]
-	return slot["unit"] != null and index < slot["abilities"].size() and slot["ability_cd"][index] <= 0.0
+	if slot["unit"] == null or index >= slot["abilities"].size() or slot["ability_cd"][index] > 0.0:
+		return false
+	var ab: AbilityData = slot["abilities"][index]
+	return ab.kind != Enums.AbilityKind.DIVE or int(slot["stacks"]) < ab.max_stacks
 
 
 func trigger_hero_ability(id: String, index := 0) -> bool:
@@ -343,10 +350,58 @@ func trigger_hero_ability(id: String, index := 0) -> bool:
 	var slot: Dictionary = heroes[id]
 	var u: SimUnit = slot["unit"]
 	var ab: AbilityData = slot["abilities"][index]
-	slot["ability_cd"][index] = ab.cooldown
 	var target := Targeting.defender_target(u, alive_enemies(), rules)
+	if ab.kind == Enums.AbilityKind.STRIKE and ab.radius <= 0.0 and target == null:
+		return false   # a single-target strike waits for a target
+	slot["ability_cd"][index] = ab.cooldown
 	_apply_ability(u, ab, u.pos, u.effective_attack(), target)
 	return true
+
+
+# Heroes that grow while they stay on the field (Liliana).
+func _grow_heroes() -> void:
+	for id in heroes:
+		var u: SimUnit = heroes[id]["unit"]
+		if u == null:
+			continue
+		var h: HeroData = u.data
+		if h.wave_growth <= 0.0:
+			continue
+		var before := u.overloaded()
+		u.waves_on_field += 1
+		u.power_mult = 1.0 + minf(h.wave_growth_max, h.wave_growth * u.waves_on_field)
+		if u.overloaded() and not before:
+			u.overload_cd = h.overload_interval
+			hero_overload.emit(u, true)
+
+
+# Overloaded magic also hits the own side. Troops may die, heroes keep 1 HP.
+func _tick_overload(u: SimUnit, dt: float) -> void:
+	u.overload_cd -= dt
+	if u.overload_cd > 0.0:
+		return
+	var h: HeroData = u.data
+	u.overload_cd = h.overload_interval
+	hero_overload.emit(u, false)
+	for a in alive_defenders():
+		if a == u or a.pos.distance_to(u.pos) > h.overload_radius:
+			continue
+		var amount := Targeting.damage(u.effective_attack() * h.overload_power, a.defense)
+		if a.kind == SimUnit.Kind.HERO:
+			amount = minf(amount, a.hp - 1.0)
+		if amount <= 0.0:
+			continue
+		a.hp -= amount
+		unit_attacked.emit(null, a, amount, false)
+		if a.hp <= 0.0:
+			_kill(a)
+
+
+func _dive_mult(slot: Dictionary) -> float:
+	for ab in slot["abilities"]:
+		if ab.kind == Enums.AbilityKind.DIVE:
+			return 1.0 + ab.power * float(slot["stacks"])
+	return 1.0
 
 
 func _tick_heroes(dt: float) -> void:
@@ -356,6 +411,9 @@ func _tick_heroes(dt: float) -> void:
 		var cds: Array = slot["ability_cd"]
 		for i in cds.size():
 			cds[i] = maxf(0.0, cds[i] - dt)
+		var u: SimUnit = slot["unit"]
+		if u != null and u.overloaded() and phase == Phase.RUNNING:
+			_tick_overload(u, dt)
 
 
 # ---------------------------------------------------------------------------
@@ -552,7 +610,11 @@ func _tick_units(dt: float) -> void:
 			continue
 		var rule := rules.rule_for(e.target_class)
 		var target := Targeting.enemy_target(e, rules, defenders, live_buildings)
-		var stop := e.blocked_by != null or e.queued_at != null or (target != null and rule != null and rule.stops_to_attack)
+		var stop := e.blocked_by != null or e.queued_at != null
+		if not stop and target != null and rule != null and rule.stops_to_attack \
+				and (rule.stand_time <= 0.0 or e.standing < rule.stand_time):
+			e.standing += dt
+			stop = true
 		if not stop:
 			_move(e, dt)
 			if not e.alive:
@@ -577,6 +639,11 @@ func _tick_units(dt: float) -> void:
 			u.cooldown = u.attack_interval
 			u.last_target = t
 			_hit(u, t, u.effective_attack())
+			var splash: float = u.data.splash_radius if u.kind == SimUnit.Kind.HERO else 0.0
+			if splash > 0.0:
+				for e in alive_enemies():
+					if e != t and not e.stealthed() and e.pos.distance_to(t.pos) <= splash:
+						_hit(u, e, u.effective_attack() * 0.5)
 
 
 # Blocking + queueing. A blocker with free capacity stops enemies in contact.
@@ -592,7 +659,7 @@ func _assign_blocks() -> void:
 	for e in units:
 		if not e.alive or e.side != Enums.Side.ENEMY:
 			continue
-		if e.queued_at != null and (not e.queued_at.alive or e.queued_at.free_capacity() >= e.block_weight):
+		if e.queued_at != null and (not e.queued_at.alive or e.queued_at.can_take(e)):
 			e.queued_at = null
 		if e.blocked_by == null:
 			enemies.append(e)
@@ -608,7 +675,7 @@ func _assign_blocks() -> void:
 		for b in blockers:
 			if b.pos.distance_to(e.pos) > BLOCK_CONTACT:
 				continue
-			if b.free_capacity() >= e.block_weight:
+			if b.can_take(e):
 				e.queued_at = null
 				e.blocked_by = b
 				b.blocking.append(e)
@@ -633,7 +700,7 @@ func _line_ahead(e: SimUnit) -> SimUnit:
 		if gap < 0.0 or gap >= QUEUE_GAP:
 			continue
 		var holder: SimUnit = f.queued_at if f.queued_at != null else f.blocked_by
-		if holder != null and holder.holds_line and holder.free_capacity() < e.block_weight:
+		if holder != null and holder.holds_line and not holder.can_take(e):
 			return holder
 	return null
 
@@ -658,9 +725,10 @@ static func path_point(p: MapPath, d: float) -> Vector2:
 	return Vector2(p.cells[i]).lerp(Vector2(p.cells[i + 1]), t)
 
 
-func _hit(attacker: Object, target: Object, atk: float) -> void:
+# Returns the damage dealt.
+func _hit(attacker: Object, target: Object, atk: float) -> float:
 	if target == null or not target.alive:
-		return
+		return 0.0
 	var amount := Targeting.damage(atk, float(target.defense) if target is SimUnit else 0.0)
 	if target is SimUnit:
 		target.revealed = true
@@ -684,6 +752,7 @@ func _hit(attacker: Object, target: Object, atk: float) -> void:
 			_kill(target)
 		else:
 			_destroy_building(target)
+	return amount
 
 
 func _heal(source: Object, target: SimUnit, amount: float) -> void:
@@ -707,7 +776,7 @@ func _kill(u: SimUnit) -> void:
 		_on_enemy_death(u)
 	elif u.kind == SimUnit.Kind.HERO:
 		heroes[u.hero_id]["hp"] = 0
-	_remove(u, "died")
+	_remove(u, "fled" if u.is_boss() and (u.data as UnitData).flees else "died")
 
 
 func _destroy_building(b: SimBuilding) -> void:
@@ -846,13 +915,22 @@ func _apply_ability(source: Object, ab: AbilityData, center: Vector2, atk: float
 	ability_used.emit(source, ab, center)
 	match ab.kind:
 		Enums.AbilityKind.STRIKE:
+			var dealt := 0.0
 			if ab.radius <= 0.0:
 				if target != null:
-					_hit(source, target, atk * ab.power)
+					dealt = _hit(source, target, atk * ab.power)
 			else:
 				for e in alive_enemies():
 					if e.pos.distance_to(center) <= ab.radius:
-						_hit(source, e, atk * ab.power)
+						dealt += _hit(source, e, atk * ab.power)
+			if ab.lifesteal > 0.0 and source is SimUnit and source.alive:
+				_heal(source, source, dealt * ab.lifesteal)
+		Enums.AbilityKind.DIVE:
+			if source is SimUnit and source.kind == SimUnit.Kind.HERO:
+				var slot: Dictionary = heroes[source.hero_id]
+				slot["stacks"] = mini(ab.max_stacks, int(slot["stacks"]) + 1)
+				source.power_mult = _dive_mult(slot)
+				source.hp = maxf(1.0, source.hp - source.max_hp * ab.self_cost)
 		Enums.AbilityKind.HEAL:
 			for a in alive_defenders():
 				if a.pos.distance_to(center) <= ab.radius:
@@ -889,6 +967,8 @@ func _enter_boss_phase(u: SimUnit, index: int) -> void:
 	u.boss_cds.clear()
 	for ab in ph.abilities:
 		u.boss_cds.append(ab.first_delay)
+	if ph.form_name_key != "":
+		u.form_name_key = ph.form_name_key
 	boss_phase_changed.emit(u, index, ph)
 	if ph.dialog != null:
 		story_event.emit(ph.dialog)
@@ -923,11 +1003,15 @@ func _cast_boss_ability(u: SimUnit, ab: BossAbility) -> bool:
 		Enums.BossAbilityKind.SUMMON:
 			if ab.summon_unit == null:
 				return false
+			var cap := ab.max_alive if ab.max_alive > 0 else ab.summon_count * 3
+			if alive_enemies().filter(func(e): return e.summoner_uid == u.uid).size() >= cap:
+				return false
 			var idx := maxi(0, layout.paths.find(u.path))
 			for k in ab.summon_count:
 				var s := spawn_enemy(ab.summon_unit, idx)
 				if s == null:
 					continue
+				s.summoner_uid = u.uid
 				s.progress = maxf(0.0, u.progress - 0.35 * float(k + 1))
 				s.pos = path_point(s.path, s.progress)
 			return true

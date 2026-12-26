@@ -20,7 +20,7 @@ func _ready() -> void:
 		SceneRouter.goto("campaign")
 		return
 	for id in GameState.team_ids:
-		if GameState.is_owned(id) and not GameState.is_fallen(id) and _team.size() < ws.hero_limit():
+		if GameState.is_owned(id) and not GameState.is_fallen(id) and _team.size() < _limit() and _blocked_key(id) == "":
 			_team.append(id)
 	var f := ContentDB.get_faction(ws.faction_id)
 	for id in GameState.loadout_buildings:
@@ -67,6 +67,21 @@ func _ready() -> void:
 	_refresh()
 
 
+# Guests take up slots of the hero limit.
+func _limit() -> int:
+	return maxi(0, ws.hero_limit() - ws.guest_heroes.size())
+
+
+# Why an owned hero cannot be picked on this map ("" = fine).
+func _blocked_key(id: String) -> String:
+	if id in ws.absent_heroes:
+		return "UI_HERO_AWAY_SHORT"
+	for g in ws.guest_heroes:
+		if g.id == id:
+			return "UI_HERO_GUEST"
+	return ""
+
+
 func _hero_card(h: HeroData) -> Button:
 	var b := Button.new()
 	b.toggle_mode = true
@@ -80,7 +95,11 @@ func _hero_card(h: HeroData) -> Button:
 		GameState.hero_level(h.id), tr("UI_STAT_HP"), int(100.0 * hp / maxf(1.0, mx))]
 	b.add_theme_font_size_override("font_size", 15)
 	b.button_pressed = h.id in _team
-	if GameState.is_fallen(h.id):
+	var blocked := _blocked_key(h.id)
+	if blocked != "":
+		b.disabled = true
+		b.text += "\n" + tr(blocked)
+	elif GameState.is_fallen(h.id):
 		b.disabled = true
 		b.tooltip_text = tr("UI_FALLEN_HINT")
 		b.text += "\n" + tr("UI_FALLEN")
@@ -88,7 +107,7 @@ func _hero_card(h: HeroData) -> Button:
 	b.toggled.connect(func(on):
 		AudioManager.play_sfx("ui_click")
 		if on and h.id not in _team:
-			if _team.size() >= ws.hero_limit():
+			if _team.size() >= _limit():
 				b.set_pressed_no_signal(false)
 				return
 			_team.append(h.id)
@@ -120,8 +139,8 @@ func _building_card(data: Resource) -> Button:
 
 
 func _refresh() -> void:
-	_count.text = tr("UI_LOADOUT_HEROES") % [_team.size(), ws.hero_limit()]
-	_start.disabled = _team.is_empty()
+	_count.text = tr("UI_LOADOUT_HEROES") % [_team.size(), _limit()]
+	_start.disabled = _team.is_empty() and ws.guest_heroes.is_empty()
 
 
 func _potion_max() -> int:

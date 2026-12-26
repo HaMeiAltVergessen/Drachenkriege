@@ -83,6 +83,8 @@ func _build_detail() -> void:
 	info.add_child(_left(UITheme.label("%s · %s · %s %d / %d · %s" % [tr(Enums.tier_name_key(h.tier)), tr(Enums.class_name_key(h.hero_class)),
 		tr("UI_LEVEL"), GameState.hero_level(h.id), Progression.MAX_LEVEL, tr(Enums.transform_state_key(GameState.get_transform(h.id)))], 18, UITheme.MUTED)))
 	info.add_child(_left(UITheme.label(tr("UI_PLACEMENT_PATH") if h.placement == Enums.Placement.PATH else tr("UI_PLACEMENT_EDGE"), 16, UITheme.MUTED)))
+	if GameState.is_away(h.id):
+		info.add_child(_left(UITheme.label(tr("UI_HERO_AWAY"), 18, UITheme.BAD)))
 	var cost := GameState.heal_cost(h.id)
 	if cost > 0:
 		var heal := UITheme.button(tr("UI_HEAL_FOR") % cost, 18, "heal")

@@ -47,6 +47,8 @@ func start(p_sim: MatchSim) -> void:
 	sim.building_upgraded.connect(_on_building_upgraded)
 	sim.ability_used.connect(_on_ability_used)
 	sim.trait_triggered.connect(_on_trait)
+	sim.boss_phase_changed.connect(_on_boss_phase)
+	sim.hero_overload.connect(_on_overload)
 
 
 func _process(_delta: float) -> void:
@@ -63,7 +65,7 @@ func _process(_delta: float) -> void:
 			v.set_facing(dx)
 		v.position = target
 		v.set_hp(u.hp_ratio())
-		v.set_status(u.stealthed(), u.burn_left > 0.0)
+		v.set_status(u.stealthed(), u.burn_left > 0.0, u.overloaded())
 		if u.kind == SimUnit.Kind.HERO:
 			v.set_charge(_hero_charge(u))
 	for b in building_visuals:
@@ -93,6 +95,22 @@ func visual_of(obj: Object) -> Node2D:
 	if obj is SimUnit:
 		return unit_visuals.get(obj)
 	return building_visuals.get(obj)
+
+
+# A boss changes its shape (dragon woman -> leviathan, Ascharam without his mask).
+func _on_boss_phase(u: SimUnit, _index: int, ph: BossPhase) -> void:
+	var v: UnitVisual = unit_visuals.get(u)
+	if not is_instance_valid(v) or (ph.form_token == null and ph.form_scale <= 0.0):
+		return
+	v.set_form(ph.form_token, ph.form_scale if ph.form_scale > 0.0 else v.size_mult)
+
+
+func _on_overload(u: SimUnit, _started: bool) -> void:
+	var fx := AbilityFx.new()
+	fx.radius_px = (u.data as HeroData).overload_radius * float(IsoGrid.TILE_SIZE.x) * 0.5
+	fx.color = Color(0.85, 0.3, 1.0)
+	fx.position = map.grid.to_world(u.pos)
+	add_child(fx)
 
 
 func _on_trait(u: SimUnit, t: UnitTrait) -> void:
@@ -200,4 +218,5 @@ func _ability_color(kind: int) -> Color:
 		Enums.AbilityKind.BUFF_ATTACK: return Color(1.0, 0.85, 0.35)
 		Enums.AbilityKind.STUN: return Color(0.6, 0.8, 1.0)
 		Enums.AbilityKind.SUMMON: return Color(0.8, 0.9, 1.0)
+		Enums.AbilityKind.DIVE: return Color(0.25, 0.45, 0.95)
 	return Color(1.0, 0.5, 0.3)

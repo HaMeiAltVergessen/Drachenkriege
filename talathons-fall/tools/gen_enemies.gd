@@ -28,6 +28,7 @@ func _initialize() -> void:
 	_gen_goldagath()
 	_gen_zirael()
 	_gen_harkim()
+	_gen_m9_bosses()
 	print("GEN_ENEMIES_DONE created=%d kept=%d patched=%d" % [created, kept, patched])
 	quit()
 
@@ -351,3 +352,79 @@ func _gen_harkim() -> void:
 		[risen, archer, carrion, possessed, giant],
 		[_elite("melee", guard, 2, 0.3), _elite("ranged", necro, 2, 0.35)],
 		[captain, harkim])
+
+
+# ---------------------------------------------------------------------------
+# Bosses of the Zirael campaign (M9). Appended to rosters that already exist.
+# ---------------------------------------------------------------------------
+func _gen_m9_bosses() -> void:
+	var imp: UnitData = load(UNITS % "drc_imp")
+	var ember: UnitData = load(UNITS % "drc_ember")
+	var whelp: UnitData = load(UNITS % "drc_whelp")
+	var shard: UnitData = load(UNITS % "drc_awakened_shard")
+	var wraith: UnitData = load(UNITS % "myr_wraith")
+	var myrk: UnitData = load(UNITS % "myr_myrk")
+	var priest: UnitData = load(UNITS % "myr_light_priest")
+
+	# Act 2 finale: the woman from the Ìsnef turns into the leviathan and flees into the sea.
+	var turned := _ph(0.55, [_ab(K.SLAM, 9.0, 3.0, 1.3, { "radius": 2.2 }), _ab(K.SUMMON, 15.0, 5.0, 1.0, { "unit": whelp, "count": 2 })], "BOSS_PHASE_LEVIATHAN")
+	turned.form_name_key = "UNIT_DRC_LEVIATHAN_NAME"
+	turned.form_scale = 2.4
+	turned.dialog = _story_dialog("zir_a2_08_boss")
+	var woman := _u("drc_dragon_woman", "dragon", T.MELEE, [8500, 190, 40, 1.6, 0.4, 1.0], {
+		"bounty": 15, "scale": 1.3, "boss": [
+			_ph(1.0, [_ab(K.LEAP, 14.0, 6.0, 1.5), _ab(K.SUMMON, 15.0, 4.0, 1.0, { "unit": imp, "count": 3 })]),
+			turned,
+		] })
+	if not woman.flees:
+		woman.flees = true
+		_patch(woman, "flees")
+	var leviathan := _u("drc_leviathan", "dragon", T.MELEE, [12000, 220, 45, 1.9, 0.38, 1.2], {
+		"bounty": 18, "scale": 2.4, "boss": [
+			_ph(1.0, [_ab(K.SLAM, 10.0, 4.0, 1.2, { "radius": 2.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": whelp, "count": 3 })]),
+			_ph(0.4, [_ab(K.SHIELD, 20.0, 1.0, 0.2, { "duration": 6.0 }), _ab(K.ENRAGE, 18.0, 5.0, 0.5, { "duration": 8.0 })], "BOSS_PHASE_LEVIATHAN_2"),
+		] })
+	# Lorin as the enemy of the Darkness path: the dragon's fire, not Ascharam's templars.
+	var lorin := _u("drc_boss_lorin", "dragon", T.MELEE, [15000, 250, 55, 1.7, 0.4, 1.0], {
+		"bounty": 20, "scale": 1.8, "token": _hero_token("zir_myth"), "boss": [
+			_ph(1.0, [_ab(K.SLAM, 10.0, 4.0, 1.4, { "radius": 1.8 }), _ab(K.LEAP, 15.0, 7.0, 1.5)]),
+			_ph(0.6, [_ab(K.SUMMON, 14.0, 2.0, 1.0, { "unit": shard, "count": 2 }), _ab(K.SHIELD, 18.0, 5.0, 0.2, { "duration": 6.0 })], "BOSS_PHASE_LORIN_DIVE"),
+			_ph(0.25, [_ab(K.ENRAGE, 14.0, 0.5, 0.8, { "duration": 10.0 }), _ab(K.SUMMON, 12.0, 3.0, 1.0, { "unit": ember, "count": 5 })], "BOSS_PHASE_LORIN_FREE"),
+		] })
+	_add_bosses("dragon", [woman, leviathan, lorin])
+
+	var awake := _ph(0.5, [_ab(K.ENRAGE, 16.0, 1.0, 0.6, { "duration": 8.0 }), _ab(K.LEAP, 11.0, 4.0, 1.8)], "BOSS_PHASE_ETRUSIAL")
+	awake.dialog = _story_dialog("zir_a3n_06_boss")
+	var etrusial := _u("myr_boss_etrusial", "myrkur", T.ASSASSIN, [10000, 240, 35, 1.3, 0.5, 1.1], {
+		"bounty": 18, "scale": 1.5, "token": _hero_token("zir_etrusial"), "traits": [_t(TK.REGEN, 15.0)], "boss": [
+			_ph(1.0, [_ab(K.LEAP, 13.0, 5.0, 1.6), _ab(K.SUMMON, 15.0, 3.0, 1.0, { "unit": wraith, "count": 2 })]),
+			awake,
+		] })
+	# Ascharam: the mask breaks, but he stays himself - a servant of Myrkur.
+	var unmasked := _ph(0.35, [_ab(K.ENRAGE, 15.0, 1.0, 0.7, { "duration": 9.0 }), _ab(K.SUMMON, 13.0, 3.0, 1.0, { "unit": myrk, "count": 5 })], "BOSS_PHASE_ASCHARAM_MASK")
+	unmasked.form_name_key = "UNIT_MYR_ASCHARAM_UNMASKED_NAME"
+	unmasked.form_scale = 2.2
+	unmasked.dialog = _story_dialog("zir_a3c_07_boss")
+	var ascharam := _u("myr_ascharam", "myrkur", T.MELEE, [16000, 260, 55, 1.8, 0.36, 1.2], {
+		"bounty": 20, "scale": 1.8, "token": _tex("res://assets/units/troops/the_seraph_face.png"), "boss": [
+			_ph(1.0, [_ab(K.SHIELD, 17.0, 5.0, 0.15, { "duration": 6.0 }), _ab(K.SUMMON, 16.0, 3.0, 1.0, { "unit": priest, "count": 2 })]),
+			_ph(0.7, [_ab(K.SLAM, 9.0, 2.0, 1.4, { "radius": 2.2 }), _ab(K.LEAP, 16.0, 6.0, 1.5)], "BOSS_PHASE_ASCHARAM_LIGHT"),
+			unmasked,
+		] })
+	_add_bosses("myrkur", [etrusial, ascharam])
+
+
+func _add_bosses(roster_id: String, bosses: Array) -> void:
+	var r: EnemyRoster = load(ROSTERS % roster_id)
+	var why := []
+	for b in bosses:
+		if b not in r.bosses:
+			r.bosses.append(b)
+			why.append(b.id)
+	if not why.is_empty():
+		_patch(r, "bosses " + ", ".join(PackedStringArray(why)))
+
+
+# Dialogs come from the shared story structure (tools/campaign_story.gd).
+func _story_dialog(id: String) -> DialogData:
+	return _save(CampaignStory.build_dialog(id), "res://data/dialogs/%s.tres" % id)

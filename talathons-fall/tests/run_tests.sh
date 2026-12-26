@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Runs the headless test suites in parallel. Usage: tests/run_tests.sh [godot-binary]
 # Default binary: E:/Godot/Godot_v4.4-stable_win64_console.exe (override with GODOT env var).
-# JOBS=n limits the parallel processes (default 6); the balance report runs in SHARDS parts.
+# JOBS=n limits the parallel processes (default: 3 of 4 CPU threads); the balance report runs in SHARDS parts.
 # The balance report is kept in $REPORT when that variable is set.
 cd "$(dirname "$0")/.."
 GODOT="${1:-${GODOT:-E:/Godot/Godot_v4.4-stable_win64_console.exe}}"
-JOBS="${JOBS:-6}"
-SHARDS="${SHARDS:-4}"
+JOBS="${JOBS:-$(( ( $(nproc) * 3 + 3 ) / 4 ))}"
+SHARDS="${SHARDS:-10}"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 # Import once up front: parallel runs must not write the import cache.
@@ -14,7 +14,7 @@ trap 'rm -rf "$out"' EXIT
 
 run() {   # name, godot arguments ...
 	local name="$1"; shift
-	timeout 300 "$GODOT" --headless --path . "$@" >"$out/$name.log" 2>&1
+	timeout 240 "$GODOT" --headless --path . "$@" >"$out/$name.log" 2>&1
 	echo $? >"$out/$name.code"
 }
 start() {
@@ -42,7 +42,7 @@ for name in "${names[@]}"; do
 	# A script that does not compile never reports OK, whatever its exit code.
 	if [ "$(cat "$out/$name.code")" != 0 ] || [ -z "$ok" ]; then
 		echo "FAIL $name (exit $(cat "$out/$name.code"))"
-		grep -E "CHECK FAILED|MISSING|SCRIPT ERROR|Parse Error|_FAILED" -A1 "$log" | head -40; fail=1
+		grep -E "CHECK FAILED|MISSING|SCRIPT ERROR|Parse Error|_FAILED" -A1 "$log" | awk '!seen[$0]++' | head -30; fail=1
 	else
 		echo "ok   $name  $ok"
 	fi

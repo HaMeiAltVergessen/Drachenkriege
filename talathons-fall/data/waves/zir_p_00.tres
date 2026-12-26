@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=38 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_4yo4l"]
 [ext_resource type="Resource" path="res://data/heroes/zir_myth.tres" id="2_orskg"]
 [ext_resource type="Resource" path="res://data/cutscenes/zir_p_00_intro.tres" id="3_hlvw3"]
 [ext_resource type="Resource" path="res://data/maps/layout_p_00.tres" id="4_qhe8q"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="5_3x77o"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_p_00_outro.tres" id="5_hlvw3"]
 [ext_resource type="TileSet" path="res://assets/tiles/fog_iso_tileset.tres" id="6_orskg"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="6_utsjf"]
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="7_3a5e3"]
@@ -250,10 +251,12 @@ victory = 0
 survive_seconds = 180.0
 music_key = "battle"
 intro = ExtResource("3_hlvw3")
+outro = ExtResource("5_hlvw3")
 subtitle_key = "MAP_ZIR_P_00_SUB"
 station_pos = Vector2(0, 0)
 tutorial = Array[ExtResource("6_utsjf")]([SubResource("Resource_k3wq3"), SubResource("Resource_ef8q1"), SubResource("Resource_wvnif"), SubResource("Resource_jf61y"), SubResource("Resource_c7mlu"), SubResource("Resource_87vst"), SubResource("Resource_3j25b"), SubResource("Resource_dj6fe"), SubResource("Resource_71qs3"), SubResource("Resource_6lp6s"), SubResource("Resource_0p3he")])
 guest_heroes = Array[ExtResource("1_4yo4l")]([ExtResource("2_orskg")])
+absent_heroes = Array[String]([])
 guest_level = 5
 tileset = ExtResource("6_orskg")
 start_resource = 30
@@ -268,3 +271,4 @@ reward_material = 0
 reward_energy = 0
 raises_hero_level = false
 reward_hero_id = ""
+reward_hero_transform = 0

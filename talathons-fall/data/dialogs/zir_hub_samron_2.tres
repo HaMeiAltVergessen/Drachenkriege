@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_fdfvl"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="2_xymb4"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_5f0xu"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_uwrtp"]
+
+[sub_resource type="Resource" id="Resource_w1ejs"]
+script = ExtResource("1_fdfvl")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_ZIR_HUB_SAMRON_2_1"
+portrait = ExtResource("2_xymb4")
+
+[sub_resource type="Resource" id="Resource_8n7fi"]
+script = ExtResource("1_fdfvl")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "DIALOG_ZIR_HUB_SAMRON_2_2"
+portrait = ExtResource("3_5f0xu")
+
+[sub_resource type="Resource" id="Resource_g68oo"]
+script = ExtResource("1_fdfvl")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_ZIR_HUB_SAMRON_2_3"
+portrait = ExtResource("2_xymb4")
+
+[resource]
+script = ExtResource("4_uwrtp")
+id = "zir_hub_samron_2"
+lines = Array[ExtResource("1_fdfvl")]([SubResource("Resource_w1ejs"), SubResource("Resource_8n7fi"), SubResource("Resource_g68oo")])
+requires_cleared = "zir_a2_06"

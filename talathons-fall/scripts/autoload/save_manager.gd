@@ -3,7 +3,7 @@
 extends Node
 
 const SAVE_PATH := "user://savegame.json"
-const VERSION := 3
+const VERSION := 4
 
 ## Tests point this at a scratch file so a real savegame is never touched.
 var save_path: String = SAVE_PATH
@@ -97,6 +97,9 @@ func _migrate(d: Dictionary) -> Dictionary:
 	if v < 3:
 		d = _v2_to_v3(d)
 		v = 3
+	if v < 4:
+		d = _v3_to_v4(d)
+		v = 4
 	d["version"] = v
 	return d
 
@@ -111,13 +114,53 @@ func _v1_to_v2(d: Dictionary) -> Dictionary:
 	return d
 
 
-# One campaign economy from JSON (top level of the save or an entry of "wallets").
 # v3: bestiary knowledge (enemy types defeated at least once). Old saves start empty.
 func _v2_to_v3(d: Dictionary) -> Dictionary:
 	d["known_enemies"] = []
 	return d
 
 
+# v4: the hero zir_herald was cut. Refunds the recruiting price; the equipment stays in
+# the inventory because only the assignment goes away.
+const HERALD_REFUND := { "gold": 350, "mat_zireal": 4 }
+
+
+func _v3_to_v4(d: Dictionary) -> Dictionary:
+	_drop_herald(d)
+	if d.get("seen_dialogs") is Array:
+		d["seen_dialogs"].erase("zir_a1_01_intro")   # the placeholder intro was rewritten
+	var wallets = d.get("wallets", {})
+	if wallets is Dictionary:
+		for fid in wallets:
+			if wallets[fid] is Dictionary:
+				_drop_herald(wallets[fid])
+	# Etrusial now joins after zir_a1_05: hand him to games that are already past it.
+	var camp = d.get("campaigns", {})
+	if camp is Dictionary and camp.get("zireal") is Dictionary and "zir_a1_05" in camp["zireal"].get("cleared", []):
+		var home = d if d.get("faction_id") == "zireal" else wallets.get("zireal", {})
+		if home.get("owned_heroes") is Array and "zir_etrusial" not in home["owned_heroes"]:
+			home["owned_heroes"].append("zir_etrusial")
+	return d
+
+
+func _drop_herald(w: Dictionary) -> void:
+	var id := "zir_herald"
+	for k in ["hero_hp", "hero_transform", "equipped"]:
+		if w.get(k) is Dictionary:
+			w[k].erase(id)
+	if w.get("team_ids") is Array:
+		w["team_ids"].erase(id)
+	var owned = w.get("owned_heroes")
+	if not owned is Array or id not in owned:
+		return
+	owned.erase(id)
+	if not w.get("currencies") is Dictionary:
+		w["currencies"] = {}
+	for c in HERALD_REFUND:
+		w["currencies"][c] = int(w["currencies"].get(c, 0)) + int(HERALD_REFUND[c])
+
+
+# One campaign economy from JSON (top level of the save or an entry of "wallets").
 func _parse_wallet(w) -> Dictionary:
 	if not w is Dictionary:
 		return {}

@@ -1,14 +1,18 @@
-# Plays every real WaveSet headless with a simple scripted defence (all non-myth
-# heroes of the faction at story level 1, towers/barracks on every slot as the
-# resource allows). Guards against broken content; prints outcomes as a rough
+# Plays every real WaveSet headless with a simple scripted defence: the heroes, story
+# level, gear and transformations a player has on that map (guests and absent heroes
+# included), towers/barracks on every slot as the resource allows. Guards against broken content; prints outcomes as a rough
 # balance probe. Only the first map must be winnable by this naive bot.
 extends TestSuite
 
 const DT := 1.0 / 30.0
 const MAX_TIME := 900.0
+## The bot decides this often (seconds), roughly like a player.
+const BOT_INTERVAL := 0.4
 
 ## Build count per slot in the current run.
 var _built := {}
+## Hero id -> seconds without a target.
+var _idle := {}
 
 
 func _run() -> void:
@@ -17,8 +21,15 @@ func _run() -> void:
 		_roster_probes()
 		return
 	var part := _shard()
+	# "--only=id,id": just these maps (while balancing)
+	var only_maps: PackedStringArray = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--only="):
+			only_maps = a.trim_prefix("--only=").split(",")
 	var n := -1
 	for id in ContentDB.wavesets:
+		if not only_maps.is_empty() and id not in only_maps:
+			continue
 		n += 1
 		if n % part.y != part.x:
 			continue
@@ -28,15 +39,15 @@ func _run() -> void:
 			continue
 		var r := _play(ws)
 		var stars := Progression.stars_for(r["lives"], ws.lives) if r["victory"] else 0
-		print("  %s: %s %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)" % [id, "WIN " if r["victory"] else "LOSS",
-			"★".repeat(stars) + "☆".repeat(3 - stars), r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"]]
+		print("  %s: %s %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)  gold %d heal %d" % [id, "WIN " if r["victory"] else "LOSS",
+			"★".repeat(stars) + "☆".repeat(3 - stars), r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"], ws.reward_gold, r["heal"]]
 			+ ("  leaked: %s" % str(r["leaked"]) if not r["leaked"].is_empty() else ""))
 		if not r["victory"]:
 			print("    WARN balance: the reference bot loses %s - check difficulty / layout" % id)
 		expect(r["time"] < MAX_TIME, "%s finishes" % id)
 		if id == "zir_a1_01":
 			expect(r["victory"], "first map must be winnable by the naive bot")
-	if part.x != 0:
+	if part.x != 0 or not only_maps.is_empty():
 		return
 	# A new player owns only the starter hero: map 1 must be winnable with it + buildings.
 	var start := _play(ContentDB.get_waveset("zir_a1_01"), ContentDB.get_faction("zireal").starter_hero_id)
@@ -55,28 +66,81 @@ func _shard() -> Vector2i:
 	return Vector2i(0, 1)
 
 
+## Average gear a player wears in an act (two or three found items per hero).
+const ACT_GEAR := {
+	0: {}, 1: {},
+	2: { "hp": 150, "attack": 20, "defense": 12, "haste": 4 },
+	3: { "hp": 300, "attack": 32, "defense": 24, "haste": 8 },
+}
+
+
+# Maps the player has cleared before this one (act 3: only the same side).
+func _before(ws: WaveSet) -> Array[WaveSet]:
+	var out: Array[WaveSet] = []
+	var own := GameState.act_of(ws)
+	for a in ContentDB.get_faction(ws.faction_id).acts:
+		if own == null:
+			break   # the prologue sits outside the acts
+		if a == own:
+			out.append_array(a.maps.slice(0, a.maps.find(ws)))
+			break
+		if a.act_number < own.act_number:
+			out.append_array(a.maps)
+	return out
+
+
+# Heroes, levels, gear and transformations as a player has them on this map.
+func _entries(ws: WaveSet, level: int, only: String, probe: bool) -> Array:
+	var before := _before(ws)
+	var energy := 0
+	var rewarded := {}   # hero id -> already granted here
+	for m in ContentDB.wavesets.values():
+		if m.reward_hero_id != "":
+			rewarded[m.reward_hero_id] = rewarded.get(m.reward_hero_id, false) or m in before
+	for m in before:
+		energy += m.reward_energy
+	var own_act := GameState.act_of(ws)
+	var state := Enums.TransformState.NONE
+	if own_act != null and own_act.act_number == 3:
+		state = Enums.TransformState.NOBLE if own_act.variant == Enums.ActVariant.NOBLE else Enums.TransformState.CORRUPT
+	var transforms := energy / ContentDB.economy.transform_cost
+	var out := []
+	for g in ws.guest_heroes:
+		out.append({ "id": g.id, "data": g, "stats": Progression.hero_stats(g, ws.guest_level, 0, {}),
+			"abilities": [g.ability], "guest": true })
+	var pool := ContentDB.heroes_of(ws.faction_id).filter(func(h):
+		return h.tier != Enums.HeroTier.MYTH and h.id not in ws.absent_heroes and not ws.guest_heroes.has(h) \
+			and (only == "" or h.id == only) and (probe or rewarded.get(h.id, true)))
+	# Starter first, then the legends, then the rest.
+	pool.sort_custom(func(a, b): return _rank(a) < _rank(b))
+	for h in pool:
+		if out.size() >= ws.hero_limit():
+			break
+		var t: int = state if transforms > 0 else Enums.TransformState.NONE
+		transforms -= 1
+		var abilities := [h.ability]
+		if t != Enums.TransformState.NONE:
+			abilities.append(h.ability_noble if t == Enums.TransformState.NOBLE else h.ability_corrupt)
+		var st := Progression.hero_stats(h, level, t, ACT_GEAR.get(ws.act, {}))
+		out.append({ "id": h.id, "data": h, "stats": st, "hp": st["max_hp"], "abilities": abilities })
+	return out
+
+
+func _rank(h: HeroData) -> int:
+	var f := ContentDB.get_faction(h.faction_id)
+	if h.id == f.starter_hero_id:
+		return 0
+	if h.heals:
+		return 1
+	return 2 if h.tier == Enums.HeroTier.LEGEND else 3
+
+
 func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 	# Story level the player has on this map = 1 + level-raising maps before it.
-	var level := 1
-	var owned_later: Array[String] = []
-	var maps := ContentDB.get_faction(ws.faction_id).all_maps()
-	if ws in maps:   # the prologue sits outside the acts: level 1
-		for m in maps:
-			if m == ws:
-				break
-			if m.raises_hero_level:
-				level += 1
-	for m in ContentDB.wavesets.values():
-		if m.reward_hero_id != "" and (m == ws or ContentDB.get_faction(ws.faction_id).all_maps().find(m) > ContentDB.get_faction(ws.faction_id).all_maps().find(ws)):
-			owned_later.append(m.reward_hero_id)
-	if level_override > 0:
-		level = level_override
-	var entries := []
-	for h in ContentDB.heroes_of(ws.faction_id):
-		if h.tier == Enums.HeroTier.MYTH or h.id in owned_later or (only != "" and h.id != only):
-			continue
-		var st := Progression.hero_stats(h, level, 0, {})
-		entries.append({ "id": h.id, "data": h, "stats": st, "hp": st["max_hp"], "abilities": [h.ability] if h.ability != null else [] })
+	var level := level_override
+	if level == 0:
+		level = Progression.story_level(_before(ws).filter(func(m): return m.raises_hero_level).size())
+	var entries := _entries(ws, level, only, level_override > 0)
 	var sim := MatchSim.new()
 	sim.setup(ws, entries, ContentDB.target_rules)
 	sim.auto_tower_abilities = true
@@ -89,9 +153,14 @@ func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 	builds.append_array(f.towers)
 	builds.append_array(f.barracks)
 	var t := 0.0
+	var think := 0.0
 	_built.clear()
+	_idle.clear()
 	while sim.phase != MatchSim.Phase.ENDED and t < MAX_TIME:
-		_bot(sim, ws, builds)
+		think -= DT
+		if think <= 0.0:
+			think = BOT_INTERVAL
+			_bot(sim, ws, builds)
 		if sim.phase == MatchSim.Phase.PREP and ws.prep_time > 120.0 and t > 5.0:
 			sim.call_next_wave()   # tutorial maps wait for the player
 		sim.step(DT)
@@ -105,10 +174,16 @@ func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 			stuck.append("%s@%s prog %.1f/%.0f target %s" % [e.data.id, str(e.pos.snapped(Vector2(0.1, 0.1))), e.progress, e.path.length(),
 				(tgt.data.id if tgt != null and tgt.data != null else str(tgt))])
 		print("    STUCK: ", stuck)
+		print("    DEFENDERS: ", sim.alive_defenders().map(func(d): return "%s@%s hp %d/%d atk %d blocks %d" % [d.data.id, str(d.pos), d.hp, d.max_hp, d.effective_attack(), d.blocking.size()]), " resource ", sim.resource_int())
 	r["lives"] = sim.lives
 	r["time"] = t
 	r["level"] = level
 	r["leaked"] = leaked
+	var heal := 0.0
+	for e in entries:
+		if not e.get("guest", false):
+			heal += (float(e["hp"]) - float(r["hero_hp"][e["id"]])) * ContentDB.economy.heal_gold_per_hp * ContentDB.economy.heal_mult(e["data"].tier)
+	r["heal"] = int(heal)
 	sim.dispose()
 	return r
 
@@ -121,16 +196,24 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 	for id in order:
 		var h: HeroData = sim.heroes[id]["data"]
 		if sim.heroes[id]["unit"] != null:
-			if sim.hero_ability_ready(id):
-				sim.trigger_hero_ability(id)
+			if sim.heroes[id]["unit"].overloaded():
+				sim.retreat(sim.heroes[id]["unit"])   # like a player: Liliana goes before she burns the line
+				continue
+			if _idle_too_long(sim, id):
+				sim.retreat(sim.heroes[id]["unit"])   # moves up to where the fight is
+				continue
+			for i in sim.heroes[id]["abilities"].size():
+				if sim.hero_ability_ready(id, i):
+					sim.trigger_hero_ability(id, i)
 			continue
 		var cells: Array[Vector2i] = (ws.layout.deploy_path_cells if h.placement == Enums.Placement.PATH else ws.layout.deploy_edge_cells).duplicate()
 		if h.placement == Enums.Placement.PATH:
-			# like a player: block where the most routes share the tile
-			cells.sort_custom(func(a, b): return _routes_through(ws.layout, a) > _routes_through(ws.layout, b))
+			# like a player: first close open routes, then stand where most routes meet
+			var open := _open_routes(sim, ws.layout)
+			cells.sort_custom(func(a, b): return _block_score(ws.layout, a, open) > _block_score(ws.layout, b, open))
 		else:
-			# ranged: stand where the most routes pass within reach
-			cells.sort_custom(func(a, b): return _routes_near(ws.layout, a) > _routes_near(ws.layout, b))
+			# ranged: stand where the most routes pass within reach, the air route counts most
+			cells.sort_custom(func(a, b): return _cover_score(sim, ws, a) > _cover_score(sim, ws, b))
 		var placed := false
 		var saving := false
 		for c in cells:
@@ -146,9 +229,12 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 	if waiting:
 		return
 	var i := 0
+	var air := _air_route(ws)
 	for c in ws.layout.build_slots:
 		var data: Resource = builds[i % builds.size()]
 		i += 1
+		if air != null and data is BarracksData and _near(air, c):
+			data = builds[i % 2]   # towers guard the air route (barracks cannot hit flyers)
 		# A player would not rebuild the same slot forever under a siege unit.
 		if int(_built.get(c, 0)) < 2 and sim.can_build(data, c) == MatchSim.DeployError.OK:
 			sim.build(data, c)
@@ -160,6 +246,66 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 	for b in sim.buildings:
 		if not b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.OK:
 			sim.upgrade(b)
+
+
+# The route of this map's flyers (null = none come).
+func _air_route(ws: WaveSet) -> MapPath:
+	for w in ws.waves:
+		for g in w.groups:
+			if g.unit.target_class == Enums.TargetClass.FLYER:
+				return ws.layout.paths[clampi(g.path_index, 0, ws.layout.paths.size() - 1)]
+	return null
+
+
+func _near(p: MapPath, c: Vector2i) -> bool:
+	return p.cells.any(func(pc): return Vector2(pc - c).length() <= 2.0)
+
+
+# The enemies pile up in front of the blockers: shooters belong next to them.
+func _cover_score(sim: MatchSim, ws: WaveSet, c: Vector2i) -> int:
+	var air := _air_route(ws)
+	var line := 0
+	for id in sim.heroes:
+		var u: SimUnit = sim.heroes[id]["unit"]
+		if u != null and u.holds_line and Vector2(u.cell - c).length() <= 2.0:
+			line = maxi(line, 2 if u.blocking.is_empty() else 5)
+	return line + _routes_near(ws.layout, c) + (3 if air != null and _near(air, c) else 0)
+
+
+# Ground routes without a blocking hero.
+func _open_routes(sim: MatchSim, l: MapLayout) -> Array[MapPath]:
+	var out: Array[MapPath] = []
+	for p in l.paths:
+		var closed := false
+		for id in sim.heroes:
+			var u: SimUnit = sim.heroes[id]["unit"]
+			closed = closed or (u != null and u.holds_line and u.cell in p.cells)
+		if not closed:
+			out.append(p)
+	return out
+
+
+func _block_score(l: MapLayout, c: Vector2i, open: Array[MapPath]) -> int:
+	var n := 0
+	for p in open:
+		if c in p.cells:
+			n += 1
+	return n * 100 + _routes_through(l, c)
+
+
+# A shooter without a target for a while, although the line is fighting elsewhere.
+func _idle_too_long(sim: MatchSim, id: String) -> bool:
+	var u: SimUnit = sim.heroes[id]["unit"]
+	if u.holds_line or sim.phase != MatchSim.Phase.RUNNING:
+		return false
+	var busy := Targeting.heal_target(u, sim.alive_defenders()) != null if u.heals \
+		else Targeting.defender_target(u, sim.alive_enemies(), sim.rules) != null
+	var fighting := sim.alive_defenders().any(func(d): return d.holds_line and not d.blocking.is_empty())
+	_idle[id] = 0.0 if busy or not fighting else float(_idle.get(id, 0.0)) + BOT_INTERVAL
+	if _idle[id] < 25.0:
+		return false
+	_idle[id] = 0.0
+	return true
 
 
 func _routes_through(l: MapLayout, c: Vector2i) -> int:

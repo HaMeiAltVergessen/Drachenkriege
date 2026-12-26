@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_mvx5c"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_crij7"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_u3tth"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="4_742s7"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_gee8p"]
+
+[sub_resource type="Resource" id="Resource_2cn0g"]
+script = ExtResource("2_crij7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A1_05_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_5a2hh"]
+script = ExtResource("2_crij7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A1_05_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_wi2p4"]
+script = ExtResource("3_u3tth")
+id = "zir_a1_05_outro_1"
+lines = Array[ExtResource("2_crij7")]([SubResource("Resource_2cn0g"), SubResource("Resource_5a2hh")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ivp1s"]
+script = ExtResource("1_mvx5c")
+image_id = "cs_zir_a1_05_2"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_wi2p4")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_lrnpr"]
+script = ExtResource("2_crij7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A1_05_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_2pepy"]
+script = ExtResource("2_crij7")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "CS_ZIR_A1_05_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_gtlg7"]
+script = ExtResource("2_crij7")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A1_05_OUTRO_5"
+portrait = ExtResource("4_742s7")
+
+[sub_resource type="Resource" id="Resource_pnhw2"]
+script = ExtResource("3_u3tth")
+id = "zir_a1_05_outro_2"
+lines = Array[ExtResource("2_crij7")]([SubResource("Resource_lrnpr"), SubResource("Resource_2pepy"), SubResource("Resource_gtlg7")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_26fnk"]
+script = ExtResource("1_mvx5c")
+image_id = "cs_zir_a1_05_3"
+color = Color(0.26, 0.2, 0.14, 1)
+title_key = ""
+dialog = SubResource("Resource_pnhw2")
+zoom = true
+
+[resource]
+script = ExtResource("5_gee8p")
+id = "zir_a1_05_outro"
+panels = Array[ExtResource("1_mvx5c")]([SubResource("Resource_ivp1s"), SubResource("Resource_26fnk")])
+music_key = ""

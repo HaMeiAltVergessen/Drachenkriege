@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_4flwh"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_lf3ot"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="3_h21bg"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_s3puf"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_qcov8"]
+
+[sub_resource type="Resource" id="Resource_bkg6o"]
+script = ExtResource("2_lf3ot")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3N_07_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_vhjdg"]
+script = ExtResource("2_lf3ot")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_ZIR_A3N_07_OUTRO_2"
+portrait = ExtResource("3_h21bg")
+
+[sub_resource type="Resource" id="Resource_y0iue"]
+script = ExtResource("2_lf3ot")
+speaker_name_key = "UNIT_MYR_ASCHARAM_NAME"
+text_key = "CS_ZIR_A3N_07_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_nog2g"]
+script = ExtResource("4_s3puf")
+id = "zir_a3n_07_outro_1"
+lines = Array[ExtResource("2_lf3ot")]([SubResource("Resource_bkg6o"), SubResource("Resource_vhjdg"), SubResource("Resource_y0iue")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_r2pny"]
+script = ExtResource("1_4flwh")
+image_id = "cs_zir_a3n_07_2"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_nog2g")
+zoom = true
+
+[resource]
+script = ExtResource("5_qcov8")
+id = "zir_a3n_07_outro"
+panels = Array[ExtResource("1_4flwh")]([SubResource("Resource_r2pny")])
+music_key = ""

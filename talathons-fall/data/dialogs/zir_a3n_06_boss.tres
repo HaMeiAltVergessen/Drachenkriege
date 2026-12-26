@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_k46v0"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="2_s1501"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_weap5"]
+
+[sub_resource type="Resource" id="Resource_p1f8u"]
+script = ExtResource("1_k46v0")
+speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
+text_key = "DIALOG_ZIR_A3N_06_BOSS_1"
+
+[sub_resource type="Resource" id="Resource_c36k3"]
+script = ExtResource("1_k46v0")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "DIALOG_ZIR_A3N_06_BOSS_2"
+portrait = ExtResource("2_s1501")
+
+[sub_resource type="Resource" id="Resource_56dp7"]
+script = ExtResource("1_k46v0")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_ZIR_A3N_06_BOSS_3"
+
+[resource]
+script = ExtResource("3_weap5")
+id = "zir_a3n_06_boss"
+lines = Array[ExtResource("1_k46v0")]([SubResource("Resource_p1f8u"), SubResource("Resource_c36k3"), SubResource("Resource_56dp7")])
+requires_cleared = ""

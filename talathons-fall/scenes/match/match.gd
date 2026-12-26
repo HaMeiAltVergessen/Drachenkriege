@@ -79,6 +79,10 @@ func _ready() -> void:
 	sim.boss_ability_used.connect(_on_boss_ability)
 	sim.story_event.connect(_on_story_event)
 	sim.potion_used.connect(func(_id, _a): AudioManager.play_sfx("potion"))
+	sim.hero_overload.connect(_on_overload)
+	sim.unit_removed.connect(func(u, why):
+		if why == "fled":
+			_toast_text(tr("UI_BOSS_FLED") % tr(u.display_name_key()), 3.0))
 	sim.guests_left.connect(func(_ids): _toast_text(tr("UI_GUESTS_LEFT"), 3.0))
 	_build_hud()
 	InputRouter.tapped.connect(_on_tap)
@@ -175,7 +179,7 @@ func _hero_entries() -> Array:
 			"abilities": abilities, "guest": true })
 	for id in GameState.team_ids:
 		var h := ContentDB.get_hero(id)
-		if h == null or out.size() >= limit or ws.guest_heroes.has(h):
+		if h == null or out.size() >= limit or ws.guest_heroes.has(h) or id in ws.absent_heroes:
 			continue
 		out.append({ "id": id, "data": h, "stats": GameState.hero_stats(id),
 			"hp": GameState.hero_current_hp(id), "abilities": GameState.hero_abilities(id) })
@@ -641,11 +645,15 @@ func _update_selection_panel() -> void:
 		var u: SimUnit = _selected
 		_sel_info.text = "%s %d / %d\n%s %d   %s %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp),
 			tr("UI_STAT_ATK"), int(u.effective_attack()), tr("UI_STAT_BLOCK"), u.block_capacity]
+		if u.power_mult > 1.0:
+			_sel_info.text += "\n" + tr("UI_POWER_BONUS") % int(round((u.power_mult - 1.0) * 100.0))
+		if u.overloaded():
+			_sel_info.text += "\n" + tr("UI_OVERLOADED")
 		var slot: Dictionary = sim.heroes[u.hero_id]
 		for b in _sel_buttons.get_children():
 			if b.has_meta("ability"):
 				var cd: float = slot["ability_cd"][b.get_meta("ability")]
-				b.disabled = cd > 0.0
+				b.disabled = not sim.hero_ability_ready(u.hero_id, b.get_meta("ability"))
 				b.text = tr(slot["abilities"][b.get_meta("ability")].name_key) + ("" if cd <= 0.0 else "  (%ds)" % int(ceil(cd)))
 			elif b.has_meta("potion"):
 				b.text = tr("UI_POTION_DRINK") % (sim.potions - sim.potions_used)
@@ -680,7 +688,7 @@ func _update_enemy_panel(u: SimUnit) -> void:
 		_sel_title.text = "???"
 		_sel_info.text = tr("UI_ENEMY_UNKNOWN")
 		return
-	_sel_title.text = tr(d.name_key)
+	_sel_title.text = tr(u.display_name_key())
 	var lines := PackedStringArray()
 	lines.append("%s %d / %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp)])
 	lines.append("%s · %s %d" % [tr(Enums.target_class_key(d.target_class)), tr("UI_BOUNTY"), u.bounty])
@@ -693,6 +701,7 @@ func _update_enemy_panel(u: SimUnit) -> void:
 
 
 func _toast_text(text: String, secs := 1.8) -> void:
+	_toast.position.y = 122.0 if _boss != null else 70.0   # below the boss bar
 	_toast.text = text
 	if _toast_tween != null:
 		_toast_tween.kill()
@@ -724,6 +733,7 @@ func _on_boss_spawned(u: SimUnit) -> void:
 
 
 func _on_boss_phase(u: SimUnit, index: int, ph: BossPhase) -> void:
+	_boss_name.text = tr(u.display_name_key())
 	if index == 0:
 		return
 	FX.punch(_boss_bar, 1.15)
@@ -731,6 +741,11 @@ func _on_boss_phase(u: SimUnit, index: int, ph: BossPhase) -> void:
 	if ph.announce_key != "":
 		text += "\n" + tr(ph.announce_key)
 	_toast_text(text, 2.5)
+
+
+func _on_overload(u: SimUnit, started: bool) -> void:
+	if started:
+		_toast_text(tr("UI_OVERLOAD_WARNING") % tr(u.data.name_key), 3.0)
 
 
 func _on_boss_ability(_u: SimUnit, ab: BossAbility) -> void:

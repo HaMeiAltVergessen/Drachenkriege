@@ -1,12 +1,14 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=32 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_81fli"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_02.tres" id="1_xppnl"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1.tres" id="2_244x0"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_a1_02_intro.tres" id="2_cfkqm"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="3_81fli"]
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="4_fetbj"]
 [ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="5_cfkqm"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="5_fetbj"]
+[ext_resource type="Resource" path="res://data/cutscenes/zir_a1_02_outro.tres" id="5_ia5fa"]
 [ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="6_ia5fa"]
 [ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="7_5jgcs"]
 [ext_resource type="Resource" path="res://data/units/myr_wraith.tres" id="8_iwdgv"]
@@ -173,10 +175,13 @@ is_boss = false
 victory = 0
 survive_seconds = 180.0
 music_key = "battle"
+intro = ExtResource("2_cfkqm")
+outro = ExtResource("5_ia5fa")
 subtitle_key = "MAP_ZIR_A1_02_SUB"
 station_pos = Vector2(0, 0)
 tutorial = Array[ExtResource("5_fetbj")]([])
 guest_heroes = Array[ExtResource("1_81fli")]([])
+absent_heroes = Array[String]([])
 guest_level = 5
 start_resource = 10
 resource_regen = 1.0
@@ -191,3 +196,4 @@ reward_energy = 0
 loot_table = ExtResource("2_244x0")
 raises_hero_level = false
 reward_hero_id = ""
+reward_hero_transform = 0

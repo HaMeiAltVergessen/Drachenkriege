@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_ck67d"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_b5b4a"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_kb0tw"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_a8jfv"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_e1phd"]
+
+[sub_resource type="Resource" id="Resource_l2fcj"]
+script = ExtResource("2_b5b4a")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A2_05_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_lorhg"]
+script = ExtResource("2_b5b4a")
+speaker_name_key = "SPEAKER_SOLDIER"
+text_key = "CS_ZIR_A2_05_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_vulky"]
+script = ExtResource("2_b5b4a")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A2_05_INTRO_3"
+portrait = ExtResource("3_kb0tw")
+
+[sub_resource type="Resource" id="Resource_ttjei"]
+script = ExtResource("2_b5b4a")
+speaker_name_key = "SPEAKER_SOLDIER"
+text_key = "CS_ZIR_A2_05_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_coes4"]
+script = ExtResource("2_b5b4a")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A2_05_INTRO_5"
+portrait = ExtResource("3_kb0tw")
+
+[sub_resource type="Resource" id="Resource_b4i0d"]
+script = ExtResource("4_a8jfv")
+id = "zir_a2_05_intro_1"
+lines = Array[ExtResource("2_b5b4a")]([SubResource("Resource_l2fcj"), SubResource("Resource_lorhg"), SubResource("Resource_vulky"), SubResource("Resource_ttjei"), SubResource("Resource_coes4")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_gx05d"]
+script = ExtResource("1_ck67d")
+image_id = "cs_zir_a2_05_1"
+color = Color(0.16, 0.24, 0.32, 1)
+title_key = "MAP_ZIR_A2_05_NAME"
+dialog = SubResource("Resource_b4i0d")
+zoom = true
+
+[resource]
+script = ExtResource("5_e1phd")
+id = "zir_a2_05_intro"
+panels = Array[ExtResource("1_ck67d")]([SubResource("Resource_gx05d")])
+music_key = ""

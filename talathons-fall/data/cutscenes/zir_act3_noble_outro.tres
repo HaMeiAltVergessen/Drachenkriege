@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_shgd7"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_1kpvx"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_jvc5x"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="4_fnbe5"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_ogo2d"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_u2lnm"]
+
+[sub_resource type="Resource" id="Resource_3c8ci"]
+script = ExtResource("2_1kpvx")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT3_NOBLE_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_ckp1y"]
+script = ExtResource("2_1kpvx")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_ACT3_NOBLE_OUTRO_2"
+portrait = ExtResource("3_jvc5x")
+
+[sub_resource type="Resource" id="Resource_3iyna"]
+script = ExtResource("2_1kpvx")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_ACT3_NOBLE_OUTRO_3"
+portrait = ExtResource("4_fnbe5")
+
+[sub_resource type="Resource" id="Resource_ax2od"]
+script = ExtResource("2_1kpvx")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT3_NOBLE_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_j8plp"]
+script = ExtResource("2_1kpvx")
+speaker_name_key = "UNIT_MYR_MYRK_NAME"
+text_key = "CS_ZIR_ACT3_NOBLE_OUTRO_5"
+
+[sub_resource type="Resource" id="Resource_po2lb"]
+script = ExtResource("5_ogo2d")
+id = "zir_act3_noble_outro_1"
+lines = Array[ExtResource("2_1kpvx")]([SubResource("Resource_3c8ci"), SubResource("Resource_ckp1y"), SubResource("Resource_3iyna"), SubResource("Resource_ax2od"), SubResource("Resource_j8plp")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_q3s0a"]
+script = ExtResource("1_shgd7")
+image_id = "cs_zir_a3n_end"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_po2lb")
+zoom = true
+
+[resource]
+script = ExtResource("6_u2lnm")
+id = "zir_act3_noble_outro"
+panels = Array[ExtResource("1_shgd7")]([SubResource("Resource_q3s0a")])
+music_key = ""

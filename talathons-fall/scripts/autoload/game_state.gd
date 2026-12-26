@@ -453,8 +453,57 @@ func choose_side(variant: int, fid := "") -> void:
 		return
 	campaign(fid)["side"] = variant
 	var f := ContentDB.get_faction(fid if fid != "" else faction_id)
+	var act := f.act(3, variant) if f != null else null
+	if act != null and not act.maps.is_empty():
+		_release_items(act.maps[0].absent_heroes)
 	if f != null and f.unlocks_faction_id != "":
 		unlock_faction(f.unlocks_faction_id)
+
+
+## Act 3 variants the player may enter: the chosen side, and the other one as a
+## "what if" once the chosen side is finished.
+func is_side_open(variant: int, fid := "") -> bool:
+	var side := chosen_side(fid)
+	if side == Enums.ActVariant.NONE:
+		return false
+	if variant == side:
+		return true
+	var f := ContentDB.get_faction(fid if fid != "" else faction_id)
+	return f != null and _act_complete(f.act(3, side))
+
+
+## The first open map that is not cleared yet (null = everything done or locked).
+func next_story_map(fid := "") -> WaveSet:
+	var f := ContentDB.get_faction(fid if fid != "" else faction_id)
+	if f == null:
+		return null
+	for ws in f.all_maps():
+		if not is_cleared(ws.id) and is_map_unlocked(ws):
+			return ws
+	return null
+
+
+## Heroes that left the player on the current act-3 path (nobody once it is finished).
+func is_away(hero_id: String) -> bool:
+	var h := ContentDB.get_hero(hero_id)
+	if h == null:
+		return false
+	var f := ContentDB.get_faction(h.faction_id)
+	var a := f.act(3, chosen_side(h.faction_id)) if f != null else null
+	if a == null or a.variant != chosen_side(h.faction_id):
+		return false
+	for ws in a.maps:
+		if not is_cleared(ws.id):
+			return hero_id in ws.absent_heroes
+	return false
+
+
+# Equipment of heroes that leave goes back to the inventory.
+func _release_items(hero_ids: Array[String]) -> void:
+	for id in hero_ids:
+		for slot in Enums.equip_slots():
+			if equipped_item(id, slot) != "":
+				unequip(id, slot)
 
 
 func map_stars(ws_id: String, fid := "") -> int:
@@ -499,7 +548,7 @@ func map_lock_reason(ws: WaveSet) -> String:
 		return ""
 	if not a.demo_playable and not full_unlocked:
 		return "UI_LOCK_DEMO"
-	if a.act_number == 3 and a.variant != chosen_side(ws.faction_id):
+	if a.act_number == 3 and not is_side_open(a.variant, ws.faction_id):
 		return "UI_LOCK_SIDE"
 	var idx := a.maps.find(ws)
 	if idx > 0:
@@ -762,8 +811,30 @@ func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 			rewards["energy_id"] = eid
 		if ws.reward_hero_id != "" and own(ws.reward_hero_id):
 			rewards["new_hero"] = ws.reward_hero_id
+			if ws.reward_hero_transform != Enums.TransformState.NONE:
+				hero_transform[ws.reward_hero_id] = ws.reward_hero_transform
 		rewards["level_up"] = story_level(ws.faction_id) > level_before
+		if a != null and a.maps.find(ws) + 1 < a.maps.size():
+			var leaving: Array[String] = []
+			for id in a.maps[a.maps.find(ws) + 1].absent_heroes:
+				if id not in ws.absent_heroes:
+					leaving.append(id)
+			_release_items(leaving)
 	if ws.loot_table != null:
 		for tpl in ws.loot_table.roll(rng):
 			rewards["items"].append(grant_item(tpl.id))
 	return rewards
+
+
+# ---------------------------------------------------------------------------
+# Developer tools (debug builds only, see the settings screen)
+# ---------------------------------------------------------------------------
+## Wins the next open story map with full rewards. Returns its id, "" = nothing left.
+func dev_clear_next_map() -> String:
+	if needs_side_choice():
+		return ""
+	var ws := next_story_map()
+	if ws == null:
+		return ""
+	apply_match_result(ws, { "victory": true, "lives": ws.lives })
+	return ws.id

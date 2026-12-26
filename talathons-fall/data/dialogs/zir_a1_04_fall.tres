@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_kyaes"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="2_5dvvd"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_7n1cb"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_c661y"]
+
+[sub_resource type="Resource" id="Resource_6ydu4"]
+script = ExtResource("1_kyaes")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_ZIR_A1_04_FALL_1"
+
+[sub_resource type="Resource" id="Resource_rarjm"]
+script = ExtResource("1_kyaes")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "DIALOG_ZIR_A1_04_FALL_2"
+portrait = ExtResource("2_5dvvd")
+
+[sub_resource type="Resource" id="Resource_kspwh"]
+script = ExtResource("1_kyaes")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_ZIR_A1_04_FALL_3"
+portrait = ExtResource("3_7n1cb")
+
+[resource]
+script = ExtResource("4_c661y")
+id = "zir_a1_04_fall"
+lines = Array[ExtResource("1_kyaes")]([SubResource("Resource_6ydu4"), SubResource("Resource_rarjm"), SubResource("Resource_kspwh")])
+requires_cleared = ""

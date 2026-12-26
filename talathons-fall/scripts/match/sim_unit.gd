@@ -33,6 +33,8 @@ var blocked_by: SimUnit = null
 var holds_line := false
 ## Enemy waiting in the queue behind this full line-holder.
 var queued_at: SimUnit = null
+## Enemies that stop to shoot: seconds spent standing so far.
+var standing := 0.0
 
 ## Grid-space position (float); `cell` is the home tile for defenders.
 var pos := Vector2.ZERO
@@ -66,9 +68,20 @@ var shield_left := 0.0
 ## Move speed multiplier (ENRAGE) and its timer.
 var speed_mult := 1.0
 var speed_left := 0.0
+## Boss that summoned this unit (0 = none), see BossAbility.max_alive.
+var summoner_uid := 0
 ## Seconds in which blockers cannot catch this unit (after LEAP).
 var block_immune_left := 0.0
 
+
+## Name of the current boss form ("" = data.name_key), see BossPhase.form_name_key.
+var form_name_key := ""
+
+# --- Heroes ---
+## Lasting attack multiplier (DIVE stacks, growth per wave).
+var power_mult := 1.0
+var waves_on_field := 0
+var overload_cd := 0.0
 
 # --- Traits ---
 ## UnitData.traits (shared, read-only) and a cooldown per trait.
@@ -104,6 +117,17 @@ func is_boss() -> bool:
 	return kind == Kind.ENEMY and data is UnitData and (data as UnitData).is_boss
 
 
+func display_name_key() -> String:
+	return form_name_key if form_name_key != "" else data.name_key
+
+
+func overloaded() -> bool:
+	if kind != Kind.HERO:
+		return false
+	var h: HeroData = data
+	return h.overload_waves > 0 and waves_on_field >= h.overload_waves
+
+
 func is_player() -> bool:
 	return side == Enums.Side.PLAYER
 
@@ -119,6 +143,12 @@ func used_capacity() -> int:
 	return n
 
 
+## Room for this enemy? A free line-holder takes on anyone, however heavy: otherwise the
+## enemy would queue forever in front of a hero who can never block it.
+func can_take(e: SimUnit) -> bool:
+	return free_capacity() >= e.block_weight or (holds_line and blocking.is_empty())
+
+
 func free_capacity() -> int:
 	return block_capacity - used_capacity()
 
@@ -128,7 +158,7 @@ func remaining_distance() -> float:
 
 
 func effective_attack() -> float:
-	return attack * buff_mult
+	return attack * buff_mult * power_mult
 
 
 func hp_ratio() -> float:
