@@ -1,0 +1,647 @@
+# Artbook — Bildwelt für Cutscenes, Poster und Social Media
+
+Arbeitsdokument für die **Story-Bilder** von Talathons Fall: Cutscene-Bilder, Key Art, Poster und Flyer.
+Spielgrafik (Iso-Einheiten, Kacheln) steht weiter in `ASSETS.md`. Die Welt kommt aus `LORE.md`, die Beats aus
+`STORY.md`.
+**Workflow:** 🤖 schreibt Prompts, 🧑 generiert mit **Flux**, gute Treffer kommen samt Seed in die
+Referenzliste (Abschnitt 1.8), danach wird nachjustiert.
+
+**Kennzeichnung:** ✅ entschieden · 📖 Romanbeleg · 💡 Vorschlag von Claude · ❓ offen (Lore fehlt, Bild bleibt
+bis dahin bewusst vage oder als Silhouette).
+
+---
+
+## 1. Art-Bibel
+
+### 1.1 Grundstil ✅ dunkle Ölmalerei
+- Gemalt, nicht gerendert: pastoser Farbauftrag, sichtbare Pinselstriche, Leinwandstruktur, alter Firnis.
+- **Hell-Dunkel**: Der Schatten frisst den größten Teil des Bildes. Es gibt **eine** starke Lichtquelle, der Rest
+  verschwindet.
+- Gedeckte Erdfarben (Umbra, Aschgrau, Knochenweiß). Farbe kommt nur über das Licht: kaltes Gold oder Glut.
+- **Monumentaler Maßstab**: kleine Figuren vor riesigen Dingen (Spalte, Türme, Statuen, Eiswände).
+- Gesichter sind halb im Schatten. Ein Auge, eine Klinge oder ein Siegel bekommt das Licht.
+- Der Ton ist düster, darf aber derb sein (Grom, Lorin). Hin und wieder ein Bild mit Humor, z. B. Grom mit Grog.
+
+### 1.2 Leitmotiv „Sonnenfinsternis" ✅
+Die zentrale Bildidee: **Das Licht lügt.** Myrkur erscheint als Licht, der Drache als Feuer. Daraus folgt eine
+feste **Lichtregel** für alle Bilder:
+
+| Lichtsorte | Bedeutung | So sieht es aus |
+|---|---|---|
+| **Kaltes Licht** | Myrkur, Ascharam, die Sechs, Veredelung | starres Weißgold, zu sauber, wirft **schwarze, harte Schatten**. Runen, leere weiße Augen. Es wärmt nichts. |
+| **Glut** | Drache, Chaos, Dämonen, Verderbnis | Orange bis Blutrot, Risse in Haut und Stein, Funkenflug, Rauch |
+| **Finsternis** | Myrks, Schwarzes Wasser | Pechschwarz, das das Licht schluckt. Ein **eishelles Auge** als einziger Glanzpunkt |
+| **Grau** | Reich der Nebel, Tod, Erweckte | Nebelgrau, alles Leben herausgewaschen |
+
+💡 Die wiederkehrende Bildformel ist eine **schwarze Sonne mit weißgoldenem Ring** (Sonnenfinsternis) am Himmel.
+Sie taucht auf Key Art, Teasern und den Seitenwahl-Bildern auf und wird zum Erkennungszeichen der Marke.
+
+### 1.3 Paletten
+| Welt | Grundfarben | Akzent | Licht |
+|---|---|---|---|
+| **Zirael** | Sandstein, Ocker, staubiges Weiß | angelaufenes Gold, Purpur der Senatoren | Ascharams kaltes Weißgold von oben |
+| **Gol'dagath** | Schwarzes Eis, Schwarzstahl, Knochen, Fell | Feuerschein der Hallen | Feuer von unten, sonst Dämmergrau (keine Sonne) |
+| **Azar** | Basalt, rote Erde, Rauchbraun | Lampions, Messing | Feuerberge am Horizont, blutroter Sonnenaufgang |
+| **Myrkur/Myrks** | Pechschwarz, nasses Schwarz | Eisweiß (das Auge), kaltes Violett | Licht wird geschluckt |
+| **Drache** | Ruß, Obsidian | Glut, flüssiges Feuer | von innen, aus Rissen |
+| **Reich der Nebel** | Grau in Grau, mattgrünes Gras | dunkel schimmernde Steine | diffus, keine Quelle |
+
+**Typografie für Poster** 💡: Eine kantige Antiqua-Versalschrift für die Wortmarke (z. B. *Cinzel*, frei
+nutzbar) und eine raue Buchschrift für Taglines (z. B. *IM Fell English*). Text immer in Knochenweiß oder kaltem
+Gold, nie in reinem Weiß.
+
+**Wortmarke** 💡: `TALATHONS FALL` mit der Unterzeile `Die Drachenkriege · Sonnenfinsternis` (❓ bestätigen,
+ob der Romantitel aufs Poster soll).
+
+### 1.4 Stilblock (an jeden Prompt anhängen)
+Flux versteht natürliche Sprache am besten, deshalb sind die Prompts englische Sätze. In den Prompts unten steht
+**`[STIL]`** für diesen Block, **`[RÜCKBLENDE]`** für die Kindheitsszenen und **`[LORIN]`**, **`[ILLYA]`** usw.
+für die Figurenblätter aus 1.5. Beim Generieren den Platzhalter durch den Text ersetzen.
+
+```
+[STIL]
+Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish,
+dramatic chiaroscuro where deep shadow swallows most of the frame, a single strong light source, muted earthy
+palette of umber, ash grey and bone white with only a few glowing accents, monumental scale, epic dark fantasy,
+painterly soft edges, museum masterpiece quality, no lettering anywhere in the image.
+```
+
+```
+[RÜCKBLENDE]
+Faded memory, warm sepia and dusty amber tones, soft vignette darkening the corners, slightly blurred edges,
+like an old cracked varnished painting seen by candlelight.
+```
+
+```
+[CUTSCENE]   (nur bei Cutscene-Bildern, Format 16:9)
+Cinematic wide composition, the lower quarter of the image stays dark and calm without important details.
+```
+
+```
+[POSTER]     (nur bei Postern)
+Vertical poster composition, strong central silhouette, the top fifth is empty dark sky for a title.
+```
+
+### 1.5 Figurenblätter
+Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wörtlich einsetzen.
+
+| Platzhalter | Status | Text |
+|---|---|---|
+| `[LORIN]` | 📖 | an extremely tall gaunt man, seven and a half feet, long matted brown hair and an unkempt beard, hollow cheeks, green eyes burning with wild golden fire, branded seal-runes burned into the skin of his chest and forearms, ragged dark travel clothes soaked through, a huge rusted two-handed greatsword on his back, three knives at his belt |
+| `[LORIN_KIND]` | 💡 | a tall skinny boy of about fourteen with tangled brown hair and fierce green eyes, too-large mercenary clothes, a chipped knife in his hand |
+| `[ILLYA]` | 📖 | a young woman of about twenty, pale almost white skin, dark-blue hair, eyes that glow faintly, a black cuirass of strange dark metal from the black water, furs over her shoulders, twin swords, frost forming around her though she feels no cold, a fierce mocking grin |
+| `[ILLYA_DRACUL]` | 💡❓ | the same young woman transformed, molten ember-light breaking through cracks in her pale skin, her glowing eyes turned to dragon slits, the vague shape of vast wings made of smoke and fire behind her |
+| `[THORGRIMM]` | 📖 | a big broad-shouldered young man forced into an expensive tight noble coat, heavy tower shield on his arm, short hair, stubborn jaw, trying hard to look like a nobleman |
+| `[LILIANA]` | 📖💡 | a slender young woman with shoulder-length brown hair and bright green eyes, plain scholar's robe, faint pale-green magical light gathering around her hands, gentle but frightened by her own power |
+| `[EGON]` | 📖 | a young man broken in body, arms and legs reduced to bandaged stumps, lying on fine linen, gaunt face burning with hatred |
+| `[EGON_STREITER]` | 💡 | a young man whose lost arms and legs have been replaced by limbs of rigid cold white-gold light, glowing runes running across them, empty white eyes, standing like a statue of a saint |
+| `[FALA]` | 📖 | a giant silent warrior a head taller than everyone, pitch-black hair, dull violet eyes, black armor from the black water, an enormous two-handed sword with red runes dripping darkness |
+| `[GROM]` | 📖 | a short man as broad as he is tall, iron-studded hood pulled low with hot breath steaming out, two axes and a tower shield, a mug of grog |
+| `[REITHUR]` | 📖 | an old fat scarred warrior with an owl-like face, bushy dark-grey brows and yellow eyes, round shield |
+| `[ISKOR]` | 📖 | a lean northern warrior with white hair, a short well-kept beard and white-blue eyes, spear and bow |
+| `[MYRK]` | 📖 | a massive pitch-black slime creature forming crude arms, with one huge single eye hard and pale like cracked ice, black blood darker than the night |
+| `[DRACHENFRAU]` | 📖 | a woman lying on bloody ice, black hair, ice-blue eyes without pupils, pierced by four spears, still trying to fight |
+| `[ASCHARAM]` | 💡❓ | a colossal crowned figure whose face is lost in blinding cold white-gold light, holding a spear, the light around him casting long pitch-black shadows |
+| `[MAKGORAX]` | 💡❓ | an ancient demon like a gigantic scorpion of obsidian and rust, with a half-human face, glowing ember eyes in the darkness |
+| `[YSKARIA]` | 💡 | a young priestess of the light in white and gold robes, serious face, holding a lantern |
+| `[ARNORA]` | 📖💡 | a young priestess in a pale robe with a fresh blood stain, wounds on her arms closing by themselves, cold eyes |
+| `[BLUTSONNE]` | 💡❓ | a massive northern king with a red sun painted across his face, crown of iron and bone, heavy furs |
+| `[HARKIM]` | 💡❓ | a calm smiling man in fine southern robes, his shadow moving independently and wrongly, cold violet light deep in his eyes |
+| `[ERWECKTE]` | 💡 | the risen dead living peacefully among the living, grey skin, calm vacant faces, still wearing their everyday clothes |
+| `[ARDAVAN]` | 💡❓ | a lean young southerner with a trickster's grin, sun-dark skin, a dusty red scarf, light leather armor, a curved blade |
+| `[SCHAMANE]` | 💡❓ | an old drunk fire-spirit shaman, his skin glowing from within where fire spirits live in his body, wild grey hair, beads and charms |
+
+❓ **Fehlt in der Lore** (Bilder zeigen diese Figuren bis dahin als Silhouette oder im Schatten): Ardavan,
+Harkim, Blutsonne, Ascharam, Mak'gorax, der Wärelf, die Optik des Dracul-Modus. Siehe `LORE.md` §9.
+
+### 1.6 Orte (Bausteine)
+| Ort | Prompt-Baustein |
+|---|---|
+| Reich der Nebel | a dead land drowned in grey fog, ten steps of visibility, wet grey stones, dead trees with roots like claws of the earth |
+| Scolarium | a fallen city of magic larger than all cities combined, colossal walls, five immense towers rising out of the mountains like a giant's spears and vanishing into the fog |
+| Tal von Isora | a valley with a river and a lake, ringed by peaks like a giant's teeth, fog hanging like cobwebs |
+| Die Spalte | a gigantic dark rift in the mountains, as wide as a mountain range, its edges rising higher than the clouds into the darkness beyond the world, no snow inside, stone walls and campfires along its floor |
+| Schwarzes Wasser | a pitch-black sea under a dim grey sky, oily still water that swallows all light, black ice floes |
+| Halle der Feuer | a cavern hall in black mountains, a man-made mountain of wood one hundred paces high covered in burning fires, at its peak a throne of bones |
+| Ìsnef | the highest mountain in the world, a great wall of ice leading up to it, storms of snow |
+| Lassau | a sun-baked sandstone capital with narrow filthy alleys, gilded domes, a giant statue of a god on the main square, the ruin of a colosseum and a crater where a temple stood |
+| Vatnsborg | a northern capital of timber and black stone, an endless war camp before its walls, red sun banners |
+| Azar | a southern kingdom of basalt and red earth, volcanic fire mountains on the horizon, a great defensive wall across the land |
+
+### 1.7 Formate und Flux-Praxis
+| Zweck | Seitenverhältnis | Generieren in | Text-Freiraum |
+|---|---|---|---|
+| Cutscene | 16:9 | 1920×1080 (Spiel: 1280×720) | unteres Viertel für den Dialograhmen |
+| Insta-Feed | 4:5 | 1080×1350 | oben oder unten 20 % |
+| Story / Reel / TikTok | 9:16 | 1080×1920 | oben 15 %, unten 20 % (UI der Apps) |
+| Poster / Flyer | 2:3 | 1600×2400, für Druck hochskalieren | oberes Fünftel für die Wortmarke |
+| X / Banner | 16:9 bzw. 3:1 | 1920×1080 bzw. 1500×500 | mittig frei |
+
+- **Keine Schrift von Flux**: Wortmarke und Taglines kommen nachträglich drauf (Canva, Photopea, GIMP).
+- Pro Prompt **4–8 Varianten** erzeugen und die beste weiterverfolgen. Seed notieren.
+- Wenn ein Bild zu sauber wirkt: „rough unfinished brushwork" ergänzen. Wenn es zu bunt wird: „almost
+  monochrome".
+- Figuren mit vielen Details (Lorin) erst als **Einzelporträt** fixieren, danach in Szenen einsetzen. Bei Flux
+  mit Bildreferenz (Redux/Kontext o. Ä.) das Porträt als Referenz mitgeben.
+- ⚠️ Vor kommerzieller Nutzung die **Lizenz der genutzten Flux-Variante** prüfen. Auf Social Media verlangen
+  Instagram, TikTok und YouTube eine **KI-Kennzeichnung**. 💡 Offen damit umgehen („KI-gestützt, Welt und
+  Geschichte aus unserem Roman"). Die eigene Story ist das Alleinstellungsmerkmal, nicht die Technik.
+
+### 1.8 Referenzliste (🧑 füllt beim Generieren)
+| Bild-ID | Flux-Variante | Seed | Datei | Notiz |
+|---|---|---|---|---|
+| `test_lorin` | | | | |
+| `test_myrk` | | | | |
+| `test_keyart` | | | | |
+
+**Ablage** 💡: `art/story/cutscenes/<id>.png` und `art/story/marketing/<id>_<format>.png` außerhalb von
+`assets/`, damit Rohbilder nicht importiert werden. Erst ausgewählte Cutscene-Bilder wandern skaliert nach
+`assets/cutscenes/`.
+
+### 1.9 Stiltest — die drei ersten Bilder
+Diese drei Bilder zuerst generieren und damit Stilblock und Figurenblätter justieren:
+
+`test_lorin` — Porträt, 4:5
+```
+Half-length portrait of [LORIN], standing in grey fog, rain dripping from his hair, the branded seals on his
+chest glowing faintly gold as if hot iron, his green eyes with golden fire staring past the viewer with a crooked
+mad grin, light from one side only. [STIL]
+```
+`test_myrk` — 16:9
+```
+A [MYRK] rising out of a pitch-black sea of oily still water, only its glistening black body and the single huge pale eye
+catching a thin grey light, black ice floes around it, tiny warrior silhouettes with torches on the distant shore
+for scale. [STIL]
+```
+`test_keyart` — 2:3
+```
+A black sun with a thin ring of cold white-gold fire hangs in a dark sky; beneath it three tiny silhouettes stand
+on a ridge: a giant gaunt man with a huge greatsword, a slender woman with twin swords, and a lean figure with a
+curved blade; behind them on the left a golden sandstone city, on the right black ice mountains, below a land of
+fire mountains; the light of the black sun casts their long shadows forward. [POSTER] [STIL]
+```
+
+---
+
+## 2. Cutscene-Shotlist
+
+**ID-Schema:** `cs_<karte>_<nr>` (z. B. `cs_zir_a1_01_1`). Eine Cutscene = 2–4 Bilder vor der Karte (Intro),
+dazu Schlüsselbilder für Akt-Enden. Alle Prompts bekommen am Ende `[CUTSCENE] [STIL]`, Rückblenden zusätzlich
+`[RÜCKBLENDE]`.
+**Bildsprache:** Gegenwart in harter Ölmalerei, Rückblenden sepia und weich. Erinnerungen in Lorins Kopf (Ìsnef)
+kalt und blaustichig.
+
+### 2.1 Zirael
+
+#### Prolog `zir_p_00` — Reich der Nebel 📖 Prolog
+**1 · Die graue Wand.** Lorin winzig im Nebel, Blick folgt dem Pfad.
+```
+A gaunt giant of a man seen from behind, walking a narrow path into a wall of grey fog, the path disappearing after
+ten steps, dead trees with roots like claws, wet stones, shadows of unknown shapes forming in the fog.
+[CUTSCENE] [STIL]
+```
+**2 · Erinnerung: Ìsnef.** Der Hammer hebt sich über der Drachenfrau, die Runen auf den Waffen leuchten.
+```
+Memory in cold blue tones: [DRACHENFRAU] on cracked ice at the top of the world, warriors around her raise a huge
+war hammer and spears, holy runes glowing cold white-gold on their weapons, her pupilless eyes flare with rage;
+in the foreground the back of a tall young man frozen in place. [CUTSCENE] [STIL]
+```
+**3 · Scheiß auf die Siegel.** Nahaufnahme: Lorin spuckt Blut, die Siegel glimmen.
+```
+Close-up of [LORIN] on one knee on a wet mountain ledge, spitting blood onto pale grass, the branded seals on his
+forearm glowing like embers held down by cold light, a defiant grin. [CUTSCENE] [STIL]
+```
+**4 · Das Scolarium.** Der Nebel hebt sich über dem Tal von Isora.
+```
+The fog lifts like a curtain over a valley with a river and a lake ringed by peaks like a giant's teeth; in the
+distance an immense dead city with colossal walls and five towers rising like a giant's spears into the grey fog;
+a tiny gaunt figure stands at the edge of the valley. [CUTSCENE] [STIL]
+```
+
+#### Akt 1 — Lassau (Rückblenden 01–05, Gegenwart 06–09)
+
+**`zir_a1_01` Der Wärelf** 📖 Kap. 15 · ❓ Aussehen des Wärelfs
+1. Fünf Kinder im nächtlichen Wald, etwas Großes zwischen den Bäumen.
+```
+Five children huddled with a single lantern in an ancient forest at night, between the trees a towering shape
+with pale eyes, only its outline visible, the children frozen in fear. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+2. Lorin tritt dazwischen.
+```
+[LORIN_KIND] steps between the frightened children and a huge shadow in the forest, his knife raised, lantern light
+on his face, his eyes flickering with a hint of gold. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+
+**`zir_a1_02` Die Reiter** 📖 Kap. 15
+1. Fackeln jagen durch das Dunkel.
+```
+A line of riders with torches thundering over a hill at night, seen from below through tall grass where children
+hide, torchlight cutting through the darkness. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+2. Der Weg teilt sich.
+```
+Children running along a path that splits in two at an old waystone, one path into dark forest, one along a
+cliff, the tall boy at the front pointing the way, torches behind them. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+
+**`zir_a1_03` Im Tempel** 📖 Kap. 15
+1. Der verfallene Tempel.
+```
+Children entering a ruined underground temple through a broken door, a beam of dusty light falls on rows of
+faceless statues. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+2. Der Fürst erwacht.
+```
+On a stone throne at the end of the temple hall an ancient armored lord opens his glowing eyes, dust falling from
+his crown, the children tiny at the bottom of the stairs. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+
+**`zir_a1_04` Der Abgrund** 📖 Kap. 15
+1. Etrusial stürzt, Lorins Hand fängt ihn.
+```
+Looking down into a bottomless abyss: a boy hangs over the void, his wrist caught by the hand of a tall boy lying
+flat on the edge, the other children reaching behind him, small stones falling into darkness.
+[RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+
+**`zir_a1_05` Aus der Dunkelheit** 📖 Kap. 15 · Prolog
+1. In der Finsternis öffnen sich Augen.
+```
+Total darkness inside a cave, only two huge ember eyes opening and the glint of a gigantic scorpion tail,
+[LORIN_KIND] standing alone before it, his friends unconscious behind him. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+2. Der Pakt.
+```
+[LORIN_KIND] presses his palm against the claw of [MAKGORAX], ember light spreading from the touch into his arm
+like burning veins. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+3. Ans Licht.
+```
+The tall boy carries a friend on his back out of a cave mouth into blinding daylight, the other children
+stumbling behind him, the darkness behind them full of watching eyes. [RÜCKBLENDE] [CUTSCENE] [STIL]
+```
+
+**`zir_a1_06` Die Akademie** 📖 Kap. 2, 10
+1. Schildkampf im Hof.
+```
+[THORGRIMM] in a sandstone training yard, raising his tower shield against three cadets, sunlight cutting
+through dust, golden statues of the gods looking down from the arcades. [CUTSCENE] [STIL]
+```
+2. Liliana sieht zu.
+```
+[LILIANA] watching from the shadow of a sandstone arcade, a faint green glow around her fingers she hides behind
+her back, in the bright yard behind her a young man with a tower shield. [CUTSCENE] [STIL]
+```
+
+**`zir_a1_07` Die Gassen** 📖 Prolog, Kap. 15
+1. Er ist zurück.
+```
+A narrow filthy alley in a sandstone city, the crowd parting in fear around a hooded figure two heads taller than
+everyone, a rusted greatsword on his back, gilded domes above. [CUTSCENE] [STIL]
+```
+2. Der Krater.
+```
+On a hill above the city of Lassau, a giant crater where a great temple of light once stood and the broken ring of
+a colossal colosseum, a tall lone figure looking down at it at dusk. [CUTSCENE] [STIL]
+```
+
+**`zir_a1_08` Das Feldlager** 📖 Kap. 18
+1. Söldner strömen nach Lassau.
+```
+A sprawling mercenary camp before golden city walls at dusk, a clerk paying out silver coins at a table, endless
+lines of rough soldiers, banners and campfires. [CUTSCENE] [STIL]
+```
+2. Egon sieht Lorin.
+```
+[EGON] carried on a litter through a war camp, his eyes locked on a giant gaunt man across the crowd, hatred in
+his face. [CUTSCENE] [STIL]
+```
+
+**`zir_a1_09` Der Kopf in der Truhe** 📖 Kap. 21, 22 · Akt-Boss
+1. Die Truhe im Senat.
+```
+A marble senate hall full of senators in purple and gold recoiling from an open wooden chest on the floor, cold
+light falling into it, its contents hidden in shadow, horror on their faces. [CUTSCENE] [STIL]
+```
+2. Kriegserklärung.
+```
+A senator raises his fist on a balcony over a roaring crowd in a golden city, war banners unfurling, a giant
+statue of a god glowing on the square. [CUTSCENE] [STIL]
+```
+3. Ascharam spricht zu Egon.
+```
+Night on an empty great square, the colossal statue of [ASCHARAM] comes alive with cold white-gold light that
+pours down onto [EGON] lying on the stones, the light casting long black shadows. [CUTSCENE] [STIL]
+```
+4. Der Streiter der Menschen.
+```
+[EGON_STREITER] rising to his feet on the square at dawn, his limbs of rigid light glowing, his shadow on the
+stones pitch-black and far too long. [CUTSCENE] [STIL]
+```
+
+#### Akt 2 und 3 — Schlüsselbilder 💡
+| ID | Moment | Prompt |
+|---|---|---|
+| `cs_zir_a2_intro` | Das Heer zieht nach Norden | `An endless army in gold and sandstone colors marching north along the edge of a wall of grey fog, a giant gaunt advisor riding beside a young captain with a tower shield. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_boss` | Im Norden wartet ein Drache | `Snow storm in the mountains: the soldiers look up as a gigantic shape of wings and fire moves above the clouds, its glow lighting the snow red, a young woman with dark-blue hair stands on a cliff above them. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_choice` | Seitenwahl | `Split composition: on the left [EGON_STREITER] in cold white-gold light holding out his hand, on the right [LORIN] wreathed in embers with seals cracking, between them [THORGRIMM] in shadow, his shield half lit by both. [CUTSCENE] [STIL]` |
+| `cs_zir_a3_dark` | Finsternis: Lorin wird zum Feind | `An army of soldiers with empty white glowing eyes and runes on their armor stands in rigid ranks in front of a burning horizon where a single giant figure with a greatsword waits. [CUTSCENE] [STIL]` |
+| `cs_zir_a3_chaos` | Chaos: Die Siegel brechen | `[LORIN] screaming as the seals burst from his skin in fountains of fire, the ground cracking, glass and stone shattering around him, a black sun above. [CUTSCENE] [STIL]` |
+
+### 2.2 Gol'dagath
+
+**`gol_a1_01` Die Spalte** 📖 Kap. 3
+1. Der Riss.
+```
+A gigantic rift splitting a range of black mountains, its edges vanishing above the clouds into darkness, snow
+stopping at its rim, inside stone walls and glowing fires, a tiny column of warriors marching in. [CUTSCENE] [STIL]
+```
+2. Der Ansturm.
+```
+Hundreds of [MYRK] creatures pouring like black oil over a stone wall inside a dark rift, warriors with torches and
+axes holding the line, a young woman with dark-blue hair leaping high above them with twin swords. [CUTSCENE] [STIL]
+```
+3. Das Auge.
+```
+[ILLYA] standing on a dead Myrk, a sword driven through its huge ice-like eye which cracks like a frozen lake,
+black blood spraying, she is grinning. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_02` Das Schwarze Wasser** 📖 Kap. 3
+1. Die Küste.
+```
+A pitch-black sea under a dying grey light, oily still water, black ice floes, on the shore a few northern
+warriors with torches look small; far out a single pale eye opens in the water. [CUTSCENE] [STIL]
+```
+2. „Unser Herr naht."
+```
+[ILLYA] kneeling at the edge of the black water, face to face with a [MYRK] that rises before her, its single
+pale eye fixed on her, cold violet light shimmering under the surface. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_03` Halle der Feuer** 📖 Kap. 3, 6
+1. Die Halle.
+```
+A vast cave hall in black mountains, a man-made mountain of wood one hundred paces high covered in roaring
+fires, on its peak a throne of bones where a young woman with dark-blue hair lounges, warriors drinking below.
+[CUTSCENE] [STIL]
+```
+2. Der Bote.
+```
+A frost-covered messenger kneeling at the foot of a burning wooden mountain, holding up a sealed letter, the
+giant warriors around him silent, firelight on their faces. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_04` Der große Eiswall** 📖 Kap. 6
+```
+A colossal wall of ice leading up toward the highest mountain in the world, in a snowstorm armed men with red
+torches ambush a small group of northern warriors, a young woman leaping off the ice wall. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_05` Am Fuß des Ìsnef** 📖 Prolog, Kap. 6 · 💡 Echo des Drachen
+```
+At the foot of the highest mountain in the world, the storm clouds above the peak form the shape of a gigantic
+dragon made of fire and shadow, a lone young woman with dark-blue hair looking up, her eyes glowing in answer.
+[CUTSCENE] [STIL]
+```
+
+**`gol_a1_06` Die Holzstadt** 📖 Kap. 12
+1. Arm und reich.
+```
+A muddy timber town in the north, beggars in rags sitting in the slush while rich merchants in thick furs pass by,
+a young woman with dark-blue hair watching with clenched fists. [CUTSCENE] [STIL]
+```
+2. Der Drache knurrt.
+```
+[ILLYA] in a dark alley, firelight behind her throws her shadow on a timber wall, but the shadow has the shape of a
+dragon with spread wings, her eyes glowing. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_07` Straße nach Vatnsborg** 📖 Kap. 23
+```
+A road through an endless northern war camp at dusk, thousands of tents and fires, banners with a red sun,
+warriors stopping to stare at a small group passing: a giant silent swordsman, a broad short man with two axes,
+and a young woman at the front. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_08` Vatnsborg** 📖 Kap. 23
+```
+A great hall of black stone and timber, [BLUTSONNE] raising a drinking horn before a long table of famed warriors
+swearing an oath of war, one chair at the table left empty and draped in black, red sun banners. [CUTSCENE] [STIL]
+```
+
+**`gol_a1_09` Tempel des Eises** 📖 Kap. 23, 24 · Akt-Boss
+1. Das Innerste.
+```
+Inside a temple carved from blue-black ice, a corridor leading to a glowing red heart frozen deep inside the ice
+wall, [ILLYA] walking toward it as if drawn. [CUTSCENE] [STIL]
+```
+2. Dracul.
+```
+[ILLYA_DRACUL] in a shattered ice temple, ice exploding into steam around her, terrified priests fleeing.
+[CUTSCENE] [STIL]
+```
+3. „Dämon."
+```
+[ARNORA] facing a young woman with dark-blue hair in the ruins of the ice temple, pointing at her, both lit from
+below by dying embers, fascination and fear in her eyes. [CUTSCENE] [STIL]
+```
+
+#### Akt 2 und 3 — Schlüsselbilder 💡
+| ID | Moment | Prompt |
+|---|---|---|
+| `cs_gol_a2_intro` | Krieg gegen Zirael | `Two armies on a frozen plain at dawn, golden banners on one side, red sun banners and bone standards on the other, a young woman with twin swords walking alone into the space between. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_choice` | Seitenwahl | `[ILLYA] standing waist-deep in black water, before her a giant pale Myrk eye offering cold violet light, behind her the shadow of a dragon of fire, she has to choose. [CUTSCENE] [STIL]` |
+| `cs_gol_a3_myth` | Finale: Illya (Mythos) | `[ILLYA_DRACUL] on top of the burning wooden mountain in the hall of fires, her clan raising weapons below. [CUTSCENE] [STIL]` |
+
+### 2.3 Azar
+
+**`aza_a1_01` Auf der hohen Mauer** 📖 Kap. 1 · ❓ Ardavans Aussehen
+1. Schabernack.
+```
+[ARDAVAN] sitting on top of a great defensive wall at sunset, dangling his feet, laughing as he drops something on
+a sleeping guard below, fire mountains glowing on the horizon. [CUTSCENE] [STIL]
+```
+2. Etwas kommt.
+```
+From the top of a great wall at dusk: across the red plain an army walks toward the wall in total silence, no
+torches, no war cries, their faces calm and grey. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_02` Der Wall bricht** 📖 Kap. 1
+```
+A great defensive wall collapsing into a cloud of dust and fire, a lean young man leaping from the falling stones,
+behind him the silent grey army flowing through the breach. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_03` Hütte des Schamanen** 📖 Kap. 5
+```
+Inside a smoky hut full of charms and bones, [SCHAMANE] leaning over a young man waking on a fur bed, small fire
+spirits dancing in the embers of the hearth. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_04` Die Straße zur Hauptstadt** 📖 Kap. 5, 8
+```
+A peaceful southern village on a road: farmers working in the fields side by side with [ERWECKTE], children
+playing around a dead grey man who smiles emptily, a traveller staring in horror. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_05` Die feiernde Stadt** 📖 Kap. 8
+```
+A southern capital celebrating at night with lanterns and music, while in the middle of the square a man who called
+for peace is whipped at a post, the crowd cheering; in a window above, a calm man in fine robes watches, his
+shadow moving wrongly. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_06` Vor dem Prinzen** 📖 Kap. 11
+```
+A throne room of basalt and brass, a young prince on the throne with an empty smile, behind him on the wall a
+second shadow that is not his; a young man and an old shaman in chains kneeling before him. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_07` Kerkerausbruch** 📖 Kap. 16
+```
+A prison wall bursting apart in a giant blast of living fire shaped like a roaring spirit, prisoners in rags
+pouring out through the breach into the night. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_08` Das Regiment** 📖 Kap. 16
+```
+A disgraced regiment in torn uniforms kneeling at night before a scarred officer, torches lifted, ready to march,
+a young man with a red scarf at the officer's side. [CUTSCENE] [STIL]
+```
+
+**`aza_a1_09` Das Kontrollschiff** 📖 Kap. 20 · Akt-Boss
+1. Das Blutbad.
+```
+The deck of a ship after a battle, bodies and blood under torn sails, a lean young man standing with a curved
+blade, breathing hard. [CUTSCENE] [STIL]
+```
+2. Blutroter Sonnenaufgang.
+```
+A small ship sailing out of a harbor toward a blood-red sunrise over the sea, the burning city behind it, the
+survivors at the railing looking ahead. [CUTSCENE] [STIL]
+```
+
+#### Akt 2 und 3 — Schlüsselbilder 💡
+| ID | Moment | Prompt |
+|---|---|---|
+| `cs_aza_a2_intro` | Ankunft in Zirael | `A small southern ship arriving at a golden sandstone harbor where soldiers are marching north, nobody looking at the ragged newcomers. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_choice` | Seitenwahl | `[HARKIM] holding out a cracked glowing shard of dragon fire in his palm, cold violet light pulling at it from above and red embers from below, a young man with a red scarf reaching for it. [CUTSCENE] [STIL]` |
+| `cs_aza_a3_myth` | Finale: Ardavan (Mythos) | `[ARDAVAN] standing on the broken great wall at dawn, fire spirits circling him, the grey army retreating. [CUTSCENE] [STIL]` |
+
+### 2.4 Epilog — Reich der Träume 📖 Epilog
+1. Begegnung.
+```
+A dreamscape of floating fog islands under a starless sky, [YSKARIA] with her lantern meeting [LORIN] who sits on
+the edge of the void, her light and his ember eyes the only colors. [CUTSCENE] [STIL]
+```
+2. Das Ei.
+```
+Close-up of a young priestess's hands holding a dark egg with glowing cracks of dragon fire, her lantern lying
+forgotten beside her, the light of the egg on her face. [CUTSCENE] [STIL]
+```
+
+### 2.5 Allgemeine Seitenwahl-Bilder (fraktionsübergreifend) 💡
+| ID | Prompt |
+|---|---|
+| `cs_veredelung` | `A warrior kneeling as cold white-gold light pours into him from a black sun above, runes burning into his armor, his eyes turning empty white, his shadow becoming a chain. [CUTSCENE] [STIL]` |
+| `cs_verderbnis` | `A warrior standing as the ground cracks open with molten fire, embers rising into his skin, scars glowing, a shadow of vast wings spreading behind him. [CUTSCENE] [STIL]` |
+
+---
+
+## 3. Poster und Flyer
+
+Grundregel: Jedes Poster erzählt **ein Stück eigene Welt**, kein Gameplay. Format 2:3. Ein Poster gibt es in den
+Varianten 4:5 und 9:16, indem man denselben Prompt im anderen Format erneut generiert. Prompts enden auf
+`[POSTER] [STIL]`.
+**Layout:** Wortmarke oben, Tagline unten mittig und klein, unten rechts in der Ecke das Logo der Fraktion bzw.
+die schwarze Sonne. CTA („Demo spielen", Link) gibt es nur in der Ankündigungsphase.
+
+| ID | Thema | Tagline DE / EN | Prompt |
+|---|---|---|---|
+| `p_keyart` | **Key Art** | Das Licht lügt. / *The light lies.* | siehe `test_keyart` (1.9) |
+| `p_teaser_sonne` | Teaser: schwarze Sonne | Vor tausend Jahren fiel der Drache. / *A thousand years ago, the dragon fell.* | `A black sun with a thin ring of cold white-gold fire over an endless grey sea of fog, nothing else. [POSTER] [STIL]` |
+| `p_teaser_auge` | Teaser: Myrk-Auge | Unser Herr naht. / *Our lord approaches.* | `A single huge pale eye like cracked ice opening in pitch-black water, filling the frame, a faint violet shimmer around it. [POSTER] [STIL]` |
+| `p_teaser_siegel` | Teaser: Siegel | Sie brannten ihm Siegel ins Fleisch. Es hat nicht gereicht. / *They branded seals into his flesh. It wasn't enough.* | `Extreme close-up of a scarred forearm with branded seal-runes glowing like embers, a rusted greatsword hilt in the hand, drops of rain on the skin. [POSTER] [STIL]` |
+| `p_teaser_drache` | Teaser: Splitter | Es gibt nur einen Drachen. / *There is only one dragon.* | `A shard of glowing dragon fire floating in darkness, cracked like obsidian, the reflection of an eye visible inside it. [POSTER] [STIL]` |
+| `p_zirael` | Fraktion Zirael | Ein Reich aus Gold. Ein Gott aus Licht. Ein Krieg, den keiner gewinnt. | `A golden sandstone capital at dusk dominated by a colossal glowing statue of [ASCHARAM], its cold light throwing the city into black shadows, war banners on the walls. [POSTER] [STIL]` |
+| `p_goldagath` | Fraktion Gol'dagath | Im Norden zählt man nicht in Jahren. Man zählt in Anstürmen. | `The gigantic dark rift in black mountains, a line of fires along its stone walls, northern warriors with axes and furs on the wall looking into the darkness where countless pale eyes glow. [POSTER] [STIL]` |
+| `p_azar` | Fraktion Azar | Ein Land fällt ohne einen Tropfen Blut. Und keiner merkt es. | `A southern city celebrating with lanterns under a red sky of fire mountains, but every second person in the crowd is a grey smiling dead man. [POSTER] [STIL]` |
+| `p_lorin` | Held Lorin | Ich bin, was ich will. / *I am what I will.* | `[LORIN] standing in grey fog holding his rusted greatsword point down, seals glowing on his chest, the five towers of a dead city behind him. [POSTER] [STIL]` |
+| `p_illya` | Heldin Illya | Die Unzerstörbare. / *The Unbreakable.* | `[ILLYA] seated on a throne of bones on top of a burning wooden mountain, twin swords across her knees, frost and firelight on her face. [POSTER] [STIL]` |
+| `p_ardavan` | Held Ardavan ❓ | Einer muss es ja merken. / *Someone has to notice.* | `A lean silhouette with a red scarf on a broken great wall, a blood-red sunrise behind him, a silent grey army below. [POSTER] [STIL]` (bewusst Silhouette, solange sein Aussehen offen ist) |
+| `p_egon` | Legende Egon | Ascharam hat ihn geheilt. Was hat er dafür verlangt? | `[EGON_STREITER] standing in a dark cathedral, his limbs of light the only source of light. [POSTER] [STIL]` |
+| `p_fala` | Legende Fala | Er lacht nie. Grimm schon. / *He never laughs. Grimm does.* | `[FALA] in deep darkness, only the red runes of his greatsword lighting his face, black liquid dripping from the blade. [POSTER] [STIL]` |
+| `p_harkim` | Schurke Harkim | Er erobert ohne Schwert. Die Toten danken es ihm. | `[HARKIM] sitting at a banquet table surrounded by [ERWECKTE] guests, raising a cup, his shadow on the wall a monstrous shape. [POSTER] [STIL]` |
+| `p_seite` | **Wähle deine Seite** (Doppelposter) | Werde sein Licht. Oder sein Feuer. / *Become his light. Or its fire.* | Linke Hälfte: `cs_veredelung`, rechte Hälfte: `cs_verderbnis`, je als 1:2 generieren und mittig an einer Bruchkante aus Licht und Glut zusammensetzen. |
+| `p_demo` | Demo-Ankündigung | Lassau ruft zu den Waffen. Demo jetzt spielen. | `[THORGRIMM] and [LILIANA] on a sandstone balcony above a city going to war, behind them in the shadow a giant gaunt man with a greatsword. [POSTER] [STIL]` + CTA-Leiste unten |
+
+**Flyer (A6/A5, Messe oder Con)** 💡: vorne `p_keyart`, hinten ein Lore-Absatz (Kosmologie in fünf Sätzen:
+der eine Drache, die Splitter, das lügende Licht, drei Reiche, deine Wahl), dazu Plattformen und ein QR-Code.
+
+---
+
+## 4. Social-Media-Plan 💡
+
+Etwa 8 Wochen, 3 Posts pro Woche (Mo/Mi/Fr). Kanäle: Instagram (Feed 4:5 + Story 9:16), TikTok/Reels (9:16,
+Zoom- oder Pan-Fahrt über ein Bild mit Musik aus `MUSIC.md`), X/Bluesky (16:9).
+Captions sind **Lore-Häppchen**: 2–4 Sätze aus der Welt, kein Werbesprech. Schluss mit einer Frage an die
+Community, wo es passt.
+**Hashtags (Basis):** `#TalathonsFall #DieDrachenkriege #darkfantasy #fantasyart #indiegame #gamedev
+#towerdefense`. Dazu pro Post 2–3 thematische Hashtags.
+
+### Phase 1 — Mysterium (Woche 1–2): nur Bilder, keine Spielinfos
+| # | Bild | Caption (DE) |
+|---|---|---|
+| 1 | `p_teaser_sonne` | Vor tausend Jahren fiel der Drache über die Welt her. Er rang mit Licht und Schatten — und besiegte beide. |
+| 2 | `p_teaser_auge` | Jeden Monat kriechen sie aus dem Schwarzen Wasser. Im Norden nennt man einen Monat deshalb nur: Ansturm. |
+| 3 | `p_teaser_siegel` | Ascharam selbst brannte ihm die Siegel ins Fleisch. Fünf Jahre Verbannung. Er hat sich nicht daran gehalten. |
+| 4 | `cs_zir_p_00_4` | Das erste Gebot der heiligen Schrift: Betritt niemals das Reich der Nebel. Hinter dem Nebel stehen fünf Türme. |
+| 5 | `p_teaser_drache` | Es gibt nur einen Drachen. Alles andere sind Splitter. Und jemand sammelt sie. |
+| 6 | `p_keyart` | **Enthüllung:** Talathons Fall. Ein Tower Defense aus der Welt der Drachenkriege. Das Licht lügt. |
+
+### Phase 2 — Drei Reiche (Woche 3–4)
+| # | Bild | Caption (DE) |
+|---|---|---|
+| 7 | `p_zirael` | Zirael. Gold, Senat und der Götterkönig Ascharam. Magie ist verboten. Wer Frieden fordert, ist ein Narr. |
+| 8 | `cs_zir_a1_07_2` | In Lassau stand einst das größte Kolosseum der Welt. Heute ist dort ein Krater. Ein Mann hat das getan. |
+| 9 | `p_goldagath` | Gol'dagath. Ewiges Eis, keine Sonne. Die Südländer sagen „Barbaren". Sie selbst sagen: die Verfluchten aus dem Norden. |
+| 10 | `cs_gol_a1_03_1` | Die Halle der Feuer: ein Berg aus Holz, hundert Schritt hoch, voller Feuer. Ganz oben ein Thron aus Knochen. |
+| 11 | `p_azar` | Azar. Hier fällt ein Land ohne Blutvergießen. Die Toten stehen wieder auf — und leben einfach weiter. |
+| 12 | `cs_aza_a1_04` | Welche Seite würdest du wählen? Gold, Eis oder Feuer? 👇 |
+
+### Phase 3 — Die Mythen (Woche 5–6)
+| # | Bild | Caption (DE) |
+|---|---|---|
+| 13 | `p_lorin` | Lorin Rin. Siebeneinhalb Fuß, grüne Augen mit goldenem Feuer, eine Stimme in seinem Kopf. Drachentöter. Drachenretter. |
+| 14 | `cs_zir_a1_05_2` | Für seine Freunde verkaufte er als Kind seine Seele. Sie wissen bis heute nichts davon. |
+| 15 | `p_illya` | Illya, die Unzerstörbare. Drei Jahre auf dem Weg der Toten — und zurückgekehrt. Sie spürt weder Kälte noch Feuer. |
+| 16 | `cs_gol_a1_06_2` | Manchmal knurrt etwas in ihr. Sie weiß nicht, was es ist. Wir schon. |
+| 17 | `p_ardavan` | Ardavan. Er stand auf dem Wall, als der Süden fiel. Und er hat als Einziger gemerkt, dass er fällt. |
+| 18 | `p_harkim` | Harkim braucht keine Schwerter. Er braucht nur Geduld — und die Toten. |
+
+### Phase 4 — Die Wahl (Woche 7)
+| # | Bild | Caption (DE) |
+|---|---|---|
+| 19 | `cs_veredelung` | Veredelung: Werde ein Avatar der Götter. Stark genug gegen den Drachen. Der Preis: du. |
+| 20 | `cs_verderbnis` | Verderbnis: Hilf dem Drachen, sich zusammenzusetzen. Der Preis: die Welt. |
+| 21 | `p_seite` | Licht oder Feuer? Jeder Feldzug zwingt dich zur Wahl. Welche triffst du? (Umfrage in der Story) |
+
+### Phase 5 — Ankündigung (Woche 8)
+| # | Bild | Caption (DE) |
+|---|---|---|
+| 22 | `cs_zir_a1_09_1` | Der Kopf des Gesandten kam in einer Truhe zurück. Zirael erklärt dem Norden den Krieg. |
+| 23 | `p_egon` | Ascharam versprach Egon Heilung. Er hat Wort gehalten. |
+| 24 | `p_demo` | Die Demo ist da: Zirael, Akt 1 — Lassau. [Link] |
+
+**Zwischendurch** (ohne festen Platz): Grom-Zitate als Humor-Posts, Vorher/Nachher Platzhalter → Ölbild,
+„Welt-Fakten" als Karussell (Myrks, Spalte, Siegel).
+
+---
+
+## 5. Offene Punkte
+- ❓ Aussehen fehlt: Ardavan, Harkim, Blutsonne, Ascharam, Mak'gorax, Wärelf, Dracul-Modus (→ `LORE.md` §9).
+- ❓ Wortmarke: Kommt der Romantitel „Die Drachenkriege · Sonnenfinsternis" aufs Poster?
+- ❓ Englische Captions parallel oder erst ab der Ankündigung?
+- 🤖 Später (M7): Cutscene-System baut auf den IDs aus Abschnitt 2 auf (Bild + Dialogzeilen + Musik).

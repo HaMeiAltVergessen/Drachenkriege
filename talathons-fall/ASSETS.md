@@ -24,7 +24,12 @@ gezeigt. Iso-Kacheln werden prozedural erzeugt (`assets/tiles/placeholder_iso.pn
 | Gebäude | `assets/buildings/<id>.png` | `TowerData.texture`, `BarracksData.texture` |
 | Tilesets | `assets/tiles/<fraktion>_iso.png` + `.tres` | `MapLayout.tileset` |
 
-## Stilblöcke für Flux (Vorlage — 🧑 ergänzt)
+## Story-Bilder (Cutscenes, Poster, Social Media)
+Stehen in **`ARTBOOK.md`**: Art-Bibel (Stil „dunkle Ölmalerei", Lichtregel, Paletten, Figurenblätter),
+Cutscene-Shotlist mit Flux-Prompts, Poster und Social-Media-Plan. Farbwelten und Figurenblätter von dort
+gelten auch für die Spielgrafik unten.
+
+## Stilblöcke für Flux (Vorlage — 🧑 ergänzt; Paletten siehe `ARTBOOK.md` §1.3)
 ```
 Zireal:  [Stil-Referenz / Seed], Farbwelt Gold/Sandstein, Licht von oben links, ...
 Myrkur:  [wie Eldmyrdur], Violett/Schwarz, ...

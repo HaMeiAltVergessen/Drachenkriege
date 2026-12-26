@@ -1,22 +1,23 @@
 # Talathons Fall: The Dragonwars — Roadmap
 
 Lebendes Planungsdokument und **Single Source of Truth** für die Projektrichtung.
-Wird beim Abarbeiten gepflegt: erledigte Punkte abhaken, Neues ergänzen. Größere Einzelaufgaben
-werden bei Bedarf separat geplant, bevor Code entsteht.
+Wird beim Abarbeiten gepflegt: erledigte Punkte abhaken, Neues ergänzen. Größere Meilensteine
+werden vor der Umsetzung einzeln geplant, bevor Code entsteht.
 
-**Owner-Legende:** 🤖 Claude (Code/Systeme/Tests/Docs) · 🧑 Sebastian (Assets, kreative
-Entscheidungen, Playtest-Feedback, Konten/Hosting, Business) · 🤝 gemeinsam (Design/Balance-Feinschliff).
+**Owner-Legende:** 🤖 Claude (Code/Systeme/Content-Generierung/Text-Entwürfe/Tests/Docs) · 🧑 Sebastian (Lore-Entscheidungen,
+Korrektur der Texte, Assets, Playtest-Feedback, Konten/Hosting, Business) · 🤝 gemeinsam (Design/Balance-Feinschliff).
+**Kennzeichnung** (wie in `LORE.md`/`STORY.md`): ✅ entschieden · 💡 Vorschlag von Claude · ❓ offen.
 
-> Reihenfolge der Meilensteine = empfohlene Bearbeitung. Die Querschnitt-Tracks unten laufen parallel.
-> **Erstes großes Ziel: spielbare Demo inkl. Meta-Loop mit der Fraktion Zireal (M0–M6).**
-
-> **Stand 2026-09-30:** Alle 🤖-Aufgaben von M0–M6 sind mit Platzhalter-Content umgesetzt (Zireal Akt 1:
-> 3 von 9 Karten spielbar, Basis, Meta-Loop, Editor, Windows-/Android-Demo-Build, 9 Headless-Test-Suiten).
-> Offen sind vor allem 🧑/🤝-Punkte: Playtest, Messung auf dem alten Handy, Asset-Pipeline, Zireal-Roster
-> und Lore, Balance-Zahlen, die übrigen 6 Akt-1-Karten im Editor.
+> **Stand 2026-12-26.** Phase A (M0–M6) ist mit Platzhaltern fertig: Match, Türme/Kasernen, Helden, Ausrüstung,
+> Loot, Editor, Basis, Meta-Loop, Windows-/Android-Demo-Build, 9 Headless-Test-Suiten. Inhaltlich gibt es aber
+> nur **Zirael Akt 1 mit 3 von 9 Karten**, 6 Helden, 6 Myrkur-Gegner und 2 Dialoge. Die Lore ist seitdem stark
+> gewachsen (`LORE.md`, `STORY.md`, `FACTIONS.md`, `ARTBOOK.md`).
+>
+> **Aktuelles Ziel (Phase B): Alle drei Feldzüge (Zirael, Gol'dagath, Azar) sind komplett durchspielbar, mit Platzhalter-Grafik.**
+> Endgame (Ritual, Schwellenwelt), echte Assets und Monetarisierung/Store-Release kommen danach (Phase C).
 
 **Schwesterprojekt:** `E:\Fork\Eldmyrdur\eldmyrdur` — **gleiches Universum** (Myrkur ist dieselbe Macht).
-Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur").
+Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur").
 
 ---
 
@@ -27,30 +28,33 @@ Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eld
 | Engine / Darstellung | Godot 4.4, 2D **isometrisch**, `TileMapLayer` + Y-Sorting |
 | Renderer | **GL Compatibility** (schwache Android-Geräte, Web-Build als Option offen) |
 | Plattform | PC **und** Android parallel, Landscape, Touch-first mit Maus-Parität |
-| Repo | Godot-Projekt in `talathons-fall/`, Docs (ROADMAP, STORY, FACTIONS, ASSETS) daneben |
+| Repo | Godot-Projekt in `talathons-fall/`, Docs (ROADMAP, STORY, LORE, FACTIONS, ASSETS, ARTBOOK) daneben |
 | Content-Format | **`.tres`-Ressourcen** — im Inspector und im Map-/Wellen-Editor bearbeitbar, kein im Code gebautes ContentDB |
+| Content-Erstellung | ✅ **Claude erzeugt alle Karten und Wellen** per Generator-Skript (abgesichert über `MapValidator` + Auto-Probelauf), Sebastian feilt im Editor nach. Generatoren überschreiben nie Handarbeit |
+| Texte | ✅ **Claude schreibt Entwürfe** aus Roman + `LORE.md`, Sebastian korrigiert. Wo Lore fehlt: 💡-Entwurf oder `[PH]` |
 | Universum | Gleiche Welt wie Eldmyrdur; Lore-Bezüge und Cameos erlaubt |
 | Kernmechanik | **Blocking** wie Arknights: Gegner bleiben am Blocker stehen, fester Pfad, kein Re-Pathing |
 | Platzierung | Kachelbasiert auf markierten Feldern, **auch während der Wellen**, kostet Match-Ressource |
 | Vorbereitung | 60 s vor Wellenstart; Wellen sind vorziehbar, keine Zeitstopps dazwischen |
-| Rückruf | Held kann zurückgezogen und neu gesetzt werden, **behält seine HP** (Redeploy-Cooldown nötig) |
+| Rückruf | Held kann zurückgezogen und neu gesetzt werden, **behält seine HP** (Redeploy-Cooldown) |
 | Held bei 0 HP | Fällt aus, Schaden **bleibt bis zur bezahlten Heilung** in der Basis; Items/Fähigkeiten können heilen |
-| Zielregeln | **Klassenabhängig** als Datenfeld (Matrix, siehe M2) — nicht als Sonderfall im Code |
+| Zielregeln | **Klassenabhängig** als Datenfeld (Matrix) — nicht als Sonderfall im Code |
 | Ebenen | Eine Ebene, keine Hoch/Tief-Trennung — Schutz von Fernkampf läuft über die Zielregel-Matrix |
 | Truppen | Eigene **und** gegnerische Einheiten aus demselben Datensatz; Quelle: Kaserne, Turm oder Heldenfähigkeit |
 | Truppen-Zyklus | Kaserne hält einen Trupp, **kostenloser Respawn** nach Cooldown |
 | Fraktionen | Zirael, Gol'dagath, Azar spielbar · Myrkur und der Drache nur Gegner (Drache ggf. später spielbar) · **Zirael ist der erste Feldzug (Demo)** |
 | Helden-Tiers | Champion/Legende/Mythos **sind** die Heldenrarität (Items haben eine eigene Item-Rarität) |
 | Helden-Erwerb | Story-Belohnungen **+ Anwerben gegen Ingame-Währung in der Basis** — kein Gacha/Summon |
-| Helden-Stufen | Stufe 1–5 **nur über Story-Fortschritt**; Veredelung/Verderbnis als zweite Säule (M4) |
+| Helden-Stufen | Stufe 1–5 **nur über Story-Fortschritt**; Veredelung/Verderbnis als zweite Säule |
 | Gruppe | Helden-Limit **je Map** als Datenfeld (`hero_limit`), nicht global fest |
 | Ausrüstung | Nach Eldmyrdur-Schema (Slots, Rarität, Instanzen mit gerollten Werten, Live-Vorschau) + Loot-Drops nach Maps |
-| Story-Struktur | Pro Feldzug 3 Akte, **Seitenwahl** am Ende von Akt 2 → zwei Akt-3-Varianten (wie Eldmyrdur) |
+| Story-Struktur | Pro Feldzug 3 Akte, **Seitenwahl** am Ende von Akt 2 → zwei Akt-3-Varianten |
 | Maps | **24 Layouts** (Akt 1: 9, Akt 2: 8, Akt 3: 7), pro Fraktion neu geskinnt statt neu gebaut |
+| Wellen je Map | Richtwert Akt 1: 5–7, Akt 2: 7–9, Akt 3: 9–12 (Editor-Warnung, kein Fehler) |
 | Leben | 3 pro Map, als Modifier offen gehalten |
-| Idle | Offline-/Idle-Ertrag zwischen den Sessions (Umfang siehe M6) |
 | Assets | **Flux-Standbilder** + Nachbearbeitung; Bewegung zuerst per Tween (Bob/Lunge/Flash), Spritesheets optional |
-| Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads |
+| Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
+| Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads (Phase C) |
 | PvP | Für v1 **gestrichen**, später asynchron gegen gespeicherte Layouts |
 | Ordner | Eldmyrdur-Spiegel: `scripts/{autoload,resources,match,meta,ui,input}`, `scenes/<name>/`, `data/<typ>/*.tres`, `assets/`, `localization/`, `tests/`, `addons/talathon_editor/`; snake_case-Dateien, PascalCase-Klassen |
 | Auflösung | 1280×720 Landscape, Stretch `canvas_items`/`expand` (16:9–20:9), Iso-Kachel **128×64** |
@@ -59,223 +63,158 @@ Viele Systeme werden von dort kopiert und angepasst (siehe „Übernahme aus Eld
 | Rückzug | **35 % Rückerstattung**, Neusetzen zum vollen Preis, Redeploy-Cooldown je Held |
 | Zielwahl (eigene) | Blockierte zuerst, dann der am weitesten vorgerückte Gegner; als Prioritäts-Datenfeld erweiterbar |
 | Zielregel-Matrix | 5 Gegnerklassen: Nahkampf, Fernkampf/Artillerie, Flieger, Attentäter, **Belagerer** (greift Gebäude an) |
-| Kasernen | **Eine Kaserne je Truppentyp** (eigener Skin je Typ später), Sammelpunkt **fix** am nächsten Pfad-Feld |
+| Kasernen | **Eine Kaserne je Truppentyp**, Sammelpunkt **fix** am nächsten Pfad-Feld |
 | Turmfähigkeit | Manuell, Einstellung „automatisch auslösen" |
-| Gebäude-Upgrades | Türme **und** Kasernen im Match aufwerten (Match-Ressource, gilt nur für das Match), 3 Stufen. Werte je Gebäude und Stufe als Daten (`TowerLevel`: Schaden + Feuerrate, `BarracksLevel`: Truppen-Faktor), Skin je Stufe später |
-| Blocken | **Stau hinter Helden**: an einem lebenden Helden kommt niemand vorbei; so viele wie sein Block-Wert kämpfen, der Rest wartet dahinter. Truppen/Beschwörungen lassen Überzählige vorbei (`holds_line` als Datenfeld), Flieger ignorieren Blocken |
-| Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zireal-Material: **Zireals Zorn** |
+| Gebäude-Upgrades | Türme **und** Kasernen im Match aufwerten (3 Stufen, Werte je Stufe als Daten: `TowerLevel`, `BarracksLevel`) |
+| Blocken | **Stau hinter Helden**: an einem lebenden Helden kommt niemand vorbei; Truppen/Beschwörungen lassen Überzählige vorbei (`holds_line`), Flieger ignorieren Blocken |
+| Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zirael-Material: **Ziraels Zorn** |
 | Sicherheitsventil | Idle-Gold als Grundeinnahme + langsame Gratis-Regeneration in der Basis + **Mindest-Held** (Starter kehrt nie unter X % HP zurück) |
-| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (M9) |
+| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (Phase C) |
 | Idle | Gold + Heilung ticken offline, Soft-Cap **8 h** |
-| Demo-Grenze | **Zireal Akt 1** (Flag im Save) |
-| Wellen je Map | Richtwert Akt 1: 5–7, Akt 2: 7–9, Akt 3: 9–12 (Editor-Warnung, kein Fehler) |
-| Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
+| Demo-Grenze | **Zirael Akt 1** (Flag im Save) |
 | Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Band 2+ als DLC.** Details: `LORE.md` |
 | Welt & Mächte | **Talathon = der Planet.** **Myrkur** = Herrscher der „Götter", Finsternis, die als Licht erscheint (Myrks aus dem Schwarzen Wasser gehören dazu). **Der Drache** = Chaos + Feuer, eigene Fraktion |
-| Seitenwahl-Rahmung | **Finsternis vs. Chaos**: Veredelung = Avatar/Sklave der „Götter" (stark genug gegen den Drachen), Verderbnis = Bund mit dem Drachen. Gilt für alle Feldzüge |
+| Seitenwahl-Rahmung | **Finsternis vs. Chaos**: Veredelung = Avatar/Sklave der „Götter", Verderbnis = Bund mit dem Drachen. Gilt für alle Feldzüge |
 | Mythen | Zirael: Lorin Rin · Norden: Illya · Süden: Ardavan |
-| Schreibweise | Wie im Roman: **Zirael**, **Gol'dagath**, Azar (IDs wie `zir_` bleiben) |
+| Schreibweise | Wie im Roman: **Zirael**, **Gol'dagath**, Azar (IDs `zir_`, `gol_`, `aza_`; bestehende IDs wie `zireal` bleiben) |
 
-**Architektur-Konsequenz aus der Map-Entscheidung:** Ein Level besteht aus zwei getrennten Ressourcen.
-`MapLayout` (Pfad, Platzierungsfelder, Turm-Slots, Tileset-Referenz, `hero_limit`) ist fraktionsneutral und wird geteilt,
-`WaveSet` (Wellenzusammensetzung, Gegnerfraktion, Belohnungen, optional `hero_limit`-Override) hängt an Kampagne und Akt.
-Das Editor-Tool in M5 muss beide separat bearbeitbar machen.
+**Architektur-Konsequenzen:** Ein Level = `MapLayout` (fraktionsneutral, geteilt, Tileset-Referenz) + `WaveSet`
+(Wellen, Gegnerfraktion, Belohnungen, Akt). Einheiten-Darstellung über `UnitVisual` (Standbild + Tweens,
+automatisch `SpriteFrames`, sobald hinterlegt) — echte Grafik kann einzeln nachgeliefert werden, ohne Code zu ändern.
 
-**Architektur-Konsequenz aus der Asset-Entscheidung:** Die Einheiten-Darstellung ist eine eigene Komponente
-(`UnitVisual`), die ein Standbild + Tween-Animationen abspielt und automatisch auf `SpriteFrames` umschaltet,
-sobald welche hinterlegt sind. So können echte Animationen später einzeln nachgeliefert werden.
-
-## 🔁 Übernahme aus Eldmyrdur
-
-Quelle: `E:\Fork\Eldmyrdur\eldmyrdur`. Strategie: **kopieren und anpassen** (kein gemeinsames Addon).
-
-| System | Quelldatei(en) | Anpassung für Talathon |
-|---|---|---|
-| Save/Load | `scripts/autoload/save_manager.gd` | 1:1 inkl. Versionierung/Migration; neue Felder: Helden-HP, Map-Fortschritt, Idle-Zeitstempel, Unlock-Flag |
-| Szenenwechsel | `scripts/autoload/scene_router.gd` | 1:1 (Fades, Musik je Szene), Szenen-Liste neu |
-| Einstellungen | `scripts/autoload/settings.gd` | Landscape statt Portrait, Kamera-/Zoom-Optionen ergänzen |
-| Audio | `scripts/autoload/audio_manager.gd`, `audio/default_bus_layout.tres` | 1:1 |
-| Dialoge | `scripts/resources/dialog_data.gd`, `dialog_line.gd`, `scripts/ui/dialog_box.gd`, `scenes/dialog/` | 1:1 für Hub-Dialoge, Story und In-Match-Overlays; Layout auf Landscape |
-| Lokalisierung | `localization/text.csv`, `tests/loc_test.gd`, `tests/content_loc_test.gd` | Workflow „`[PH]`-Platzhalter → finaler Text" übernehmen; Content-Test auf `.tres` umstellen |
-| Roster/Team | `scripts/autoload/game_state.gd` (`owned_ids`, `team_ids`, `set_team`, `get_team`) | `MAX_TEAM` → `hero_limit` der Map; Fortschritt je Fraktion statt je Story-Pfad |
-| Ausrüstung | `game_state.gd` (`item_instances`, `equip`, `unequip`, `equipment_bonus`), `scripts/resources/equipment_data.gd` | Stats auf TD-Werte umstellen; **gerollte Werte je Instanz** (in Eldmyrdur als M3.5 offen) nachholen |
-| Loot | `scripts/autoload/content_db.gd` (`roll_loot`, `_roll_loot_rarity`) | Tabelle je Akt/Map als Ressource statt Code |
-| Progression | `scripts/combat/progression.gd` | Stufen 1–5 aus der Story statt Fusion; Transform-Bonus bleibt |
-| Veredelung/Verderbnis | `game_state.gd` (`transform`, `energy_for`, `_grant_chapter_energy`), `content_db.gd` (`transform_ability`) | Energie aus dem gewählten Akt-3-Zweig; Transform-Fähigkeit als TD-Fähigkeit |
-| Seitenwahl | `scenes/side_choice/`, `game_state.gd` (`choose_side`, `ch3_id_for_side`) | 1:1 im Prinzip, je Fraktion eigene Texte |
-| Helden-Daten | `scripts/resources/character_data.gd` | → `HeroData`: Tier, Klasse, Reichweite (Kachelmuster), Angriffstempo, Blockkapazität, Deploy-Kosten, Redeploy-Cooldown, aktive Fähigkeit |
-| Gegner-Daten | `scripts/resources/enemy_data.gd` | → gemeinsamer `UnitData`-Datensatz (eigene Truppen + Gegner), Zielregel-Klasse |
-| Juice/FX | `scripts/ui/fx.gd`, `scripts/ui/ui_theme.gd` | Grundlage für Tween-Animationen der Flux-Standbilder + UI-Theme |
-| Tests | `tests/scene_harness.gd`, `tests/smoke_test.gd`, `tests/save_test.gd` | Headless-Harness übernehmen, Inhalte neu |
-| Doc-Workflows | `STORY.md`, `ASSETS.md`, `MUSIC.md`, `STORY_STATIONS.md` | Aufbau als Vorlage für die Talathon-Docs |
-
-**Nicht übernommen:** kartenbasierter Energiekampf (`scenes/battle/battle.gd`, `scripts/combat/ability_resolver.gd`,
-`combatant.gd`), Beschwörung (`summon_manager.gd`, `scenes/summon/`), Splitter-Fusion, im Code gebautes `ContentDB`,
-Fraktale/Endlos-Runs (Endlosmodus wird in M9 eigenständig für TD gebaut).
-
-## ❓ Bewusst offene Design-Entscheidungen
-*Die Grundsatzfragen für M2–M6 sind entschieden (siehe Design-Fundament). Offen sind nur noch Zahlen und späte Themen.*
-- 🤝 Konkrete Zahlen: Startguthaben, Regenerationsrate, Kosten je Tier, Redeploy-Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten und werden im Playtest justiert. *(M2/M6)*
-- 🤝 Ritual: Materialquelle für Verschmelzung, werden Ausgangshelden verbraucht. *(M9)*
-- 🤝 Wellen-Archetypen je Akt. *(M7)*
-- 🤝 Rewarded Ads: Wofür gibt es Belohnungen (Heilung, Idle-Verdopplung, Loot-Reroll) — ohne Pay-to-Win-Gefühl. *(M10)*
+## 🔁 Übernahme aus Eldmyrdur (erledigt)
+Quelle: `E:\Fork\Eldmyrdur\eldmyrdur`, Strategie **kopieren und anpassen** (kein gemeinsames Addon). Übernommen:
+Save/Load (versioniert), SceneRouter, Settings, AudioManager + Busse, Dialogsystem, Lokalisierung inkl. Content-Test,
+Roster/Team, Ausrüstung (jetzt mit gerollten Werten), Loot (als Ressource), Progression, Veredelung/Verderbnis,
+Seitenwahl, `fx.gd`/`ui_theme.gd`, Test-Harness. **Nicht übernommen:** kartenbasierter Energiekampf, Beschwörung,
+Splitter-Fusion, im Code gebautes `ContentDB`, Fraktale/Endlos-Runs.
 
 ---
 
-## 🧱 M0 — Projektfundament
-*Ziel: Ein Repo, in dem gebaut werden kann, ohne zweimal anzufangen.*
-- [x] 🤖 `project.godot`: GL Compatibility, Landscape, Stretch-Modus, Main-Scene (Boot), Touch-Emulation per Maus.
-- [x] 🤖 Kopier- und Anpassrunde aus Eldmyrdur: `SaveManager`, `SceneRouter`, `Settings`, `AudioManager`, Dialogsystem, Lokalisierung, `fx.gd`/`ui_theme.gd`, Test-Harness.
-- [x] 🤖 Autoloads: `ContentDB` (lädt `.tres` aus Ordnern), `GameState`, `SaveManager`, `SceneRouter`, `Settings`, `AudioManager`.
-- [x] 🤖 Resource-Klassen: `UnitData`, `HeroData`, `TowerData`, `WaveSet`, `MapLayout`, `EquipmentData`, `DialogData`.
-- [x] 🤖 Save/Load (JSON, versioniert von Anfang an) + Lokalisierung DE mit EN-Spalte.
-- [x] 🤖 Eingabe-Abstraktion (Tap/Klick, Pinch/Scroll, Long-Press/Rechtsklick) statt verstreuter Input-Abfragen.
-- [x] 🤖 Headless-Test-Harness + `CLAUDE.md` mit Projektkonventionen.
-- [x] 🤖 Umzug `neues-spiel/` → `talathons-fall/` committen (nach Freigabe).
-- [x] 🧑 Ordnerstruktur und Namenskonventionen absegnen.
-- *Done:* Leere Szene startet auf PC und dem Android-Testgerät, Tests laufen headless grün.
-
-## 🗺️ M1 — Iso-Grid, Kamera, Bewegung
-*Ziel: Einheiten laufen sichtbar korrekt über eine isometrische Karte.*
-- [ ] 🤝 **Asset-Pipeline festzurren** (vorgezogen): Flux-Standbild je Einheit (1–2 Winkel, gespiegelt = 4 Facings), Bildgröße, Freistellen, Ablagepfade. Referenz-Einheit als Stiltest.
-- [x] 🤖 Isometrisches `TileMapLayer`-Setup, Kachelmaß festlegen, Y-Sorting für Einheiten/Gebäude/Deko.
-- [x] 🤖 Pfad-Definition auf Kachelbasis, Einheiten folgen ohne Navigation-Mesh.
-- [x] 🤖 Kamera: Pan und Zoom für Touch und Maus, Grenzen, Verhalten bei 16:9 bis 20:9.
-- [x] 🤖 `UnitVisual`: Standbild + Tween-Animationen (Laufen-Bob, Angriffs-Lunge, Treffer-Flash, Tod-Fade), Richtungswahl aus Bewegungsvektor; `SpriteFrames` optional.
-- [x] 🤖 Performance-Szene (N Einheiten spawnen, FPS anzeigen) für Messungen.
-- [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen und Ergebnis zurückmelden.
-- [x] 🤝 Pfadführung entlang der Iso-Diagonalen als Map-Regel festhalten (sonst zeigen Sprites sichtbar falsch). *(Validator erzwingt es, `docs/EDITOR.md`)*
-- *Done:* Testkarte mit laufender Gegnerkette, sauber sortiert, flüssig auf dem alten Testgerät.
-
-## ⚔️ M2 — Kampfkern (Vertical Slice)
-*Ziel: Eine Map, eine Fraktion (Zireal), aber vollständig und schon spaßig.*
-- [x] 🤖 Match-Ressource: Startguthaben, Regeneration, Kosten beim Setzen.
-- [x] 🤖 Helden-Limit je Map (`hero_limit`) in Loadout und Platzierung durchsetzen.
-- [x] 🤖 Blocking-Komponente (geteilt von Helden und eigenen Truppen): Kapazität, Aggro-Zuweisung, Auflösung bei Tod.
-- [x] 🤖 **Zielregel-Matrix** als Datenfeld je Gegnerklasse (Nahkampf → nur Blocker, Fernkampf/Artillerie → alles in Reichweite, Flieger → ignoriert Blocken, Attentäter → ungeschützte Ziele). Vollständigkeit per Test erzwingen.
-- [x] 🤖 Reichweiten als Kachelmuster, Angriff, Schaden, Tod, Trefferfeedback.
-- [x] 🤖 Rückruf mit HP-Erhalt + Redeploy-Cooldown + Kostenregel beim Neusetzen.
-- [x] 🤖 Wellen-Runner: Ankündigung, Vorziehen, Leaks, 3 Leben, Sieg/Niederlage, Tempo 1×/2×.
-- [x] 🤖 Headless-Tests: Blocking-Zuweisung, Zielregeln je Klasse, Leak-Zählung, Rückruf/HP-Persistenz.
-- [ ] 🤝 Erste Werte für Kosten, Cooldowns und Blockkapazitäten.
-- [ ] 🧑 Playtest auf PC und Handy, Feedback zum Spielgefühl.
-- *Done:* Eine Map ist gewinn- und verlierbar, Rotation von Blockern fühlt sich taktisch an und ist nicht degeneriert.
-
-## 🏹 M3 — Türme, Kasernen, Truppen
-*Ziel: Die zweite und dritte Entity-Kategorie stehen.*
-- [x] 🤖 Turm-Slots, Turmklassen, aufladende Turmfähigkeit.
-- [x] 🤖 Kaserne: hält einen Trupp, kostenloser Respawn nach Cooldown, Sammelpunkt-Logik.
-- [x] 🤖 Truppen aus Heldenfähigkeiten (zeitlich begrenzt, zählen beim Blocken mit).
-- [x] 🤖 Teamneutraler Einheiten-Datensatz: gleiche Werte und Darstellung, Verhalten je Seite (halten vs. zum Ziel laufen).
-- [x] 🤖 Gebäude-Upgrades im Match (3 Stufen, Werte je Stufe als Daten, Stufen-Anzeige am Gebäude).
-- [x] 🤖 Stau-Blocken: Gegner kommen nur an toten Helden vorbei (Warteschlange mit Abstand, vorderster rückt nach).
-- [ ] 🤖 Performance-Budget messen: maximale gleichzeitige Einheiten auf dem alten Testgerät, Budget in `CLAUDE.md` festhalten. *(Perf-Szene mit „Mit Verteidigung"-Modus steht; Messung auf dem Gerät fehlt)*
-- [ ] 🤝 Truppen- und Turm-Auswahl für Zireal festlegen.
-- *Done:* Kaserne + Turm + Held verteidigen gemeinsam, das alte Testgerät hält die Bildrate bei voller Welle.
-
-## 🦸 M4 — Helden-System, Ausrüstung & Loot
-*Ziel: Helden sind mehr als Blocker mit HP.*
-- [x] 🤖 Klassen (Nahkampf/Fernkampf/Support + Mischklassen) und Tiers Champion/Legende/Mythos als Heldenrarität.
-- [x] 🤖 Aktive Fähigkeit mit Cooldown pro Held, UI für Auslösung auf Touch und Maus.
-- [x] 🤖 Persistente Helden-HP über Maps hinweg im Save, Heilung über Basis und Fähigkeiten. *(Heil-Items als Verbrauchsgut noch offen)*
-- [x] 🤖 Ausrüstung aus Eldmyrdur übernehmen (Slots, Item-Rarität, Instanzen) + **gerollte Werte je Drop**.
-- [x] 🤖 **Loot-Drops nach Maps** (Tabelle je Akt/Map als Ressource), Anzeige im Sieg-Screen.
-- [x] 🤖 Stufen 1–5, an Story-Fortschritt gekoppelt.
-- [x] 🤖 **Veredelung/Verderbnis** (Eldmyrdur-Transform): Energie verbrauchen → Stat-Bonus + Alignment-Fähigkeit + optisch anderer Zustand.
-- [x] 🤖 Helden-/Ausrüstungs-Screen (Landscape) mit Live-Vorschau.
-- [x] 🤖 Headless-Tests: Stat-Summierung, Equip/Unequip, gerollte Werte, Transform, HP-Persistenz, Save-Roundtrip.
-- [ ] 🤝 Fähigkeiten-Fantasy je Klasse und für die Zireal-Helden.
-- [ ] 🧑 Zireal-Helden-Roster grob skizzieren (Namen, Klasse, Tier, Fantasy) — Vorlage in `FACTIONS.md`.
-- *Done:* Ein Held wird ausgerüstet, verletzt, geheilt, aufgestuft, veredelt — und alles bleibt nach dem Speichern erhalten.
-
-## 🛠️ M5 — Map- und Wellen-Editor
-*Ziel: Sebastian baut Maps und Wellen selbst, ohne auf Code zu warten.*
-- [x] 🤖 Editor-Plugin: Pfad zeichnen, Platzierungsfelder und Turm-Slots setzen, `hero_limit` setzen, Layout als `.tres` speichern.
-- [x] 🤖 Wellen-Editor: Gegnertypen, Mengen, Abstände, Pfadzuweisung, Vorschau ohne Spielstart.
-- [x] 🤖 Validierung (Pfad vollständig, Slots erreichbar, Welle spielbar) + Schnelltest-Button.
-- [x] 🤖 Kurzanleitung für das Tool (`docs/EDITOR.md`).
-- [ ] 🧑 Erste eigene Map damit bauen als Praxistest des Tools.
-- *Done:* Eine komplette Map inklusive Wellen entsteht ohne eine Zeile Code.
-
-## 🏰 M6 — Basis, Stadt & Meta-Loop → **Demo**
-*Ziel: Zwischen den Maps passiert etwas — und das Ganze ist als Demo teilbar.*
-- [x] 🤖 Kontinent-Basis für Zireal mit Stadtauswahl (für weitere Fraktionen vorbereitet).
-- [x] 🤖 Heilung, Truppen-Verbesserung, Währungsfluss.
-- [x] 🤖 **Anwerben von Helden** in der Basis gegen Ingame-Währung.
-- [x] 🤖 **Offline-/Idle-Ertrag** (Zeit seit letztem Login → Ressourcen, mit Soft-Cap).
-- [x] 🤖 Loadout-Auswahl vor dem Match (Helden bis `hero_limit`, Truppen, Ausrüstung).
-- [x] 🤖 Held-Dialoge im Hub (Eldmyrdur-Dialogsystem).
-- [x] 🤖 Demo-Build: Windows-Export + Android-APK, Anleitung in `README.md`. *(APK debug-signiert; Release-Keystore 🧑)*
-- [ ] 🤝 Ökonomie: Einnahmen pro Map, Preise, Anwerbe-Kosten, Idle-Rate, Sicherheitsventil gegen Sackgassen.
-- [ ] 🧑 Erste Maps für die Demo im Editor bauen (Zireal, Akt-1-Anfang).
-- [ ] 🧑 Demo an Tester:innen geben, Feedback sammeln.
-- *Done:* Niederlage → heilen → verbessern → erneut versuchen fühlt sich fair an. **Demo ist auf PC und Android spielbar.**
-
-## 📖 M7 — Kampagne 1: Zireal (Akt 1–3)
-*Ziel: Ein Feldzug vollständig spielbar.*
-- [ ] 🧑 24 `MapLayout`-Ressourcen (9/8/7) im Editor bauen (🤖 unterstützt bei Tool-Problemen).
-- [ ] 🤖 Wellensets für Akt 1–3, Gegner-Roster Myrkur + eine Feindfraktion.
-- [ ] 🤖 Fortschritt, Freischaltungen, Akt-Bosse (Mythos-Gegner als Finale).
-- [ ] 🤖 **Seitenwahl** nach dem Akt-2-Boss → zwei Akt-3-Varianten mit eigener Energie (Veredelung/Verderbnis).
-- [ ] 🤖 Cutscenes (Dialog + Hintergrund + Musik), Kampagnenkarte mit Stationen.
-- [ ] 🤖 Demo-Grenze als Flag im Save, Unlock-Pfad vorbereitet.
-- [ ] 🧑 Story-Beats und Dialogtexte (Platzhalter zuerst in `STORY.md` sammeln, dann patchen).
-- [ ] 🤝 Balance über den gesamten Akt-Bogen.
-- *Done:* Zireal ist von Akt 1 bis zu beiden Akt-3-Enden durchspielbar.
-
-## 🔁 M8 — Kampagnen 2 & 3 (Gol'dagath, Azar)
-*Ziel: Die Breite, ohne den Aufwand zu verdreifachen.*
-- [ ] 🤖 Reskin-Pipeline: gleiche Layouts, anderes Tileset, andere Wellensets.
-- [ ] 🤖 Helden-, Truppen- und Turm-Rosters für die beiden übrigen Fraktionen.
-- [ ] 🧑 Assets und Story je Fraktion.
-- [ ] 🤝 Fraktionsidentität schärfen: gleiche Rollen, spürbar andere Werkzeuge.
-- *Done:* Alle drei Feldzüge spielbar, jeder fühlt sich eigen an.
-
-## 🌌 M9 — Ritual & Endgame
-- [ ] 🤖 Verschmelzungs-Ritual (Champion → Legende → Mythos), gegen Story-Ende freigeschaltet.
-- [ ] 🤖 Schwellenwelt: endloser Modus gegen Myrkur, Skalierung, Score, Belohnungen.
-- [ ] 🤖 Datenmodell so anlegen, dass ein Verteidigungs-Layout später serialisierbar ist (Vorbereitung auf asynchrones PvP).
-- *Done:* Nach der Story gibt es mindestens einen Loop, der trägt.
-
-## 🔊 M10 — Audio, Monetarisierung, Release
-- [ ] 🧑 Musik und SFX beschaffen (Lizenz beachten), Liste in `MUSIC.md`.
-- [ ] 🤖 Audio einbinden (Busse aus Eldmyrdur stehen schon), Lautstärke in den Einstellungen.
-- [ ] 🤖 Unlock-Kauf (Google Play Billing) + Rewarded-Ads-Plugin, beides hinter einer Schnittstelle, damit PC ohne läuft.
-- [ ] 🤝 Rewarded-Ads-Belohnungen und Preis der Vollversion festlegen.
-- [ ] 🤖 Export-Presets PC + Android final, Build-Anleitung im `README.md`.
-- [ ] 🧑 Store-Konten (Play Console, ggf. Steam/itch.io), Werbe-Konto, Store-Assets, Texte, Datenschutzerklärung.
+## ✅ Phase A — Fundament & Demo-Systeme (M0–M6)
+*Alle 🤖-Aufgaben erledigt, mit Platzhalter-Content. Offene Reste sind unten in Phase B bzw. den Tracks einsortiert.*
+- **M0 Fundament:** `project.godot` (Compatibility, Landscape, Stretch), Autoloads, Resource-Klassen, Save/Load, Loc DE/EN, `InputRouter`, Test-Harness, `CLAUDE.md`, Umzug nach `talathons-fall/`.
+- **M1 Iso-Grid:** `TileMapLayer` + Y-Sorting, Kachelpfade (Diagonal-Regel im Validator), Kamera Pan/Zoom, `UnitVisual`, Perf-Szene.
+- **M2 Kampfkern:** Match-Ressource, `hero_limit`, Blocking, Zielregel-Matrix (per Test vollständig), Reichweiten-Muster, Rückruf mit HP-Erhalt, Wellen-Runner (Vorziehen, Leaks, 3 Leben, 1×/2×), Headless-Tests.
+- **M3 Türme/Kasernen/Truppen:** Turm-Slots + Fähigkeiten, Kasernen mit Respawn, Beschwörungen, teamneutrale Einheiten, Gebäude-Upgrades (3 Stufen), Stau-Blocken.
+- **M4 Helden/Ausrüstung/Loot:** Klassen + Tiers, aktive Fähigkeiten, persistente HP, Ausrüstung mit gerollten Werten, Loot-Tabellen, Stufen 1–5, Veredelung/Verderbnis, Helden-Screen.
+- **M5 Editor:** Karten- und Wellen-Editor-Plugin, Validierung, Schnelltest, `docs/EDITOR.md`.
+- **M6 Meta-Loop → Demo:** Kontinent-Basis mit Städten, Heilung, Anwerben, Idle-Ertrag, Loadout, Hub-Dialoge, Windows-/Android-Demo-Build (APK debug-signiert).
 
 ---
 
-## 🔄 Querschnitt-Tracks (laufen parallel, nie „fertig")
-- **Lore & Story** 🧑 liefert Lore zu Talathon und den Fraktionen; 🤖 hat `STORY.md` (Dialog-Ledger mit CSV-Keys) und `FACTIONS.md` (Fragen + Platzhalter je Fraktion) als Gerüst angelegt ✅.
-- **Assets** 🧑 generiert mit Flux nach `ASSETS.md` (Stilblöcke je Fraktion, wie bei Eldmyrdur); 🤖 schreibt die Prompt-Listen und verdrahtet die Texturfelder. Platzhalter bis dahin.
-- **Performance** 🤖 fortlaufendes Budget für gleichzeitige Einheiten, 🧑 misst auf dem alten Testgerät.
-- **Balancing** 🤝 bei jedem neuen Inhalt.
-- **Tests** 🤖 jede neue Mechanik headless absichern.
-- **Lokalisierung EN** 🤖 sobald die DE-Texte stabil sind.
+## 🎯 Phase B — Content-komplett mit Platzhaltern (aktuelles Ziel)
+*Reihenfolge = empfohlene Bearbeitung. M7 ist das Werkzeug für alles danach und wird zuerst einzeln geplant.*
+
+## 🧰 M7 — Content-Werkzeuge & Systemlücken
+*Ziel: Alles, was die Feldzüge brauchen, existiert als System; Karten und Wellen entstehen per Generator statt per Hand.*
+- [ ] 🤖 **Layout-Generator** (`tools/gen_campaign.gd`, Muster wie `tools/gen_placeholder_content.gd`: überschreibt nie Bestehendes): 24 Layout-Archetypen (9/8/7) mit steigender Komplexität — ein Pfad → Gabelung → mehrere Eingänge → Flieger-Routen → Bosskarten. Diagonal-Regel und Erreichbarkeit über `MapValidator`.
+- [ ] 🤖 **Wellen-Generator**: Wellen-Archetypen je Akt (Schwarm, Panzer-Kern, Flieger-Druck, Attentäter-Flanke, Belagerung, Boss-Welle), Wellenzahl nach Richtwert, Budget-Kurve über den Akt. Eingaben je Feldzug als kleine Datentabelle (Gegnerfraktion, Roster, Schwierigkeit).
+- [ ] 🤖 `content_sim_test` zum **Balance-Bericht** ausbauen: Sieg/Niederlage, Restleben, Dauer je Karte; Schwellen pro Akt als Warnung.
+- [ ] 🤖 **Boss-Mechaniken**: Phasen (HP-Schwellen), Spezialfähigkeiten (Beschwörung, Fläche, Schild, Sprung), Boss-HP-Leiste und Ansage. Baut auf `UnitData.is_boss` / `WaveSet.is_boss` auf, Verhalten als Daten.
+- [ ] 🤖 **Cutscene-Szene**: Dialog + Platzhalter-Hintergrund (Farbfläche/Titel mit Bild-ID aus `ARTBOOK.md` §2) + Musik-Key; vor/nach Karten und an Akt-Grenzen auslösbar, überspringbar, im Save als gesehen markiert.
+- [ ] 🤖 **Kampagnenkarte mit Stationen** (Akt-Weg, Fortschritt, Sperrgründe, Boss-Markierung, Seitenwahl-Gabel), ersetzt bzw. erweitert die Kartenliste in `scenes/campaign/`.
+- [ ] 🤖 **Onboarding** auf den ersten Karten je Feldzug: kontextuelle Hinweise (Setzen, Blocken, Rückzug, Türme, Fähigkeit) statt Textwand.
+- [ ] 🤖 **Heil-Items als Verbrauchsgut** (aus M4 offen): Drop, Inventar, Einsatz in Basis und Loadout.
+- [ ] 🤖 **Fraktionswahl** im Hauptmenü (gesperrte Feldzüge sichtbar, Spielstände je Fraktion), Basis zeigt den gewählten Kontinent.
+- [ ] 🤖 **Prozedurale Platzhalter-Token** für Einheiten ohne Bild (Fraktionsfarbe + Kürzel + Klassen-Symbol), damit neue Rosters sofort lesbar sind.
+- [ ] 🤖 **Tileset-Reskin**: prozedurale Platzhalter-Tilesets je Fraktion (Farbwelt aus `ARTBOOK.md` §1.3), Zuweisung über `MapLayout.tileset` bzw. WaveSet-Override.
+- [ ] 🤖 Headless-Tests für alles Neue (Generator deterministisch, Boss-Phasen, Cutscene-Flags, Verbrauchsgut, Fraktionswahl).
+- *Done:* Ein kompletter Akt lässt sich per Generator erzeugen, alle Karten bestehen Validator und Probelauf, Bosse haben Phasen, Cutscenes und die Kampagnenkarte funktionieren.
+
+## 👹 M8 — Gegner-Roster
+*Ziel: Jeder Feldzug hat glaubwürdige Feinde, die die ganze Zielregel-Matrix abdecken.*
+- [ ] 🤖 **Myrkur nach Band 1** umdeuten (IDs bleiben, Namen/Texte neu): kleiner Myrk (Nahkampf), großer einäugiger Myrk (Belagerer), Schleimwerfer (Fernkampf), Diener der Armee des Lichts (Flieger/Attentäter), Myrk-Fürst (Boss). Weitere Varianten für Akt 2–3.
+- [ ] 🤖 **Drachen-Fraktion `drc_`** (nur Gegner): Dämonen, Splitterträger, Feuerbrut, Drachenkinder; Bosse z. B. Mak'gorax. 💡 `myr_imp`/`myr_demon_lord` ziehen hierher um (siehe offene Entscheidungen).
+- [ ] 🤖 **Spielbare Fraktionen als Gegner**: Gol'dagath-Clans gegen Zirael, Zirael-Heer gegen Gol'dagath (aus demselben Einheiten-Datensatz).
+- [ ] 🤖 **Azar-Feinde**: Harkims Erweckte und Besessene, Palastwachen; Harkim als Boss mit Splitter-Phase.
+- [ ] 🤖 Test: Jede Gegnerfraktion deckt alle 5 Zielregel-Klassen ab und hat mindestens einen Boss.
+- [ ] 🤝 Erste Werte (HP, Tempo, Kopfgeld) über den Balance-Bericht justieren.
+- *Done:* Vier Gegner-Rosters (Myrkur, Drache, Nord/Zirael gegenseitig, Harkim) mit Loc-Entwürfen und Platzhalter-Token.
+
+## 📖 M9 — Feldzug Zirael komplett
+*Ziel: Zirael ist von Akt 1 bis zu beiden Akt-3-Enden durchspielbar.*
+- [ ] 🤖 Akt 1: Karten `zir_a1_04`–`09` nach `STORY.md` (Rückblenden + Gegenwart in Lassau), bestehende 1–3 an die Beats anpassen.
+- [ ] 🤖 Akt 2 (8 Karten, Marsch nach Norden) und Akt 3 in **zwei Varianten** (je 7 Karten, Finsternis/Chaos) mit eigener Energie.
+- [ ] 🤖 Prolog `zir_p_00` mit kurz spielbarem Lorin (falls ✅, siehe offene Entscheidungen).
+- [ ] 🤖 Neuer Held `zir_liliana` (Legende, Fläche, skaliert mit den Wellen), Rollen der übrigen Helden nach `FACTIONS.md` umbenennen.
+- [ ] 🤖 Akt-Bosse je Akt, **Lorin (Mythos)** als Finale der Chaos-Variante bzw. Belohnung nach Feldzug-Ende.
+- [ ] 🤖 Dialog- und Cutscene-Entwürfe für alle Karten (Intro/Outro, Seitenwahl-Szene), Hub-Dialoge in allen 4 Städten.
+- [ ] 🤖 Fehlende Städte benennen (💡-Entwurf), Demo-Grenze nach Akt 1 prüfen.
+- [ ] 🧑 Texte korrigieren, Story-Beats für Akt 2/3 absegnen.
+- [ ] 🤝 Balance über den gesamten Akt-Bogen (Ökonomie, Heilkosten, Anwerben).
+- *Done:* Zirael ist auf PC und Android vollständig durchspielbar, beide Enden sind erreichbar.
+
+## ❄️ M10 — Feldzug Gol'dagath
+*Ziel: Zweiter Feldzug auf denselben 24 Layouts, eigenes Spielgefühl.*
+- [ ] 🤖 Fraktion `gol`: Material *Myrk-Augen*, 4 Städte (Thorg i dalkum, Holzstadt, Vatnsborg, Furu Borg), Tileset-Reskin.
+- [ ] 🤖 Helden nach `FACTIONS.md`: Grom (Starter), Iskor, Reithur, Eisgeist-Schamane, Fala, Arnora, **Illya (Mythos)**; Fähigkeiten inkl. Dracul-Modus.
+- [ ] 🤖 2 Kasernen (Clankrieger, Klippenspringer), 2 Türme (Pfahlwall, Feuerstelle der Halle).
+- [ ] 🤖 24 Wellensets (Myrks an der Spalte, Feuerkopfs Leute, ab Akt 2 Zirael), Story- und Dialog-Entwürfe nach `STORY.md`.
+- [ ] 🧑 Texte korrigieren, Arnora als Verbündete oder Gegnerin entscheiden.
+- [ ] 🤝 Fraktionsidentität: gleiche Rollen, spürbar andere Werkzeuge.
+- *Done:* Gol'dagath ist vollständig durchspielbar und fühlt sich anders an als Zirael.
+
+## 🔥 M11 — Feldzug Azar
+*Ziel: Dritter Feldzug; Lore-Lücken werden mit Entwürfen überbrückt, nicht abgewartet.*
+- [ ] 🤖 Fraktion `aza`: Material *Feuergeist-Glut*, 4 Städte (💡-Namen), Tileset-Reskin.
+- [ ] 🤖 Helden: Offizier (Starter), Ardavans Gefährten, Feuergeist-Schamane (Legende), **Ardavan (Mythos)** — Namen/Kampfstile als 💡-Entwurf, wo `LORE.md` §9 offen ist.
+- [ ] 🤖 Kasernen/Türme (💡 „Regiment in Ungnade"), 24 Wellensets gegen Harkim, Story- und Dialog-Entwürfe.
+- [ ] 🧑 Offene Süd-Lore entscheiden (Hauptstadt, Schamane, Offizier, Gefährten, Ardavans Kampfstil).
+- *Done:* Azar ist vollständig durchspielbar.
+
+## ✨ M12 — Feature-komplett & Politur
+*Ziel: Das Spiel ist mit Platzhalter-Grafik „fertig" und an Tester:innen gebbar.*
+- [ ] 🤖 Balance-Durchlauf aller 72+ Karten über den Sim-Bericht, Ökonomie-Kurve je Feldzug.
+- [ ] 🤖 **Audio-Platzhalter**: Musik je Szene/Akt/Boss, SFX für Treffer, Tod, Setzen, Fähigkeiten, UI (lizenzfrei, Liste in `MUSIC.md`).
+- [ ] 🤖 Epilog (fraktionsübergreifend, Yskaria/Lorin), Credits, Abschluss-Freischaltungen.
+- [ ] 🤖 EN-Lokalisierung aller Entwürfe, Loc-Test grün.
+- [ ] 🤖 Save-Migration über alle Phase-B-Formatänderungen getestet (alter Demo-Spielstand lädt).
+- [ ] 🤖 Einstellungen vervollständigen (Lautstärken, Auto-Fähigkeiten, Tempo-Standard, Hinweise an/aus).
+- [ ] 🤖 Performance-Budget in `CLAUDE.md` eintragen; Windows- und Android-Builds aktualisieren.
+- [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen (`scenes/perf_test`, aus M1/M3 offen).
+- [ ] 🧑 Playtest auf PC und Handy, Feedback zu Spielgefühl und Ökonomie (aus M2/M6 offen); Demo an Tester:innen geben.
+- *Done:* Alle drei Feldzüge sind vom Anfang bis zu beiden Enden spielbar, alle Tests sind grün, die Builds laufen auf PC und dem Testgerät.
+
+---
+
+## 🌌 Phase C — Danach (bewusst nicht im aktuellen Ziel)
+- **Echte Assets:** Asset-Pipeline festzurren (Flux-Standbild je Einheit, Freistellen, Ablagepfade, Referenz-Einheit als Stiltest — aus M1 offen), dann Rosters, Tilesets und Cutscenes nach `ASSETS.md`/`ARTBOOK.md`. Dank `UnitVisual` und Texturfeldern nur Verdrahtung, kein Umbau.
+- **Ritual & Endgame:** Verschmelzung Champion → Legende → Mythos; Schwellenwelt (Endlosmodus gegen Myrkur, Skalierung, Score); Verteidigungs-Layout serialisierbar (Vorbereitung auf asynchrones PvP).
+- **Monetarisierung & Release:** Unlock-Kauf (Google Play Billing) + Rewarded Ads hinter einer Schnittstelle (PC läuft ohne), Release-Keystore, Store-Konten, Store-Assets, Datenschutzerklärung; Key Art, Poster, Social Media nach `ARTBOOK.md` §3–4. ⚠️ Plugins früh mit Compatibility-Renderer prüfen.
+- **DLC:** Romanbände 2–7, ggf. spielbarer Drache, Alyria.
+
+## ❓ Offene Entscheidungen
+- 🧑 Dämonen-Platzhalter: `myr_imp`/`myr_demon_lord` zu Myrks umdeuten oder in die Drachen-Fraktion `drc_` verschieben? 💡 Verschieben — die Dämonen dienen laut `LORE.md` dem Drachen. *(M8)*
+- 🧑 Egon: Freischaltung schon nach `zir_a1_03` (bisheriger Platzhalter-Boss) oder erst nach `zir_a1_09` (Roman)? 💡 Karte 9. *(M9)*
+- 🧑 Prolog mit spielbarem Lorin — ja oder nein? 💡 Ja, kurz und als Teaser. *(M9)*
+- 🧑 Arnora: Verbündete oder Gegnerin? *(M10)*
+- 🤝 Konkrete Zahlen: Startguthaben, Regeneration, Kosten je Tier, Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten, Justierung über den Balance-Bericht und Playtests. *(M8–M12)*
+- 🤝 Ritual-Details und Rewarded-Ads-Belohnungen *(Phase C)*.
+- Lore-Fragen (Harkims Splitter, Uktrasul, Süd-Namen, Aussehen für Bilder …): `LORE.md` §9.
+
+## 🔄 Querschnitt-Tracks (laufen parallel)
+- **Lore & Story** 🧑 entscheidet offene Fragen in `LORE.md` §9; 🤖 überträgt sie in `STORY.md`/`FACTIONS.md` und die Text-Entwürfe.
+- **Texte** 🤖 schreibt Entwürfe direkt in `localization/text.csv` (DE, EN folgt in M12); 🧑 korrigiert. Ungeprüfte Entwürfe bleiben in `STORY.md` als 💡 markiert.
+- **Assets** 🧑 darf jederzeit Bilder liefern (`ASSETS.md`, `ARTBOOK.md`); 🤖 verdrahtet sie. Kein Blocker für Phase B.
+- **Performance** 🤖 hält das Einheiten-Budget im Blick (Bosse + Beschwörungen + Horden), 🧑 misst auf dem Testgerät.
+- **Balancing** 🤝 bei jedem neuen Inhalt, gestützt auf den Sim-Bericht.
+- **Tests** 🤖 jede neue Mechanik headless absichern; generierter Content muss Validator und Probelauf bestehen.
 
 ## ⚠️ Hauptrisiken
-1. **Content-Menge.** 24 Layouts × 3 Feldzüge sind vor allem hunderte komponierte Wellen. Das Editor-Tool (M5) ist die Gegenmaßnahme, nicht ein Extra.
-2. **Mobile-Budget.** Blocking + Kasernen-Trupps + Horden erzeugen viele gleichzeitige Einheiten, und das Testgerät ist schwach. Ab M1 messen, sonst wird spät umgebaut.
-3. **Attrition-Sackgasse.** Persistente Helden-HP plus dünne Heldenbank plus knappe Währung kann Spieler feststecken lassen. Anwerben und Idle-Ertrag helfen; das Sicherheitsventil wird in M6 festgelegt.
-4. **Asset-Konsistenz.** Flux liefert Standbilder, keine konsistenten Animationen; vier Fraktionen in einem Stil zu halten ist schwer. Gegenmaßnahme: Tween-first-Darstellung, Referenzbilder + Seeds je Fraktion, `SpriteFrames` nur dort, wo es sich lohnt.
-5. **Monetarisierungs-Technik.** Werbe- und Billing-Plugins für Godot/Android sind Drittanbieter-Code; früh (spätestens M7) mit einem Prototyp prüfen, dass sie mit Compatibility-Renderer und der Godot-Version laufen.
-
-## Aufgabenteilung auf einen Blick
-| | 🤖 Claude | 🧑 Sebastian | 🤝 Gemeinsam |
-|---|---|---|---|
-| **Fokus** | Code, Systeme, UI, Editor-Tool, Tests, Docs, Builds, Asset-Verdrahtung, Übernahme aus Eldmyrdur | Lore, Assets (Flux), kreative/narrative Entscheidungen, Maps im Editor, Playtest auf dem Handy, Konten, Business | Design- und Balance-Feinschliff, Ökonomie, Fraktionsidentität, Asset-Pipeline |
-| **Nächste Schritte** | M0 Fundament (Kopierrunde, Compatibility, Landscape), dann M1 Iso-Grid | Lore-Material liefern, Stil-Referenz für Zireal, Ordnerstruktur absegnen | Asset-Pipeline (Flux → Iso-Standbild), Match-Ökonomie, Zielregel-Matrix |
+1. **Content-Menge.** 24 Layouts × 3 Feldzüge (+ Akt-3-Varianten) sind rund 90 Wellensets. Gegenmaßnahme: Generator + Validator + Sim-Bericht (M7) statt Handarbeit — Qualität entsteht durch Nachfeilen der Schlüsselkarten.
+2. **Generierte Gleichförmigkeit.** Generierte Karten fühlen sich schnell gleich an. Gegenmaßnahme: handverlesene Archetypen statt reinem Zufall, Bosskarten und Story-Karten gezielt nachbearbeiten.
+3. **Mobile-Budget.** Blocking + Kasernen + Horden + Boss-Beschwörungen erzeugen viele gleichzeitige Einheiten. Die Messung auf dem Testgerät fehlt noch — spätestens vor M12 nachholen.
+4. **Attrition-Sackgasse.** Persistente HP + dünne Heldenbank + knappe Währung können Spieler feststecken lassen. Sicherheitsventil steht; der Balance-Bericht prüft, ob jeder Akt mit dem Starter-Roster schaffbar bleibt.
+5. **Lore-Lücken (v. a. Süden).** Blockieren nicht: Claude schreibt 💡-Entwürfe, die IDs bleiben, Texte werden später ersetzt.
+6. **Asset-Konsistenz (Phase C).** Tween-first-Darstellung, Referenzbilder + Seeds je Fraktion, `SpriteFrames` nur, wo es sich lohnt.
 
 ## 🙋 Wo ich (Claude) deinen Input brauche
 | Wann | Was | Form |
 |---|---|---|
-| M0 | Ordnerstruktur/Namenskonventionen absegnen, Umzug committen lassen | kurzes OK |
-| M1 | Referenzbild für den Iso-Stil (eine Zireal-Einheit), Performance-Messung auf dem alten Handy | Bild + Zahlen |
-| M2 | Playtest-Feedback zum Blocking-Gefühl, erste Werte gemeinsam | Session/Notizen |
-| M3 | Truppen- und Turmtypen für Zireal | Liste in `FACTIONS.md` |
-| M4 | Zireal-Helden-Roster (Name, Klasse, Tier, Fähigkeits-Fantasy) | `FACTIONS.md` |
-| M6 | Ökonomie-Rahmen (wie „grindy" darf es sein?), Demo-Tester:innen | Gespräch |
-| M7 | Story-Beats, Dialogtexte, Seitenwahl-Rahmung, Demo-Grenze | `STORY.md` |
-| laufend | Lore zu Talathon, den Fraktionen und dem Bezug zu Eldmyrdur | `FACTIONS.md`/`STORY.md` |
+| vor M8 | Dämonen → Drachen-Fraktion? | kurzes OK |
+| M9 | Egon-Zeitpunkt, Prolog ja/nein, Korrektur der Zirael-Texte, Story-Beats Akt 2/3 | Antworten / Anmerkungen in `STORY.md` |
+| M10 | Arnora, Korrektur der Gol'dagath-Texte | Antworten / Anmerkungen |
+| M11 | Süd-Lore (Namen, Ardavans Kampfstil) — oder OK zu meinen Entwürfen | `LORE.md` §9 |
+| M12 | Messung auf dem alten Handy, Playtest-Feedback, Tester:innen | Zahlen + Notizen |
+| laufend | Lore-Antworten, gern auch Bilder | `LORE.md` / `ASSETS.md` |

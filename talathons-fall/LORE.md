@@ -356,3 +356,5 @@ Schwarzwasser. Ist der Beiname vertauscht?
 8. Süden: Wie heißen Hauptstadt, Schamane, Offizier und Ardavans Gefährten? Was zeichnet Ardavan aus?
 9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
 10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?
+11. Aussehen für die Bilder (`ARTBOOK.md` nutzt bis dahin 💡-Entwürfe oder Silhouetten): Ardavan, Harkim,
+    Blutsonne, Ascharam, Mak'gorax, der Wärelf, Illya im Dracul-Modus.
