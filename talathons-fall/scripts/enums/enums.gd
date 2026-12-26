@@ -40,6 +40,9 @@ enum ActVariant { NONE, NOBLE, CORRUPT }
 
 enum CityService { HEAL, RECRUIT, TRAINING, HEROES, CAMPAIGN }
 
+## Game difficulty. HARD can only be picked for a new game and is locked afterwards.
+enum Difficulty { EASY, NORMAL, HARD }
+
 
 static func tier_name_key(t: int) -> String:
 	match t:
@@ -97,6 +100,13 @@ static func equip_slot_name_key(slot: int) -> String:
 		EquipSlot.ARMOR: return "UI_SLOT_ARMOR"
 		EquipSlot.TALISMAN: return "UI_SLOT_TALISMAN"
 	return "UI_SLOT_WEAPON"
+
+
+static func difficulty_name_key(d: int) -> String:
+	match d:
+		Difficulty.EASY: return "UI_DIFF_EASY"
+		Difficulty.HARD: return "UI_DIFF_HARD"
+	return "UI_DIFF_NORMAL"
 
 
 static func transform_state_key(t: int) -> String:

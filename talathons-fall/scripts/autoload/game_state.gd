@@ -8,11 +8,22 @@ signal currencies_changed
 const GOLD := "gold"
 const ENERGY_NOBLE := "energy_noble"
 const ENERGY_CORRUPT := "energy_corrupt"
+const POTION := "potion_heal"
+## Per-campaign economy: these fields belong to the active faction; the other
+## factions keep theirs in "wallets" until the player switches campaign.
+const WALLET_FIELDS := ["owned_heroes", "team_ids", "loadout_buildings", "hero_hp", "hero_transform",
+	"currencies", "item_instances", "equipped", "troop_levels"]
 
 # --- Persistent -------------------------------------------------------------
 var faction_id: String = ""
-## faction_id -> { "cleared": Array[String] of WaveSet ids, "side": Enums.ActVariant }
+## faction_id -> { "cleared": Array[String] of WaveSet ids, "side": Enums.ActVariant, "stars": { ws_id: 1..3 } }
 var campaigns: Dictionary = {}
+## Enums.Difficulty. HARD is chosen with a new game and can never be changed.
+var difficulty: int = Enums.Difficulty.NORMAL
+## Campaigns the player may start / switch to.
+var unlocked_factions: Array[String] = []
+## faction_id -> stashed WALLET_FIELDS of every inactive campaign.
+var wallets: Dictionary = {}
 var owned_heroes: Array[String] = []
 ## Last chosen loadout (heroes / buildings).
 var team_ids: Array[String] = []
@@ -68,29 +79,118 @@ func reset() -> void:
 	seen_dialogs = [] as Array[String]
 	last_tick_unix = 0
 	full_unlocked = false
+	difficulty = Enums.Difficulty.NORMAL
+	unlocked_factions = [] as Array[String]
+	wallets = {}
 	pending_waveset = null
 	pending_dialog = null
 	last_result = {}
 	last_idle_report = {}
 
 
-func start_new_game(fid := "zireal") -> void:
+func start_new_game(fid := "zireal", diff := Enums.Difficulty.NORMAL) -> void:
 	reset()
+	difficulty = diff
 	faction_id = fid
-	campaign(fid)
-	currencies[GOLD] = economy().start_gold
-	var f := ContentDB.get_faction(fid)
-	if f != null:
-		if f.starter_hero_id != "":
-			own(f.starter_hero_id)
-			team_ids = [f.starter_hero_id] as Array[String]
-		for t in f.towers:
-			loadout_buildings.append(t.id)
-		for b in f.barracks:
-			loadout_buildings.append(b.id)
+	unlocked_factions = [fid] as Array[String]
+	_init_wallet(fid)
 	last_tick_unix = int(Time.get_unix_time_from_system())
 	roster_changed.emit()
 	currencies_changed.emit()
+
+
+# Fresh economy of a campaign: start gold, starter hero, all faction buildings.
+func _init_wallet(fid: String) -> void:
+	_clear_wallet()
+	campaign(fid)
+	currencies[GOLD] = economy().start_gold
+	var f := ContentDB.get_faction(fid)
+	if f == null:
+		return
+	if f.starter_hero_id != "":
+		own(f.starter_hero_id)
+		team_ids = [f.starter_hero_id] as Array[String]
+	for t in f.towers:
+		loadout_buildings.append(t.id)
+	for b in f.barracks:
+		loadout_buildings.append(b.id)
+
+
+func _clear_wallet() -> void:
+	owned_heroes = [] as Array[String]
+	team_ids = [] as Array[String]
+	loadout_buildings = [] as Array[String]
+	hero_hp = {}
+	hero_transform = {}
+	currencies = {}
+	item_instances = {}
+	equipped = {}
+	troop_levels = {}
+
+
+func stash_wallet() -> Dictionary:
+	var w := {}
+	for k in WALLET_FIELDS:
+		w[k] = get(k).duplicate(true)
+	return w
+
+
+func load_wallet(w: Dictionary) -> void:
+	_clear_wallet()
+	for k in WALLET_FIELDS:
+		if not w.has(k):
+			continue
+		var cur = get(k)
+		if cur is Array:
+			cur.assign(w[k])
+		else:
+			set(k, w[k].duplicate(true))
+
+
+# ---------------------------------------------------------------------------
+# Difficulty + campaign switching
+# ---------------------------------------------------------------------------
+## Easy/Normal can be swapped any time; Hard is locked in for good.
+func can_change_difficulty() -> bool:
+	return difficulty != Enums.Difficulty.HARD
+
+
+func set_difficulty(d: int) -> bool:
+	if not can_change_difficulty() or d == Enums.Difficulty.HARD:
+		return false
+	difficulty = d
+	return true
+
+
+func is_faction_unlocked(fid: String) -> bool:
+	return fid in unlocked_factions
+
+
+func unlock_faction(fid: String) -> bool:
+	var f := ContentDB.get_faction(fid)
+	if f == null or not f.playable or is_faction_unlocked(fid):
+		return false
+	unlocked_factions.append(fid)
+	return true
+
+
+## Activates another campaign with its own economy (created fresh on first visit).
+func switch_faction(fid: String) -> bool:
+	if not is_faction_unlocked(fid):
+		return false
+	if fid == faction_id:
+		return true
+	if faction_id != "":
+		wallets[faction_id] = stash_wallet()
+	faction_id = fid
+	if wallets.has(fid):
+		load_wallet(wallets[fid])
+		wallets.erase(fid)
+	else:
+		_init_wallet(fid)
+	roster_changed.emit()
+	currencies_changed.emit()
+	return true
 
 
 func has_seen(dialog_id: String) -> bool:
@@ -271,7 +371,7 @@ func recruit(id: String) -> bool:
 func campaign(fid := "") -> Dictionary:
 	var key := fid if fid != "" else faction_id
 	if not campaigns.has(key):
-		campaigns[key] = { "cleared": [], "side": Enums.ActVariant.NONE }
+		campaigns[key] = { "cleared": [], "side": Enums.ActVariant.NONE, "stars": {} }
 	return campaigns[key]
 
 
@@ -305,8 +405,23 @@ func chosen_side(fid := "") -> int:
 
 
 func choose_side(variant: int, fid := "") -> void:
-	if chosen_side(fid) == Enums.ActVariant.NONE:
-		campaign(fid)["side"] = variant
+	if chosen_side(fid) != Enums.ActVariant.NONE:
+		return
+	campaign(fid)["side"] = variant
+	var f := ContentDB.get_faction(fid if fid != "" else faction_id)
+	if f != null and f.unlocks_faction_id != "":
+		unlock_faction(f.unlocks_faction_id)
+
+
+func map_stars(ws_id: String, fid := "") -> int:
+	return int(campaign(fid).get("stars", {}).get(ws_id, 0))
+
+
+func faction_stars(fid := "") -> int:
+	var n := 0
+	for v in campaign(fid).get("stars", {}).values():
+		n += int(v)
+	return n
 
 
 func _act_of(ws: WaveSet) -> ActData:
@@ -548,7 +663,7 @@ func apply_elapsed(now_unix: int) -> Dictionary:
 	var report := { "seconds": secs, "gold": 0, "healed": 0 }
 	if secs <= 0.0:
 		return report
-	report["gold"] = Idle.gold_for(secs, cleared_count(), economy())
+	report["gold"] = Idle.gold_for(secs, cleared_count(faction_id), economy())
 	add_currency(GOLD, report["gold"])
 	report["healed"] = regen_all(Idle.heal_ratio_for(secs, economy()))
 	return report
@@ -557,10 +672,13 @@ func apply_elapsed(now_unix: int) -> Dictionary:
 # ---------------------------------------------------------------------------
 # Match result
 # ---------------------------------------------------------------------------
-# result: { "victory": bool, "hero_hp": { id: hp } }. Returns the reward summary.
+# result: { "victory": bool, "hero_hp": { id: hp }, "lives": int, "potions_used": int }.
+# Returns the reward summary.
 func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 	var rewards := { "victory": bool(result.get("victory", false)), "gold": 0, "material": 0,
-		"energy": 0, "energy_id": "", "items": [], "first_clear": false, "new_hero": "", "level_up": false }
+		"energy": 0, "energy_id": "", "items": [], "first_clear": false, "new_hero": "", "level_up": false,
+		"stars": 0, "best_stars": 0 }
+	add_currency(POTION, -int(result.get("potions_used", 0)))
 	var hp: Dictionary = result.get("hero_hp", {})
 	for id in hp:
 		var h := ContentDB.get_hero(id)
@@ -575,12 +693,19 @@ func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 
 	var first := not is_cleared(ws.id)
 	rewards["first_clear"] = first
+	var stars := Progression.stars_for(int(result.get("lives", ws.lives)), ws.lives)
+	var stars_dict: Dictionary = campaign(ws.faction_id)["stars"]
+	stars_dict[ws.id] = maxi(int(stars_dict.get(ws.id, 0)), stars)
+	rewards["stars"] = stars
+	rewards["best_stars"] = stars_dict[ws.id]
 	var level_before := story_level(ws.faction_id)
-	var gold := ws.reward_gold if first else int(ws.reward_gold * economy().repeat_gold_ratio)
+	var mult := economy().reward_mult_for(difficulty)
+	var gold := int(ws.reward_gold * mult * (1.0 if first else economy().repeat_gold_ratio))
 	rewards["gold"] = gold
 	add_currency(GOLD, gold)
-	rewards["material"] = ws.reward_material
-	add_currency(material_id(ws.faction_id), ws.reward_material)
+	var mat := int(round(ws.reward_material * (1.0 if first else economy().repeat_material_ratio)))
+	rewards["material"] = mat
+	add_currency(material_id(ws.faction_id), mat)
 	if first:
 		campaign(ws.faction_id)["cleared"].append(ws.id)
 		var a := _act_of(ws)

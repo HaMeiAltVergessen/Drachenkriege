@@ -40,7 +40,20 @@ func _run() -> void:
 	expect(GameState.has_seen("zir_a1_01_intro"), "seen dialogs restored")
 	expect(GameState.full_unlocked, "unlock flag restored")
 
-	# Future-proofing: an unversioned dict still loads (migration hook).
+	expect_eq(GameState.difficulty, Enums.Difficulty.NORMAL, "difficulty restored")
+	expect(GameState.is_faction_unlocked("zireal"), "unlocked campaigns restored")
+
+	# v1 save (pre-campaign economies): top-level economy becomes the active wallet.
 	var legacy := before.duplicate(true)
 	legacy.erase("version")
-	expect(SaveManager.from_dict(legacy), "unversioned save loads")
+	legacy.erase("difficulty")
+	legacy.erase("unlocked_factions")
+	legacy.erase("wallets")
+	legacy["campaigns"] = { "zireal": { "cleared": ["zir_a1_01"], "side": 1 } }
+	expect(SaveManager.from_dict(legacy), "v1 save loads")
+	expect_eq(GameState.get_currency(GameState.GOLD), before["currencies"]["gold"], "v1 gold kept")
+	expect(GameState.is_owned("zir_archer"), "v1 roster kept")
+	expect(GameState.is_faction_unlocked("zireal"), "v1 active faction unlocked")
+	expect_eq(GameState.difficulty, Enums.Difficulty.NORMAL, "v1 defaults to normal")
+	expect_eq(GameState.map_stars("zir_a1_01"), 0, "v1 has no stars yet")
+	expect_eq(SaveManager.to_dict()["version"], SaveManager.VERSION, "saved as current version")

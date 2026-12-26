@@ -14,6 +14,9 @@ func _run() -> void:
 	_test_troop_upgrades()
 	_test_map_locks()
 	_test_match_result()
+	_test_stars()
+	_test_difficulty()
+	_test_campaign_switch()
 
 
 func _fresh() -> void:
@@ -187,3 +190,84 @@ func _test_match_result() -> void:
 	var r2 := GameState.apply_match_result(ws, { "victory": true, "hero_hp": {} })
 	expect(not r2["first_clear"] and r2["new_hero"] == "", "repeat clear")
 	expect_eq(r2["gold"], int(ws.reward_gold * 0.5), "half gold on repeat")
+	expect_eq(r2["material"], int(round(ws.reward_material * 0.5)), "half material on repeat")
+	expect(not r2["level_up"], "no story level on repeat")
+
+
+func _test_stars() -> void:
+	expect_eq(Progression.stars_for(3, 3), 3, "no life lost = 3 stars")
+	expect_eq(Progression.stars_for(2, 3), 2, "one life lost = 2 stars")
+	expect_eq(Progression.stars_for(1, 3), 1, "two lost = 1 star")
+	expect_eq(Progression.stars_for(0, 3), 0, "lost = 0 stars")
+	_fresh()
+	var ws := ContentDB.get_waveset("zir_a1_01")
+	var r := GameState.apply_match_result(ws, { "victory": true, "hero_hp": {}, "lives": ws.lives - 1 })
+	expect_eq(r["stars"], 2, "stars from remaining lives")
+	GameState.apply_match_result(ws, { "victory": true, "hero_hp": {}, "lives": ws.lives })
+	expect_eq(GameState.map_stars(ws.id), 3, "best rating is kept and improved")
+	GameState.apply_match_result(ws, { "victory": true, "hero_hp": {}, "lives": 1 })
+	expect_eq(GameState.map_stars(ws.id), 3, "worse replay does not lower stars")
+	expect_eq(GameState.faction_stars(), 3, "faction star total")
+
+
+func _test_difficulty() -> void:
+	GameState.start_new_game("zireal", Enums.Difficulty.NORMAL)
+	expect(GameState.set_difficulty(Enums.Difficulty.EASY), "normal -> easy allowed")
+	expect(GameState.set_difficulty(Enums.Difficulty.NORMAL), "easy -> normal allowed")
+	expect(not GameState.set_difficulty(Enums.Difficulty.HARD), "hard only with a new game")
+	GameState.start_new_game("zireal", Enums.Difficulty.HARD)
+	expect(not GameState.can_change_difficulty(), "hard is locked")
+	expect(not GameState.set_difficulty(Enums.Difficulty.EASY), "cannot leave hard")
+	expect_eq(GameState.difficulty, Enums.Difficulty.HARD, "still hard")
+	var eco := ContentDB.economy
+	expect(eco.hp_mult(Enums.Difficulty.HARD) > eco.hp_mult(Enums.Difficulty.NORMAL), "hard enemies have more HP")
+	expect(eco.hp_mult(Enums.Difficulty.EASY) < 1.0, "easy enemies have less HP")
+	var ws := ContentDB.get_waveset("zir_a1_01")
+	var r := GameState.apply_match_result(ws, { "victory": true, "hero_hp": {} })
+	expect_eq(r["gold"], int(ws.reward_gold * eco.reward_mult_for(Enums.Difficulty.HARD)), "hard reward bonus")
+	# The sim applies the multipliers to spawned enemies.
+	var sim := MatchSim.new()
+	sim.setup(ws, [])
+	sim.enemy_hp_mult = 2.0
+	var u := sim.spawn_enemy(ContentDB.get_unit("myr_imp"))
+	expect_eq(u.max_hp, ContentDB.get_unit("myr_imp").max_hp * 2.0, "enemy HP scaled")
+	expect_eq(u.hp, u.max_hp, "spawned at full scaled HP")
+	sim.dispose()
+
+
+# Separate economies per campaign, unlock via the act-3 side choice.
+func _test_campaign_switch() -> void:
+	_fresh()
+	var other := FactionData.new()
+	other.id = "test_north"
+	other.playable = true
+	other.material_id = "mat_test"
+	ContentDB.factions[other.id] = other
+	var z := ContentDB.get_faction("zireal")
+	var old_unlock := z.unlocks_faction_id
+	z.unlocks_faction_id = other.id
+
+	expect(not GameState.switch_faction(other.id), "locked campaign cannot be entered")
+	GameState.add_currency(GameState.GOLD, 500)
+	GameState.own("zir_archer")
+	var zir_gold := GameState.get_currency(GameState.GOLD)
+	GameState.choose_side(Enums.ActVariant.NOBLE)
+	expect(GameState.is_faction_unlocked(other.id), "side choice unlocks the next campaign")
+	expect(GameState.switch_faction(other.id), "switch to the new campaign")
+	expect_eq(GameState.get_currency(GameState.GOLD), ContentDB.economy.start_gold, "new campaign starts with its own gold")
+	expect(not GameState.is_owned("zir_archer"), "heroes stay with their campaign")
+	GameState.add_currency(GameState.GOLD, 7)
+	expect(GameState.switch_faction("zireal"), "switch back")
+	expect_eq(GameState.get_currency(GameState.GOLD), zir_gold, "zirael gold untouched")
+	expect(GameState.is_owned("zir_archer"), "zirael roster restored")
+
+	# Wallets survive save/load.
+	SaveManager.save_game()
+	GameState.reset()
+	expect(SaveManager.load_game(), "load with wallets")
+	expect(GameState.switch_faction(other.id), "switch after load")
+	expect_eq(GameState.get_currency(GameState.GOLD), ContentDB.economy.start_gold + 7, "stashed wallet restored from save")
+
+	z.unlocks_faction_id = old_unlock
+	ContentDB.factions.erase(other.id)
+	GameState.start_new_game("zireal")

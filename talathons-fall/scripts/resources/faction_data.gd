@@ -12,6 +12,8 @@ extends Resource
 @export var material_id: String = ""
 @export var material_name_key: String = ""
 @export var starter_hero_id: String = ""
+## Campaign unlocked when this faction picks its act-3 side ("" = none).
+@export var unlocks_faction_id: String = ""
 @export var acts: Array[ActData] = []
 @export var cities: Array[CityData] = []
 @export var towers: Array[TowerData] = []

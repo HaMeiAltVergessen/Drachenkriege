@@ -28,10 +28,10 @@ die Handlung im Sinne des Romans weiter und dürfen mit späteren Bänden abgegl
 **Feinde:** Myrkur (über Rückblenden und Dämonen), ab Akt 2 Gol'dagath. **Grundmotiv:** Freundschaft,
 die an Lorin zerbricht, und ein Krieg, den keiner gewinnen kann.
 
-### Prolog 💡 (eine Karte, außerhalb der Akte)
+### Prolog ✅ (eine Karte vor Akt 1 = Tutorial)
 | Karte | Beat | Beleg |
 |---|---|---|
-| `zir_p_00` Reich der Nebel | Lorin auf dem Weg ins Tal von Isora. Er kann mit voller Macht kurz **gespielt** werden (Teaser auf den Mythos), dann greifen die Siegel. | 📖 Prolog |
+| `zir_p_00` Reich der Nebel | ✅ **Tutorial-Karte.** Lorin auf dem Weg ins Tal von Isora, mit voller Macht kurz **spielbar** (Teaser auf den Mythos), dann greifen die Siegel. Thorgrimm führt durch die Grundlagen (Setzen, Blocken, Rückzug, Turm, Fähigkeit). | 📖 Prolog |
 
 ### Akt 1 — Lassau (9 Karten)
 💡 Wechsel aus **Rückblenden** auf die Kinderabenteuer, in denen Lorin die Gruppe rettet (Kap. 15), und der
@@ -49,8 +49,7 @@ die an Lorin zerbricht, und ein Krieg, den keiner gewinnen kann.
 | `zir_a1_08` 💡 *Das Feldlager* | Söldner strömen nach Lassau, Egon trifft auf Lorin | 📖 Kap. 18 | – |
 | `zir_a1_09` 💡 *Der Kopf in der Truhe* | Akt-Boss. Kriegserklärung an Gol'dagath, Egons Pakt mit Ascharam → **Egon (Legende) schließt sich an** | 📖 Kap. 21, 22 | – |
 
-❓ Mit `zir_a1_03` gibt es noch den bestehenden Platzhalter-Boss, der den Klingensänger (= Egon) freischaltet.
-Soll Egon erst bei Karte 9 kommen (passt zum Roman) oder früher?
+✅ Egon schließt sich erst nach `zir_a1_09` an, wie im Roman. Der bisherige Platzhalter-Boss auf `zir_a1_03` schaltet ihn nicht mehr frei.
 
 ### Akt 2 — Der Marsch nach Norden (8 Karten) 💡
 Thorgrimm wird Hauptmann, Lorin sein Berater. Das Heer zieht an Reich der Nebel und Slôd hima drauja vorbei
@@ -124,5 +123,4 @@ Yskaria trifft Lorin im Reich der Träume. Teaser auf Band 2 und Alyria (DLC).
 - Wer erzählt? 💡 Der jeweilige POV-Held des Feldzugs spricht Intro und Outro, Hub-Dialoge kommen von den Gefährten.
 - Ton: 📖 Der Roman ist derb, humorvoll und düster (Grom, Lorin) — so übernehmen?
 - Verbindung zu Eldmyrdur: Welche Figuren oder Ereignisse dürfen als Cameo auftauchen (Myrkur ist dieselbe Macht)?
-- Prolog mit spielbarem Lorin — ja oder nein?
 - Weitere offene Lore-Fragen stehen in `LORE.md`, Abschnitt 9.

@@ -34,7 +34,38 @@ extends Resource
 @export_group("Rewards")
 ## Gold fraction on repeat clears.
 @export var repeat_gold_ratio: float = 0.5
+## Material fraction on repeat clears.
+@export var repeat_material_ratio: float = 0.5
+
+@export_group("Difficulty")
+## Per Enums.Difficulty (Easy, Normal, Hard): enemy HP / attack and reward multipliers.
+@export var enemy_hp_mult: Array[float] = [0.7, 1.0, 1.35]
+@export var enemy_attack_mult: Array[float] = [0.75, 1.0, 1.25]
+@export var reward_mult: Array[float] = [1.0, 1.0, 1.25]
+
+@export_group("Potions")
+## Fraction of max HP a healing potion restores (base and match).
+@export var potion_heal_ratio: float = 0.5
+@export var potion_price_gold: int = 40
+## Potions that can be taken into one match.
+@export var potion_loadout_max: int = 2
 
 
 func heal_mult(tier: int) -> float:
-	return heal_tier_mult[tier] if tier >= 0 and tier < heal_tier_mult.size() else 1.0
+	return _at(heal_tier_mult, tier)
+
+
+func hp_mult(difficulty: int) -> float:
+	return _at(enemy_hp_mult, difficulty)
+
+
+func attack_mult(difficulty: int) -> float:
+	return _at(enemy_attack_mult, difficulty)
+
+
+func reward_mult_for(difficulty: int) -> float:
+	return _at(reward_mult, difficulty)
+
+
+static func _at(arr: Array[float], i: int) -> float:
+	return arr[i] if i >= 0 and i < arr.size() else 1.0

@@ -72,6 +72,18 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (Phase C) |
 | Idle | Gold + Heilung ticken offline, Soft-Cap **8 h** |
 | Demo-Grenze | **Zirael Akt 1** (Flag im Save) |
+| Feldzug-Reihenfolge | ✅ **Nacheinander**: Gol'dagath öffnet mit Ziraels Seitenwahl (Akt 2 fertig), Azar mit der von Gol'dagath. Danach frei wechselbar |
+| Wirtschaft je Feldzug | ✅ **Komplett getrennt** (Gold, Material, Helden, Ausrüstung, Truppen-Stufen). Nach allen drei Feldzügen (Phase C) werden Gold + Ausrüstung geteilt |
+| Schwierigkeit | ✅ Leicht/Normal jederzeit umschaltbar. **Schwer nur beim neuen Spiel, danach dauerhaft gesperrt** (Warnhinweis). Feldzug auf Schwer geschafft → später **„Schicksalsschlacht"** (extrem schwer, Phase C) |
+| Wertung | ✅ **Sterne 1–3 nach Restleben** (3 = kein Leben verloren) |
+| Wiederholen | ✅ Geschaffte Karten bringen **50 % Gold/Material** und normale Loot-Chance; Energie, Heldenstufe und Story-Helden nur beim ersten Sieg |
+| Siegbedingungen | ✅ Datenfeld je Karte: alle Wellen (Standard), **X Sekunden überleben**, **Boss besiegen** |
+| Bosse | ✅ **Phasen (HP-Schwellen) + 2–3 Fähigkeiten aus einem Baukasten** (Diener beschwören, Flächenschlag, Schild, Sprung über Blocker, Raserei), HP-Leiste + Ansage. **Boss-Leak = sofort verloren** |
+| Zwischensequenzen | ✅ **Bild-Panels + Dialog** (Bild-IDs aus `ARTBOOK.md` §2, bis dahin Farbfläche), vor der Karte, nach dem Sieg, mitten im Match (pausiert) und an Akt-Grenzen; überspringbar |
+| Kampagnenkarte | ✅ **Gezeichneter Weg** je Akt mit Stationen, Sternen, Boss-Symbol und Gabelung zur Seitenwahl |
+| Tutorial | ✅ **Prolog `zir_p_00` = Tutorial-Karte** (Lorin mit voller Macht + Thorgrimm, dann greifen die Siegel) |
+| Heil-Tränke | ✅ Loot/Kauf; heilen in der Basis, **bis zu 2 im Loadout** für den Einsatz im Match |
+| Layouts | ✅ **Handentworfen als Daten** (je Story-Beat), Akt 3 nutzt **dieselben 7 Layouts** für beide Varianten |
 | Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Band 2+ als DLC.** Details: `LORE.md` |
 | Welt & Mächte | **Talathon = der Planet.** **Myrkur** = Herrscher der „Götter", Finsternis, die als Licht erscheint (Myrks aus dem Schwarzen Wasser gehören dazu). **Der Drache** = Chaos + Feuer, eigene Fraktion |
 | Seitenwahl-Rahmung | **Finsternis vs. Chaos**: Veredelung = Avatar/Sklave der „Götter", Verderbnis = Bund mit dem Drachen. Gilt für alle Feldzüge |
@@ -107,25 +119,21 @@ Splitter-Fusion, im Code gebautes `ContentDB`, Fraktale/Endlos-Runs.
 *Reihenfolge = empfohlene Bearbeitung. M7 ist das Werkzeug für alles danach und wird zuerst einzeln geplant.*
 
 ## 🧰 M7 — Content-Werkzeuge & Systemlücken
-*Ziel: Alles, was die Feldzüge brauchen, existiert als System; Karten und Wellen entstehen per Generator statt per Hand.*
-- [ ] 🤖 **Layout-Generator** (`tools/gen_campaign.gd`, Muster wie `tools/gen_placeholder_content.gd`: überschreibt nie Bestehendes): 24 Layout-Archetypen (9/8/7) mit steigender Komplexität — ein Pfad → Gabelung → mehrere Eingänge → Flieger-Routen → Bosskarten. Diagonal-Regel und Erreichbarkeit über `MapValidator`.
-- [ ] 🤖 **Wellen-Generator**: Wellen-Archetypen je Akt (Schwarm, Panzer-Kern, Flieger-Druck, Attentäter-Flanke, Belagerung, Boss-Welle), Wellenzahl nach Richtwert, Budget-Kurve über den Akt. Eingaben je Feldzug als kleine Datentabelle (Gegnerfraktion, Roster, Schwierigkeit).
-- [ ] 🤖 `content_sim_test` zum **Balance-Bericht** ausbauen: Sieg/Niederlage, Restleben, Dauer je Karte; Schwellen pro Akt als Warnung.
-- [ ] 🤖 **Boss-Mechaniken**: Phasen (HP-Schwellen), Spezialfähigkeiten (Beschwörung, Fläche, Schild, Sprung), Boss-HP-Leiste und Ansage. Baut auf `UnitData.is_boss` / `WaveSet.is_boss` auf, Verhalten als Daten.
-- [ ] 🤖 **Cutscene-Szene**: Dialog + Platzhalter-Hintergrund (Farbfläche/Titel mit Bild-ID aus `ARTBOOK.md` §2) + Musik-Key; vor/nach Karten und an Akt-Grenzen auslösbar, überspringbar, im Save als gesehen markiert.
-- [ ] 🤖 **Kampagnenkarte mit Stationen** (Akt-Weg, Fortschritt, Sperrgründe, Boss-Markierung, Seitenwahl-Gabel), ersetzt bzw. erweitert die Kartenliste in `scenes/campaign/`.
-- [ ] 🤖 **Onboarding** auf den ersten Karten je Feldzug: kontextuelle Hinweise (Setzen, Blocken, Rückzug, Türme, Fähigkeit) statt Textwand.
-- [ ] 🤖 **Heil-Items als Verbrauchsgut** (aus M4 offen): Drop, Inventar, Einsatz in Basis und Loadout.
-- [ ] 🤖 **Fraktionswahl** im Hauptmenü (gesperrte Feldzüge sichtbar, Spielstände je Fraktion), Basis zeigt den gewählten Kontinent.
-- [ ] 🤖 **Prozedurale Platzhalter-Token** für Einheiten ohne Bild (Fraktionsfarbe + Kürzel + Klassen-Symbol), damit neue Rosters sofort lesbar sind.
-- [ ] 🤖 **Tileset-Reskin**: prozedurale Platzhalter-Tilesets je Fraktion (Farbwelt aus `ARTBOOK.md` §1.3), Zuweisung über `MapLayout.tileset` bzw. WaveSet-Override.
-- [ ] 🤖 Headless-Tests für alles Neue (Generator deterministisch, Boss-Phasen, Cutscene-Flags, Verbrauchsgut, Fraktionswahl).
-- *Done:* Ein kompletter Akt lässt sich per Generator erzeugen, alle Karten bestehen Validator und Probelauf, Bosse haben Phasen, Cutscenes und die Kampagnenkarte funktionieren.
+*Ziel: Alles, was die Feldzüge brauchen, existiert als System; Karten und Wellen entstehen per Generator statt per Hand.
+Entscheidungen siehe Design-Fundament (2026-12-26).*
+- [x] 🤖 **7.1 Doku:** Entscheidungen in ROADMAP/STORY/FACTIONS eingetragen.
+- [x] 🤖 **7.2 Save & Meta:** Wirtschaft je Feldzug (Migration alter Spielstände nach Zirael), Schwierigkeit (Schwer gesperrt), Sterne, Wiederholungs-Belohnung (50 %), Feldzug-Freischaltung über die Seitenwahl.
+- [ ] 🤖 **7.3 Match-Systeme:** Siegbedingungen (alle Wellen / überleben / Boss), Boss-Phasen + Fähigkeiten-Baukasten + HP-Leiste, Boss-Leak = Niederlage, Ereignis-Dialoge mitten im Match, Heil-Tränke (2 im Loadout), Sterne am Matchende.
+- [ ] 🤖 **7.4 Story-Präsentation:** Cutscene-Szene (Bild-Panels + Dialog) vor/nach Karten und an Akt-Grenzen, Kampagnenkarte als gezeichneter Weg, Hauptmenü mit Schwierigkeits- und Feldzugwahl.
+- [ ] 🤖 **7.5 Tutorial-Prolog `zir_p_00`:** Tutorial-Schritte als Daten + Overlay, Lorin als Gast-Held, überspringbar.
+- [ ] 🤖 **7.6 Content-Werkzeuge:** `tools/gen_campaign.gd` mit 24 handentworfenen Layouts, Wellen-Generator (Archetypen × Budget-Kurve), Balance-Bericht aus `content_sim_test`, prozedurale Platzhalter-Token, Tilesets je Fraktion. **Nachweis:** Zirael Akt 1 mit 9 Karten neu erzeugt.
+- [ ] 🤖 Headless-Tests für alles Neue.
+- *Done:* Neues Spiel → Schwierigkeit → Prolog-Tutorial → Kampagnenkarte → Zirael Akt 1 (9 Karten mit Intro/Outro, Boss mit Phasen, Sterne). Alle 24 Layouts bestehen den Validator, alle Tests sind grün.
 
 ## 👹 M8 — Gegner-Roster
 *Ziel: Jeder Feldzug hat glaubwürdige Feinde, die die ganze Zielregel-Matrix abdecken.*
 - [ ] 🤖 **Myrkur nach Band 1** umdeuten (IDs bleiben, Namen/Texte neu): kleiner Myrk (Nahkampf), großer einäugiger Myrk (Belagerer), Schleimwerfer (Fernkampf), Diener der Armee des Lichts (Flieger/Attentäter), Myrk-Fürst (Boss). Weitere Varianten für Akt 2–3.
-- [ ] 🤖 **Drachen-Fraktion `drc_`** (nur Gegner): Dämonen, Splitterträger, Feuerbrut, Drachenkinder; Bosse z. B. Mak'gorax. 💡 `myr_imp`/`myr_demon_lord` ziehen hierher um (siehe offene Entscheidungen).
+- [ ] 🤖 **Drachen-Fraktion `drc_`** (nur Gegner): Dämonen, Splitterträger, Feuerbrut, Drachenkinder; Bosse z. B. Mak'gorax. ✅ `myr_imp`/`myr_demon_lord` ziehen hierher um.
 - [ ] 🤖 **Spielbare Fraktionen als Gegner**: Gol'dagath-Clans gegen Zirael, Zirael-Heer gegen Gol'dagath (aus demselben Einheiten-Datensatz).
 - [ ] 🤖 **Azar-Feinde**: Harkims Erweckte und Besessene, Palastwachen; Harkim als Boss mit Splitter-Phase.
 - [ ] 🤖 Test: Jede Gegnerfraktion deckt alle 5 Zielregel-Klassen ab und hat mindestens einen Boss.
@@ -136,8 +144,8 @@ Splitter-Fusion, im Code gebautes `ContentDB`, Fraktale/Endlos-Runs.
 *Ziel: Zirael ist von Akt 1 bis zu beiden Akt-3-Enden durchspielbar.*
 - [ ] 🤖 Akt 1: Karten `zir_a1_04`–`09` nach `STORY.md` (Rückblenden + Gegenwart in Lassau), bestehende 1–3 an die Beats anpassen.
 - [ ] 🤖 Akt 2 (8 Karten, Marsch nach Norden) und Akt 3 in **zwei Varianten** (je 7 Karten, Finsternis/Chaos) mit eigener Energie.
-- [ ] 🤖 Prolog `zir_p_00` mit kurz spielbarem Lorin (falls ✅, siehe offene Entscheidungen).
 - [ ] 🤖 Neuer Held `zir_liliana` (Legende, Fläche, skaliert mit den Wellen), Rollen der übrigen Helden nach `FACTIONS.md` umbenennen.
+- [ ] 🤖 ✅ Egon (Legende) schließt sich erst nach `zir_a1_09` an (wie im Roman).
 - [ ] 🤖 Akt-Bosse je Akt, **Lorin (Mythos)** als Finale der Chaos-Variante bzw. Belohnung nach Feldzug-Ende.
 - [ ] 🤖 Dialog- und Cutscene-Entwürfe für alle Karten (Intro/Outro, Seitenwahl-Szene), Hub-Dialoge in allen 4 Städten.
 - [ ] 🤖 Fehlende Städte benennen (💡-Entwurf), Demo-Grenze nach Akt 1 prüfen.
@@ -151,7 +159,7 @@ Splitter-Fusion, im Code gebautes `ContentDB`, Fraktale/Endlos-Runs.
 - [ ] 🤖 Helden nach `FACTIONS.md`: Grom (Starter), Iskor, Reithur, Eisgeist-Schamane, Fala, Arnora, **Illya (Mythos)**; Fähigkeiten inkl. Dracul-Modus.
 - [ ] 🤖 2 Kasernen (Clankrieger, Klippenspringer), 2 Türme (Pfahlwall, Feuerstelle der Halle).
 - [ ] 🤖 24 Wellensets (Myrks an der Spalte, Feuerkopfs Leute, ab Akt 2 Zirael), Story- und Dialog-Entwürfe nach `STORY.md`.
-- [ ] 🧑 Texte korrigieren, Arnora als Verbündete oder Gegnerin entscheiden.
+- [ ] 🧑 Texte korrigieren. (✅ Arnora ist Verbündete und wird über die Story Legende.)
 - [ ] 🤝 Fraktionsidentität: gleiche Rollen, spürbar andere Werkzeuge.
 - *Done:* Gol'dagath ist vollständig durchspielbar und fühlt sich anders an als Zirael.
 
@@ -185,10 +193,6 @@ Splitter-Fusion, im Code gebautes `ContentDB`, Fraktale/Endlos-Runs.
 - **DLC:** Romanbände 2–7, ggf. spielbarer Drache, Alyria.
 
 ## ❓ Offene Entscheidungen
-- 🧑 Dämonen-Platzhalter: `myr_imp`/`myr_demon_lord` zu Myrks umdeuten oder in die Drachen-Fraktion `drc_` verschieben? 💡 Verschieben — die Dämonen dienen laut `LORE.md` dem Drachen. *(M8)*
-- 🧑 Egon: Freischaltung schon nach `zir_a1_03` (bisheriger Platzhalter-Boss) oder erst nach `zir_a1_09` (Roman)? 💡 Karte 9. *(M9)*
-- 🧑 Prolog mit spielbarem Lorin — ja oder nein? 💡 Ja, kurz und als Teaser. *(M9)*
-- 🧑 Arnora: Verbündete oder Gegnerin? *(M10)*
 - 🤝 Konkrete Zahlen: Startguthaben, Regeneration, Kosten je Tier, Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten, Justierung über den Balance-Bericht und Playtests. *(M8–M12)*
 - 🤝 Ritual-Details und Rewarded-Ads-Belohnungen *(Phase C)*.
 - Lore-Fragen (Harkims Splitter, Uktrasul, Süd-Namen, Aussehen für Bilder …): `LORE.md` §9.
@@ -212,9 +216,8 @@ Splitter-Fusion, im Code gebautes `ContentDB`, Fraktale/Endlos-Runs.
 ## 🙋 Wo ich (Claude) deinen Input brauche
 | Wann | Was | Form |
 |---|---|---|
-| vor M8 | Dämonen → Drachen-Fraktion? | kurzes OK |
-| M9 | Egon-Zeitpunkt, Prolog ja/nein, Korrektur der Zirael-Texte, Story-Beats Akt 2/3 | Antworten / Anmerkungen in `STORY.md` |
-| M10 | Arnora, Korrektur der Gol'dagath-Texte | Antworten / Anmerkungen |
+| M9 | Korrektur der Zirael-Texte, Story-Beats Akt 2/3 | Antworten / Anmerkungen in `STORY.md` |
+| M10 | Korrektur der Gol'dagath-Texte | Antworten / Anmerkungen |
 | M11 | Süd-Lore (Namen, Ardavans Kampfstil) — oder OK zu meinen Entwürfen | `LORE.md` §9 |
 | M12 | Messung auf dem alten Handy, Playtest-Feedback, Tester:innen | Zahlen + Notizen |
 | laufend | Lore-Antworten, gern auch Bilder | `LORE.md` / `ASSETS.md` |

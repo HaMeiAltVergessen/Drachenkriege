@@ -46,6 +46,8 @@ func _ready() -> void:
 	sim = MatchSim.new()
 	sim.setup(ws, _hero_entries(), ContentDB.target_rules)
 	sim.auto_tower_abilities = Settings.auto_tower_abilities
+	sim.enemy_hp_mult = ContentDB.economy.hp_mult(GameState.difficulty)
+	sim.enemy_attack_mult = ContentDB.economy.attack_mult(GameState.difficulty)
 	sim.allowed_buildings = GameState.loadout_buildings.duplicate()
 	for bid in ContentDB.barracks:
 		sim.troop_mults[bid] = GameState.troop_mult(bid)

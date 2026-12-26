@@ -40,6 +40,9 @@ var next_wave_timer := 0.0
 var kills := 0
 var leaks := 0
 var auto_tower_abilities := false
+## Difficulty scaling of every spawned enemy (set by the caller, see EconomyConfig).
+var enemy_hp_mult := 1.0
+var enemy_attack_mult := 1.0
 
 var units: Array[SimUnit] = []
 var buildings: Array[SimBuilding] = []
@@ -170,6 +173,9 @@ func spawn_enemy(data: UnitData, path_index := 0) -> SimUnit:
 	if layout.paths.is_empty():
 		return null
 	var u := _make_unit(data, SimUnit.Kind.ENEMY, Enums.Side.ENEMY, 1.0)
+	u.max_hp *= enemy_hp_mult
+	u.hp = u.max_hp
+	u.attack *= enemy_attack_mult
 	u.path = layout.paths[clampi(path_index, 0, layout.paths.size() - 1)]
 	u.progress = 0.0
 	u.pos = Vector2(u.path.cells[0]) if not u.path.cells.is_empty() else Vector2.ZERO
@@ -684,7 +690,8 @@ func result() -> Dictionary:
 		var slot: Dictionary = heroes[id]
 		var u: SimUnit = slot["unit"]
 		hp[id] = int(ceil(u.hp)) if u != null and u.alive else int(slot["hp"])
-	return { "victory": phase == Phase.ENDED and lives > 0, "hero_hp": hp, "kills": kills, "leaks": leaks }
+	return { "victory": phase == Phase.ENDED and lives > 0, "hero_hp": hp, "kills": kills, "leaks": leaks,
+		"lives": lives }
 
 
 # Breaks the reference cycles (blocker <-> blocked, barracks <-> squad) so the

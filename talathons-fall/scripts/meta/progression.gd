@@ -37,3 +37,10 @@ static func hero_stats(hero: HeroData, level: int, transform: int, equip: Dictio
 # Story level from the number of cleared level-raising maps.
 static func story_level(raising_clears: int) -> int:
 	return clampi(1 + raising_clears, 1, MAX_LEVEL)
+
+
+# Map rating: 3 = no life lost, 2 = one lost, 1 = won with more lost, 0 = lost.
+static func stars_for(lives_left: int, max_lives: int) -> int:
+	if lives_left <= 0:
+		return 0
+	return clampi(3 - (max_lives - lives_left), 1, 3)
