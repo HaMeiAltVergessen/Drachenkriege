@@ -75,18 +75,23 @@ Truppen +50 %, Arnora und die Nordmänner aus anderen Clans +30 %. Heilen kühlt
 ---
 
 ## Azar (Süden)
-**Farbe** 💡: Glutrot/Sand · **Material** 💡: *Feuergeist-Glut* · **Starter** 💡: der Offizier
-**Basis-Städte** 💡: Hauptstadt ❓ · Der Wall · Hafen ❓ · ❓
+**Farbe:** Glutrot · **Material:** *Feuergeist-Glut* · **Starter** ✅: Ibraham
+**Basis-Städte** 💡: Madina an-Nar · Madina as-Sur · Madina ar-Ramad · Madina al-Bahr
+**Spielgefühl** ✅: Gefallene eigene Einheiten kämpfen 8 Sekunden als **Feuergeist** weiter (auf dem Pfad als Blocker, am Rand als Schütze,
+höchstens 6 zugleich). Dazu **Brand**, der beim Tod überspringt. Brennende Tote stehen nicht wieder auf.
 
-### Helden (Entwurf)
-| ID 💡 | Figur | Tier | Klasse / Feld | Fähigkeits-Fantasy 💡 | Erwerb |
+### Helden ✅ (Zahlen in `tools/campaign_aza.gd`, Fähigkeiten 💡)
+| ID | Figur | Tier | Klasse / Feld | Fähigkeit | Erwerb |
 |---|---|---|---|---|---|
-| `aza_officer` | ehemaliger Kriegsoffizier ❓ Name | Champion | Nahkampf, Block 3 / Pfad | Ruft sein Regiment (Beschwörung von Blockern) | Starter |
-| `aza_companion_1..3` | Ardavans Gefährten aus dem Kerker ❓ | Champion | ❓ | ❓ | Anwerben |
-| `aza_shaman` | **oberster Feuergeist-Schamane** ❓ Name | Legende | Support (Beschwörung) / Rand | Feuergeist einverleiben: Explosion oder Beschwörung | Story |
-| `aza_ardavan` | **Ardavan** | Mythos | ❓ | ❓ (Schabernack/Trickster?) | Feldzug-Finale |
+| `aza_ibraham` | **Ibraham** | Champion | Nahkampf, Block 3 / Pfad | *Zu mir, Regiment!*: ruft drei Blocker | Starter |
+| `aza_shanyi` | **Shanyi** | Champion | Heilung / Rand | *Reinigendes Feuer*: Brand in der Fläche | Anwerben |
+| `aza_kevthar` | **Kevthar** | Champion | schneller Nahkampf / Pfad | *Blutschwur*: harter Hieb gegen eigene LP | Anwerben (fehlt bei Chaos) |
+| `aza_nadarin` | **Nadarin** | Champion | Fernkampf / Rand | *Messerfächer*: Fläche | Anwerben |
+| `aza_azagor` | **Azagor** | Legende | Fernkampf, Fläche, Brand / Rand | *Entfesselt*: gewaltige Fläche gegen eigene LP | nach `aza_a1_03` |
+| `aza_etrusial`, `aza_liliana` | wie in Zirael, eigene Stufe | Legende | wie in Zirael | wie in Zirael | nach `aza_a2_02` / `aza_a2_03` (gehen bei Finsternis) |
+| `aza_ardavan` | **Ardavan** | Mythos | Feuermagier im Nahkampf, Block 2, Fläche, Brand / Pfad | *Agamoths Flamme*: Feuersturm | Feldzug-Finale |
 
-**Truppen/Türme:** ❓ — 💡 „Regiment in Ungnade" als Kaserne passt zum Offizier.
+**Truppen/Türme:** Regiment in Ungnade (Blocker), Lager der Glutklingen (Schaden, Brand) · Wallschütze (Einzelziel), Feuerschale (Fläche, Brand).
 
 ---
 
@@ -101,10 +106,13 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 | Roster | Nahkampf / Fernkampf / Flieger / Attentäter / Belagerer | Elite | Bosse |
 |---|---|---|---|
 | **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Maske bricht), Myrk-Fürstling, **Fala** |
-| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Lorin (`drc_boss_lorin`, Finsternis-Finale; `_robbed` und `_friend` im Gol'dagath-Feldzug) |
+| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Azagor, Lorin (`drc_boss_lorin`, Finsternis-Finale; `_robbed` und `_friend` im Gol'dagath-Feldzug) |
 | **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt), Arnora, Blutsonne, Regin Skorrisson, Reithur |
 | **Heer von Zireal** `zir_` | Landwehr, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin, Hauptmann Thorgrimm (`zir_boss_captain`, zieht ab) |
-| **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Harkim (Phase 2: Drachensplitter) |
+| **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Knochenfürst, Sahir, der Prinz, Kevthar, Harkim (`_coast` zieht ab, im Finale 3 Phasen mit Drachensplitter) |
+
+**Die Alar** (`hrk_alar_blade/_judge/_monk`): fast Mini-Bosse ohne Boss-Leiste. Der Wellen-Generator zieht sie nie selbst, die Karten
+setzen sie einzeln (`guards` in `campaign_aza.gd`).
 
 ✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**. ✅ **Die Dämonen dienen dem Drachen** und bringen ihm
 die Splitter (u. a. Mak'gorax, Surt). ✅ `myr_imp`/`myr_demon_lord` heißen jetzt `drc_imp`/`drc_demon_lord`.
@@ -115,7 +123,7 @@ die Splitter (u. a. Mak'gorax, Surt). ✅ `myr_imp`/`myr_demon_lord` heißen jet
 |---|---|
 | Zirael | Myrkur, Dämonen in den Rückblenden, ab Akt 2 Gol'dagath-Clans |
 | Gol'dagath | Myrks an der Spalte, Feuerkopfs Leute (Gol'dagath-Roster), ab Akt 2 Zireal |
-| Azar | Harkims Erweckte und Besessene, Palastwachen. ✅ Harkim = von Myrkur korrumpierter Splitterträger → Boss mit Drachensplitter-Phase |
+| Azar | Harkims Erweckte und Besessene, Palastwachen, ab Akt 2 die Alar. ✅ Harkim = von Myrkur korrumpierter Splitterträger → Boss mit Drachensplitter-Phase |
 
 
 ---

@@ -584,7 +584,7 @@ func _update_hud() -> void:
 				status = tr("UI_DEPLOYED")
 			elif slot["cooldown_left"] > 0.0:
 				status = "%ds" % int(ceil(slot["cooldown_left"]))
-			b.visible = not (slot["away"] and ws.secret_arrival)
+			b.visible = not (ws.secret_arrival and (slot["away"] or tr(slot["data"].name_key) in _arrival))
 			c["info"].text = status
 			b.disabled = status != "" or ended
 			b.modulate = Color(1, 1, 1) if sim.resource_int() >= c["cost"] else Color(0.6, 0.6, 0.6)

@@ -146,7 +146,7 @@ und gefürchtet.
 | Figur | Kurzprofil | Beleg |
 |---|---|---|
 | **Thorgrimm Asmund…** | POV. Groß, stark, Schildkampf als „Königsdisziplin". Hasst Magie, zwängt sich in teure Anzüge, will Adliger werden. Lilianas Geliebter. Wird Hauptmann, Lorin wird sein Berater. Bei Gefahr redet er zu viel. | Kap. 2, 10, 15, 21 |
-| **Liliana** | Das „Wunderkind": Laut Prophezeiung wird sie als Magus alle Zweige meistern. Grüne Augen, schulterlange braune Haare. Einst ausgehungert und kränklich, heute die mächtigste Magierin ihrer Zeit. Verabscheut Gewalt. Lorin liebt sie und kennt ihr Geheimnis („wie sie immer mächtiger wird und sich fürchtet"). | Prolog, Kap. 4, 14 |
+| **Liliana** | Das „Wunderkind": Laut Prophezeiung wird sie als Magus alle Zweige meistern. Grüne Augen, schulterlange braune Haare. Einst ausgehungert und kränklich, heute die mächtigste Magierin ihrer Zeit. Verabscheut Gewalt. ✅ **Lorin ist ihr Vater.** Beide wissen es und verschweigen es allen. Von Thorgrimm trennt sie sich in jedem Fall (er kommt bei Chaos mit Arnora zusammen), zwischen ihr und Ardavan entwickelt sich etwas. Lorin kennt ihr Geheimnis („wie sie immer mächtiger wird und sich fürchtet"). | Prolog, Kap. 4, 14 |
 | **Egon Lund** | Sohn des Klingenmeisters Lyndon. Als er Lorin angriff, verlor er durch ihn Arme und Beine fast ganz, ein Bein ist taub. Lebt nur noch für die Rache. Ascharam verspricht ihm Genesung und Macht → „Streiter der Menschen". | Kap. 7, 10, 18, 22 |
 | **Etrusial** | ✅ **Lorins Neffe, von ihm aufgezogen, der „schwarze Schwertkämpfer"** (siehe unten). 📖 Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
 | **Lorin Rin** | Antiheld, siehe Abschnitt 6. | Prolog, Kap. 15, 21, 22 |
@@ -168,7 +168,8 @@ Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin 
   (siehe Abschnitt 4). Etrusial *ist* also das Relikt, nach dem das Dorf seit 20 Jahren sucht. Im Spiel weiß das niemand.
 - 💡 Der „Meister", den Etrusial laut der Stimme finden wird, bevor er Lorin töten will *(Prolog)*, ist damit **Myrkur**.
   Seine Abwesenheit *(Kap. 14)* wäre das Rufen des Meisters.
-- ❓ Seine Mutter ist als Mutter von Lorins Neffen vermutlich Lorins Schwester (oder Schwägerin). Name?
+- ✅ Seine Mutter ist **Airis**: eine extrem mächtige Magierin, **kein Mensch**, für Lorin fast eine Schwester (daher „Neffe").
+- ✅ **Ardavan** kannte Airis und Vargo. Er erkennt Etrusial, schweigt und fürchtet ihn.
 - ❓ Wie passt „von Lorin aufgezogen" zur Kindheitsgruppe *(Kap. 15: „ihr vier")* und zu Lorins Jugend unter Söldnern bis 14
   mit anschließendem Pakt? 💡 Lorin ist einige Jahre älter und hat den Neffen selbst noch als Junge zu den anderen gebracht.
 
@@ -244,30 +245,36 @@ schnarchende Männer) und Falas **Grimm** reagieren wie Lebewesen.
 
 ## 5. Der Süden — Azar
 
-**Herrschaft:** 📖 Der König ist gefallen, sein **Sohn (der Prinz)** herrscht und ist von Harkim besessen.
+**Herrschaft** (seit M11 umgesetzt): 📖 Der König ist gefallen, sein **Sohn (der Prinz)** herrscht und ist von Harkim besessen.
 **Feuergeist-Schamanen** mit einem Obersten. Der Prinz hält Zirael für den Erzfeind (wer Frieden fordert,
 wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten gegen Zirael.
 📖 Im Süden liegen die **Feuerberge**. Laut Prolog haben einige Südländer das Reich der Nebel erkundet.
 
 ### Orte
+Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅, die Namen selbst sind 💡.
 | Ort | Inhalt | Beleg |
 |---|---|---|
-| **Die hohe Mauer / der Wall** | Grenzwall, den Harkim angreift und der fällt | Kap. 1, 5 |
-| Hütte des obersten Feuergeist-Schamanen | Ardavan erwacht dort | Kap. 5 |
-| **Hauptstadt Azars** (❓ Name) | feiert ahnungslos, im Palast herrscht der besessene Prinz | Kap. 8, 11 |
+| **Kazuun** ✅ | Wüste ganz im Süden, Heimat der Alar. Dort liegen das Sklavenlager (💡 Baracke neun) und der Tempel des Ritus | — |
+| **Die hohe Mauer / der Wall**, 💡 **Madina as-Sur** (Stadt der Mauer) | Grenzwall, den Harkim angreift und der fällt | Kap. 1, 5 |
+| Azagors Hütte, 💡 **Madina ar-Ramad** (Stadt der Asche) | Ardavan erwacht dort | Kap. 5 |
+| **Madina an-Nar** 💡 (Stadt des Feuers), Hauptstadt | feiert ahnungslos, im Palast herrscht der besessene Prinz | Kap. 8, 11 |
 | Kerker der Hauptstadt | Massenausbruch, eine Mauer wird mit einem Feuergeist gesprengt | Kap. 16 |
-| Hafen / Kontrollschiffe | Flucht auf einem Schmugglerschiff, Gefecht, „blutroter Sonnenaufgang" | Kap. 20 |
+| **Madina al-Bahr** 💡 (Stadt des Meeres), Hafen / Kontrollschiffe | Flucht auf einem Schmugglerschiff, Gefecht, „blutroter Sonnenaufgang" | Kap. 20 |
 
 ### Figuren
 | Figur | Kurzprofil | Beleg |
 |---|---|---|
-| **Ardavan** | POV. „Treibt Schabernack", ist am Wall, als Harkim angreift, und flieht. Bricht mit dem Schamanen aus und segelt nach Zirael, um Hilfe zu holen. ❓ Kampfstil, Herkunft, Magie? | Kap. 1, 5, 8, 11, 16, 20 |
-| **Der oberste Feuergeist-Schamane** | ❓ Name. Verleibt sich Feuergeister ein (fällt „ausversehen betrunken" ins Wachfeuer). Durchschaut Harkims Manipulation. | Kap. 5, 8, 11, 16 |
-| **Der Prinz** | Sohn des gefallenen Königs, von Harkim besessen, lässt Ardavan und den Schamanen in Ketten legen | Kap. 8, 11 |
-| **Ehemaliger Kriegsoffizier** | ❓ Name. Mitgefangener, sein in Ungnade gefallenes Regiment hilft beim Ausbruch | Kap. 16 |
-| Ardavans Gefährten | ❓ „siehe Buch": Mitgefangene, die mit ihm fliehen | Kap. 16, 20 |
-| **Harkim** | Antagonist. ✅ Ein **von Myrkur korrumpierter Mensch mit der Macht eines Drachensplitters**. Nimmt Städte ohne Blutvergießen ein und erweckt die Gefallenen, die nahezu willenlos, aber ewig mit den Lebenden zusammenleben. Besetzt Körper (den Prinzen). Lorin hoffte, Harkim und Vargo würden sich gegenseitig töten. | Prolog, Kap. 1, 8, 11 |
-| **Vargo** | Gegenspieler Harkims und Lorins Feind, den Lorin „nicht töten konnte". ✅ **Etrusials Vater**, Sohn des einen Drachen, aus Thorg i dalkum (siehe Abschnitt 4). ❓ Was tat er in den 20 Jahren im Süden? | Prolog |
+| **Ardavan** | POV, siehe Abschnitt 6. Feuerschamane am Wall, gefeierter Jäger der Alar. Flieht vor Harkim und segelt nach Zirael, um Hilfe zu holen. | Kap. 1, 5, 8, 11, 16, 20 |
+| **Azagor** ✅ | Oberster Feuergeist-Schamane mit Dämonennamen. Verleibt sich Feuergeister ein (fällt „ausversehen betrunken" ins Wachfeuer). Hat Visionen vom Drachen, der alles verschlingt, und trinkt, damit seine Flammen nie frei werden. | Kap. 5, 8, 11, 16 |
+| **Der Prinz** | Sohn des gefallenen Königs, von Harkim besessen. ✅ Finsternis: Ardavan tötet ihn und nimmt den Thron. Chaos: Er wird befreit und dient dem Feuer als Ardavans Knappe. | Kap. 8, 11 |
+| **Ibraham** ✅ | Alter Kommandant am Wall. Verachtet, beneidet und bewundert Ardavan. Sein Regiment ist in Ungnade und hilft beim Ausbruch. | Kap. 16 |
+| **Shanyi** ✅ | Heilerin. Harkim machte ihre Familie zu Erweckten, sie musste zusehen. Kann Untote verbrennen. 💡 Floh vom Wall in die Hauptstadt und kam in den Kerker, weil sie die Wahrheit sagte. | Kap. 16, 20 |
+| **Kevthar** ✅ | Sklavenkind der Alar, gebrochen, entkam während Harkims Ritus. 💡 Kehrt bei Chaos zu den Alar zurück. | Kap. 16, 20 |
+| **Nadarin** ✅ | Kapitänin eines Schmugglerschiffs. Kurze Affäre mit Ardavan, gibt ihm vor der Ankunft den Laufpass. | Kap. 20 |
+| **Die Alar (Blutpaladine)** ✅ | Anbeter und Leibgarde Harkims, absolute Elite. Verschleppten Kinder nach Kazuun. 💡 Anführer: **Sahir**. 💡 Sie wollten einen Drachen-Heiligen und wissen nicht, dass Harkim Myrkur dient. | — |
+| **Agamoth** ✅ | Dämon, den die Alar gefangen hielten. Erster Pakt Ardavans, Feuer aus dem Arsenal des Drachen. | — |
+| **Harkim** | Antagonist. ✅ Ein **von Myrkur korrumpierter Mensch mit der Macht eines Drachensplitters**. Nimmt Städte ohne Blutvergießen ein und erweckt die Gefallenen, die nahezu willenlos, aber ewig mit den Lebenden zusammenleben. Besetzt Körper (den Prinzen). ✅ Selbst ein geraubtes Kind der Alar, aber auserwählt und wie ein König gehalten. Gewann den Splitter in ihrem Ritus. Feind Ardavans seit dem Lager. Lorin hoffte, Harkim und Vargo würden sich gegenseitig töten. | Prolog, Kap. 1, 8, 11 |
+| **Vargo** | Gegenspieler Harkims und Lorins Feind, den Lorin „nicht töten konnte". ✅ **Etrusials Vater**, Sohn des einen Drachen, aus Thorg i dalkum (siehe Abschnitt 4). ✅ Lebt, aber auf einem **anderen Planeten**. In Azar gibt es nur Spuren. | Prolog |
 
 ---
 
@@ -292,7 +299,8 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
   oder ruft Kreaturen aus dem verbotenen Zeitalter, die auch ihn angreifen.
 
 ### Illya frá myrkur og eldur (Norden) ✅ Mythos
-- 📖 Etwa 20 Südländer-Jahre alt (❓ Damit sie Surt und Vargo noch kannte, müsste sie eher Mitte 20 sein. Das Spiel nennt keine Zahl), dunkelblaue Haare, bleiche Haut, glühende Augen bei Erregung.
+- 📖 Etwa 20 Südländer-Jahre alt. ✅ Sie und Vargo altern anders als Menschen: Illya kannte Surt und Vargo, bevor diese nach Süden zogen. Das Spiel nennt keine Zahl.
+  Aussehen: dunkelblaue Haare, bleiche Haut, glühende Augen bei Erregung.
   Spürt keine Kälte und kein Feuer.
 - 📖 **Eldglodi** („Feuerblut"): Ihr Blut ist „verbrannt/erwacht". „Drei Jahre lang auf dem Weg der Toten und
   zurückgekehrt" — danach besiegte sie alle drei Stämme. Lieder über sie: *Die Unzerstörbare*, *Eldglodi*.
@@ -316,7 +324,17 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
   (kurzzeitig Drachenmacht, die zur Seitenwahl passt).
 
 ### Ardavan (Süden) ✅ Mythos
-- 📖 Bisher nur in Kapitelnotizen vorhanden. ❓ Fantasy, Klasse und Herkunft fehlen noch.
+- ✅ **Herkunft:** Als Junge mit seiner Familie von den Alar nach Kazuun verschleppt und als Sklave gehalten. Pakt mit dem gefangenen
+  Dämon **Agamoth**, Flucht nach Zirael. Durch Vargo und die anderen zum **Halbdämon** geworden, später weitere Pakte. Sieht aus wie 30, altert nicht.
+- ✅ **Heute:** Feuerschamane, gebildet, unfassbar stark, Frauenheld, vielen Männern verhasst. Er hat es sich bequem gemacht und die Rache
+  aufgeschoben. Dass Harkim den Splitter hat, ahnt er nicht.
+- ✅ **Was er vermutet:** Er lernte erst Airis, dann Vargo kennen, Surt war da schon tot. Er sah Vargos alles verschlingende Flammen und
+  ahnt, wer Surt getötet hat. ⚠️ Er sagt es niemandem. Im Spiel gibt es nur eine Andeutung (`aza_hub_ramad_2`).
+- ✅ **Finsternis:** Er kniet vor Ascharam, verliert Liliana, tötet den Prinzen und seinen Lehrer Azagor. Nach Harkims Tod bricht Lorin ihm das
+  Herz, wörtlich. Er steht als seelenloser Avatar wieder auf.
+- ✅ **Chaos:** Letzter Pakt mit Agamoth. Sieg mit Schatten: Die Toten dürfen sterben, Liliana steht neben ihm, Nadarin wartet am Hafen, und
+  Harkims Splitter flüstert jetzt in ihm. Lorin warnt ihn unter vier Augen.
+- 💡 Spielmechanik: Feuermagier im Nahkampf, Fläche und Brand, *Agamoths Flamme*.
 
 ---
 
@@ -360,6 +378,8 @@ angeglichen werden können.
 | Drachenmutter | — | Mensch, der einen Drachensplitter in sich trägt (Halbdrache), z. B. Illya |
 | Drachensplitter | Fragment | Teil des einen Drachen. Er will sich wieder zusammensetzen, Myrkur will die Splitter |
 | Surt | — | Dämon, Illyas Vater |
+| Alar | Blutpaladine | Anbeter Harkims aus der Wüste Kazuun |
+| Madina | — | „Stadt", Namensbestandteil in Azar |
 
 ⚠️ In Kap. 3 sagt Fala „Halt deine dämliche Fresse Schwarzwasser!" zu **Reithur** — eigentlich heißt **Grom**
 Schwarzwasser. Ist der Beiname vertauscht?
@@ -375,11 +395,11 @@ Schwarzwasser. Ist der Beiname vertauscht?
 3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?
 4. ✅ ~~Dämonen~~ dienen dem Drachen (Mak'gorax ist abtrünnig). ✅ Harkim ist ein von Myrkur korrumpierter
    Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?
-   Wie kam Harkim an seinen Splitter, und will Myrkur ihn über Harkim ernten?
+   ✅ Harkim gewann seinen Splitter im Ritus der Alar. Noch offen: Will Myrkur ihn über Harkim ernten?
 5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?
 6. Thorgrimm: Stammt er aus dem Norden (sein Name, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
-7. ✅ ~~Vargo~~ ist Etrusials Vater. Wer sind Aldwin, Etrusials Mutter und der gefangene Nordmann?
-8. Süden: Wie heißen Hauptstadt, Schamane, Offizier und Ardavans Gefährten? Was zeichnet Ardavan aus?
+7. ✅ ~~Vargo~~ ist Etrusials Vater, ✅ ~~Airis~~ seine Mutter. Was ist Airis, wenn kein Mensch? Wer sind Aldwin und der gefangene Nordmann?
+8. ✅ ~~Süden~~ ist entschieden. Noch zu bestätigen: die 💡-Namen der vier Städte und *Sahir*.
 9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
 10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?
 11. Aussehen für die Bilder (`ARTBOOK.md` nutzt bis dahin 💡-Entwürfe oder Silhouetten): Ardavan, Harkim,

@@ -108,10 +108,15 @@ Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wö
 | `[BLUTSONNE]` | 💡❓ | a massive northern king with a red sun painted across his face, crown of iron and bone, heavy furs |
 | `[HARKIM]` | 💡❓ | a calm smiling man in fine southern robes, his shadow moving independently and wrongly, cold violet light deep in his eyes |
 | `[ERWECKTE]` | 💡 | the risen dead living peacefully among the living, grey skin, calm vacant faces, still wearing their everyday clothes |
-| `[ARDAVAN]` | 💡❓ | a lean young southerner with a trickster's grin, sun-dark skin, a dusty red scarf, light leather armor, a curved blade |
-| `[SCHAMANE]` | 💡❓ | an old drunk fire-spirit shaman, his skin glowing from within where fire spirits live in his body, wild grey hair, beads and charms |
+| `[ARDAVAN]` | ✅ Eckdaten, 💡 Details | a strikingly handsome southern man who looks thirty, sun-dark skin, a charming self-assured smile, ember light deep in his eyes, elegant open red and black robes of a fire shaman, faint old chain scars on his wrists, no weapon, flames curling around his bare hands |
+| `[IBRAHAM]` | 💡 | an old scarred southern commander with a grey beard and tired eyes, worn plate armor with the insignia torn off, a heavy shield |
+| `[SHANYI]` | 💡 | a quiet southern healer in plain linen, a calm sorrowful face, a small white flame in her cupped hands |
+| `[KEVTHAR]` | 💡 | a gaunt young man with shaved head and haunted eyes, an old branded mark on his chest, simple clothes, a plain sword |
+| `[NADARIN]` | 💡 | a sharp-eyed southern smuggler captain in a long sea coat full of throwing knives, a mocking half smile |
+| `[ALAR]` | 💡 | blood paladins of the desert in deep red cloaks and dark ornate armor, faces calm and fanatical |
+| `[SCHAMANE]` | Azagor, 💡 | an old drunk fire-spirit shaman, his skin glowing from within where fire spirits live in his body, wild grey hair, beads and charms |
 
-❓ **Fehlt in der Lore** (Bilder zeigen diese Figuren bis dahin als Silhouette oder im Schatten): Ardavan,
+❓ **Fehlt in der Lore** (Bilder zeigen diese Figuren bis dahin als Silhouette oder im Schatten):
 Harkim, Blutsonne, Ascharam, Mak'gorax, der Wärelf, die Optik des Dracul-Modus. Siehe `LORE.md` §9.
 
 ### 1.6 Orte (Bausteine)
@@ -467,11 +472,11 @@ below by dying embers, fascination and fear in her eyes. [CUTSCENE] [STIL]
 
 ### 2.3 Azar
 
-**`aza_a1_01` Auf der hohen Mauer** 📖 Kap. 1 · ❓ Ardavans Aussehen
-1. Schabernack.
+**`aza_a1_01` Auf der hohen Mauer** 📖 Kap. 1 
+1. Zu spät.
 ```
-[ARDAVAN] sitting on top of a great defensive wall at sunset, dangling his feet, laughing as he drops something on
-a sleeping guard below, fire mountains glowing on the horizon. [CUTSCENE] [STIL]
+[ARDAVAN] strolling along the top of a great defensive wall at sunset, fastening his robe with a careless smile, [IBRAHAM]
+shouting at him, fire mountains glowing on the horizon. [CUTSCENE] [STIL]
 ```
 2. Etwas kommt.
 ```
@@ -481,8 +486,8 @@ torches, no war cries, their faces calm and grey. [CUTSCENE] [STIL]
 
 **`aza_a1_02` Der Wall bricht** 📖 Kap. 1
 ```
-A great defensive wall collapsing into a cloud of dust and fire, a lean young man leaping from the falling stones,
-behind him the silent grey army flowing through the breach. [CUTSCENE] [STIL]
+A great defensive wall collapsing into a cloud of dust and fire, [ARDAVAN] standing alone in the breach with fire in both
+hands, facing the silent grey army. [CUTSCENE] [STIL]
 ```
 
 **`aza_a1_03` Hütte des Schamanen** 📖 Kap. 5
@@ -525,8 +530,8 @@ a young man with a red scarf at the officer's side. [CUTSCENE] [STIL]
 **`aza_a1_09` Das Kontrollschiff** 📖 Kap. 20 · Akt-Boss
 1. Das Blutbad.
 ```
-The deck of a ship after a battle, bodies and blood under torn sails, a lean young man standing with a curved
-blade, breathing hard. [CUTSCENE] [STIL]
+The deck of a ship after a battle, bodies and blood under torn sails, [ARDAVAN] standing among them with smoking
+hands, breathing hard. [CUTSCENE] [STIL]
 ```
 2. Blutroter Sonnenaufgang.
 ```
@@ -538,8 +543,11 @@ survivors at the railing looking ahead. [CUTSCENE] [STIL]
 | ID | Moment | Prompt |
 |---|---|---|
 | `cs_aza_a2_intro` | Ankunft in Zirael | `A small southern ship arriving at a golden sandstone harbor where soldiers are marching north, nobody looking at the ragged newcomers. [CUTSCENE] [STIL]` |
-| `cs_aza_a2_choice` | Seitenwahl | `[HARKIM] holding out a cracked glowing shard of dragon fire in his palm, cold violet light pulling at it from above and red embers from below, a young man with a red scarf reaching for it. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_choice` | Seitenwahl | `[HARKIM] holding out a cracked glowing shard of dragon fire in his palm, cold violet light pulling at it from above and red embers from below, [ARDAVAN] looking at it. [CUTSCENE] [STIL]` |
 | `cs_aza_a3_myth` | Finale: Ardavan (Mythos) | `[ARDAVAN] standing on the broken great wall at dawn, fire spirits circling him, the grey army retreating. [CUTSCENE] [STIL]` |
+
+💡 Alle übrigen Bild-IDs der 31 Karten stehen in `tools/campaign_story_aza.gd` (je Karte Intro `_1` und Outro `_2`). Das Lager in
+Kazuun und Ardavans Tod nur andeuten, keine ausgemalte Grausamkeit.
 
 ### 2.4 Epilog — Reich der Träume 📖 Epilog
 1. Begegnung.
@@ -581,7 +589,7 @@ die schwarze Sonne. CTA („Demo spielen", Link) gibt es nur in der Ankündigung
 | `p_azar` | Fraktion Azar | Ein Land fällt ohne einen Tropfen Blut. Und keiner merkt es. | `A southern city celebrating with lanterns under a red sky of fire mountains, but every second person in the crowd is a grey smiling dead man. [POSTER] [STIL]` |
 | `p_lorin` | Held Lorin | Ich bin, was ich will. / *I am what I will.* | `[LORIN] standing in grey fog holding his rusted greatsword point down, seals glowing on his chest, the five towers of a dead city behind him. [POSTER] [STIL]` |
 | `p_illya` | Heldin Illya | Die Unzerstörbare. / *The Unbreakable.* | `[ILLYA] seated on a throne of bones on top of a burning wooden mountain, twin swords across her knees, frost and firelight on her face. [POSTER] [STIL]` |
-| `p_ardavan` | Held Ardavan ❓ | Einer muss es ja merken. / *Someone has to notice.* | `A lean silhouette with a red scarf on a broken great wall, a blood-red sunrise behind him, a silent grey army below. [POSTER] [STIL]` (bewusst Silhouette, solange sein Aussehen offen ist) |
+| `p_ardavan` | Held Ardavan ❓ | Einer muss es ja merken. / *Someone has to notice.* | `The dark silhouette of a man with fire in his hands on a broken great wall, a blood-red sunrise behind him, a silent grey army below. [POSTER] [STIL]` (bewusst Silhouette, solange sein Aussehen offen ist) |
 | `p_egon` | Legende Egon | Ascharam hat ihn geheilt. Was hat er dafür verlangt? | `[EGON_STREITER] standing in a dark cathedral, his limbs of light the only source of light. [POSTER] [STIL]` |
 | `p_fala` | Legende Fala | Er lacht nie. Grimm schon. / *He never laughs. Grimm does.* | `[FALA] in deep darkness, only the red runes of his greatsword lighting his face, black liquid dripping from the blade. [POSTER] [STIL]` |
 | `p_harkim` | Schurke Harkim | Er erobert ohne Schwert. Die Toten danken es ihm. | `[HARKIM] sitting at a banquet table surrounded by [ERWECKTE] guests, raising a cup, his shadow on the wall a monstrous shape. [POSTER] [STIL]` |
@@ -652,7 +660,7 @@ Community, wo es passt.
 ---
 
 ## 5. Offene Punkte
-- ❓ Aussehen fehlt: Ardavan, Harkim, Blutsonne, Ascharam, Mak'gorax, Wärelf, Dracul-Modus (→ `LORE.md` §9).
+- ❓ Aussehen fehlt: Harkim, Blutsonne, Ascharam, Mak'gorax, Wärelf, Dracul-Modus (→ `LORE.md` §9).
 - ❓ Wortmarke: Kommt der Romantitel „Die Drachenkriege · Sonnenfinsternis" aufs Poster?
 - ❓ Englische Captions parallel oder erst ab der Ankündigung?
 - 🤖 Später (M7): Cutscene-System baut auf den IDs aus Abschnitt 2 auf (Bild + Dialogzeilen + Musik).

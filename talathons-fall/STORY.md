@@ -135,26 +135,49 @@ Hintergrund (Eldglodi, Surt, Vargo, Relikt): `LORE.md` §4. Umgesetzt in M10, al
 ---
 
 ## Azar — Ardavan gegen Harkim
-**Feinde:** Harkims Erweckte und Besessene, Palastwachen des Prinzen. **Grundmotiv:** Ein Land fällt ohne
-Blutvergießen, und keiner merkt es.
+**Feinde:** Harkims Erweckte und Besessene, Palastwachen des Prinzen, ab Akt 2 die Alar. **Grundmotiv:** Ein Land fällt ohne
+Blutvergießen, und keiner merkt es. Dazu Ardavan, der die Rache zu lange aufgeschoben hat. Er ist nur an Schlüsselstellen Gast
+oder kommt mitten im Kampf zur Rettung. Hintergrund: `LORE.md` §5 und §6. Umgesetzt in M11, alle Texte sind 💡 bis zur Korrektur.
+Wie der Nordkrieg ausging, bleibt hier offen 💡.
 
 ### Akt 1 — Der Fall des Walls (9 Karten) 💡
 | Karte | Beat | Beleg |
 |---|---|---|
-| `aza_a1_01` *Auf der hohen Mauer* | Ardavan treibt Schabernack, Harkim greift an | 📖 Kap. 1 |
-| `aza_a1_02` *Der Wall bricht* | Rückzugsgefecht, der Wall stürzt hinter Ardavan ein | 📖 Kap. 1 |
-| `aza_a1_03` *Hütte des Schamanen* | Ardavan erwacht, die Erweckten breiten sich in Azar aus | 📖 Kap. 5 |
-| `aza_a1_04` *Die Straße zur Hauptstadt* | 💡 erste Erweckte unter den Lebenden | 📖 Kap. 5, 8 |
-| `aza_a1_05` *Die feiernde Stadt* | Auspeitschung des Friedensmannes, Harkims Einfluss | 📖 Kap. 8 |
-| `aza_a1_06` *Vor dem Prinzen* | Gefangennahme, der Prinz ist besessen | 📖 Kap. 11 |
-| `aza_a1_07` *Kerkerausbruch* | Feuergeist sprengt die Mauer, Massenausbruch | 📖 Kap. 16 |
-| `aza_a1_08` *Das Regiment* | Mit dem Offizier und seinem Regiment in die Freiheit | 📖 Kap. 16 |
-| `aza_a1_09` *Das Kontrollschiff* | Akt-Boss. Blutbad auf dem Schiff, Aufbruch in den blutroten Sonnenaufgang | 📖 Kap. 20 |
+| `aza_a1_01` *Auf der Hohen Mauer* | Ardavan kommt zu spät und aus dem falschen Zelt (Gast) | 📖 Kap. 1 |
+| `aza_a1_02` *Der Wall bricht* | Rückzug, Ardavan hält Harkim allein auf, Shanyi entkommt | 📖 Kap. 1 |
+| `aza_a1_03` *Azagors Hütte* | Boss **Knochenfürst**, danach kommt **Azagor** mit | 📖 Kap. 5 |
+| `aza_a1_04` *Straße nach Madina an-Nar* | Tote sitzen mit am Tisch | 📖 Kap. 5, 8 |
+| `aza_a1_05` *Die feiernde Stadt* | Auspeitschung des Friedensmannes, keiner glaubt ihnen | 📖 Kap. 8 |
+| `aza_a1_06` *Vor dem Prinzen* | Harkim spricht durch ihn. Ketten | 📖 Kap. 11 |
+| `aza_a1_07` *Kerkerausbruch* | Azagor „fällt" ins Wachfeuer, Kevthar und Shanyi. Ardavan kommt zur Rettung | 📖 Kap. 16 |
+| `aza_a1_08` *Das Regiment* | Ibrahams Männer und Nadarins Schiff | 📖 Kap. 16 |
+| `aza_a1_09` *Das Kontrollschiff* | Boss **Hauptmann der Palastwache** (Gast Ardavan), blutroter Sonnenaufgang | 📖 Kap. 20 |
 
-### Akt 2 und 3 💡
-Ardavan in Zirael: Hilfe holen, während Zirael gegen den Norden zieht. Rückkehr gegen Harkim
-→ **Seitenwahl** 💡: Harkim ist ein von Myrkur korrumpierter Splitterträger. Ardavan kann seinen Splitter
-an Myrkur geben (Finsternis) oder ihn dem Drachen zuführen bzw. selbst nehmen (Chaos). Finale: **Ardavan (Mythos)**.
+### Akt 2 — Fremde Küste (8 Karten)
+| Karte | Beat |
+|---|---|
+| `aza_a2_01` *Unter dem Kiel* | Die Toten gehen über den Meeresgrund (überleben). Nadarin gibt Ardavan den Laufpass |
+| `aza_a2_02` *Fremde Küste* | Leere Kasernen. ✅ **Etrusial** kommt, Ardavan verstummt |
+| `aza_a2_03` *Die leeren Bänke* | Tote Senatoren. ✅ **Liliana** und ihre Visionen |
+| `aza_a2_04` *Bettler und Schüler* | Das letzte Aufgebot, Ardavan am falschen Tor (Rettung) |
+| `aza_a2_05` *Das Leuchtfeuer* | Flüchtlinge aus Azar (überleben) |
+| `aza_a2_06` *Zwölf Reiter in Rot* | Boss **Sahir**, zieht ab (Gast Ardavan) |
+| `aza_a2_07` *Die Nacht davor* | Liliana und Ardavan auf der Mauer |
+| `aza_a2_08` *Der Himmel bricht auf* | Boss **Harkim**, zieht ab. ✅ **Lorin** kommt mitten in der Schlacht → **Seitenwahl** |
+
+### Akt 3 — zwei Varianten (je 7 Karten)
+| | Finsternis `aza_a3n_*` | Chaos `aza_a3c_*` |
+|---|---|---|
+| 01 | *Geliehenes Licht*: ✅ Liliana und Etrusial gehen | *Der letzte Pakt*: ✅ Kevthar geht |
+| 02 | *Madina al-Bahr*: Die Armee des Lichts landet | *Nadarins Flotte*: Landung (überleben) |
+| 03 | *Der Wall*: Keiner jubelt | *Lebewohl*: Lebende nehmen Abschied von ihren Toten |
+| 04 | *Der Thron*: ✅ Boss **Prinz**, stirbt | *Der Knappe*: ✅ Boss **Prinz**, wird befreit |
+| 05 | *Baracke neun*: das alte Lager (überleben) | *Baracke neun*: Er befreit die Kinder |
+| 06 | *Azagors Vision*: ✅ Boss **Azagor** | *Der Gebrochene*: 💡 Boss **Kevthar** |
+| 07 | *Der Heilige von Kazuun*: Boss **Harkim** mit Alar. ✅ Danach bricht Lorin Ardavan das Herz → Mythos, veredelt | Boss **Harkim** mit Sahir, Lorin kommt dazu. ✅ Sieg mit Schatten → Mythos, verderbt |
+
+✅ **Nachträge in den anderen Feldzügen:** Thorgrimm und Arnora begegnen sich in `gol_a2_06` und `zir_a3c_03` und finden in beiden
+Chaos-Enden zusammen. Hinweise darauf, dass Lorin Lilianas Vater ist, stehen in `zir_a2_04` und `zir_a3c_06`.
 
 ---
 

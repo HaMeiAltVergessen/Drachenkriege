@@ -174,12 +174,16 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [ ] 🧑 Texte korrigieren, beide Enden anspielen, Schwierigkeit einschätzen (gesammelt nach M12).
 - *Done:* Gol'dagath ist vom Anfang bis zu beiden Enden durchspielbar und fühlt sich anders an als Zirael.
 
-## 🔥 M11 — Feldzug Azar
-*Ziel: Dritter Feldzug; Lore-Lücken werden mit Entwürfen überbrückt, nicht abgewartet.*
-- [ ] 🤖 Fraktion `aza`: Material *Feuergeist-Glut*, 4 Städte (💡-Namen), Tileset-Reskin.
-- [ ] 🤖 Helden: Offizier (Starter), Ardavans Gefährten, Feuergeist-Schamane (Legende), **Ardavan (Mythos)** — Namen/Kampfstile als 💡-Entwurf, wo `LORE.md` §9 offen ist.
-- [ ] 🤖 Kasernen/Türme (💡 „Regiment in Ungnade"), 24 Wellensets gegen Harkim, Story- und Dialog-Entwürfe.
-- [ ] 🧑 Offene Süd-Lore entscheiden (Hauptstadt, Schamane, Offizier, Gefährten, Ardavans Kampfstil).
+## 🔥 M11 — Feldzug Azar ✅
+*Ziel: Dritter Feldzug auf denselben 24 Layouts, eigenes Spielgefühl.*
+- [x] 🤖 **Systeme**: Feuergeister aus eigenen Gefallenen (`WaveSet.spirit_*`), Brand der Spielerseite, Gäste, die mitten im Match eintreffen (`WaveData.guests_arrive`, `WaveSet.secret_arrival`), Spielstand v6.
+- [x] 🤖 **Fraktion**: Material *Feuergeist-Glut*, 4 Städte, 2 Kasernen, 2 Türme, 3 eigene Gegenstände. Öffnet mit der Seitenwahl von Gol'dagath.
+- [x] 🤖 **Helden**: Ibraham (Starter), Shanyi, Kevthar, Nadarin, Azagor, Etrusial, Liliana, **Ardavan (Mythos)**.
+- [x] 🤖 **31 Karten** mit beiden Akt-3-Seiten, die Alar als Elite, neue Bosse (Knochenfürst, Sahir, Prinz, Azagor, Kevthar, Harkim an der Küste).
+- [x] 🤖 **Texte** DE und EN: Intro und Outro je Karte, Akt-Szenen, Kampf-Dialoge, 8 Gespräche in der Basis. Nachträge in Zirael und Gol'dagath (Thorgrimm und Arnora, Lilianas Vater).
+- [x] 🤖 **Balance**: Der Bot gewinnt alle 94 Karten. Geister sieht er in Akt 1 kaum (0–3 je Karte), weil dort wenig fällt.
+- [x] 🧑 Süd-Lore entschieden (sieben Fragerunden).
+- [ ] 🧑 Texte korrigieren, beide Enden anspielen, Schwierigkeit einschätzen (gesammelt nach M12).
 - *Done:* Azar ist vollständig durchspielbar.
 
 ## ✨ M12 — Feature-komplett & Politur
@@ -206,7 +210,7 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 ## ❓ Offene Entscheidungen
 - 🤝 Konkrete Zahlen: Startguthaben, Regeneration, Kosten je Tier, Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten, Justierung über den Balance-Bericht und Playtests. *(M8–M12)*
 - 🤝 Ritual-Details und Rewarded-Ads-Belohnungen *(Phase C)*.
-- Lore-Fragen (Harkims Splitter, Uktrasul, Süd-Namen, Aussehen für Bilder …): `LORE.md` §9.
+- Lore-Fragen (Uktrasul, Airis, Aussehen für Bilder …): `LORE.md` §9.
 
 ## 🔄 Querschnitt-Tracks (laufen parallel)
 - **Lore & Story** 🧑 entscheidet offene Fragen in `LORE.md` §9; 🤖 überträgt sie in `STORY.md`/`FACTIONS.md` und die Text-Entwürfe.
@@ -221,7 +225,7 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 2. **Generierte Gleichförmigkeit.** Generierte Karten fühlen sich schnell gleich an. Gegenmaßnahme: handverlesene Archetypen statt reinem Zufall, Bosskarten und Story-Karten gezielt nachbearbeiten.
 3. **Mobile-Budget.** Blocking + Kasernen + Horden + Boss-Beschwörungen erzeugen viele gleichzeitige Einheiten. Die Messung auf dem Testgerät fehlt noch — spätestens vor M12 nachholen.
 4. **Attrition-Sackgasse.** Persistente HP + dünne Heldenbank + knappe Währung können Spieler feststecken lassen. Sicherheitsventil steht; der Balance-Bericht prüft, ob jeder Akt mit dem Starter-Roster schaffbar bleibt.
-5. **Lore-Lücken (v. a. Süden).** Blockieren nicht: Claude schreibt 💡-Entwürfe, die IDs bleiben, Texte werden später ersetzt.
+5. **Lore-Lücken.** Blockieren nicht: Claude schreibt 💡-Entwürfe, die IDs bleiben, Texte werden später ersetzt.
 6. **Asset-Konsistenz (Phase C).** Tween-first-Darstellung, Referenzbilder + Seeds je Fraktion, `SpriteFrames` nur, wo es sich lohnt.
 
 ## 🙋 Wo ich (Claude) deinen Input brauche
@@ -229,6 +233,6 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 |---|---|---|
 | M9 | Zirael anspielen (Einstellungen → [Entwickler]), Texte korrigieren | direkt in `localization/text.csv` oder als Anmerkung |
 | M10 | Korrektur der Gol'dagath-Texte | Antworten / Anmerkungen |
-| M11 | Süd-Lore (Namen, Ardavans Kampfstil) — oder OK zu meinen Entwürfen | `LORE.md` §9 |
+| M11 | Korrektur der Azar-Texte, OK zu den 💡-Namen (Städte, Sahir) | Antworten / Anmerkungen |
 | M12 | Messung auf dem alten Handy, Playtest-Feedback, Tester:innen | Zahlen + Notizen |
 | laufend | Lore-Antworten, gern auch Bilder | `LORE.md` / `ASSETS.md` |
