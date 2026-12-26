@@ -7,6 +7,7 @@ const MAX_BUILDINGS := 4
 var ws: WaveSet
 var _team: Array[String] = []
 var _buildings: Array[String] = []
+var _potions := 0
 var _hero_box: HFlowContainer
 var _building_box: HFlowContainer
 var _start: Button
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_building_box = HFlowContainer.new()
 	_building_box.add_theme_constant_override("h_separation", 10)
 	vb.add_child(_building_box)
+	vb.add_child(_potion_row())
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(spacer)
@@ -122,7 +124,36 @@ func _refresh() -> void:
 	_start.disabled = _team.is_empty()
 
 
+func _potion_max() -> int:
+	return mini(GameState.economy().potion_loadout_max, GameState.potion_count())
+
+
+# Healing potions to take along (0..max, defaults to as many as allowed).
+func _potion_row() -> Control:
+	_potions = _potion_max()
+	var row := UITheme.hbox(10)
+	var l := UITheme.label("", 20)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var upd := func(): l.text = tr("UI_LOADOUT_POTIONS") % [_potions, _potion_max(), GameState.potion_count()]
+	var minus := UITheme.button("−", 22)
+	minus.custom_minimum_size = Vector2(52, 44)
+	minus.pressed.connect(func():
+		_potions = maxi(0, _potions - 1)
+		upd.call())
+	var plus := UITheme.button("+", 22)
+	plus.custom_minimum_size = Vector2(52, 44)
+	plus.pressed.connect(func():
+		_potions = mini(_potion_max(), _potions + 1)
+		upd.call())
+	row.add_child(l)
+	row.add_child(minus)
+	row.add_child(plus)
+	upd.call()
+	return row
+
+
 func _on_start() -> void:
+	GameState.match_potions = _potions
 	GameState.set_team(_team, ws.hero_limit())
 	GameState.loadout_buildings = _buildings.duplicate()
 	SaveManager.save_game()

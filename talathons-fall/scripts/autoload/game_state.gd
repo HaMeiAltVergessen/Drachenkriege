@@ -50,6 +50,8 @@ var full_unlocked: bool = false
 # --- Transient (scene hand-over) ---------------------------------------------
 var pending_waveset: WaveSet = null
 var pending_dialog: DialogData = null
+## Potions the loadout takes into the next match (<= economy().potion_loadout_max).
+var match_potions: int = 0
 var last_result: Dictionary = {}
 var last_idle_report: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -323,6 +325,26 @@ func heal(id: String) -> bool:
 	if missing_hp(id) <= 0 or not spend({ GOLD: cost }):
 		return false
 	set_hero_hp(id, hero_max_hp(id))
+	return true
+
+
+func potion_count() -> int:
+	return get_currency(POTION)
+
+
+func buy_potion() -> bool:
+	if not spend({ GOLD: economy().potion_price_gold }):
+		return false
+	add_currency(POTION, 1)
+	return true
+
+
+# In the base a potion also lifts a fallen hero back up.
+func use_potion_on(id: String) -> bool:
+	if potion_count() <= 0 or not is_owned(id) or missing_hp(id) <= 0:
+		return false
+	add_currency(POTION, -1)
+	set_hero_hp(id, hero_current_hp(id) + int(ceil(hero_max_hp(id) * economy().potion_heal_ratio)))
 	return true
 
 

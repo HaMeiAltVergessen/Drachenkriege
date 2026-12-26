@@ -34,6 +34,14 @@ var _sel_buttons: VBoxContainer
 var _pause_menu: Control
 var _end_overlay: Control
 var _hud_blockers: Array[Control] = []
+var _boss_box: VBoxContainer
+var _boss_name: Label
+var _boss_bar: ProgressBar
+var _boss: SimUnit = null
+var _dialog_root: Control
+## Story dialogs waiting to be shown (several can fire in one step).
+var _story_queue: Array[DialogData] = []
+var _story_playing := false
 
 
 func _ready() -> void:
@@ -48,6 +56,8 @@ func _ready() -> void:
 	sim.auto_tower_abilities = Settings.auto_tower_abilities
 	sim.enemy_hp_mult = ContentDB.economy.hp_mult(GameState.difficulty)
 	sim.enemy_attack_mult = ContentDB.economy.attack_mult(GameState.difficulty)
+	sim.potions = mini(GameState.match_potions, GameState.potion_count())
+	sim.potion_heal_ratio = ContentDB.economy.potion_heal_ratio
 	sim.allowed_buildings = GameState.loadout_buildings.duplicate()
 	for bid in ContentDB.barracks:
 		sim.troop_mults[bid] = GameState.troop_mult(bid)
@@ -57,6 +67,11 @@ func _ready() -> void:
 	sim.ended.connect(_on_ended)
 	sim.wave_started.connect(_on_wave_started)
 	sim.lives_changed.connect(func(_l): _flash_lives())
+	sim.boss_spawned.connect(_on_boss_spawned)
+	sim.boss_phase_changed.connect(_on_boss_phase)
+	sim.boss_ability_used.connect(_on_boss_ability)
+	sim.story_event.connect(_on_story_event)
+	sim.potion_used.connect(func(_id, _a): AudioManager.play_sfx("potion"))
 	_build_hud()
 	InputRouter.tapped.connect(_on_tap)
 	InputRouter.long_pressed.connect(_on_long_press)
@@ -321,6 +336,25 @@ func _build_hud() -> void:
 	_toast.modulate.a = 0.0
 	root.add_child(_toast)
 
+	# Boss HP bar (top centre, below the top bar)
+	_boss_box = UITheme.vbox(2)
+	_boss_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_boss_box.offset_top = 66
+	_boss_box.offset_left = -260
+	_boss_box.offset_right = 260
+	_boss_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boss_box.visible = false
+	root.add_child(_boss_box)
+	_boss_name = UITheme.label("", 20, Color(1.0, 0.55, 0.4))
+	_boss_box.add_child(_boss_name)
+	_boss_bar = ProgressBar.new()
+	_boss_bar.custom_minimum_size = Vector2(520, 18)
+	_boss_bar.show_percentage = false
+	_boss_bar.max_value = 1.0
+	_boss_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boss_box.add_child(_boss_bar)
+	_dialog_root = root
+
 	_pause_menu = _build_pause_menu()
 	root.add_child(_pause_menu)
 	_end_overlay = Control.new()
@@ -374,11 +408,21 @@ func _update_hud() -> void:
 		_wave_label.text = tr("UI_PREP") % int(ceil(sim.prep_left))
 		_next_btn.text = tr("UI_START_WAVES")
 		_next_btn.disabled = false
+	elif ws.victory == Enums.Victory.SURVIVE:
+		_wave_label.text = tr("UI_SURVIVE_LEFT") % int(ceil(sim.survive_left))
 	else:
 		_wave_label.text = tr("UI_WAVE") % [mini(sim.wave_index + 1, total), total]
+	if sim.phase != MatchSim.Phase.PREP:
 		var more := sim.wave_index + 1 < total
 		_next_btn.disabled = not more or ended
 		_next_btn.text = (tr("UI_NEXT_WAVE") % int(ceil(maxf(0.0, sim.next_wave_timer)))) if more else tr("UI_LAST_WAVE")
+	if _boss != null and not _boss.alive:
+		var rest := sim.alive_bosses()
+		_boss = rest[0] if not rest.is_empty() else null
+	_boss_box.visible = _boss != null
+	if _boss != null:
+		_boss_bar.value = _boss.hp_ratio()
+		_boss_bar.modulate = Color(0.6, 0.85, 1.0) if _boss.shield_hp > 0.0 else Color(1, 1, 1)
 	for id in _cards:
 		var c: Dictionary = _cards[id]
 		var b: Button = c["button"]
@@ -424,6 +468,11 @@ func _rebuild_selection_panel() -> void:
 			b.pressed.connect(func(): sim.trigger_hero_ability(u.hero_id, idx))
 			b.set_meta("ability", idx)
 			_sel_buttons.add_child(b)
+		if sim.potions > 0:
+			var pb := UITheme.button("", 20, "")
+			pb.pressed.connect(func(): sim.use_potion(u.hero_id))
+			pb.set_meta("potion", true)
+			_sel_buttons.add_child(pb)
 		var r := UITheme.button(tr("UI_RETREAT") % int(floor(sim.hero_cost(u.hero_id) * ws.retreat_refund_ratio)), 20)
 		r.pressed.connect(func(): _retreat(u))
 		_sel_buttons.add_child(r)
@@ -454,6 +503,9 @@ func _update_selection_panel() -> void:
 				var cd: float = slot["ability_cd"][b.get_meta("ability")]
 				b.disabled = cd > 0.0
 				b.text = tr(slot["abilities"][b.get_meta("ability")].name_key) + ("" if cd <= 0.0 else "  (%ds)" % int(ceil(cd)))
+			elif b.has_meta("potion"):
+				b.text = tr("UI_POTION_DRINK") % (sim.potions - sim.potions_used)
+				b.disabled = not sim.can_use_potion(u.hero_id)
 	elif _selected is SimBuilding:
 		var bl: SimBuilding = _selected
 		var extra := ""
@@ -495,13 +547,62 @@ func _on_wave_started(i: int) -> void:
 	_toast_text(text, 2.5)
 
 
+func _on_boss_spawned(u: SimUnit) -> void:
+	if _boss == null:
+		_boss = u
+	_boss_name.text = tr(u.data.name_key)
+	AudioManager.play_music("boss")
+	_toast_text(tr("UI_BOSS_INCOMING") % tr(u.data.name_key), 3.0)
+
+
+func _on_boss_phase(u: SimUnit, index: int, ph: BossPhase) -> void:
+	if index == 0:
+		return
+	FX.punch(_boss_bar, 1.15)
+	var text := tr("UI_BOSS_PHASE") % (index + 1)
+	if ph.announce_key != "":
+		text += "\n" + tr(ph.announce_key)
+	_toast_text(text, 2.5)
+
+
+func _on_boss_ability(_u: SimUnit, ab: BossAbility) -> void:
+	if ab.name_key != "":
+		_toast_text(tr(ab.name_key), 1.5)
+
+
+# Story beats mid-match: freeze the sim and play the dialog over the map.
+func _on_story_event(d: DialogData) -> void:
+	if d == null or (GameState.has_seen(d.id) and not quicktest):
+		return
+	_story_queue.append(d)
+	if not _story_playing:
+		_play_next_story()
+
+
+func _play_next_story() -> void:
+	if _story_queue.is_empty() or ended:
+		_story_playing = false
+		paused = _pause_menu.visible
+		return
+	_story_playing = true
+	paused = true
+	var d: DialogData = _story_queue.pop_front()
+	var box := DialogBox.new()
+	_dialog_root.add_child(box)
+	box.finished.connect(func():
+		GameState.mark_dialog_seen(d.id)
+		box.queue_free()
+		_play_next_story())
+	box.play(d)
+
+
 func _toggle_speed() -> void:
 	speed = 2.0 if speed == 1.0 else 1.0
 	_speed_btn.text = "%d×" % int(speed)
 
 
 func _toggle_pause() -> void:
-	if ended:
+	if ended or _story_playing:
 		return
 	paused = not paused
 	_pause_menu.visible = paused
@@ -577,6 +678,8 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 	if quicktest:
 		vb.add_child(UITheme.label(tr("UI_QUICKTEST_DONE"), 20, UITheme.MUTED))
 	elif victory:
+		var stars: int = rewards.get("stars", 0)
+		vb.add_child(UITheme.label("★".repeat(stars) + "☆".repeat(3 - stars), 40, UITheme.ACCENT))
 		if rewards.get("first_clear", false):
 			vb.add_child(UITheme.label(tr("UI_FIRST_CLEAR"), 20, UITheme.GOOD))
 		vb.add_child(UITheme.label("+%d %s   +%d %s" % [rewards["gold"], tr("CURRENCY_GOLD"), rewards["material"],

@@ -14,6 +14,10 @@ extends Resource
 ## -1 = use layout.hero_limit.
 @export var hero_limit_override: int = -1
 @export var is_boss: bool = false
+## Enums.Victory: all waves (default), survive for survive_seconds, or kill the boss.
+@export var victory: int = Enums.Victory.ALL_WAVES
+## SURVIVE: seconds counted from the first wave.
+@export var survive_seconds: float = 180.0
 @export var music_key: String = "battle"
 @export var pre_dialog: DialogData
 

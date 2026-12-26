@@ -111,6 +111,20 @@ func _nav_service(key: String, scene: String) -> void:
 func _heal_service() -> void:
 	_section("UI_SERVICE_HEAL")
 	_service_box.add_child(UITheme.label(tr("UI_REGEN_HINT"), 16, UITheme.MUTED, true))
+	var prow := UITheme.hbox(8)
+	var stock := UITheme.label(tr("UI_POTION_STOCK") % GameState.potion_count(), 18)
+	stock.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	stock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prow.add_child(stock)
+	var price := GameState.economy().potion_price_gold
+	var buy := UITheme.button(tr("UI_POTION_BUY") % price, 18, "potion")
+	buy.custom_minimum_size = Vector2(190, 44)
+	buy.disabled = GameState.get_currency(GameState.GOLD) < price
+	buy.pressed.connect(func():
+		GameState.buy_potion()
+		SaveManager.save_game())
+	prow.add_child(buy)
+	_service_box.add_child(prow)
 	for h in GameState.get_owned(_faction.id):
 		var row := UITheme.hbox(8)
 		var name := UITheme.label(tr(h.name_key), 18)
@@ -132,6 +146,13 @@ func _heal_service() -> void:
 			GameState.heal(h.id)
 			SaveManager.save_game())
 		row.add_child(b)
+		var p := UITheme.button(tr("UI_POTION_USE"), 18, "potion")
+		p.custom_minimum_size = Vector2(110, 44)
+		p.disabled = cost <= 0 or GameState.potion_count() <= 0
+		p.pressed.connect(func():
+			GameState.use_potion_on(h.id)
+			SaveManager.save_game())
+		row.add_child(p)
 		_service_box.add_child(row)
 
 

@@ -16,6 +16,12 @@ signal wave_started(index: int)
 signal ability_used(source: Object, ability: AbilityData, at: Vector2)
 signal lives_changed(lives: int)
 signal ended(victory: bool)
+signal boss_spawned(u: SimUnit)
+signal boss_phase_changed(u: SimUnit, index: int, phase: BossPhase)
+signal boss_ability_used(u: SimUnit, ability: BossAbility)
+## Story beat during the match (wave event or boss phase); the scene pauses and plays it.
+signal story_event(dialog: DialogData)
+signal potion_used(hero_id: String, amount: int)
 
 enum Phase { PREP, RUNNING, ENDED }
 enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST, TILE_KIND, OCCUPIED, ENDED, NOT_ALLOWED, MAX_LEVEL }
@@ -43,6 +49,13 @@ var auto_tower_abilities := false
 ## Difficulty scaling of every spawned enemy (set by the caller, see EconomyConfig).
 var enemy_hp_mult := 1.0
 var enemy_attack_mult := 1.0
+## Healing potions brought into this match and how many were drunk.
+var potions := 0
+var potions_used := 0
+var potion_heal_ratio := 0.5
+## SURVIVE maps: seconds left once the first wave started.
+var survive_left := 0.0
+var bosses_killed := 0
 
 var units: Array[SimUnit] = []
 var buildings: Array[SimBuilding] = []
@@ -65,6 +78,7 @@ func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) ->
 	resource = float(ws.start_resource)
 	lives = ws.lives
 	prep_left = ws.prep_time
+	survive_left = ws.survive_seconds
 	for e in hero_entries:
 		var stats: Dictionary = e["stats"]
 		var abilities: Array = e.get("abilities", [])
@@ -86,6 +100,8 @@ func step(dt: float) -> void:
 		return
 	time += dt
 	resource = minf(float(ws.resource_cap), resource + ws.resource_regen * dt)
+	if phase == Phase.RUNNING:
+		survive_left = maxf(0.0, survive_left - dt)
 	_tick_waves(dt)
 	_tick_spawns()
 	_tick_heroes(dt)
@@ -161,6 +177,8 @@ func _start_wave(i: int) -> void:
 	_spawn_queue.sort_custom(func(a, b): return a["t"] < b["t"])
 	next_wave_timer = wave.duration() + wave.next_delay
 	wave_started.emit(i)
+	if wave.event_dialog != null:
+		story_event.emit(wave.event_dialog)
 
 
 func _tick_spawns() -> void:
@@ -183,6 +201,10 @@ func spawn_enemy(data: UnitData, path_index := 0) -> SimUnit:
 	u.leak_damage = data.leak_damage
 	u.bounty = data.bounty
 	_add_unit(u)
+	if u.is_boss():
+		boss_spawned.emit(u)
+		if not data.boss_phases.is_empty():
+			_enter_boss_phase(u, 0)
 	return u
 
 
@@ -469,11 +491,25 @@ func _tick_units(dt: float) -> void:
 			u.buff_left -= dt
 			if u.buff_left <= 0.0:
 				u.buff_mult = 1.0
+		if u.speed_left > 0.0:
+			u.speed_left -= dt
+			if u.speed_left <= 0.0:
+				u.speed_mult = 1.0
+		if u.shield_left > 0.0:
+			u.shield_left -= dt
+			if u.shield_left <= 0.0:
+				u.shield_hp = 0.0
+		u.block_immune_left = maxf(0.0, u.block_immune_left - dt)
 		if u.lifetime > 0.0:
 			u.lifetime -= dt
 			if u.lifetime <= 0.0:
 				_remove(u, "expired")
 		u.cooldown = maxf(0.0, u.cooldown - dt)
+
+	# Bosses after the loop: their skills may spawn units.
+	for b in alive_bosses():
+		if b.boss_phase >= 0:
+			_tick_boss(b, dt)
 
 	_assign_blocks()
 
@@ -539,7 +575,7 @@ func _assign_blocks() -> void:
 	enemies.sort_custom(func(a: SimUnit, b: SimUnit): return a.progress > b.progress)
 	for e in enemies:
 		var rule := rules.rule_for(e.target_class)
-		if rule != null and not rule.can_be_blocked:
+		if (rule != null and not rule.can_be_blocked) or e.block_immune_left > 0.0:
 			continue
 		var holder: SimUnit = null
 		for b in blockers:
@@ -578,10 +614,11 @@ func _line_ahead(e: SimUnit) -> SimUnit:
 func _move(e: SimUnit, dt: float) -> void:
 	if e.path == null or e.path.cells.size() < 2:
 		return
-	e.progress += e.move_speed * dt
+	e.progress += e.move_speed * e.speed_mult * dt
 	if e.progress >= e.path.length():
 		leaks += 1
-		lives = maxi(0, lives - e.leak_damage)
+		# A boss breaking through ends the match at once.
+		lives = 0 if e.is_boss() else maxi(0, lives - e.leak_damage)
 		lives_changed.emit(lives)
 		_remove(e, "leaked")
 		return
@@ -598,6 +635,10 @@ func _hit(attacker: Object, target: Object, atk: float) -> void:
 	if target == null or not target.alive:
 		return
 	var amount := Targeting.damage(atk, float(target.defense) if target is SimUnit else 0.0)
+	if target is SimUnit and target.shield_hp > 0.0:
+		var absorbed := minf(target.shield_hp, amount)
+		target.shield_hp -= absorbed
+		amount -= absorbed
 	target.hp -= amount
 	unit_attacked.emit(attacker, target, amount, false)
 	if target.hp <= 0.0:
@@ -620,6 +661,8 @@ func _kill(u: SimUnit) -> void:
 		return
 	if u.side == Enums.Side.ENEMY:
 		kills += 1
+		if u.is_boss():
+			bosses_killed += 1
 		resource = minf(float(ws.resource_cap), resource + u.bounty * ws.kill_bonus_mult)
 	elif u.kind == SimUnit.Kind.HERO:
 		heroes[u.hero_id]["hp"] = 0
@@ -674,8 +717,38 @@ func _check_end() -> void:
 	if lives <= 0:
 		_end(false)
 		return
-	if phase == Phase.RUNNING and wave_index >= total_waves() - 1 and _spawn_queue.is_empty() and alive_enemies().is_empty():
+	if phase != Phase.RUNNING:
+		return
+	match ws.victory:
+		Enums.Victory.SURVIVE:
+			if survive_left <= 0.0:
+				_end(true)
+				return
+		Enums.Victory.KILL_BOSS:
+			if bosses_killed > 0 and not _boss_pending():
+				_end(true)
+				return
+	if wave_index >= total_waves() - 1 and _spawn_queue.is_empty() and alive_enemies().is_empty():
 		_end(true)
+
+
+# A boss is still on the field or waiting in the spawn queue.
+func _boss_pending() -> bool:
+	for e in alive_enemies():
+		if e.is_boss():
+			return true
+	for s in _spawn_queue:
+		if (s["unit"] as UnitData).is_boss:
+			return true
+	return false
+
+
+func alive_bosses() -> Array[SimUnit]:
+	var out: Array[SimUnit] = []
+	for e in alive_enemies():
+		if e.is_boss():
+			out.append(e)
+	return out
 
 
 func _end(victory: bool) -> void:
@@ -691,7 +764,7 @@ func result() -> Dictionary:
 		var u: SimUnit = slot["unit"]
 		hp[id] = int(ceil(u.hp)) if u != null and u.alive else int(slot["hp"])
 	return { "victory": phase == Phase.ENDED and lives > 0, "hero_hp": hp, "kills": kills, "leaks": leaks,
-		"lives": lives }
+		"lives": lives, "potions_used": potions_used }
 
 
 # Breaks the reference cycles (blocker <-> blocked, barracks <-> squad) so the
@@ -751,6 +824,117 @@ func _apply_ability(source: Object, ab: AbilityData, center: Vector2, atk: float
 				s.pos = Vector2(rally) + TROOP_OFFSETS[i % TROOP_OFFSETS.size()]
 				s.lifetime = ab.duration
 				_add_unit(s)
+
+
+# ---------------------------------------------------------------------------
+# Bosses: phases + skill toolbox
+# ---------------------------------------------------------------------------
+func _enter_boss_phase(u: SimUnit, index: int) -> void:
+	var phases: Array[BossPhase] = (u.data as UnitData).boss_phases
+	var ph: BossPhase = phases[index]
+	u.boss_phase = index
+	u.boss_cds.clear()
+	for ab in ph.abilities:
+		u.boss_cds.append(ab.first_delay)
+	boss_phase_changed.emit(u, index, ph)
+	if ph.dialog != null:
+		story_event.emit(ph.dialog)
+
+
+func _tick_boss(u: SimUnit, dt: float) -> void:
+	var phases: Array[BossPhase] = (u.data as UnitData).boss_phases
+	# Heavy hits may skip a phase; always land in the deepest one reached.
+	var next := u.boss_phase
+	while next + 1 < phases.size() and u.hp_ratio() <= phases[next + 1].hp_threshold:
+		next += 1
+	if next != u.boss_phase:
+		_enter_boss_phase(u, next)
+	if u.stun_left > 0.0:
+		return
+	var ph: BossPhase = phases[u.boss_phase]
+	for i in ph.abilities.size():
+		u.boss_cds[i] -= dt
+		if u.boss_cds[i] > 0.0:
+			continue
+		var ab: BossAbility = ph.abilities[i]
+		if _cast_boss_ability(u, ab):
+			u.boss_cds[i] = ab.cooldown
+			boss_ability_used.emit(u, ab)
+			if not u.alive:
+				return
+
+
+# Returns false when the skill has no use right now (it then stays ready).
+func _cast_boss_ability(u: SimUnit, ab: BossAbility) -> bool:
+	match ab.kind:
+		Enums.BossAbilityKind.SUMMON:
+			if ab.summon_unit == null:
+				return false
+			var idx := maxi(0, layout.paths.find(u.path))
+			for k in ab.summon_count:
+				var s := spawn_enemy(ab.summon_unit, idx)
+				if s == null:
+					continue
+				s.progress = maxf(0.0, u.progress - 0.35 * float(k + 1))
+				s.pos = path_point(s.path, s.progress)
+			return true
+		Enums.BossAbilityKind.SLAM:
+			var hit := false
+			for d in alive_defenders():
+				if d.pos.distance_to(u.pos) <= ab.radius:
+					_hit(u, d, u.effective_attack() * ab.power)
+					hit = true
+			return hit
+		Enums.BossAbilityKind.SHIELD:
+			u.shield_hp = u.max_hp * ab.power
+			u.shield_left = ab.duration
+			return true
+		Enums.BossAbilityKind.LEAP:
+			if u.blocked_by == null and u.queued_at == null:
+				return false
+			if u.blocked_by != null:
+				u.blocked_by.blocking.erase(u)
+				u.blocked_by = null
+			u.queued_at = null
+			u.progress = minf(u.path.length() - 0.01, u.progress + ab.power)
+			u.pos = path_point(u.path, u.progress)
+			u.block_immune_left = 0.6
+			return true
+		Enums.BossAbilityKind.ENRAGE:
+			u.buff_mult = 1.0 + ab.power
+			u.buff_left = ab.duration
+			u.speed_mult = 1.0 + ab.power * 0.5
+			u.speed_left = ab.duration
+			return true
+	return false
+
+
+# ---------------------------------------------------------------------------
+# Potions
+# ---------------------------------------------------------------------------
+func can_use_potion(hero_id: String) -> bool:
+	if phase == Phase.ENDED or potions - potions_used <= 0 or not heroes.has(hero_id):
+		return false
+	var slot: Dictionary = heroes[hero_id]
+	var u: SimUnit = slot["unit"]
+	if u != null:
+		return u.alive and u.hp < u.max_hp
+	return slot["hp"] > 0 and slot["hp"] < slot["max_hp"]   # fallen heroes stay down
+
+
+func use_potion(hero_id: String) -> bool:
+	if not can_use_potion(hero_id):
+		return false
+	var slot: Dictionary = heroes[hero_id]
+	var amount := int(ceil(float(slot["max_hp"]) * potion_heal_ratio))
+	var u: SimUnit = slot["unit"]
+	if u != null:
+		_heal(null, u, float(amount))
+	else:
+		slot["hp"] = mini(int(slot["max_hp"]), int(slot["hp"]) + amount)
+	potions_used += 1
+	potion_used.emit(hero_id, amount)
+	return true
 
 
 # ---------------------------------------------------------------------------

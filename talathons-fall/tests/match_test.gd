@@ -28,6 +28,12 @@ func _run() -> void:
 	_test_tower_upgrade()
 	_test_barracks_upgrade()
 	_test_iso_grid()
+	_test_boss_leak_is_defeat()
+	_test_boss_phases()
+	_test_boss_slam_leap_enrage()
+	_test_victory_conditions()
+	_test_story_events()
+	_test_potions()
 	for s in _sims:
 		s.dispose()
 
@@ -505,3 +511,175 @@ func _test_barracks_upgrade() -> void:
 	_run_for(s, 1.1)
 	var fresh: SimUnit = b.squad[b.squad.size() - 1]
 	expect(fresh != t and fresh.max_hp == 300.0, "respawned troops use the upgraded level")
+
+
+# --- M7: bosses, victory conditions, story events, potions -------------------
+func _boss(phases: Array[BossPhase], hp := 2000, speed := 1.0) -> UnitData:
+	var u := _unit(Enums.TargetClass.MELEE, hp, 40, speed)
+	u.id = "boss"
+	u.is_boss = true
+	u.boss_phases = phases
+	return u
+
+
+func _phase(threshold: float, abilities: Array[BossAbility]) -> BossPhase:
+	var p := BossPhase.new()
+	p.hp_threshold = threshold
+	p.abilities = abilities
+	return p
+
+
+func _ability(kind: int, cd := 1.0, first := 0.0, power := 1.0) -> BossAbility:
+	var a := BossAbility.new()
+	a.kind = kind
+	a.cooldown = cd
+	a.first_delay = first
+	a.power = power
+	return a
+
+
+func _test_boss_leak_is_defeat() -> void:
+	var s := _sim(_ws())
+	s.phase = MatchSim.Phase.RUNNING
+	s.wave_index = 0
+	var b := s.spawn_enemy(_boss([] as Array[BossPhase], 2000, 6.0))
+	b.leak_damage = 1
+	_run_for(s, 5.0)
+	expect_eq(s.phase, MatchSim.Phase.ENDED, "boss leak ends the match")
+	expect(not s.result()["victory"], "boss leak = defeat even with lives left before")
+
+
+func _test_boss_phases() -> void:
+	var minion := _unit(Enums.TargetClass.MELEE, 50, 5, 0.0)
+	minion.id = "minion"
+	var summon := _ability(Enums.BossAbilityKind.SUMMON, 100.0, 0.0)
+	summon.summon_unit = minion
+	summon.summon_count = 2
+	var shield := _ability(Enums.BossAbilityKind.SHIELD, 100.0, 0.0, 0.5)
+	shield.duration = 50.0
+	var phases: Array[BossPhase] = [_phase(1.0, [summon] as Array[BossAbility]), _phase(0.5, [shield] as Array[BossAbility])]
+	var s := _sim(_ws())
+	s.phase = MatchSim.Phase.RUNNING
+	var changes := []
+	s.boss_phase_changed.connect(func(_u, i, _p): changes.append(i))
+	var b := s.spawn_enemy(_boss(phases, 2000, 0.0))
+	expect_eq(b.boss_phase, 0, "boss starts in phase 0")
+	s.step(DT)
+	var minions := s.alive_enemies().filter(func(e): return e.data == minion)
+	expect_eq(minions.size(), 2, "SUMMON spawns the minions")
+	expect(minions[0].progress <= b.progress, "minions appear behind the boss")
+	b.hp = b.max_hp * 0.4
+	s.step(DT)
+	expect_eq(b.boss_phase, 1, "phase 2 at 50 % HP")
+	expect_eq(changes, [0, 1], "phase signals")
+	expect(b.shield_hp > 0.0, "SHIELD in phase 2")
+	var hp_before := b.hp
+	s._hit(null, b, 100.0)
+	expect_eq(b.hp, hp_before, "shield absorbs damage first")
+
+
+func _test_boss_slam_leap_enrage() -> void:
+	# SLAM hits defenders in radius.
+	var slam := _ability(Enums.BossAbilityKind.SLAM, 100.0, 0.0, 2.0)
+	slam.radius = 2.0
+	var s := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 2, 0)])
+	s.phase = MatchSim.Phase.RUNNING
+	var hero := s.deploy_hero("w", Vector2i(5, 2))
+	var b := s.spawn_enemy(_boss([_phase(1.0, [slam] as Array[BossAbility])] as Array[BossPhase], 2000, 0.0))
+	b.progress = 4.0
+	b.pos = Vector2(4, 2)
+	var hp0 := hero.hp
+	s.step(DT)
+	expect(hero.hp < hp0, "SLAM damages the nearby hero")
+
+	# LEAP breaks the block and jumps ahead; only when blocked.
+	var leap := _ability(Enums.BossAbilityKind.LEAP, 100.0, 0.0, 2.0)
+	var s2 := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 3, 0)])
+	s2.phase = MatchSim.Phase.RUNNING
+	s2.deploy_hero("w", Vector2i(5, 2))
+	var b2 := s2.spawn_enemy(_boss([_phase(1.0, [leap] as Array[BossAbility])] as Array[BossPhase], 2000, 1.0))
+	_run_for(s2, 7.0)
+	expect(b2.progress > 6.0, "LEAP carries the boss past the blocker (progress %.2f)" % b2.progress)
+
+	# ENRAGE raises attack and speed for a while.
+	var rage := _ability(Enums.BossAbilityKind.ENRAGE, 100.0, 0.0, 1.0)
+	rage.duration = 1.0
+	var s3 := _sim(_ws())
+	s3.phase = MatchSim.Phase.RUNNING
+	var b3 := s3.spawn_enemy(_boss([_phase(1.0, [rage] as Array[BossAbility])] as Array[BossPhase], 2000, 0.1))
+	s3.step(DT)
+	expect(b3.buff_mult > 1.0 and b3.speed_mult > 1.0, "ENRAGE buffs")
+	_run_for(s3, 1.5)
+	expect_eq(b3.speed_mult, 1.0, "ENRAGE wears off")
+
+
+func _test_victory_conditions() -> void:
+	# KILL_BOSS: winning as soon as the boss falls, even with waves left.
+	var w1 := WaveData.new()
+	var g := SpawnGroup.new()
+	g.unit = _boss([] as Array[BossPhase], 100, 0.1)
+	g.count = 1
+	w1.groups.append(g)
+	var w2 := WaveData.new()
+	var g2 := SpawnGroup.new()
+	g2.unit = _unit(Enums.TargetClass.MELEE, 100, 1, 0.1)
+	g2.count = 5
+	w2.groups.append(g2)
+	var ws := _ws([w1, w2] as Array[WaveData])
+	ws.victory = Enums.Victory.KILL_BOSS
+	var s := _sim(ws)
+	s.call_next_wave()
+	s.step(DT)
+	expect(s.alive_bosses().size() == 1, "boss on the field")
+	s._kill(s.alive_bosses()[0])
+	s.step(DT)
+	expect(s.phase == MatchSim.Phase.ENDED and s.result()["victory"], "KILL_BOSS wins when the boss dies")
+
+	# SURVIVE: win after the timer even with enemies alive.
+	var ws2 := _ws([w2] as Array[WaveData])
+	ws2.victory = Enums.Victory.SURVIVE
+	ws2.survive_seconds = 2.0
+	var s2 := _sim(ws2)
+	s2.call_next_wave()
+	_run_for(s2, 1.0)
+	expect(s2.phase != MatchSim.Phase.ENDED, "not won before the timer")
+	_run_for(s2, 1.5)
+	expect(s2.phase == MatchSim.Phase.ENDED and s2.result()["victory"], "SURVIVE wins after the timer")
+
+
+func _test_story_events() -> void:
+	var d := DialogData.new()
+	d.id = "evt"
+	var w := WaveData.new()
+	w.event_dialog = d
+	var s := _sim(_ws([w] as Array[WaveData]))
+	var got := []
+	s.story_event.connect(func(dd): got.append(dd.id))
+	s.call_next_wave()
+	expect_eq(got, ["evt"], "wave event dialog emitted")
+	var ph := _phase(1.0, [] as Array[BossAbility])
+	var d2 := DialogData.new()
+	d2.id = "phase"
+	ph.dialog = d2
+	s.spawn_enemy(_boss([ph] as Array[BossPhase]))
+	expect_eq(got, ["evt", "phase"], "boss phase dialog emitted")
+
+
+func _test_potions() -> void:
+	var s := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 2, 0, 1000), _hero("x", Enums.Placement.PATH, 2, 0, 1000)])
+	s.potions = 1
+	s.potion_heal_ratio = 0.5
+	expect(not s.can_use_potion("w"), "no potion on a full-HP hero")
+	var hero := s.deploy_hero("w", Vector2i(5, 2))
+	hero.hp = 200.0
+	expect(s.use_potion("w"), "potion on a wounded deployed hero")
+	expect_eq(hero.hp, 700.0, "heals 50 % of max HP")
+	s.heroes["x"]["hp"] = 100
+	expect(not s.use_potion("x"), "only the brought potions")
+	s.potions = 2
+	expect(s.use_potion("x"), "potion on a wounded hero in reserve")
+	expect_eq(s.heroes["x"]["hp"], 600, "reserve HP healed")
+	s.potions = 3
+	s.heroes["x"]["hp"] = 0
+	expect(not s.can_use_potion("x"), "fallen heroes cannot drink")
+	expect_eq(s.result()["potions_used"], 2, "used potions reported")

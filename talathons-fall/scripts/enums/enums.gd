@@ -43,6 +43,12 @@ enum CityService { HEAL, RECRUIT, TRAINING, HEROES, CAMPAIGN }
 ## Game difficulty. HARD can only be picked for a new game and is locked afterwards.
 enum Difficulty { EASY, NORMAL, HARD }
 
+## Boss skill toolbox (see BossAbility).
+enum BossAbilityKind { SUMMON, SLAM, SHIELD, LEAP, ENRAGE }
+
+## How a map is won (WaveSet.victory).
+enum Victory { ALL_WAVES, SURVIVE, KILL_BOSS }
+
 
 static func tier_name_key(t: int) -> String:
 	match t:

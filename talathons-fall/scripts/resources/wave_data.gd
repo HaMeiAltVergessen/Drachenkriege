@@ -8,6 +8,8 @@ extends Resource
 @export var next_delay: float = 20.0
 ## Optional announcement text key (e.g. boss incoming).
 @export var announce_key: String = ""
+## Optional story beat: the match pauses and plays this dialog when the wave starts.
+@export var event_dialog: DialogData
 
 
 func duration() -> float:

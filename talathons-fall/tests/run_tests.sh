@@ -7,7 +7,7 @@ fail=0
 "$GODOT" --headless --path . --import >/dev/null 2>&1
 for scene in tests/*_test.tscn tests/scene_harness.tscn; do
 	[ -f "$scene" ] || continue
-	out=$("$GODOT" --headless --path . "res://$scene" 2>&1)
+	out=$(timeout 300 "$GODOT" --headless --path . "res://$scene" 2>&1)
 	code=$?
 	if [ $code -ne 0 ]; then
 		echo "FAIL $scene (exit $code)"; echo "$out" | grep -E "CHECK FAILED|MISSING|ERROR|SCRIPT ERROR|_FAILED" | head -40; fail=1

@@ -31,6 +31,8 @@ extends Resource
 ## Match resource granted on kill (enemy only).
 @export var bounty: int = 1
 @export var is_boss: bool = false
+## Boss phases (HP thresholds, descending). Empty = boss without skills.
+@export var boss_phases: Array[BossPhase] = []
 ## Visual size multiplier of the token.
 @export var visual_scale: float = 1.0
 @export var token: Texture2D

@@ -55,6 +55,24 @@ var home: SimBuilding = null
 ## Last thing this unit attacked (for visuals).
 var last_target: Object = null
 
+# --- Bosses ---
+## Index into UnitData.boss_phases (-1 = no boss skills).
+var boss_phase := -1
+## Cooldown left per ability of the current phase.
+var boss_cds: Array[float] = []
+## Damage absorbed before HP (SHIELD).
+var shield_hp := 0.0
+var shield_left := 0.0
+## Move speed multiplier (ENRAGE) and its timer.
+var speed_mult := 1.0
+var speed_left := 0.0
+## Seconds in which blockers cannot catch this unit (after LEAP).
+var block_immune_left := 0.0
+
+
+func is_boss() -> bool:
+	return kind == Kind.ENEMY and data is UnitData and (data as UnitData).is_boss
+
 
 func is_player() -> bool:
 	return side == Enums.Side.PLAYER
