@@ -34,6 +34,8 @@ extends Resource
 @export var ability_corrupt: AbilityData
 
 @export_group("Growth")
+## Fire blood: +attack at 0 HP, growing with the missing HP (0.8 = up to +80 %).
+@export var blood_rage: float = 0.0
 ## Splash of the normal attack in tiles (half damage around the target), 0 = none.
 @export var splash_radius: float = 0.0
 ## +attack per wave started while the hero stands on the field, up to wave_growth_max.

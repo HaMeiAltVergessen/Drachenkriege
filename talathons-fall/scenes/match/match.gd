@@ -34,10 +34,9 @@ var _sel_buttons: VBoxContainer
 var _pause_menu: Control
 var _end_overlay: Control
 var _hud_blockers: Array[Control] = []
-var _boss_box: VBoxContainer
-var _boss_name: Label
-var _boss_bar: ProgressBar
-var _boss: SimUnit = null
+var _boss_box: HBoxContainer
+## Living boss -> { "box", "name", "bar" }; several bosses share the width.
+var _bosses: Dictionary = {}
 var _dialog_root: Control
 ## Story dialogs waiting to be shown (several can fire in one step).
 var _story_queue: Array[DialogData] = []
@@ -436,22 +435,15 @@ func _build_hud() -> void:
 	root.add_child(_toast)
 
 	# Boss HP bar (top centre, below the top bar)
-	_boss_box = UITheme.vbox(2)
+	_boss_box = UITheme.hbox(10)
+	_boss_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_boss_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_boss_box.offset_top = 66
-	_boss_box.offset_left = -260
-	_boss_box.offset_right = 260
+	_boss_box.offset_left = -375
+	_boss_box.offset_right = 375
 	_boss_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_boss_box.visible = false
 	root.add_child(_boss_box)
-	_boss_name = UITheme.label("", 20, Color(1.0, 0.55, 0.4))
-	_boss_box.add_child(_boss_name)
-	_boss_bar = ProgressBar.new()
-	_boss_bar.custom_minimum_size = Vector2(520, 18)
-	_boss_bar.show_percentage = false
-	_boss_bar.max_value = 1.0
-	_boss_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_boss_box.add_child(_boss_bar)
 	_dialog_root = root
 
 	# Tutorial hint (left side, the selection panel lives on the right)
@@ -558,13 +550,16 @@ func _update_hud() -> void:
 		var more := sim.wave_index + 1 < total
 		_next_btn.disabled = not more or ended
 		_next_btn.text = (tr("UI_NEXT_WAVE") % int(ceil(maxf(0.0, sim.next_wave_timer)))) if more else tr("UI_LAST_WAVE")
-	if _boss != null and not _boss.alive:
-		var rest := sim.alive_bosses()
-		_boss = rest[0] if not rest.is_empty() else null
-	_boss_box.visible = _boss != null
-	if _boss != null:
-		_boss_bar.value = _boss.hp_ratio()
-		_boss_bar.modulate = Color(0.6, 0.85, 1.0) if _boss.shield_hp > 0.0 else Color(1, 1, 1)
+	for u in _bosses.keys():
+		var row: Dictionary = _bosses[u]
+		if not u.alive:
+			row["box"].queue_free()
+			_bosses.erase(u)
+			_size_boss_bars()
+			continue
+		row["bar"].value = u.hp_ratio()
+		row["bar"].modulate = Color(0.6, 0.85, 1.0) if u.shield_hp > 0.0 else Color(1, 1, 1)
+	_boss_box.visible = not _bosses.is_empty()
 	for id in _cards:
 		var c: Dictionary = _cards[id]
 		var b: Button = c["button"]
@@ -647,6 +642,8 @@ func _update_selection_panel() -> void:
 			tr("UI_STAT_ATK"), int(u.effective_attack()), tr("UI_STAT_BLOCK"), u.block_capacity]
 		if u.power_mult > 1.0:
 			_sel_info.text += "\n" + tr("UI_POWER_BONUS") % int(round((u.power_mult - 1.0) * 100.0))
+		if u.rage_bonus() >= 0.01:
+			_sel_info.text += "\n" + tr("UI_RAGE_BONUS") % int(round(u.rage_bonus() * 100.0))
 		if u.overloaded():
 			_sel_info.text += "\n" + tr("UI_OVERLOADED")
 		var slot: Dictionary = sim.heroes[u.hero_id]
@@ -654,7 +651,13 @@ func _update_selection_panel() -> void:
 			if b.has_meta("ability"):
 				var cd: float = slot["ability_cd"][b.get_meta("ability")]
 				b.disabled = not sim.hero_ability_ready(u.hero_id, b.get_meta("ability"))
-				b.text = tr(slot["abilities"][b.get_meta("ability")].name_key) + ("" if cd <= 0.0 else "  (%ds)" % int(ceil(cd)))
+				var ab: AbilityData = slot["abilities"][b.get_meta("ability")]
+				var wait := "" if cd <= 0.0 else "  (%ds)" % int(ceil(cd))
+				if ab.kind == Enums.AbilityKind.FORM and u.form != null:
+					wait = "  (%ds)" % int(ceil(u.form_left))
+				elif ab.charge_kills > 0:
+					wait = "  (%d / %d)" % [int(slot["charge"]), ab.charge_kills]
+				b.text = tr(ab.name_key) + wait
 			elif b.has_meta("potion"):
 				b.text = tr("UI_POTION_DRINK") % (sim.potions - sim.potions_used)
 				b.disabled = not sim.can_use_potion(u.hero_id)
@@ -701,7 +704,7 @@ func _update_enemy_panel(u: SimUnit) -> void:
 
 
 func _toast_text(text: String, secs := 1.8) -> void:
-	_toast.position.y = 122.0 if _boss != null else 70.0   # below the boss bar
+	_toast.position.y = 122.0 if not _bosses.is_empty() else 70.0   # below the boss bar
 	_toast.text = text
 	if _toast_tween != null:
 		_toast_tween.kill()
@@ -724,19 +727,44 @@ func _on_wave_started(i: int) -> void:
 	_toast_text(text, 2.5)
 
 
+func _add_boss_bar(u: SimUnit) -> void:
+	var box := UITheme.vbox(2)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var label := UITheme.label(tr(u.data.name_key), 20, Color(1.0, 0.55, 0.4))
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	box.add_child(label)
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.max_value = 1.0
+	bar.value = u.hp_ratio()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(bar)
+	_boss_box.add_child(box)
+	_bosses[u] = { "box": box, "name": label, "bar": bar }
+	_size_boss_bars()
+
+
+func _size_boss_bars() -> void:
+	var n := _bosses.size()
+	for u in _bosses:
+		_bosses[u]["bar"].custom_minimum_size = Vector2(maxf(520.0 / n, 180.0), 18)
+		_bosses[u]["name"].add_theme_font_size_override("font_size", 20 if n <= 2 else 16)
+
+
 func _on_boss_spawned(u: SimUnit) -> void:
-	if _boss == null:
-		_boss = u
-	_boss_name.text = tr(u.data.name_key)
+	_add_boss_bar(u)
 	AudioManager.play_music("boss")
 	_toast_text(tr("UI_BOSS_INCOMING") % tr(u.data.name_key), 3.0)
 
 
 func _on_boss_phase(u: SimUnit, index: int, ph: BossPhase) -> void:
-	_boss_name.text = tr(u.display_name_key())
+	if not _bosses.has(u):
+		return
+	_bosses[u]["name"].text = tr(u.display_name_key())
 	if index == 0:
 		return
-	FX.punch(_boss_bar, 1.15)
+	FX.punch(_bosses[u]["bar"], 1.15)
 	var text := tr("UI_BOSS_PHASE") % (index + 1)
 	if ph.announce_key != "":
 		text += "\n" + tr(ph.announce_key)

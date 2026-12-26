@@ -27,3 +27,6 @@ extends Resource
 @export var max_stacks: int = 5
 ## ... and costs this share of the user's max HP (never kills).
 @export_range(0.0, 1.0) var self_cost: float = 0.0
+## Charged by this many kills while the hero stands on the field, instead of by time (0 = time).
+## FORM: for `duration` seconds +power attack, `radius` splash and `lifesteal` on every hit.
+@export var charge_kills: int = 0

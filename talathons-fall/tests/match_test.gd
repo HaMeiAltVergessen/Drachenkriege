@@ -44,6 +44,10 @@ func _run() -> void:
 	_test_growth_and_overload()
 	_test_boss_transformation()
 	_test_no_stalemates()
+	_test_blood_rage()
+	_test_dracul_form()
+	_test_boss_escorts()
+	_test_enemy_strength()
 	for s in _sims:
 		s.dispose()
 
@@ -1078,3 +1082,132 @@ func _test_no_stalemates() -> void:
 	expect(first.blocked_by == hero and second.blocked_by == null, "one heavy enemy at a time")
 	_run_for(s, 15.0)
 	expect(not first.alive and not second.alive and s.leaks == 0, "both are fought, none leaks")
+
+
+func _test_blood_rage() -> void:
+	var e := _hero("i", Enums.Placement.PATH)
+	e["data"].blood_rage = 0.8
+	var s := _sim(_ws(), [e, _hero("n", Enums.Placement.PATH)])
+	s.resource = 99.0
+	var u := s.deploy_hero("i", Vector2i(5, 2))
+	expect(is_equal_approx(u.effective_attack(), 100.0), "no bonus at full HP")
+	u.hp = u.max_hp * 0.5
+	expect(is_equal_approx(u.effective_attack(), 140.0), "half HP: half of the bonus")
+	u.hp = u.max_hp
+	expect(is_equal_approx(u.effective_attack(), 100.0), "healing cools the blood")
+	var plain := s.deploy_hero("n", Vector2i(8, 2))
+	plain.hp = 1.0
+	expect(is_equal_approx(plain.effective_attack(), 100.0), "other heroes have no fire blood")
+	# troops share the rule, the same unit as an enemy does not
+	var d := _unit(Enums.TargetClass.MELEE, 400, 50)
+	d.blood_rage = 0.4
+	var foe := s.spawn_enemy(d)
+	foe.hp = 1.0
+	expect(is_equal_approx(foe.effective_attack(), 50.0), "enemies have no fire blood")
+	var b := BarracksData.new()
+	b.id = "b"
+	b.unit = d
+	b.squad_size = 1
+	b.max_hp = 500
+	expect(s.build(b, Vector2i(3, 1)) != null, "barracks built")
+	s.phase = MatchSim.Phase.RUNNING
+	s.step(DT)
+	var troops := s.alive_defenders().filter(func(x): return x.kind == SimUnit.Kind.TROOP)
+	expect(not troops.is_empty() and is_equal_approx(troops[0].blood_rage, 0.4), "own troops carry it")
+
+
+func _test_dracul_form() -> void:
+	var a := AbilityData.new()
+	a.id = "dracul"
+	a.kind = Enums.AbilityKind.FORM
+	a.power = 1.0
+	a.radius = 1.5
+	a.duration = 3.0
+	a.lifesteal = 0.5
+	a.charge_kills = 2
+	var e := _hero("i", Enums.Placement.PATH, 3, 100)
+	e["abilities"] = [a]
+	# a wave that never arrives keeps the match running
+	var later := WaveData.new()
+	var g := SpawnGroup.new()
+	g.unit = _unit(Enums.TargetClass.MELEE)
+	g.count = 1
+	g.delay = 99999.0
+	later.groups.append(g)
+	var s := _sim(_ws([later] as Array[WaveData]), [e])
+	s.call_next_wave()
+	s.resource = 99.0
+	s.phase = MatchSim.Phase.RUNNING
+	var early := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 10, 0))
+	s._hit(null, early, 999.0)
+	var u := s.deploy_hero("i", Vector2i(5, 2))
+	expect(not s.hero_ability_ready("i", 0), "starts empty, kills before she stood here do not count")
+	_run_for(s, 20.0)
+	expect(not s.hero_ability_ready("i", 0), "time does not charge it")
+	for i in 2:
+		s._hit(null, s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 10, 0)), 999.0)
+	expect(s.hero_ability_ready("i", 0), "two kills charge it")
+	s.trigger_hero_ability("i", 0)
+	expect(u.form == a and is_equal_approx(u.effective_attack(), 200.0), "the dragon breaks out")
+	expect(not s.hero_ability_ready("i", 0) and int(s.heroes["i"]["charge"]) == 0, "charge is used up")
+	u.hp = 500.0
+	var first := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 5000, 0))
+	var second := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 5000, 0))
+	first.progress = 4.4
+	second.progress = 4.3
+	_run_for(s, 1.5)
+	expect(first.hp < 5000.0 and second.hp < 5000.0, "every hit also hits the neighbours")
+	expect(u.hp > 500.0, "every hit heals")
+	s._hit(null, s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 10, 0)), 999.0)
+	expect_eq(int(s.heroes["i"]["charge"]), 0, "kills during the form do not charge it")
+	_run_for(s, 2.0)
+	expect(u.form == null and u.effective_attack() < 101.0, "then it is over")
+
+
+func _test_boss_escorts() -> void:
+	# Two bosses in different waves: only the last one ends the map.
+	var friend := _boss([_phase(1.0, [] as Array[BossAbility])] as Array[BossPhase], 1000, 0.0)
+	var main := _boss([_phase(1.0, [] as Array[BossAbility])] as Array[BossPhase], 1000, 0.0)
+	var waves: Array[WaveData] = []
+	for d in [friend, main]:
+		var g := SpawnGroup.new()
+		g.unit = d
+		g.count = 1
+		var w := WaveData.new()
+		w.groups.append(g)
+		w.next_delay = 1000.0
+		waves.append(w)
+	var ws := _ws(waves)
+	ws.victory = Enums.Victory.KILL_BOSS
+	var s := _sim(ws)
+	s.call_next_wave()
+	_run_for(s, 1.0)
+	expect_eq(s.alive_bosses().size(), 1, "the friend comes first")
+	s._hit(null, s.alive_bosses()[0], 99999.0)
+	_run_for(s, 1.0)
+	expect(s.phase != MatchSim.Phase.ENDED, "a boss of a later wave is still to come")
+	s.call_next_wave()
+	_run_for(s, 1.0)
+	s._hit(null, s.alive_bosses()[0], 99999.0)
+	_run_for(s, 1.0)
+	expect(s.phase == MatchSim.Phase.ENDED and s.result()["victory"], "the last boss ends the map")
+	# Both at the same time.
+	s = _sim(ws)
+	s.call_next_wave()
+	s.call_next_wave()
+	_run_for(s, 1.0)
+	expect_eq(s.alive_bosses().size(), 2, "both bosses on the field")
+	s._hit(null, s.alive_bosses()[0], 99999.0)
+	_run_for(s, 1.0)
+	expect(s.phase != MatchSim.Phase.ENDED, "one of two bosses is not enough")
+
+
+func _test_enemy_strength() -> void:
+	var ws := _ws()
+	ws.enemy_strength = 1.5
+	var s := _sim(ws, [_hero("h", Enums.Placement.PATH)])
+	s.enemy_hp_mult = 2.0
+	var u := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100, 10))
+	expect(is_equal_approx(u.max_hp, 300.0) and is_equal_approx(u.hp, 300.0), "map strength multiplies with the difficulty")
+	expect(is_equal_approx(u.effective_attack(), 15.0), "attack grows with the map strength")
+	expect(is_equal_approx(s.deploy_hero("h", Vector2i(5, 2)).effective_attack(), 100.0), "own heroes are not affected")

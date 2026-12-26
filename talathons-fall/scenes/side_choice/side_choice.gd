@@ -10,8 +10,9 @@ func _ready() -> void:
 	var row := UITheme.hbox(24)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(row)
-	for spec in [[Enums.ActVariant.NOBLE, "UI_SIDE_NOBLE", "UI_SIDE_NOBLE_DESC", Enums.transform_color(Enums.TransformState.NOBLE)],
-			[Enums.ActVariant.CORRUPT, "UI_SIDE_CORRUPT", "UI_SIDE_CORRUPT_DESC", Enums.transform_color(Enums.TransformState.CORRUPT)]]:
+	var fid := "_" + GameState.faction_id.to_upper()   # every campaign has its own texts
+	for spec in [[Enums.ActVariant.NOBLE, "UI_SIDE_NOBLE", "UI_SIDE_NOBLE_DESC" + fid, Enums.transform_color(Enums.TransformState.NOBLE)],
+			[Enums.ActVariant.CORRUPT, "UI_SIDE_CORRUPT", "UI_SIDE_CORRUPT_DESC" + fid, Enums.transform_color(Enums.TransformState.CORRUPT)]]:
 		var panel := UITheme.panel(UITheme.PANEL, spec[3], 3)
 		panel.custom_minimum_size = Vector2(420, 300)
 		row.add_child(panel)

@@ -96,3 +96,15 @@ func _run() -> void:
 	expect_eq(GameState.get_currency(GameState.GOLD), 5, "no refund without the herald")
 	expect_eq(int(GameState.wallets["zireal"]["currencies"]["gold"]), int(before["currencies"]["gold"]) + 350, "refund in the stashed wallet")
 	expect("zir_etrusial" in GameState.wallets["zireal"]["owned_heroes"], "Etrusial in the stashed wallet")
+
+	# v4 save (before M10): whoever has already chosen Zirael's side gets Gol'dagath now.
+	var v4 := before.duplicate(true)
+	v4["version"] = 4
+	v4["unlocked_factions"] = ["zireal"]
+	v4["campaigns"]["zireal"]["side"] = Enums.ActVariant.NOBLE
+	var undecided := v4.duplicate(true)
+	expect(SaveManager.from_dict(v4), "v4 save loads")
+	expect(GameState.is_faction_unlocked("goldagath"), "Gol'dagath opens for finished side choices")
+	undecided["campaigns"]["zireal"]["side"] = Enums.ActVariant.NONE
+	expect(SaveManager.from_dict(undecided), "v4 save without a side loads")
+	expect(not GameState.is_faction_unlocked("goldagath"), "stays locked before the side choice")

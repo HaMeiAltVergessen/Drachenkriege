@@ -26,7 +26,7 @@ enum TargetPriority { BLOCKED_THEN_FIRST, FIRST, STRONGEST, WEAKEST }
 enum Side { PLAYER, ENEMY }
 
 ## Append only: .tres files store the number.
-enum AbilityKind { STRIKE, HEAL, SUMMON, BUFF_ATTACK, STUN, DIVE }
+enum AbilityKind { STRIKE, HEAL, SUMMON, BUFF_ATTACK, STUN, DIVE, FORM }
 
 enum EquipSlot { WEAPON, ARMOR, TALISMAN }
 

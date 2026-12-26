@@ -65,7 +65,8 @@ func _process(_delta: float) -> void:
 			v.set_facing(dx)
 		v.position = target
 		v.set_hp(u.hp_ratio())
-		v.set_status(u.stealthed(), u.burn_left > 0.0, u.overloaded())
+		v.set_status(u.stealthed(), u.burn_left > 0.0, u.overloaded(),
+			u.rage_bonus() / maxf(0.01, u.blood_rage) if u.blood_rage > 0.0 else 0.0, u.form != null)
 		if u.kind == SimUnit.Kind.HERO:
 			v.set_charge(_hero_charge(u))
 	for b in building_visuals:
@@ -79,6 +80,10 @@ func _hero_charge(u: SimUnit) -> float:
 	var abilities: Array = slot.get("abilities", [])
 	if abilities.is_empty():
 		return -1.0
+	if u.form != null:
+		return u.form_left / maxf(0.01, u.form.duration)
+	if abilities[0].charge_kills > 0:
+		return float(slot["charge"]) / float(abilities[0].charge_kills)
 	var cd: float = slot["ability_cd"][0]
 	return 1.0 - cd / maxf(0.01, abilities[0].cooldown)
 
@@ -218,5 +223,6 @@ func _ability_color(kind: int) -> Color:
 		Enums.AbilityKind.BUFF_ATTACK: return Color(1.0, 0.85, 0.35)
 		Enums.AbilityKind.STUN: return Color(0.6, 0.8, 1.0)
 		Enums.AbilityKind.SUMMON: return Color(0.8, 0.9, 1.0)
+		Enums.AbilityKind.FORM: return Color(1.0, 0.35, 0.15)
 		Enums.AbilityKind.DIVE: return Color(0.25, 0.45, 0.95)
 	return Color(1.0, 0.5, 0.3)

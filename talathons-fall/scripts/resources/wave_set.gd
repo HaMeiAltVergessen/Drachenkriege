@@ -48,6 +48,9 @@ extends Resource
 @export var resource_cap: int = 99
 ## Multiplier on UnitData.bounty.
 @export var kill_bonus_mult: float = 1.0
+## HP and attack of every enemy on this map (on top of the game difficulty). The main balance
+## lever: more enemies also bring more bounty, stronger ones do not.
+@export var enemy_strength: float = 1.0
 @export var lives: int = 3
 @export var prep_time: float = 60.0
 @export_range(0.0, 1.0) var retreat_refund_ratio: float = 0.35

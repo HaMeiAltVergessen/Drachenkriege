@@ -82,6 +82,11 @@ var form_name_key := ""
 var power_mult := 1.0
 var waves_on_field := 0
 var overload_cd := 0.0
+## Fire blood: attack bonus at 0 HP (heroes and own troops).
+var blood_rage := 0.0
+## FORM ability while it lasts.
+var form: AbilityData = null
+var form_left := 0.0
 
 # --- Traits ---
 ## UnitData.traits (shared, read-only) and a cooldown per trait.
@@ -158,7 +163,12 @@ func remaining_distance() -> float:
 
 
 func effective_attack() -> float:
-	return attack * buff_mult * power_mult
+	return attack * buff_mult * power_mult * (1.0 + rage_bonus()) * (1.0 + (form.power if form != null else 0.0))
+
+
+## Attack bonus from the missing HP right now.
+func rage_bonus() -> float:
+	return blood_rage * (1.0 - clampf(hp_ratio(), 0.0, 1.0))
 
 
 func hp_ratio() -> float:

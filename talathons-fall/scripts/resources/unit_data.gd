@@ -37,6 +37,8 @@ extends Resource
 @export var traits: Array[UnitTrait] = []
 ## Budget factor for the wave generator (elites cost more than base units).
 @export var threat: float = 1.0
+## Fire blood of own troops, see HeroData.blood_rage.
+@export var blood_rage: float = 0.0
 ## Boss phases (HP thresholds, descending). Empty = boss without skills.
 @export var boss_phases: Array[BossPhase] = []
 ## Defeated bosses with this flag flee instead of dying (story: they return later).

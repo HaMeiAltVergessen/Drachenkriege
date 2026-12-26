@@ -3,7 +3,7 @@
 extends Node
 
 const SAVE_PATH := "user://savegame.json"
-const VERSION := 4
+const VERSION := 5
 
 ## Tests point this at a scratch file so a real savegame is never touched.
 var save_path: String = SAVE_PATH
@@ -100,6 +100,9 @@ func _migrate(d: Dictionary) -> Dictionary:
 	if v < 4:
 		d = _v3_to_v4(d)
 		v = 4
+	if v < 5:
+		d = _v4_to_v5(d)
+		v = 5
 	d["version"] = v
 	return d
 
@@ -140,6 +143,16 @@ func _v3_to_v4(d: Dictionary) -> Dictionary:
 		var home = d if d.get("faction_id") == "zireal" else wallets.get("zireal", {})
 		if home.get("owned_heroes") is Array and "zir_etrusial" not in home["owned_heroes"]:
 			home["owned_heroes"].append("zir_etrusial")
+	return d
+
+
+# v5: Gol'dagath opens with Zirael's side choice; games that already chose get it now.
+func _v4_to_v5(d: Dictionary) -> Dictionary:
+	var camp = d.get("campaigns", {})
+	var open = d.get("unlocked_factions")
+	if open is Array and "goldagath" not in open and camp is Dictionary and camp.get("zireal") is Dictionary \
+			and int(camp["zireal"].get("side", 0)) != Enums.ActVariant.NONE:
+		open.append("goldagath")
 	return d
 
 
