@@ -20,6 +20,7 @@ func _run() -> void:
 	GameState.mark_dialog_seen("zir_a1_01_intro")
 	GameState.last_tick_unix = 1234567
 	GameState.full_unlocked = true
+	GameState.learn_enemies(["drc_imp", "myr_hexer"])
 	var before := SaveManager.to_dict()
 	var atk: int = GameState.hero_stats("zir_warden")["attack"]
 	SaveManager.save_game()
@@ -39,6 +40,7 @@ func _run() -> void:
 	expect_eq(GameState.troop_level("zir_barracks_spear"), 2, "troop level restored")
 	expect(GameState.has_seen("zir_a1_01_intro"), "seen dialogs restored")
 	expect(GameState.full_unlocked, "unlock flag restored")
+	expect(GameState.is_enemy_known("myr_hexer") and not GameState.is_enemy_known("myr_wraith"), "bestiary knowledge restored")
 
 	expect_eq(GameState.difficulty, Enums.Difficulty.NORMAL, "difficulty restored")
 	expect(GameState.is_faction_unlocked("zireal"), "unlocked campaigns restored")
@@ -57,3 +59,11 @@ func _run() -> void:
 	expect_eq(GameState.difficulty, Enums.Difficulty.NORMAL, "v1 defaults to normal")
 	expect_eq(GameState.map_stars("zir_a1_01"), 0, "v1 has no stars yet")
 	expect_eq(SaveManager.to_dict()["version"], SaveManager.VERSION, "saved as current version")
+
+	# v2 save (before the bestiary): loads with no known enemies.
+	var v2 := before.duplicate(true)
+	v2["version"] = 2
+	v2.erase("known_enemies")
+	expect(SaveManager.from_dict(v2), "v2 save loads")
+	expect(GameState.known_enemies.is_empty(), "v2 starts with an empty bestiary")
+	expect(GameState.is_cleared("zir_a1_01"), "v2 progress kept")

@@ -42,6 +42,9 @@ var next_item_uid: int = 1
 ## barracks_id -> troop upgrade level
 var troop_levels: Dictionary = {}
 var seen_dialogs: Array[String] = []
+## Enemy types defeated at least once (shared by all campaigns: knowledge, not economy).
+## Only these show their info when tapped and in the bestiary.
+var known_enemies: Array[String] = []
 ## Unix time of the last idle/regeneration tick.
 var last_tick_unix: int = 0
 ## Full version bought (demo boundary lifted).
@@ -82,6 +85,7 @@ func reset() -> void:
 	next_item_uid = 1
 	troop_levels = {}
 	seen_dialogs = [] as Array[String]
+	known_enemies = [] as Array[String]
 	last_tick_unix = 0
 	full_unlocked = false
 	difficulty = Enums.Difficulty.NORMAL
@@ -200,6 +204,21 @@ func switch_faction(fid: String) -> bool:
 
 func has_seen(dialog_id: String) -> bool:
 	return dialog_id in seen_dialogs
+
+
+func is_enemy_known(unit_id: String) -> bool:
+	return unit_id in known_enemies
+
+
+## Adds defeated enemy types; returns the ids that were new.
+func learn_enemies(ids: Array) -> Array[String]:
+	var fresh: Array[String] = []
+	for id in ids:
+		var s := str(id)
+		if s != "" and s not in known_enemies:
+			known_enemies.append(s)
+			fresh.append(s)
+	return fresh
 
 
 func mark_dialog_seen(dialog_id: String) -> void:
@@ -702,7 +721,9 @@ func apply_elapsed(now_unix: int) -> Dictionary:
 func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 	var rewards := { "victory": bool(result.get("victory", false)), "gold": 0, "material": 0,
 		"energy": 0, "energy_id": "", "items": [], "first_clear": false, "new_hero": "", "level_up": false,
-		"stars": 0, "best_stars": 0 }
+		"stars": 0, "best_stars": 0, "new_enemies": [] }
+	# Knowledge sticks even after a defeat.
+	rewards["new_enemies"] = learn_enemies(result.get("killed_types", []))
 	add_currency(POTION, -int(result.get("potions_used", 0)))
 	var hp: Dictionary = result.get("hero_hp", {})
 	for id in hp:

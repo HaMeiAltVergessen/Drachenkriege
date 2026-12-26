@@ -9,6 +9,7 @@ const SCENES := {
 	"loadout": "res://scenes/loadout/loadout.tscn",
 	"match": "res://scenes/match/match.tscn",
 	"heroes": "res://scenes/heroes/heroes.tscn",
+	"bestiary": "res://scenes/bestiary/bestiary.tscn",
 	"settings": "res://scenes/settings/settings.tscn",
 	"dialog": "res://scenes/dialog/dialog.tscn",
 	"cutscene": "res://scenes/cutscene/cutscene.tscn",
@@ -27,6 +28,7 @@ const _SCENE_MUSIC := {
 	"campaign": "main_theme",
 	"loadout": "main_theme",
 	"heroes": "main_theme",
+	"bestiary": "main_theme",
 	"settings": "main_theme",
 	"side_choice": "main_theme",
 }

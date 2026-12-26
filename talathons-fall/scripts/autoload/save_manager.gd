@@ -3,7 +3,7 @@
 extends Node
 
 const SAVE_PATH := "user://savegame.json"
-const VERSION := 2
+const VERSION := 3
 
 ## Tests point this at a scratch file so a real savegame is never touched.
 var save_path: String = SAVE_PATH
@@ -29,6 +29,7 @@ func to_dict() -> Dictionary:
 		"next_item_uid": GameState.next_item_uid,
 		"troop_levels": GameState.troop_levels,
 		"seen_dialogs": GameState.seen_dialogs,
+		"known_enemies": GameState.known_enemies,
 		"last_tick_unix": GameState.last_tick_unix,
 		"full_unlocked": GameState.full_unlocked,
 		"difficulty": GameState.difficulty,
@@ -79,6 +80,7 @@ func from_dict(d: Dictionary) -> bool:
 	GameState.difficulty = int(d.get("difficulty", Enums.Difficulty.NORMAL))
 	GameState.unlocked_factions = _to_string_array(d.get("unlocked_factions", []))
 	GameState.seen_dialogs = _to_string_array(d.get("seen_dialogs", []))
+	GameState.known_enemies = _to_string_array(d.get("known_enemies", []))
 	GameState.last_tick_unix = int(d.get("last_tick_unix", 0))
 	GameState.full_unlocked = bool(d.get("full_unlocked", false))
 	GameState.roster_changed.emit()
@@ -92,6 +94,9 @@ func _migrate(d: Dictionary) -> Dictionary:
 	if v < 2:
 		d = _v1_to_v2(d)
 		v = 2
+	if v < 3:
+		d = _v2_to_v3(d)
+		v = 3
 	d["version"] = v
 	return d
 
@@ -107,6 +112,12 @@ func _v1_to_v2(d: Dictionary) -> Dictionary:
 
 
 # One campaign economy from JSON (top level of the save or an entry of "wallets").
+# v3: bestiary knowledge (enemy types defeated at least once). Old saves start empty.
+func _v2_to_v3(d: Dictionary) -> Dictionary:
+	d["known_enemies"] = []
+	return d
+
+
 func _parse_wallet(w) -> Dictionary:
 	if not w is Dictionary:
 		return {}

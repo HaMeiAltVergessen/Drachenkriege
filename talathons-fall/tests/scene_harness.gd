@@ -9,6 +9,7 @@ func _run() -> void:
 	GameState.start_new_game("zireal")
 	GameState.own("zir_archer")
 	GameState.own("zir_mender")
+	GameState.learn_enemies(["myr_myrk", "myr_wraith", "myr_myrk_lord"])
 	var ws := ContentDB.get_waveset("zir_a1_01")
 	for key in SceneRouter.SCENES:
 		if key == "boot":

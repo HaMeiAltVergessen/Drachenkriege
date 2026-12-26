@@ -18,6 +18,7 @@ func _run() -> void:
 	_test_difficulty()
 	_test_campaign_switch()
 	_test_cutscene_wrap()
+	_test_known_enemies()
 
 
 func _fresh() -> void:
@@ -286,3 +287,27 @@ func _test_cutscene_wrap() -> void:
 	expect_eq(ws.intro_cutscene(), own, "explicit intro wins")
 	ws.intro = null
 	expect(GameState.act_of(ws) != null and GameState.act_of(ws).act_number == 1, "act lookup")
+
+
+func _test_known_enemies() -> void:
+	_fresh()
+	expect(not GameState.is_enemy_known("drc_imp"), "nothing known in a new game")
+	var ws := ContentDB.get_waveset("zir_a1_01")
+	var r := GameState.apply_match_result(ws, { "victory": false, "hero_hp": {}, "killed_types": ["drc_imp"] })
+	expect(GameState.is_enemy_known("drc_imp"), "a defeat still teaches the defeated types")
+	expect_eq(r["new_enemies"], ["drc_imp"], "new types reported")
+	var r2 := GameState.apply_match_result(ws, { "victory": true, "hero_hp": {}, "killed_types": ["drc_imp", "myr_hexer"] })
+	expect_eq(r2["new_enemies"], ["myr_hexer"], "only unknown types are new")
+	GameState.switch_faction("zireal")
+	expect(GameState.is_enemy_known("myr_hexer"), "knowledge is shared, not part of a wallet")
+	# The sim reports killed types.
+	var sim := MatchSim.new()
+	sim.setup(ws, [])
+	var u := sim.spawn_enemy(ContentDB.get_unit("myr_wraith"))
+	sim._hit(null, u, 100000.0)
+	expect_eq(sim.result()["killed_types"], ["myr_wraith"], "sim result lists killed types")
+	expect(sim.enemy_near(u.pos) == null, "dead enemies are not selectable")
+	var v := sim.spawn_enemy(ContentDB.get_unit("drc_imp"))
+	expect(sim.enemy_near(v.pos + Vector2(0.3, 0.0)) == v, "enemy_near picks the tapped enemy")
+	expect(sim.enemy_near(v.pos + Vector2(3.0, 0.0)) == null, "too far away: nothing")
+	sim.dispose()

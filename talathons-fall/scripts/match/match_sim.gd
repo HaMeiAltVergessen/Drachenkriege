@@ -61,6 +61,8 @@ var potion_heal_ratio := 0.5
 ## SURVIVE maps: seconds left once the first wave started.
 var survive_left := 0.0
 var bosses_killed := 0
+## Enemy unit id -> kills this match (bestiary knowledge).
+var killed_types: Dictionary = {}
 
 var units: Array[SimUnit] = []
 var buildings: Array[SimBuilding] = []
@@ -697,6 +699,8 @@ func _kill(u: SimUnit) -> void:
 		return
 	if u.side == Enums.Side.ENEMY:
 		kills += 1
+		var tid: String = (u.data as UnitData).id
+		killed_types[tid] = int(killed_types.get(tid, 0)) + 1
 		if u.is_boss():
 			bosses_killed += 1
 		resource = minf(float(ws.resource_cap), resource + u.bounty * ws.kill_bonus_mult)
@@ -780,6 +784,18 @@ func _boss_pending() -> bool:
 	return false
 
 
+## The alive enemy closest to grid position p within radius (for tap selection).
+func enemy_near(p: Vector2, radius := 0.6) -> SimUnit:
+	var best: SimUnit = null
+	var best_d := radius
+	for e in alive_enemies():
+		var d := e.pos.distance_to(p)
+		if d <= best_d:
+			best_d = d
+			best = e
+	return best
+
+
 func alive_bosses() -> Array[SimUnit]:
 	var out: Array[SimUnit] = []
 	for e in alive_enemies():
@@ -801,7 +817,7 @@ func result() -> Dictionary:
 		var u: SimUnit = slot["unit"]
 		hp[id] = int(ceil(u.hp)) if u != null and u.alive else int(slot["hp"])
 	return { "victory": phase == Phase.ENDED and lives > 0, "hero_hp": hp, "kills": kills, "leaks": leaks,
-		"lives": lives, "potions_used": potions_used }
+		"lives": lives, "potions_used": potions_used, "killed_types": killed_types.keys() }
 
 
 # Breaks the reference cycles (blocker <-> blocked, barracks <-> squad) so the

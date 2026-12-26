@@ -235,6 +235,10 @@ func _on_tap(p: Vector2) -> void:
 	if b != null:
 		_select(b)
 		return
+	var e := sim.enemy_near(world.map.grid.to_grid(world.screen_to_world(p)), 0.6)
+	if e != null:
+		_select(e)
+		return
 	_select(null)
 
 
@@ -409,7 +413,8 @@ func _build_hud() -> void:
 	_sel_panel.add_child(sv)
 	_sel_title = UITheme.label("", 22, UITheme.ACCENT)
 	sv.add_child(_sel_title)
-	_sel_info = UITheme.label("", 18)
+	_sel_info = UITheme.label("", 18, UITheme.TEXT, true)
+	_sel_info.custom_minimum_size = Vector2(240, 0)
 	sv.add_child(_sel_info)
 	_sel_buttons = UITheme.vbox(8)
 	sv.add_child(_sel_buttons)
@@ -591,7 +596,9 @@ func _rebuild_selection_panel() -> void:
 	_sel_panel.visible = _selected != null
 	if _selected == null:
 		return
-	if _selected is SimUnit:
+	if _selected is SimUnit and (_selected as SimUnit).kind == SimUnit.Kind.ENEMY:
+		pass   # enemy info only (see _update_selection_panel)
+	elif _selected is SimUnit:
 		var u: SimUnit = _selected
 		_sel_title.text = tr(u.data.name_key)
 		var abilities: Array = sim.heroes[u.hero_id]["abilities"]
@@ -628,7 +635,9 @@ func _rebuild_selection_panel() -> void:
 
 
 func _update_selection_panel() -> void:
-	if _selected is SimUnit:
+	if _selected is SimUnit and (_selected as SimUnit).kind == SimUnit.Kind.ENEMY:
+		_update_enemy_panel(_selected)
+	elif _selected is SimUnit:
 		var u: SimUnit = _selected
 		_sel_info.text = "%s %d / %d\n%s %d   %s %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp),
 			tr("UI_STAT_ATK"), int(u.effective_attack()), tr("UI_STAT_BLOCK"), u.block_capacity]
@@ -657,6 +666,30 @@ func _update_selection_panel() -> void:
 				var err := sim.can_upgrade(bl)
 				b.disabled = err != MatchSim.DeployError.OK
 				b.text = tr("UI_MAX_LEVEL") if err == MatchSim.DeployError.MAX_LEVEL else tr("UI_UPGRADE") % sim.upgrade_cost(bl)
+
+
+# Enemy info is only readable once its type was defeated (ever, or in this match).
+func _enemy_known(u: SimUnit) -> bool:
+	var id: String = (u.data as UnitData).id
+	return GameState.is_enemy_known(id) or sim.killed_types.has(id)
+
+
+func _update_enemy_panel(u: SimUnit) -> void:
+	var d: UnitData = u.data
+	if not _enemy_known(u):
+		_sel_title.text = "???"
+		_sel_info.text = tr("UI_ENEMY_UNKNOWN")
+		return
+	_sel_title.text = tr(d.name_key)
+	var lines := PackedStringArray()
+	lines.append("%s %d / %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp)])
+	lines.append("%s · %s %d" % [tr(Enums.target_class_key(d.target_class)), tr("UI_BOUNTY"), u.bounty])
+	if not d.traits.is_empty():
+		var names := PackedStringArray()
+		for t in d.traits:
+			names.append(tr(Enums.trait_name_key(t.kind)))
+		lines.append(", ".join(names))
+	_sel_info.text = "\n".join(lines)
 
 
 func _toast_text(text: String, secs := 1.8) -> void:
@@ -831,6 +864,9 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 				vb.add_child(UITheme.label(tr("UI_LOOT") % tr(tpl.name_key), 20, Enums.rarity_color(tpl.rarity)))
 	else:
 		vb.add_child(UITheme.label(tr("UI_DEFEAT_HINT"), 20, UITheme.MUTED, true))
+	var fresh: Array = rewards.get("new_enemies", [])
+	if not fresh.is_empty():
+		vb.add_child(UITheme.label(tr("UI_BESTIARY_NEW") % fresh.size(), 18, UITheme.MUTED))
 	var row := UITheme.hbox(12)
 	vb.add_child(row)
 	var back := UITheme.button(tr("UI_TO_BASE"), 22, "ui_confirm")
