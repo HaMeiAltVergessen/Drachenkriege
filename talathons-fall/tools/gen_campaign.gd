@@ -762,6 +762,9 @@ func _patch_guests(ws: WaveSet, spec: Dictionary) -> void:
 	if spec.has("hint") and ws.tutorial.is_empty():
 		ws.tutorial.append(_step(spec["hint"], Enums.TutorialUntil.ACK, Enums.TutorialFocus.NONE, "", Enums.TutorialShow.WAVE, 0.0))
 		why.append("hint")
+	if spec.get("secret", false) and not ws.secret_arrival:
+		ws.secret_arrival = true
+		why.append("secret arrival")
 	if spec.has("arrive") and not ws.waves.any(func(w): return not w.guests_arrive.is_empty()):
 		var a: Array = spec["arrive"]
 		var w: WaveData = ws.waves[ws.waves.size() - 1 - int(a[1])]

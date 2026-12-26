@@ -4,6 +4,7 @@ extends TestSuite
 
 
 func _run() -> void:
+	_test_bestiary_entries()
 	tag = "META"
 	_test_progression_math()
 	_test_equipment_rolls()
@@ -373,3 +374,13 @@ func _test_known_enemies() -> void:
 	expect(sim.enemy_near(v.pos + Vector2(0.3, 0.0)) == v, "enemy_near picks the tapped enemy")
 	expect(sim.enemy_near(v.pos + Vector2(3.0, 0.0)) == null, "too far away: nothing")
 	sim.dispose()
+
+
+# Variants of a boss share one bestiary entry; any of them unlocks it.
+func _test_bestiary_entries() -> void:
+	var Bestiary := preload("res://scenes/bestiary/bestiary.gd")
+	var old := GameState.known_enemies.duplicate()
+	GameState.known_enemies.assign(["hrk_boss_sahir_last"])
+	var got := Bestiary.entries(ContentDB.get_roster("harkim")).filter(func(u): return u.desc_key == "UNIT_HRK_BOSS_SAHIR_DESC")
+	expect_eq(got.map(func(u): return u.id), ["hrk_boss_sahir_last"], "one entry for Sahir, the defeated variant")
+	GameState.known_enemies.assign(old)

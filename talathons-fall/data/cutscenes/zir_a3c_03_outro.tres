@@ -1,36 +1,53 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_ofxqu"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_4058m"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="3_4058m"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_j685l"]
 [ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_820bh"]
 
-[sub_resource type="Resource" id="Resource_04ept"]
+[sub_resource type="Resource" id="Resource_j685l"]
 script = ExtResource("2_4058m")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A3C_03_OUTRO_1"
 
-[sub_resource type="Resource" id="Resource_k0vbs"]
+[sub_resource type="Resource" id="Resource_820bh"]
 script = ExtResource("2_4058m")
 speaker_name_key = "SPEAKER_NORTHMAN"
 text_key = "CS_ZIR_A3C_03_OUTRO_2"
 
+[sub_resource type="Resource" id="Resource_04ept"]
+script = ExtResource("2_4058m")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_A3C_03_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_k0vbs"]
+script = ExtResource("2_4058m")
+speaker_name_key = "HERO_GOL_ARNORA_NAME"
+text_key = "CS_ZIR_A3C_03_OUTRO_4"
+
 [sub_resource type="Resource" id="Resource_pkgew"]
-script = ExtResource("3_j685l")
-id = "zir_a3c_03_outro_1"
-lines = Array[ExtResource("2_4058m")]([SubResource("Resource_04ept"), SubResource("Resource_k0vbs")])
-requires_cleared = ""
+script = ExtResource("2_4058m")
+speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+text_key = "CS_ZIR_A3C_03_OUTRO_5"
+portrait = ExtResource("3_4058m")
 
 [sub_resource type="Resource" id="Resource_0ah84"]
+script = ExtResource("3_j685l")
+id = "zir_a3c_03_outro_1"
+lines = Array[ExtResource("2_4058m")]([SubResource("Resource_j685l"), SubResource("Resource_820bh"), SubResource("Resource_04ept"), SubResource("Resource_k0vbs"), SubResource("Resource_pkgew")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_1gf3o"]
 script = ExtResource("1_ofxqu")
 image_id = "cs_zir_a3c_03_2"
 color = Color(0.26, 0.3, 0.34, 1)
 title_key = ""
-dialog = SubResource("Resource_pkgew")
+dialog = SubResource("Resource_0ah84")
 zoom = true
 
 [resource]
 script = ExtResource("4_820bh")
 id = "zir_a3c_03_outro"
-panels = Array[ExtResource("1_ofxqu")]([SubResource("Resource_0ah84")])
+panels = Array[ExtResource("1_ofxqu")]([SubResource("Resource_1gf3o")])
 music_key = ""

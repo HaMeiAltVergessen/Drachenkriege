@@ -13,7 +13,7 @@ const SPEAKERS := {
 	"A": ["UNIT_MYR_ASCHARAM_NAME", ""], "D": ["UNIT_DRC_DRAGON_WOMAN_NAME", ""],
 	"F": ["UNIT_GOL_BOSS_FEUERKOPF_NAME", ""], "M": ["UNIT_GOL_BOSS_GROM_NAME", ""],
 	"S": ["SPEAKER_SOLDIER", ""], "B": ["SPEAKER_BEGGAR", ""], "N": ["SPEAKER_NORTHMAN", ""],
-	"V": ["SPEAKER_VOICE", ""], "W": ["UNIT_MYR_MYRK_NAME", ""],
+	"V": ["SPEAKER_VOICE", ""], "O": ["HERO_GOL_ARNORA_NAME", "gol_arnora"], "W": ["UNIT_MYR_MYRK_NAME", ""],
 }
 ## Placeholder colour of a panel until its picture exists.
 const COLORS := {
@@ -84,7 +84,7 @@ const CUTSCENES := {
 	"zir_a3c_02_intro": [["cs_zir_a3c_02_1", "sea", "MAP_ZIR_A3C_02_NAME", "ELDTE"]],
 	"zir_a3c_02_outro": [["cs_zir_a3c_02_2", "sea", "", "EIL"]],
 	"zir_a3c_03_intro": [["cs_zir_a3c_03_1", "snow", "MAP_ZIR_A3C_03_NAME", "ENTNL"]],
-	"zir_a3c_03_outro": [["cs_zir_a3c_03_2", "snow", "", "EN"]],
+	"zir_a3c_03_outro": [["cs_zir_a3c_03_2", "snow", "", "ENEOT"]],
 	"zir_a3c_04_intro": [["cs_zir_a3c_04_1", "light", "MAP_ZIR_A3C_04_NAME", "EGTGLG"]],
 	"zir_a3c_04_outro": [["cs_zir_a3c_04_2", "light", "", "EGLE"]],
 	"zir_a3c_05_intro": [["cs_zir_a3c_05_1", "dark", "MAP_ZIR_A3C_05_NAME", "EWRLR"]],
@@ -93,7 +93,7 @@ const CUTSCENES := {
 	"zir_a3c_06_outro": [["cs_zir_a3c_06_2", "fire", "", "EVIL"]],
 	"zir_a3c_07_intro": [["cs_zir_a3c_07_1", "light", "MAP_ZIR_A3C_07_NAME", "EATALE"]],
 	"zir_a3c_07_outro": [["cs_zir_a3c_07_2", "fire", "", "ETL"]],
-	"zir_act3_corrupt_outro": [["cs_zir_a3c_end", "fire", "", "EDLTL"]],
+	"zir_act3_corrupt_outro": [["cs_zir_a3c_end", "fire", "", "EDLTLE"]],
 }
 
 ## Dialogs during a match

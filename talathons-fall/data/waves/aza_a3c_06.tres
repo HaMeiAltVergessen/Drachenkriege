@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=112 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=110 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_72n8p"]
 [ext_resource type="Resource" path="res://data/heroes/aza_ardavan.tres" id="2_3c4hd"]
@@ -27,7 +27,7 @@
 [sub_resource type="Resource" id="Resource_vbj4e"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 1
@@ -35,7 +35,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_mg4bb"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.5
 path_index = 0
@@ -59,7 +59,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_tusmh"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("13_ebif5")
-count = 11
+count = 8
 interval = 1.4
 delay = 3.0
 path_index = 2
@@ -67,7 +67,7 @@ path_index = 2
 [sub_resource type="Resource" id="Resource_6tais"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 5
+count = 4
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -75,7 +75,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_qxgyl"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 5
+count = 4
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -99,7 +99,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_j05uy"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 6
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -107,7 +107,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_4nt36"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 7
+count = 6
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -115,7 +115,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_jxevo"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("12_rmr0j")
-count = 3
+count = 2
 interval = 1.5
 delay = 0.0
 path_index = 1
@@ -131,7 +131,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_ra3xu"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 3
+count = 2
 interval = 1.8
 delay = 2.5
 path_index = 1
@@ -155,7 +155,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_7bm2m"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 1
@@ -163,7 +163,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_7wcap"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 7
 interval = 1.0
 delay = 0.5
 path_index = 0
@@ -179,7 +179,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_it7po"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 4
+count = 3
 interval = 1.8
 delay = 2.0
 path_index = 0
@@ -187,7 +187,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_77v33"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 3
+count = 2
 interval = 1.8
 delay = 2.5
 path_index = 1
@@ -211,7 +211,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_gbxpg"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("16_rm81y")
-count = 6
+count = 5
 interval = 1.8
 delay = 4.0
 path_index = 0
@@ -219,7 +219,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_r6258"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("16_rm81y")
-count = 5
+count = 4
 interval = 1.8
 delay = 4.5
 path_index = 1
@@ -227,7 +227,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_e3jub"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 1
@@ -235,7 +235,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_0addv"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 6
 interval = 1.0
 delay = 0.5
 path_index = 0
@@ -259,7 +259,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_ejaek"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("16_rm81y")
-count = 7
+count = 5
 interval = 1.8
 delay = 4.0
 path_index = 0
@@ -267,7 +267,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_nog72"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("16_rm81y")
-count = 6
+count = 5
 interval = 1.8
 delay = 4.5
 path_index = 1
@@ -275,7 +275,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_f1stl"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -283,7 +283,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_jrfus"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -307,7 +307,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_b2xgq"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("13_ebif5")
-count = 19
+count = 15
 interval = 1.4
 delay = 3.0
 path_index = 2
@@ -315,7 +315,7 @@ path_index = 2
 [sub_resource type="Resource" id="Resource_nsper"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -323,7 +323,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_cl0sv"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -347,7 +347,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_etqao"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 13
+count = 11
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -355,7 +355,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_1fj3i"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 13
+count = 10
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -363,7 +363,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_pj74q"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("12_rmr0j")
-count = 3
+count = 2
 interval = 1.5
 delay = 0.0
 path_index = 1
@@ -379,7 +379,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_xp224"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 5
+count = 4
 interval = 1.8
 delay = 2.0
 path_index = 1
@@ -387,7 +387,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_g3wkt"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 5
+count = 4
 interval = 1.8
 delay = 2.5
 path_index = 0
@@ -419,7 +419,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_8jphe"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("17_3170x")
-count = 3
+count = 2
 interval = 4.0
 delay = 1.5
 path_index = 1
@@ -427,7 +427,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_74gpn"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -435,7 +435,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_rw3ns"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 6
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -451,7 +451,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_0t60w"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 3
+count = 2
 interval = 1.8
 delay = 2.0
 path_index = 1
@@ -499,7 +499,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_j3rou"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("17_3170x")
-count = 3
+count = 2
 interval = 4.0
 delay = 1.5
 path_index = 1
@@ -507,7 +507,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_s5xeu"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 9
+count = 7
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -515,7 +515,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_8htdv"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 8
+count = 7
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -539,7 +539,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_dwftv"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 3
+count = 2
 interval = 1.8
 delay = 2.5
 path_index = 1
@@ -571,7 +571,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_h2oug"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 16
+count = 13
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -579,7 +579,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_8qd2r"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 16
+count = 13
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -595,7 +595,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_h2y51"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("12_rmr0j")
-count = 3
+count = 2
 interval = 1.5
 delay = 0.5
 path_index = 1
@@ -603,7 +603,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_jiy6g"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 6
+count = 5
 interval = 1.8
 delay = 2.0
 path_index = 1
@@ -611,7 +611,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_mxo6d"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 6
+count = 5
 interval = 1.8
 delay = 2.5
 path_index = 0
@@ -619,7 +619,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_x7jru"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("15_vrf64")
-count = 3
+count = 2
 interval = 2.8
 delay = 2.0
 path_index = 1
@@ -643,7 +643,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_8o4ov"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 6
+count = 5
 interval = 1.0
 delay = 0.0
 path_index = 0
@@ -651,7 +651,7 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_1goit"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("11_7ltw7")
-count = 6
+count = 5
 interval = 1.0
 delay = 0.5
 path_index = 1
@@ -667,20 +667,12 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_ywvd2"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("14_hj4lv")
-count = 2
+count = 3
 interval = 1.8
 delay = 2.0
 path_index = 1
 
 [sub_resource type="Resource" id="Resource_5dnod"]
-script = ExtResource("10_hnduc")
-unit = ExtResource("14_hj4lv")
-count = 2
-interval = 1.8
-delay = 2.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_xjsnv"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("15_vrf64")
 count = 1
@@ -688,31 +680,23 @@ interval = 2.8
 delay = 2.0
 path_index = 1
 
-[sub_resource type="Resource" id="Resource_tukpm"]
+[sub_resource type="Resource" id="Resource_xjsnv"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("13_ebif5")
-count = 5
+count = 4
 interval = 1.4
 delay = 3.0
 path_index = 2
 
-[sub_resource type="Resource" id="Resource_4wlun"]
+[sub_resource type="Resource" id="Resource_tukpm"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("16_rm81y")
-count = 2
+count = 3
 interval = 1.8
 delay = 4.0
 path_index = 1
 
-[sub_resource type="Resource" id="Resource_xhm7c"]
-script = ExtResource("10_hnduc")
-unit = ExtResource("16_rm81y")
-count = 2
-interval = 1.8
-delay = 4.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_782ny"]
+[sub_resource type="Resource" id="Resource_4wlun"]
 script = ExtResource("10_hnduc")
 unit = ExtResource("17_3170x")
 count = 1
@@ -720,9 +704,9 @@ interval = 4.0
 delay = 1.0
 path_index = 1
 
-[sub_resource type="Resource" id="Resource_42fug"]
+[sub_resource type="Resource" id="Resource_xhm7c"]
 script = ExtResource("9_w6hjo")
-groups = Array[ExtResource("10_hnduc")]([SubResource("Resource_kx6au"), SubResource("Resource_8o4ov"), SubResource("Resource_1goit"), SubResource("Resource_ckewe"), SubResource("Resource_ywvd2"), SubResource("Resource_5dnod"), SubResource("Resource_xjsnv"), SubResource("Resource_tukpm"), SubResource("Resource_4wlun"), SubResource("Resource_xhm7c"), SubResource("Resource_782ny")])
+groups = Array[ExtResource("10_hnduc")]([SubResource("Resource_kx6au"), SubResource("Resource_8o4ov"), SubResource("Resource_1goit"), SubResource("Resource_ckewe"), SubResource("Resource_ywvd2"), SubResource("Resource_5dnod"), SubResource("Resource_xjsnv"), SubResource("Resource_tukpm"), SubResource("Resource_4wlun")])
 next_delay = 0.0
 announce_key = "WAVE_BOSS_GENERIC"
 guests_leave = false
@@ -736,7 +720,7 @@ faction_id = "azar"
 enemy_faction_id = "harkim"
 act = 3
 layout = ExtResource("2_r6v7o")
-waves = Array[ExtResource("9_w6hjo")]([SubResource("Resource_m33qa"), SubResource("Resource_76h6x"), SubResource("Resource_xm1kg"), SubResource("Resource_tacei"), SubResource("Resource_qxfqo"), SubResource("Resource_nh3yu"), SubResource("Resource_sovsw"), SubResource("Resource_dedo2"), SubResource("Resource_hebus"), SubResource("Resource_o8b2k"), SubResource("Resource_qv15q"), SubResource("Resource_42fug")])
+waves = Array[ExtResource("9_w6hjo")]([SubResource("Resource_m33qa"), SubResource("Resource_76h6x"), SubResource("Resource_xm1kg"), SubResource("Resource_tacei"), SubResource("Resource_qxfqo"), SubResource("Resource_nh3yu"), SubResource("Resource_sovsw"), SubResource("Resource_dedo2"), SubResource("Resource_hebus"), SubResource("Resource_o8b2k"), SubResource("Resource_qv15q"), SubResource("Resource_xhm7c")])
 hero_limit_override = 6
 is_boss = true
 victory = 2
@@ -751,11 +735,11 @@ guest_heroes = Array[ExtResource("1_72n8p")]([ExtResource("2_3c4hd")])
 absent_heroes = Array[String](["aza_kevthar"])
 guest_level = 5
 tileset = ExtResource("7_obrwc")
-start_resource = 28
+start_resource = 40
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0
-enemy_strength = 1.0
+enemy_strength = 1.1
 lives = 3
 spirit_melee = ExtResource("5_u3uu7")
 spirit_ranged = ExtResource("6_507lp")

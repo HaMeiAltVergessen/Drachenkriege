@@ -62,12 +62,28 @@ static func rosters() -> Array[String]:
 	return out
 
 
+## One entry per enemy: variants of a boss for other maps share its texts, so they share its
+## entry too. It shows the first variant the player has defeated.
+static func entries(r: EnemyRoster) -> Array[UnitData]:
+	var out: Array[UnitData] = []
+	for u in r.all_units():
+		var at := -1
+		for i in out.size():
+			if u.desc_key != "" and out[i].desc_key == u.desc_key:
+				at = i
+		if at < 0:
+			out.append(u)
+		elif GameState.is_enemy_known(u.id) and not GameState.is_enemy_known(out[at].id):
+			out[at] = u
+	return out
+
+
 ## [known, total] over all rosters.
 static func progress() -> Vector2i:
 	var known := 0
 	var total := 0
 	for id in ContentDB.rosters:
-		for u in (ContentDB.rosters[id] as EnemyRoster).all_units():
+		for u in entries(ContentDB.rosters[id]):
 			total += 1
 			if GameState.is_enemy_known(u.id):
 				known += 1
@@ -96,7 +112,7 @@ func _rebuild() -> void:
 	var roster: EnemyRoster = ContentDB.get_roster(_roster_id)
 	if roster == null:
 		return
-	for u in roster.all_units():
+	for u in entries(roster):
 		_grid.add_child(_tile(u))
 	_build_detail()
 

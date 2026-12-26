@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=109 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=98 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_y2lgu"]
 [ext_resource type="Resource" path="res://data/maps/layout_a3_04.tres" id="2_5axn7"]
@@ -25,7 +25,7 @@
 [sub_resource type="Resource" id="Resource_id5uo"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 8
+count = 6
 interval = 1.1
 delay = 0.0
 path_index = 1
@@ -33,7 +33,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_x8fyv"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 7
+count = 6
 interval = 1.1
 delay = 0.5
 path_index = 2
@@ -41,7 +41,7 @@ path_index = 2
 [sub_resource type="Resource" id="Resource_3v0rd"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
-count = 3
+count = 2
 interval = 1.7
 delay = 0.0
 path_index = 0
@@ -57,7 +57,7 @@ guests_arrive = Array[String]([])
 [sub_resource type="Resource" id="Resource_jnj7k"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 6
+count = 4
 interval = 1.1
 delay = 0.0
 path_index = 1
@@ -65,7 +65,7 @@ path_index = 1
 [sub_resource type="Resource" id="Resource_gejfr"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 5
+count = 4
 interval = 1.1
 delay = 0.5
 path_index = 2
@@ -81,100 +81,188 @@ path_index = 0
 [sub_resource type="Resource" id="Resource_74ol5"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("13_2rym2")
-count = 2
+count = 3
 interval = 1.9
 delay = 2.0
 path_index = 1
 
 [sub_resource type="Resource" id="Resource_e62sh"]
 script = ExtResource("10_8jop2")
-unit = ExtResource("13_2rym2")
-count = 2
-interval = 1.9
-delay = 2.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_trwfs"]
-script = ExtResource("10_8jop2")
 unit = ExtResource("14_c7eq2")
 count = 1
 interval = 3.0
 delay = 2.0
-path_index = 0
+path_index = 1
 
-[sub_resource type="Resource" id="Resource_frefx"]
+[sub_resource type="Resource" id="Resource_trwfs"]
 script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_jnj7k"), SubResource("Resource_gejfr"), SubResource("Resource_nov80"), SubResource("Resource_74ol5"), SubResource("Resource_e62sh"), SubResource("Resource_trwfs")])
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_jnj7k"), SubResource("Resource_gejfr"), SubResource("Resource_nov80"), SubResource("Resource_74ol5"), SubResource("Resource_e62sh")])
 next_delay = 22.0
 announce_key = ""
 guests_leave = false
 guests_arrive = Array[String]([])
 
+[sub_resource type="Resource" id="Resource_frefx"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("15_1305n")
+count = 4
+interval = 1.6
+delay = 3.0
+path_index = 0
+
 [sub_resource type="Resource" id="Resource_ui1hx"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("15_1305n")
-count = 6
+count = 4
 interval = 1.6
-delay = 3.0
+delay = 3.5
 path_index = 1
 
 [sub_resource type="Resource" id="Resource_516q3"]
 script = ExtResource("10_8jop2")
-unit = ExtResource("15_1305n")
-count = 5
-interval = 1.6
-delay = 3.5
-path_index = 2
+unit = ExtResource("11_r07bh")
+count = 4
+interval = 1.1
+delay = 0.0
+path_index = 1
 
 [sub_resource type="Resource" id="Resource_es8v8"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 5
-interval = 1.1
-delay = 0.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_y7nmy"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 5
+count = 3
 interval = 1.1
 delay = 0.5
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_jfakf"]
+[sub_resource type="Resource" id="Resource_y7nmy"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
-count = 2
+count = 1
 interval = 1.7
 delay = 0.0
-path_index = 1
+path_index = 2
 
-[sub_resource type="Resource" id="Resource_xug1r"]
+[sub_resource type="Resource" id="Resource_jfakf"]
 script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_ui1hx"), SubResource("Resource_516q3"), SubResource("Resource_es8v8"), SubResource("Resource_y7nmy"), SubResource("Resource_jfakf")])
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_frefx"), SubResource("Resource_ui1hx"), SubResource("Resource_516q3"), SubResource("Resource_es8v8"), SubResource("Resource_y7nmy")])
 next_delay = 22.0
 announce_key = "WAVE_AIR"
 guests_leave = false
 guests_arrive = Array[String]([])
 
-[sub_resource type="Resource" id="Resource_m6gg8"]
+[sub_resource type="Resource" id="Resource_xug1r"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("16_74ecy")
-count = 3
+count = 2
 interval = 4.3
 delay = 1.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_m6gg8"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 3
+interval = 1.1
+delay = 0.0
 path_index = 0
 
 [sub_resource type="Resource" id="Resource_s7808"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
+count = 3
+interval = 1.1
+delay = 0.5
+path_index = 2
+
+[sub_resource type="Resource" id="Resource_orjme"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("12_owajt")
+count = 1
+interval = 1.7
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_n5p1g"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("13_2rym2")
+count = 2
+interval = 1.9
+delay = 2.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_gxw1p"]
+script = ExtResource("9_kn74e")
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_xug1r"), SubResource("Resource_m6gg8"), SubResource("Resource_s7808"), SubResource("Resource_orjme"), SubResource("Resource_n5p1g")])
+next_delay = 22.0
+announce_key = "WAVE_SIEGE"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_0qowt"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("17_k2cvx")
+count = 4
+interval = 1.9
+delay = 4.0
+path_index = 2
+
+[sub_resource type="Resource" id="Resource_ricjm"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("17_k2cvx")
+count = 3
+interval = 1.9
+delay = 4.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_xlovi"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
 count = 5
 interval = 1.1
 delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_rjcn6"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 5
+interval = 1.1
+delay = 0.5
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_orjme"]
+[sub_resource type="Resource" id="Resource_26itc"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("12_owajt")
+count = 2
+interval = 1.7
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_6hp0w"]
+script = ExtResource("9_kn74e")
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_0qowt"), SubResource("Resource_ricjm"), SubResource("Resource_xlovi"), SubResource("Resource_rjcn6"), SubResource("Resource_26itc")])
+next_delay = 22.0
+announce_key = "WAVE_ASSASSINS"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_kap2n"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("16_74ecy")
+count = 3
+interval = 4.3
+delay = 1.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_x2se5"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 4
+interval = 1.1
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_q4tm0"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
 count = 4
@@ -182,39 +270,87 @@ interval = 1.1
 delay = 0.5
 path_index = 2
 
-[sub_resource type="Resource" id="Resource_n5p1g"]
+[sub_resource type="Resource" id="Resource_03drn"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
 count = 2
 interval = 1.7
 delay = 0.0
-path_index = 1
+path_index = 2
 
-[sub_resource type="Resource" id="Resource_gxw1p"]
+[sub_resource type="Resource" id="Resource_3blt3"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("13_2rym2")
 count = 3
 interval = 1.9
 delay = 2.0
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_0qowt"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("14_c7eq2")
-count = 1
-interval = 3.0
-delay = 2.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_ricjm"]
+[sub_resource type="Resource" id="Resource_3cfap"]
 script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_m6gg8"), SubResource("Resource_s7808"), SubResource("Resource_orjme"), SubResource("Resource_n5p1g"), SubResource("Resource_gxw1p"), SubResource("Resource_0qowt")])
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_kap2n"), SubResource("Resource_x2se5"), SubResource("Resource_q4tm0"), SubResource("Resource_03drn"), SubResource("Resource_3blt3")])
 next_delay = 22.0
 announce_key = "WAVE_SIEGE"
 guests_leave = false
 guests_arrive = Array[String]([])
 
-[sub_resource type="Resource" id="Resource_xlovi"]
+[sub_resource type="Resource" id="Resource_mh6i0"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 8
+interval = 1.1
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_l5cpg"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 7
+interval = 1.1
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_j04rg"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("12_owajt")
+count = 3
+interval = 1.7
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_8jyne"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("13_2rym2")
+count = 3
+interval = 1.9
+delay = 2.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_h4qmc"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("13_2rym2")
+count = 3
+interval = 1.9
+delay = 2.5
+path_index = 2
+
+[sub_resource type="Resource" id="Resource_wkvsw"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("14_c7eq2")
+count = 1
+interval = 3.0
+delay = 2.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_llqms"]
+script = ExtResource("9_kn74e")
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_mh6i0"), SubResource("Resource_l5cpg"), SubResource("Resource_j04rg"), SubResource("Resource_8jyne"), SubResource("Resource_h4qmc"), SubResource("Resource_wkvsw")])
+next_delay = 22.0
+announce_key = ""
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_knnov"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("17_k2cvx")
 count = 5
@@ -222,15 +358,15 @@ interval = 1.9
 delay = 4.0
 path_index = 1
 
-[sub_resource type="Resource" id="Resource_rjcn6"]
+[sub_resource type="Resource" id="Resource_yb8s7"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("17_k2cvx")
 count = 5
 interval = 1.9
 delay = 4.5
-path_index = 0
+path_index = 2
 
-[sub_resource type="Resource" id="Resource_26itc"]
+[sub_resource type="Resource" id="Resource_lpp6m"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
 count = 7
@@ -238,15 +374,15 @@ interval = 1.1
 delay = 0.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_6hp0w"]
+[sub_resource type="Resource" id="Resource_43gpg"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
 count = 7
 interval = 1.1
 delay = 0.5
-path_index = 1
+path_index = 2
 
-[sub_resource type="Resource" id="Resource_kap2n"]
+[sub_resource type="Resource" id="Resource_eneql"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
 count = 3
@@ -254,367 +390,159 @@ interval = 1.7
 delay = 0.0
 path_index = 1
 
-[sub_resource type="Resource" id="Resource_x2se5"]
-script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_xlovi"), SubResource("Resource_rjcn6"), SubResource("Resource_26itc"), SubResource("Resource_6hp0w"), SubResource("Resource_kap2n")])
-next_delay = 22.0
-announce_key = "WAVE_ASSASSINS"
-guests_leave = false
-guests_arrive = Array[String]([])
-
-[sub_resource type="Resource" id="Resource_q4tm0"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("16_74ecy")
-count = 2
-interval = 4.3
-delay = 1.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_03drn"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("16_74ecy")
-count = 2
-interval = 4.3
-delay = 1.5
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_3blt3"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 6
-interval = 1.1
-delay = 0.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_3cfap"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 5
-interval = 1.1
-delay = 0.5
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_mh6i0"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_l5cpg"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("13_2rym2")
-count = 2
-interval = 1.9
-delay = 2.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_j04rg"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("13_2rym2")
-count = 2
-interval = 1.9
-delay = 2.5
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_8jyne"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("14_c7eq2")
-count = 1
-interval = 3.0
-delay = 2.0
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_h4qmc"]
-script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_q4tm0"), SubResource("Resource_03drn"), SubResource("Resource_3blt3"), SubResource("Resource_3cfap"), SubResource("Resource_mh6i0"), SubResource("Resource_l5cpg"), SubResource("Resource_j04rg"), SubResource("Resource_8jyne")])
-next_delay = 22.0
-announce_key = "WAVE_SIEGE"
-guests_leave = false
-guests_arrive = Array[String]([])
-
-[sub_resource type="Resource" id="Resource_wkvsw"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 10
-interval = 1.1
-delay = 0.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_llqms"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 10
-interval = 1.1
-delay = 0.5
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_knnov"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_yb8s7"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.5
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_lpp6m"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("13_2rym2")
-count = 4
-interval = 1.9
-delay = 2.0
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_43gpg"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("13_2rym2")
-count = 4
-interval = 1.9
-delay = 2.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_eneql"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("14_c7eq2")
-count = 2
-interval = 3.0
-delay = 2.0
-path_index = 1
-
 [sub_resource type="Resource" id="Resource_6yc5e"]
 script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_wkvsw"), SubResource("Resource_llqms"), SubResource("Resource_knnov"), SubResource("Resource_yb8s7"), SubResource("Resource_lpp6m"), SubResource("Resource_43gpg"), SubResource("Resource_eneql")])
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_knnov"), SubResource("Resource_yb8s7"), SubResource("Resource_lpp6m"), SubResource("Resource_43gpg"), SubResource("Resource_eneql")])
 next_delay = 22.0
-announce_key = ""
+announce_key = "WAVE_ASSASSINS"
 guests_leave = false
 guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_8pfbb"]
 script = ExtResource("10_8jop2")
-unit = ExtResource("17_k2cvx")
-count = 7
-interval = 1.9
-delay = 4.0
-path_index = 0
+unit = ExtResource("15_1305n")
+count = 8
+interval = 1.6
+delay = 3.0
+path_index = 1
 
 [sub_resource type="Resource" id="Resource_lpefl"]
 script = ExtResource("10_8jop2")
-unit = ExtResource("17_k2cvx")
-count = 6
-interval = 1.9
-delay = 4.5
+unit = ExtResource("15_1305n")
+count = 7
+interval = 1.6
+delay = 3.5
 path_index = 2
 
 [sub_resource type="Resource" id="Resource_hmk26"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 10
+count = 7
 interval = 1.1
 delay = 0.0
-path_index = 0
+path_index = 2
 
 [sub_resource type="Resource" id="Resource_pvppq"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 9
+count = 7
 interval = 1.1
 delay = 0.5
-path_index = 2
+path_index = 1
 
 [sub_resource type="Resource" id="Resource_iww2e"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_i606u"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_emxhp"]
-script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_8pfbb"), SubResource("Resource_lpefl"), SubResource("Resource_hmk26"), SubResource("Resource_pvppq"), SubResource("Resource_iww2e"), SubResource("Resource_i606u")])
-next_delay = 22.0
-announce_key = "WAVE_ASSASSINS"
-guests_leave = false
-guests_arrive = Array[String]([])
-
-[sub_resource type="Resource" id="Resource_ukgvl"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("15_1305n")
-count = 10
-interval = 1.6
-delay = 3.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_s754e"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("15_1305n")
-count = 10
-interval = 1.6
-delay = 3.5
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_vu8ah"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 9
-interval = 1.1
-delay = 0.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_urao1"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 9
-interval = 1.1
-delay = 0.5
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_8i1aw"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.0
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_vhee7"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_j726k"]
-script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_ukgvl"), SubResource("Resource_s754e"), SubResource("Resource_vu8ah"), SubResource("Resource_urao1"), SubResource("Resource_8i1aw"), SubResource("Resource_vhee7")])
-next_delay = 22.0
-announce_key = "WAVE_AIR"
-guests_leave = false
-guests_arrive = Array[String]([])
-
-[sub_resource type="Resource" id="Resource_l1dbb"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("15_1305n")
-count = 11
-interval = 1.6
-delay = 3.0
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_rbid6"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("15_1305n")
-count = 10
-interval = 1.6
-delay = 3.5
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_ol86c"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 10
-interval = 1.1
-delay = 0.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_a5x47"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 9
-interval = 1.1
-delay = 0.5
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_orite"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.0
-path_index = 0
-
-[sub_resource type="Resource" id="Resource_f2003"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("12_owajt")
-count = 2
-interval = 1.7
-delay = 0.5
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_7jmer"]
-script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_l1dbb"), SubResource("Resource_rbid6"), SubResource("Resource_ol86c"), SubResource("Resource_a5x47"), SubResource("Resource_orite"), SubResource("Resource_f2003")])
-next_delay = 22.0
-announce_key = "WAVE_AIR"
-guests_leave = false
-guests_arrive = Array[String]([])
-
-[sub_resource type="Resource" id="Resource_11nvy"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 14
-interval = 1.1
-delay = 0.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_0g65r"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("11_r07bh")
-count = 14
-interval = 1.1
-delay = 0.5
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_bd1ey"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
 count = 3
 interval = 1.7
 delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_i606u"]
+script = ExtResource("9_kn74e")
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_8pfbb"), SubResource("Resource_lpefl"), SubResource("Resource_hmk26"), SubResource("Resource_pvppq"), SubResource("Resource_iww2e")])
+next_delay = 22.0
+announce_key = "WAVE_AIR"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_emxhp"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("15_1305n")
+count = 8
+interval = 1.6
+delay = 3.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_ukgvl"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("15_1305n")
+count = 8
+interval = 1.6
+delay = 3.5
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_s754e"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 8
+interval = 1.1
+delay = 0.0
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_vu8ah"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 7
+interval = 1.1
+delay = 0.5
 path_index = 2
 
-[sub_resource type="Resource" id="Resource_mugja"]
+[sub_resource type="Resource" id="Resource_urao1"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("12_owajt")
+count = 3
+interval = 1.7
+delay = 0.0
+path_index = 0
+
+[sub_resource type="Resource" id="Resource_8i1aw"]
+script = ExtResource("9_kn74e")
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_emxhp"), SubResource("Resource_ukgvl"), SubResource("Resource_s754e"), SubResource("Resource_vu8ah"), SubResource("Resource_urao1")])
+next_delay = 22.0
+announce_key = "WAVE_AIR"
+guests_leave = false
+guests_arrive = Array[String]([])
+
+[sub_resource type="Resource" id="Resource_vhee7"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 11
+interval = 1.1
+delay = 0.0
+path_index = 2
+
+[sub_resource type="Resource" id="Resource_j726k"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("11_r07bh")
+count = 10
+interval = 1.1
+delay = 0.5
+path_index = 1
+
+[sub_resource type="Resource" id="Resource_l1dbb"]
+script = ExtResource("10_8jop2")
+unit = ExtResource("12_owajt")
+count = 2
+interval = 1.7
+delay = 0.0
+path_index = 2
+
+[sub_resource type="Resource" id="Resource_rbid6"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
 count = 2
 interval = 1.7
 delay = 0.5
-path_index = 0
+path_index = 1
 
-[sub_resource type="Resource" id="Resource_4n6ul"]
+[sub_resource type="Resource" id="Resource_ol86c"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("13_2rym2")
-count = 6
+count = 4
 interval = 1.9
 delay = 2.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_7y534"]
+[sub_resource type="Resource" id="Resource_a5x47"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("13_2rym2")
-count = 5
+count = 4
 interval = 1.9
 delay = 2.5
-path_index = 1
+path_index = 2
 
-[sub_resource type="Resource" id="Resource_g1lpi"]
+[sub_resource type="Resource" id="Resource_orite"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("14_c7eq2")
 count = 2
@@ -622,15 +550,15 @@ interval = 3.0
 delay = 2.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_ch15f"]
+[sub_resource type="Resource" id="Resource_f2003"]
 script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_11nvy"), SubResource("Resource_0g65r"), SubResource("Resource_bd1ey"), SubResource("Resource_mugja"), SubResource("Resource_4n6ul"), SubResource("Resource_7y534"), SubResource("Resource_g1lpi")])
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_vhee7"), SubResource("Resource_j726k"), SubResource("Resource_l1dbb"), SubResource("Resource_rbid6"), SubResource("Resource_ol86c"), SubResource("Resource_a5x47"), SubResource("Resource_orite")])
 next_delay = 22.0
 announce_key = ""
 guests_leave = false
 guests_arrive = Array[String]([])
 
-[sub_resource type="Resource" id="Resource_5igtn"]
+[sub_resource type="Resource" id="Resource_7jmer"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("18_xo1ww")
 count = 1
@@ -638,31 +566,31 @@ interval = 1.0
 delay = 2.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_c7rif"]
+[sub_resource type="Resource" id="Resource_11nvy"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 5
+count = 4
 interval = 1.1
 delay = 0.0
-path_index = 1
+path_index = 2
 
-[sub_resource type="Resource" id="Resource_tiewu"]
+[sub_resource type="Resource" id="Resource_0g65r"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("11_r07bh")
-count = 5
+count = 4
 interval = 1.1
 delay = 0.5
-path_index = 0
+path_index = 1
 
-[sub_resource type="Resource" id="Resource_2mfcr"]
+[sub_resource type="Resource" id="Resource_bd1ey"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("12_owajt")
 count = 2
 interval = 1.7
 delay = 0.0
-path_index = 0
+path_index = 1
 
-[sub_resource type="Resource" id="Resource_djk5u"]
+[sub_resource type="Resource" id="Resource_mugja"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("13_2rym2")
 count = 3
@@ -670,39 +598,23 @@ interval = 1.9
 delay = 2.0
 path_index = 2
 
-[sub_resource type="Resource" id="Resource_4ibad"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("14_c7eq2")
-count = 1
-interval = 3.0
-delay = 2.0
-path_index = 1
-
-[sub_resource type="Resource" id="Resource_cjws2"]
+[sub_resource type="Resource" id="Resource_4n6ul"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("15_1305n")
-count = 2
+count = 3
 interval = 1.6
 delay = 3.0
-path_index = 2
-
-[sub_resource type="Resource" id="Resource_w28rq"]
-script = ExtResource("10_8jop2")
-unit = ExtResource("15_1305n")
-count = 2
-interval = 1.6
-delay = 3.5
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_5de8v"]
+[sub_resource type="Resource" id="Resource_7y534"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("17_k2cvx")
-count = 3
+count = 2
 interval = 1.9
 delay = 4.0
-path_index = 1
+path_index = 0
 
-[sub_resource type="Resource" id="Resource_sjrnw"]
+[sub_resource type="Resource" id="Resource_g1lpi"]
 script = ExtResource("10_8jop2")
 unit = ExtResource("16_74ecy")
 count = 1
@@ -710,9 +622,9 @@ interval = 4.3
 delay = 1.0
 path_index = 0
 
-[sub_resource type="Resource" id="Resource_t4ibt"]
+[sub_resource type="Resource" id="Resource_ch15f"]
 script = ExtResource("9_kn74e")
-groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_5igtn"), SubResource("Resource_c7rif"), SubResource("Resource_tiewu"), SubResource("Resource_2mfcr"), SubResource("Resource_djk5u"), SubResource("Resource_4ibad"), SubResource("Resource_cjws2"), SubResource("Resource_w28rq"), SubResource("Resource_5de8v"), SubResource("Resource_sjrnw")])
+groups = Array[ExtResource("10_8jop2")]([SubResource("Resource_7jmer"), SubResource("Resource_11nvy"), SubResource("Resource_0g65r"), SubResource("Resource_bd1ey"), SubResource("Resource_mugja"), SubResource("Resource_4n6ul"), SubResource("Resource_7y534"), SubResource("Resource_g1lpi")])
 next_delay = 0.0
 announce_key = "WAVE_BOSS_GENERIC"
 guests_leave = false
@@ -726,7 +638,7 @@ faction_id = "azar"
 enemy_faction_id = "harkim"
 act = 3
 layout = ExtResource("2_5axn7")
-waves = Array[ExtResource("9_kn74e")]([SubResource("Resource_nrdes"), SubResource("Resource_frefx"), SubResource("Resource_xug1r"), SubResource("Resource_ricjm"), SubResource("Resource_x2se5"), SubResource("Resource_h4qmc"), SubResource("Resource_6yc5e"), SubResource("Resource_emxhp"), SubResource("Resource_j726k"), SubResource("Resource_7jmer"), SubResource("Resource_ch15f"), SubResource("Resource_t4ibt")])
+waves = Array[ExtResource("9_kn74e")]([SubResource("Resource_nrdes"), SubResource("Resource_trwfs"), SubResource("Resource_jfakf"), SubResource("Resource_gxw1p"), SubResource("Resource_6hp0w"), SubResource("Resource_3cfap"), SubResource("Resource_llqms"), SubResource("Resource_6yc5e"), SubResource("Resource_i606u"), SubResource("Resource_8i1aw"), SubResource("Resource_f2003"), SubResource("Resource_ch15f")])
 hero_limit_override = 6
 is_boss = true
 victory = 2
@@ -741,11 +653,11 @@ guest_heroes = Array[ExtResource("1_y2lgu")]([ExtResource("2_mnj6w")])
 absent_heroes = Array[String](["aza_kevthar"])
 guest_level = 4
 tileset = ExtResource("7_ro6tn")
-start_resource = 28
+start_resource = 40
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0
-enemy_strength = 1.0
+enemy_strength = 1.2
 lives = 3
 spirit_melee = ExtResource("5_jrkpa")
 spirit_ranged = ExtResource("6_o5alu")

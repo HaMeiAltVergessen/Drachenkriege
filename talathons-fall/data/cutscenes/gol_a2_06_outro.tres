@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_jdawh"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_lxtq0"]
@@ -6,44 +6,49 @@
 [ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_8mw5g"]
 [ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_ijwdg"]
 
-[sub_resource type="Resource" id="Resource_gkxk5"]
+[sub_resource type="Resource" id="Resource_jdawh"]
 script = ExtResource("2_lxtq0")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_GOL_A2_06_OUTRO_1"
 portrait = ExtResource("3_tx0pd")
 
-[sub_resource type="Resource" id="Resource_jgv5e"]
+[sub_resource type="Resource" id="Resource_lxtq0"]
 script = ExtResource("2_lxtq0")
 speaker_name_key = "HERO_GOL_GROM_NAME"
 text_key = "CS_GOL_A2_06_OUTRO_2"
 
-[sub_resource type="Resource" id="Resource_u74lj"]
+[sub_resource type="Resource" id="Resource_tx0pd"]
 script = ExtResource("2_lxtq0")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_GOL_A2_06_OUTRO_3"
 portrait = ExtResource("3_tx0pd")
 
-[sub_resource type="Resource" id="Resource_2p6hl"]
+[sub_resource type="Resource" id="Resource_8mw5g"]
 script = ExtResource("2_lxtq0")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_GOL_A2_06_OUTRO_4"
 
-[sub_resource type="Resource" id="Resource_ov66a"]
+[sub_resource type="Resource" id="Resource_ijwdg"]
+script = ExtResource("2_lxtq0")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A2_06_OUTRO_5"
+
+[sub_resource type="Resource" id="Resource_gkxk5"]
 script = ExtResource("4_8mw5g")
 id = "gol_a2_06_outro_1"
-lines = Array[ExtResource("2_lxtq0")]([SubResource("Resource_gkxk5"), SubResource("Resource_jgv5e"), SubResource("Resource_u74lj"), SubResource("Resource_2p6hl")])
+lines = Array[ExtResource("2_lxtq0")]([SubResource("Resource_jdawh"), SubResource("Resource_lxtq0"), SubResource("Resource_tx0pd"), SubResource("Resource_8mw5g"), SubResource("Resource_ijwdg")])
 requires_cleared = ""
 
-[sub_resource type="Resource" id="Resource_mqt12"]
+[sub_resource type="Resource" id="Resource_jgv5e"]
 script = ExtResource("1_jdawh")
 image_id = "cs_gol_a2_06_2"
 color = Color(0.16, 0.24, 0.32, 1)
 title_key = ""
-dialog = SubResource("Resource_ov66a")
+dialog = SubResource("Resource_gkxk5")
 zoom = true
 
 [resource]
 script = ExtResource("5_ijwdg")
 id = "gol_a2_06_outro"
-panels = Array[ExtResource("1_jdawh")]([SubResource("Resource_mqt12")])
+panels = Array[ExtResource("1_jdawh")]([SubResource("Resource_jgv5e")])
 music_key = ""

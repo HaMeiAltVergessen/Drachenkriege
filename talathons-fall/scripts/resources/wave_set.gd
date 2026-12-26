@@ -38,6 +38,8 @@ extends Resource
 ## Owned heroes that cannot be taken along (they left or stand on the other side).
 @export var absent_heroes: Array[String] = []
 @export_range(1, 5) var guest_level: int = 5
+## Guests who only arrive mid-match are a surprise: no card until then.
+@export var secret_arrival: bool = false
 ## Tileset override for this map (e.g. the grey fog of the prologue); null = faction tileset.
 @export var tileset: TileSet
 

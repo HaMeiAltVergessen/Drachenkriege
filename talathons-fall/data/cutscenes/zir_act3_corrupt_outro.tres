@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_uefb2"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_lmsf2"]
@@ -7,50 +7,55 @@
 [ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="5_jroik"]
 [ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_57fxv"]
 
-[sub_resource type="Resource" id="Resource_qrrib"]
+[sub_resource type="Resource" id="Resource_uefb2"]
 script = ExtResource("2_lmsf2")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_ACT3_CORRUPT_OUTRO_1"
 
-[sub_resource type="Resource" id="Resource_oa4da"]
+[sub_resource type="Resource" id="Resource_lmsf2"]
 script = ExtResource("2_lmsf2")
 speaker_name_key = "UNIT_DRC_DRAGON_WOMAN_NAME"
 text_key = "CS_ZIR_ACT3_CORRUPT_OUTRO_2"
 
-[sub_resource type="Resource" id="Resource_qpn7b"]
+[sub_resource type="Resource" id="Resource_7nnkk"]
 script = ExtResource("2_lmsf2")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_ZIR_ACT3_CORRUPT_OUTRO_3"
 portrait = ExtResource("3_7nnkk")
 
-[sub_resource type="Resource" id="Resource_8l7rt"]
+[sub_resource type="Resource" id="Resource_iyry5"]
 script = ExtResource("2_lmsf2")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_ZIR_ACT3_CORRUPT_OUTRO_4"
 portrait = ExtResource("4_iyry5")
 
-[sub_resource type="Resource" id="Resource_lvuer"]
+[sub_resource type="Resource" id="Resource_jroik"]
 script = ExtResource("2_lmsf2")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_ZIR_ACT3_CORRUPT_OUTRO_5"
 portrait = ExtResource("3_7nnkk")
 
-[sub_resource type="Resource" id="Resource_edw40"]
+[sub_resource type="Resource" id="Resource_57fxv"]
+script = ExtResource("2_lmsf2")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_ZIR_ACT3_CORRUPT_OUTRO_6"
+
+[sub_resource type="Resource" id="Resource_qrrib"]
 script = ExtResource("5_jroik")
 id = "zir_act3_corrupt_outro_1"
-lines = Array[ExtResource("2_lmsf2")]([SubResource("Resource_qrrib"), SubResource("Resource_oa4da"), SubResource("Resource_qpn7b"), SubResource("Resource_8l7rt"), SubResource("Resource_lvuer")])
+lines = Array[ExtResource("2_lmsf2")]([SubResource("Resource_uefb2"), SubResource("Resource_lmsf2"), SubResource("Resource_7nnkk"), SubResource("Resource_iyry5"), SubResource("Resource_jroik"), SubResource("Resource_57fxv")])
 requires_cleared = ""
 
-[sub_resource type="Resource" id="Resource_jpdvs"]
+[sub_resource type="Resource" id="Resource_oa4da"]
 script = ExtResource("1_uefb2")
 image_id = "cs_zir_a3c_end"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
-dialog = SubResource("Resource_edw40")
+dialog = SubResource("Resource_qrrib")
 zoom = true
 
 [resource]
 script = ExtResource("6_57fxv")
 id = "zir_act3_corrupt_outro"
-panels = Array[ExtResource("1_uefb2")]([SubResource("Resource_jpdvs")])
+panels = Array[ExtResource("1_uefb2")]([SubResource("Resource_oa4da")])
 music_key = ""

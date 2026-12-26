@@ -47,7 +47,7 @@ const CUTSCENES := {
 	"gol_a2_05_intro": [["cs_gol_a2_05_1", "ice", "MAP_GOL_A2_05_NAME", "ERKGA"]],
 	"gol_a2_05_outro": [["cs_gol_a2_05_2", "ice", "", "ER"]],
 	"gol_a2_06_intro": [["cs_gol_a2_06_1", "ice", "MAP_GOL_A2_06_NAME", "EKTGRF"]],
-	"gol_a2_06_outro": [["cs_gol_a2_06_2", "ice", "", "TGTE"]],
+	"gol_a2_06_outro": [["cs_gol_a2_06_2", "ice", "", "TGTEE"]],
 	"gol_a2_07_intro": [["cs_gol_a2_07_1", "fire", "MAP_GOL_A2_07_NAME", "EPKRI"]],
 	"gol_a2_07_outro": [["cs_gol_a2_07_2", "snow", "", "PIE"]],
 	"gol_a2_08_intro": [["cs_gol_a2_08_1", "city", "MAP_GOL_A2_08_NAME", "EIBABG"]],
@@ -84,7 +84,7 @@ const CUTSCENES := {
 	"gol_a3c_06_outro": [["cs_gol_a3c_06_2", "dark", "", "EWI"]],
 	"gol_a3c_07_intro": [["cs_gol_a3c_07_1", "sea", "MAP_GOL_A3C_07_NAME", "EFIFLI"]],
 	"gol_a3c_07_outro": [["cs_gol_a3c_07_2", "sea", "", "EFIF"]],
-	"gol_act3_corrupt_outro": [["cs_gol_a3c_end", "sea", "", "IDGIE"], ["cs_gol_a3c_egg", "fire", "", "E"]],
+	"gol_act3_corrupt_outro": [["cs_gol_a3c_end", "sea", "", "IDGIE"], ["cs_gol_a3c_egg", "fire", "", "EE"]],
 }
 
 ## Dialogs during a match

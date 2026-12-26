@@ -25,6 +25,8 @@ var _next_btn: Button
 var _speed_btn: Button
 var _pause_btn: Button
 var _toast: Label
+## Waits until the arrival dialog is over, which introduces the guest.
+var _arrival := ""
 var _toast_tween: Tween
 var _cards: Dictionary = {}   # id -> { "button", "hp", "info" }
 var _sel_panel: PanelContainer
@@ -85,7 +87,8 @@ func _ready() -> void:
 	sim.guests_left.connect(func(_ids): _toast_text(tr("UI_GUESTS_LEFT"), 3.0))
 	sim.guests_arrived.connect(func(ids):
 		AudioManager.play_sfx("level_up")
-		_toast_text(tr("UI_GUEST_ARRIVED") % ", ".join(PackedStringArray(ids.map(func(id): return tr(sim.heroes[id]["data"].name_key)))), 4.0))
+		_arrival = tr("UI_GUEST_ARRIVED") % ", ".join(PackedStringArray(ids.map(func(id): return tr(sim.heroes[id]["data"].name_key))))
+		_announce_arrival.call_deferred())
 	_build_hud()
 	InputRouter.tapped.connect(_on_tap)
 	InputRouter.long_pressed.connect(_on_long_press)
@@ -581,6 +584,7 @@ func _update_hud() -> void:
 				status = tr("UI_DEPLOYED")
 			elif slot["cooldown_left"] > 0.0:
 				status = "%ds" % int(ceil(slot["cooldown_left"]))
+			b.visible = not (slot["away"] and ws.secret_arrival)
 			c["info"].text = status
 			b.disabled = status != "" or ended
 			b.modulate = Color(1, 1, 1) if sim.resource_int() >= c["cost"] else Color(0.6, 0.6, 0.6)
@@ -795,10 +799,17 @@ func _on_story_event(d: DialogData) -> void:
 		_play_next_story()
 
 
+func _announce_arrival() -> void:
+	if _arrival != "" and not _story_playing:
+		_toast_text(_arrival, 4.0)
+		_arrival = ""
+
+
 func _play_next_story() -> void:
 	if _story_queue.is_empty() or ended:
 		_story_playing = false
 		paused = _pause_menu.visible
+		_announce_arrival()
 		return
 	_story_playing = true
 	paused = true
