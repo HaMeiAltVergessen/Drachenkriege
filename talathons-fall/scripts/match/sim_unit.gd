@@ -70,6 +70,36 @@ var speed_left := 0.0
 var block_immune_left := 0.0
 
 
+# --- Traits ---
+## UnitData.traits (shared, read-only) and a cooldown per trait.
+var traits: Array[UnitTrait] = []
+var trait_cds: Array[float] = []
+## Burning (from a BURN attacker): damage per second and seconds left.
+var burn_dps := 0.0
+var burn_left := 0.0
+var burn_tick := 0.0
+## STEALTH units stay hidden from towers until revealed.
+var revealed := false
+var berserk := false
+## Raised by RAISE_DEAD (cannot be raised again).
+var raised := false
+
+
+func get_trait(kind: int) -> UnitTrait:
+	for t in traits:
+		if t.kind == kind:
+			return t
+	return null
+
+
+func has_trait(kind: int) -> bool:
+	return get_trait(kind) != null
+
+
+func stealthed() -> bool:
+	return not revealed and blocked_by == null and has_trait(Enums.TraitKind.STEALTH)
+
+
 func is_boss() -> bool:
 	return kind == Kind.ENEMY and data is UnitData and (data as UnitData).is_boss
 

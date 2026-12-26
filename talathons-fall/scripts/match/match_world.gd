@@ -46,6 +46,7 @@ func start(p_sim: MatchSim) -> void:
 	sim.building_removed.connect(_on_building_removed)
 	sim.building_upgraded.connect(_on_building_upgraded)
 	sim.ability_used.connect(_on_ability_used)
+	sim.trait_triggered.connect(_on_trait)
 
 
 func _process(_delta: float) -> void:
@@ -62,6 +63,7 @@ func _process(_delta: float) -> void:
 			v.set_facing(dx)
 		v.position = target
 		v.set_hp(u.hp_ratio())
+		v.set_status(u.stealthed(), u.burn_left > 0.0)
 		if u.kind == SimUnit.Kind.HERO:
 			v.set_charge(_hero_charge(u))
 	for b in building_visuals:
@@ -91,6 +93,19 @@ func visual_of(obj: Object) -> Node2D:
 	if obj is SimUnit:
 		return unit_visuals.get(obj)
 	return building_visuals.get(obj)
+
+
+func _on_trait(u: SimUnit, t: UnitTrait) -> void:
+	var v: UnitVisual = unit_visuals.get(u)
+	if not is_instance_valid(v):
+		return
+	match t.kind:
+		Enums.TraitKind.BERSERK:
+			v.flash(Color(2.0, 0.4, 0.3))
+			if popups:
+				FX.popup(entities, v.global_position + Vector2(0, -90), tr("UI_TRAIT_BERSERK"), Color(1.0, 0.4, 0.3))
+		Enums.TraitKind.HEAL_AURA, Enums.TraitKind.RAISE_DEAD:
+			v.flash(Color(0.6, 1.6, 0.7) if t.kind == Enums.TraitKind.HEAL_AURA else Color(1.2, 0.7, 1.8))
 
 
 func _on_unit_spawned(u: SimUnit) -> void:

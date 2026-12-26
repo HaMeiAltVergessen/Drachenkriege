@@ -12,6 +12,10 @@ var hp := 100.0
 var alive := true
 ## 1 = as built; each bought upgrade adds one.
 var level := 1
+## Burning (from a BURN attacker).
+var burn_dps := 0.0
+var burn_left := 0.0
+var burn_tick := 0.0
 
 # Tower
 var cooldown := 0.0

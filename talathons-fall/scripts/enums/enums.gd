@@ -46,6 +46,9 @@ enum Difficulty { EASY, NORMAL, HARD }
 ## Boss skill toolbox (see BossAbility).
 enum BossAbilityKind { SUMMON, SLAM, SHIELD, LEAP, ENRAGE }
 
+## Enemy/unit trait toolbox (see UnitTrait resource).
+enum TraitKind { SPLIT, HEAL_AURA, ARMORED, REGEN, BURN, RAISE_DEAD, STEALTH, BERSERK }
+
 ## How a map is won (WaveSet.victory).
 enum Victory { ALL_WAVES, SURVIVE, KILL_BOSS }
 
@@ -84,6 +87,18 @@ static func target_class_key(c: int) -> String:
 		TargetClass.ASSASSIN: return "UI_TCLASS_ASSASSIN"
 		TargetClass.SIEGE: return "UI_TCLASS_SIEGE"
 	return "UI_TCLASS_MELEE"
+
+
+static func trait_name_key(t: int) -> String:
+	match t:
+		TraitKind.SPLIT: return "UI_TRAIT_SPLIT"
+		TraitKind.HEAL_AURA: return "UI_TRAIT_HEAL_AURA"
+		TraitKind.ARMORED: return "UI_TRAIT_ARMORED"
+		TraitKind.REGEN: return "UI_TRAIT_REGEN"
+		TraitKind.BURN: return "UI_TRAIT_BURN"
+		TraitKind.RAISE_DEAD: return "UI_TRAIT_RAISE_DEAD"
+		TraitKind.STEALTH: return "UI_TRAIT_STEALTH"
+	return "UI_TRAIT_BERSERK"
 
 
 static func rarity_name_key(r: int) -> String:

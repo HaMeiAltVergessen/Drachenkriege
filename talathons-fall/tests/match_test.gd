@@ -36,6 +36,9 @@ func _run() -> void:
 	_test_potions()
 	_test_tutorial_runner()
 	_test_guest_heroes()
+	_test_traits_split_regen_berserk()
+	_test_traits_heal_armor_burn()
+	_test_traits_stealth_raise()
 	for s in _sims:
 		s.dispose()
 
@@ -772,3 +775,142 @@ func _test_guest_heroes() -> void:
 	var mx := GameState.hero_max_hp("zir_myth")
 	GameState.apply_match_result(ContentDB.get_waveset("zir_a1_01"), { "victory": false, "hero_hp": { "zir_myth": 1 } })
 	expect(not GameState.is_owned("zir_myth") and not GameState.hero_hp.has("zir_myth"), "guest HP ignored (max %d)" % mx)
+
+
+# --- unit traits ----------------------------------------------------------------
+func _trait(kind: int, value := 0.0) -> UnitTrait:
+	var t := UnitTrait.new()
+	t.kind = kind
+	t.value = value
+	return t
+
+
+func _test_tower(s: MatchSim, atk := 100, reach := 3.0) -> SimBuilding:
+	var td := TowerData.new()
+	td.id = "t"
+	td.cost = 5
+	td.attack = atk
+	td.attack_interval = 1.0
+	td.attack_range = reach
+	return s.build(td, Vector2i(7, 3))
+
+
+func _test_traits_split_regen_berserk() -> void:
+	# SPLIT: two children where the parent fell.
+	var child := _unit(Enums.TargetClass.MELEE, 50, 0, 0.0)
+	child.id = "child"
+	var parent := _unit(Enums.TargetClass.MELEE, 100, 0, 0.0)
+	var split := _trait(Enums.TraitKind.SPLIT)
+	split.spawn = child
+	split.count = 2
+	parent.traits = [split] as Array[UnitTrait]
+	var s := _sim(_ws())
+	var fired := []
+	s.trait_triggered.connect(func(_u, t): fired.append(t.kind))
+	var p := s.spawn_enemy(parent)
+	p.progress = 6.0
+	p.pos = MatchSim.path_point(p.path, 6.0)
+	s._hit(null, p, 1000.0)
+	var kids := s.alive_enemies().filter(func(e): return e.data == child)
+	expect_eq(kids.size(), 2, "SPLIT spawns two children")
+	expect(kids[0].progress > 5.0, "children appear where the parent fell")
+	expect(Enums.TraitKind.SPLIT in fired, "SPLIT signal")
+	# REGEN
+	var r := _unit(Enums.TargetClass.MELEE, 100, 0, 0.0)
+	r.traits = [_trait(Enums.TraitKind.REGEN, 10.0)] as Array[UnitTrait]
+	var ru := s.spawn_enemy(r)
+	ru.hp = 50.0
+	_run_for(s, 1.0)
+	expect(ru.hp >= 59.0 and ru.hp <= 61.0, "REGEN 10 HP/s (got %.1f)" % ru.hp)
+	# BERSERK below 50 %
+	var bz := _unit(Enums.TargetClass.MELEE, 100, 40, 1.0)
+	var bt := _trait(Enums.TraitKind.BERSERK, 0.5)
+	bt.power = 0.5
+	bz.traits = [bt] as Array[UnitTrait]
+	var bu := s.spawn_enemy(bz)
+	s.step(DT)
+	expect(not bu.berserk, "no berserk at full HP")
+	bu.hp = 40.0
+	s.step(DT)
+	expect(bu.berserk and is_equal_approx(bu.attack, 60.0) and is_equal_approx(bu.move_speed, 1.25), "BERSERK +50 %% attack, +25 %% speed")
+
+
+func _test_traits_heal_armor_burn() -> void:
+	# HEAL_AURA heals a wounded ally in range.
+	var healer := _unit(Enums.TargetClass.MELEE, 100, 0, 0.0)
+	var aura := _trait(Enums.TraitKind.HEAL_AURA, 20.0)
+	aura.radius = 2.0
+	aura.interval = 2.0
+	healer.traits = [aura] as Array[UnitTrait]
+	var s := _sim(_ws())
+	var h := s.spawn_enemy(healer)
+	var ally := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100, 0, 0.0))
+	ally.hp = 50.0
+	_run_for(s, 1.1)
+	expect_eq(ally.hp, 70.0, "HEAL_AURA heals 20 after its first charge")
+	_run_for(s, 1.0)
+	expect_eq(ally.hp, 70.0, "HEAL_AURA waits for its interval")
+	# ARMORED: towers deal half damage, units full.
+	var armored := _unit(Enums.TargetClass.MELEE, 1000, 0, 0.0)
+	armored.traits = [_trait(Enums.TraitKind.ARMORED, 0.5)] as Array[UnitTrait]
+	var a := s.spawn_enemy(armored)
+	var tower := _test_tower(s, 100)
+	s._hit(tower, a, 100.0)
+	expect_eq(a.hp, 950.0, "ARMORED halves tower damage")
+	s._hit(h, a, 100.0)
+	expect_eq(a.hp, 850.0, "ARMORED does not reduce unit damage")
+	# BURN: the burner's hits leave damage over time.
+	var burner := _unit(Enums.TargetClass.MELEE, 100, 1, 0.0)
+	var burn := _trait(Enums.TraitKind.BURN, 10.0)
+	burn.duration = 2.0
+	burner.traits = [burn] as Array[UnitTrait]
+	var bu := s.spawn_enemy(burner)
+	var s2 := _sim(_ws(), [_hero("w", Enums.Placement.PATH, 2, 0, 1000)])
+	var hero := s2.deploy_hero("w", Vector2i(5, 2))
+	var b2 := s2.spawn_enemy(burner)
+	s2._hit(b2, hero, 0.0)
+	var hp0 := hero.hp
+	expect(hero.burn_left > 0.0, "BURN applied on hit")
+	b2.alive = false   # only the burn should hurt now
+	_run_for(s2, 2.5)
+	expect(hp0 - hero.hp >= 19.0 and hp0 - hero.hp <= 21.0, "BURN 10/s for 2 s (lost %.1f)" % (hp0 - hero.hp))
+	expect_eq(hero.burn_left <= 0.0, true, "burn wears off")
+	bu.alive = false
+
+
+func _test_traits_stealth_raise() -> void:
+	# STEALTH: a tower ignores it until it is hit or blocked.
+	var sneaky := _unit(Enums.TargetClass.MELEE, 1000, 0, 0.0)
+	sneaky.traits = [_trait(Enums.TraitKind.STEALTH)] as Array[UnitTrait]
+	var s := _sim(_ws())
+	var tower := _test_tower(s, 100)
+	var e := s.spawn_enemy(sneaky)
+	e.progress = 7.0
+	e.pos = Vector2(7, 2)
+	_run_for(s, 1.5)
+	expect_eq(e.hp, 1000.0, "tower cannot see a stealthed enemy")
+	s._hit(null, e, 1.0)
+	expect(not e.stealthed(), "damage reveals")
+	_run_for(s, 1.5)
+	expect(e.hp < 999.0, "tower fires once revealed")
+	expect(tower.alive, "tower alive")
+	# RAISE_DEAD: an ally dying near the necromancer rises again (once per cooldown).
+	var necro := _unit(Enums.TargetClass.RANGED, 300, 0, 0.0)
+	var raise := _trait(Enums.TraitKind.RAISE_DEAD)
+	raise.radius = 3.0
+	raise.interval = 10.0
+	necro.traits = [raise] as Array[UnitTrait]
+	var grunt := _unit(Enums.TargetClass.MELEE, 100, 0, 0.0)
+	grunt.id = "grunt"
+	var s2 := _sim(_ws())
+	s2.spawn_enemy(necro)
+	var g1 := s2.spawn_enemy(grunt)
+	var g2 := s2.spawn_enemy(grunt)
+	s2._hit(null, g1, 1000.0)
+	var risen := s2.alive_enemies().filter(func(x): return x.raised)
+	expect_eq(risen.size(), 1, "RAISE_DEAD raises the fallen")
+	expect(risen.size() == 1 and is_equal_approx(risen[0].hp, 50.0) and risen[0].bounty == 0, "risen copy: half HP, no bounty")
+	s2._hit(null, g2, 1000.0)
+	expect_eq(s2.alive_enemies().filter(func(x): return x.raised).size(), 1, "cooldown: second death stays dead")
+	s2._hit(null, risen[0], 1000.0)
+	expect_eq(s2.alive_enemies().filter(func(x): return x.raised).size(), 0, "the risen do not rise twice")

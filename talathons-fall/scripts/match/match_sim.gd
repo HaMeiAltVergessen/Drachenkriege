@@ -23,6 +23,8 @@ signal boss_ability_used(u: SimUnit, ability: BossAbility)
 signal story_event(dialog: DialogData)
 signal potion_used(hero_id: String, amount: int)
 signal guests_left(ids: Array)
+## A unit trait fired (SPLIT, HEAL_AURA, RAISE_DEAD, BERSERK) - for visuals.
+signal trait_triggered(u: SimUnit, t: UnitTrait)
 
 enum Phase { PREP, RUNNING, ENDED }
 enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST, TILE_KIND, OCCUPIED, ENDED, NOT_ALLOWED, MAX_LEVEL }
@@ -30,6 +32,8 @@ enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST,
 const BLOCK_CONTACT := 0.5
 ## Spacing (path distance) at which enemies line up behind a held line.
 const QUEUE_GAP := 0.5
+## Burn damage is applied in steps of this many seconds.
+const BURN_STEP := 0.5
 const TROOP_OFFSETS := [Vector2(0.0, 0.0), Vector2(0.22, -0.22), Vector2(-0.22, 0.22), Vector2(0.22, 0.22)]
 
 var ws: WaveSet
@@ -484,7 +488,7 @@ func _tick_buildings(dt: float) -> void:
 			_hit(b, target, b.attack())
 			if t.splash_radius > 0.0:
 				for e in enemies:
-					if e != target and e.alive and e.pos.distance_to(target.pos) <= t.splash_radius:
+					if e != target and e.alive and not e.stealthed() and e.pos.distance_to(target.pos) <= t.splash_radius:
 						_hit(b, e, b.attack() * 0.5)
 		else:
 			var bd: BarracksData = b.data
@@ -524,6 +528,8 @@ func _tick_units(dt: float) -> void:
 			if u.lifetime <= 0.0:
 				_remove(u, "expired")
 		u.cooldown = maxf(0.0, u.cooldown - dt)
+
+	_tick_traits(dt)
 
 	# Bosses after the loop: their skills may spawn units.
 	for b in alive_bosses():
@@ -654,6 +660,16 @@ func _hit(attacker: Object, target: Object, atk: float) -> void:
 	if target == null or not target.alive:
 		return
 	var amount := Targeting.damage(atk, float(target.defense) if target is SimUnit else 0.0)
+	if target is SimUnit:
+		target.revealed = true
+		var armor: UnitTrait = target.get_trait(Enums.TraitKind.ARMORED)
+		if armor != null and attacker is SimBuilding:
+			amount *= clampf(1.0 - armor.value, 0.0, 1.0)
+	if attacker is SimUnit:
+		var burn: UnitTrait = attacker.get_trait(Enums.TraitKind.BURN)
+		if burn != null:
+			target.burn_dps = maxf(target.burn_dps, burn.value)
+			target.burn_left = burn.duration
 	if target is SimUnit and target.shield_hp > 0.0:
 		var absorbed := minf(target.shield_hp, amount)
 		target.shield_hp -= absorbed
@@ -683,6 +699,7 @@ func _kill(u: SimUnit) -> void:
 		if u.is_boss():
 			bosses_killed += 1
 		resource = minf(float(ws.resource_cap), resource + u.bounty * ws.kill_bonus_mult)
+		_on_enemy_death(u)
 	elif u.kind == SimUnit.Kind.HERO:
 		heroes[u.hero_id]["hp"] = 0
 	_remove(u, "died")
@@ -929,6 +946,107 @@ func _cast_boss_ability(u: SimUnit, ab: BossAbility) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# Unit traits
+# ---------------------------------------------------------------------------
+func _tick_traits(dt: float) -> void:
+	# A copy: burning may kill, and deaths may spawn (SPLIT / RAISE_DEAD).
+	for u in units.duplicate():
+		if not u.alive:
+			continue
+		_tick_burn(u, dt)
+		if not u.alive or u.traits.is_empty():
+			continue
+		if u.blocked_by != null:
+			u.revealed = true
+		for i in u.traits.size():
+			var t: UnitTrait = u.traits[i]
+			u.trait_cds[i] = maxf(0.0, u.trait_cds[i] - dt)
+			match t.kind:
+				Enums.TraitKind.REGEN:
+					u.hp = minf(u.max_hp, u.hp + t.value * dt)
+				Enums.TraitKind.HEAL_AURA:
+					if u.trait_cds[i] <= 0.0 and u.stun_left <= 0.0:
+						u.trait_cds[i] = t.interval if _heal_aura(u, t) else 0.5
+				Enums.TraitKind.BERSERK:
+					if not u.berserk and u.hp_ratio() <= t.value:
+						u.berserk = true
+						u.attack *= 1.0 + t.power
+						u.move_speed *= 1.0 + t.power * 0.5
+						trait_triggered.emit(u, t)
+	for b in buildings:
+		if b.alive:
+			_tick_burn(b, dt)
+
+
+# target: SimUnit or SimBuilding (both carry burn_dps / burn_left / burn_tick).
+func _tick_burn(target: Object, dt: float) -> void:
+	if target.burn_left <= 0.0:
+		return
+	target.burn_left -= dt
+	target.burn_tick += dt
+	if target.burn_tick < BURN_STEP and target.burn_left > 0.0:
+		return
+	var amount: float = target.burn_dps * target.burn_tick
+	target.burn_tick = 0.0
+	if target.burn_left <= 0.0:
+		target.burn_dps = 0.0
+	target.hp -= amount
+	unit_attacked.emit(null, target, amount, false)
+	if target.hp <= 0.0:
+		if target is SimUnit:
+			_kill(target)
+		else:
+			_destroy_building(target)
+
+
+func _heal_aura(u: SimUnit, t: UnitTrait) -> bool:
+	var healed := false
+	for a in units:
+		if a == u or not a.alive or a.side != u.side or a.hp >= a.max_hp:
+			continue
+		if a.pos.distance_to(u.pos) <= t.radius:
+			_heal(u, a, t.value)
+			healed = true
+	if healed:
+		trait_triggered.emit(u, t)
+	return healed
+
+
+# Death hooks of an enemy: its own SPLIT, and a nearby RAISE_DEAD caller.
+func _on_enemy_death(u: SimUnit) -> void:
+	var idx := maxi(0, layout.paths.find(u.path))
+	var split: UnitTrait = u.get_trait(Enums.TraitKind.SPLIT)
+	if split != null and split.spawn != null:
+		for k in split.count:
+			var s := spawn_enemy(split.spawn, idx)
+			if s != null:
+				s.progress = maxf(0.0, u.progress - 0.2 * float(k))
+				s.pos = path_point(s.path, s.progress)
+		trait_triggered.emit(u, split)
+	if u.is_boss() or u.raised:
+		return
+	for r in units:
+		if r == u or not r.alive or r.side != Enums.Side.ENEMY:
+			continue
+		for i in r.traits.size():
+			var t: UnitTrait = r.traits[i]
+			if t.kind != Enums.TraitKind.RAISE_DEAD or r.trait_cds[i] > 0.0 or r.pos.distance_to(u.pos) > t.radius:
+				continue
+			var risen := spawn_enemy(t.spawn if t.spawn != null else u.data, idx)
+			if risen == null:
+				return
+			risen.raised = true
+			risen.progress = u.progress
+			risen.pos = path_point(risen.path, risen.progress)
+			if t.spawn == null:
+				risen.hp = risen.max_hp * 0.5
+				risen.bounty = 0
+			r.trait_cds[i] = t.interval
+			trait_triggered.emit(r, t)
+			return
+
+
+# ---------------------------------------------------------------------------
 # Potions
 # ---------------------------------------------------------------------------
 func can_use_potion(hero_id: String) -> bool:
@@ -976,6 +1094,9 @@ func _make_unit(data: UnitData, kind: int, side: int, mult: float) -> SimUnit:
 	u.block_capacity = data.block_capacity if side == Enums.Side.PLAYER else 0
 	u.holds_line = data.holds_line and side == Enums.Side.PLAYER
 	u.priority = Enums.TargetPriority.BLOCKED_THEN_FIRST
+	u.traits = data.traits
+	for t in data.traits:
+		u.trait_cds.append(t.interval * 0.5 if t.kind == Enums.TraitKind.HEAL_AURA else 0.0)
 	return u
 
 

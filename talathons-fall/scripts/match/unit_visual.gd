@@ -97,6 +97,16 @@ func set_charge(v: float) -> void:
 		queue_redraw()
 
 
+# Trait states: stealthed units are translucent, burning ones glow orange.
+func set_status(stealthed: bool, burning: bool) -> void:
+	var node: CanvasItem = _anim if _anim != null else _sprite
+	if node == null:
+		return
+	var c := Color(1.0, 0.62, 0.35) if burning else Color.WHITE
+	c.a = 0.4 if stealthed else 1.0
+	node.modulate = c
+
+
 func set_selected(v: bool) -> void:
 	selected = v
 	queue_redraw()

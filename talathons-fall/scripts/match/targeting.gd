@@ -64,6 +64,8 @@ static func tower_target(pos: Vector2, reach: float, hits_flyers: bool, priority
 			continue
 		if e.target_class == Enums.TargetClass.FLYER and not hits_flyers:
 			continue
+		if e.stealthed():
+			continue
 		cands.append(e)
 	return pick_by_priority(cands, priority, [])
 

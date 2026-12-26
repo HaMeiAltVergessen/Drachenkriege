@@ -6,6 +6,8 @@ extends Resource
 
 @export var id: String = ""
 @export var name_key: String = ""
+## Bestiary text (UNIT_<ID>_DESC).
+@export var desc_key: String = ""
 @export var faction_id: String = ""
 ## Enums.TargetClass — row in the target-rule matrix.
 @export var target_class: int = Enums.TargetClass.MELEE
@@ -31,6 +33,10 @@ extends Resource
 ## Match resource granted on kill (enemy only).
 @export var bounty: int = 1
 @export var is_boss: bool = false
+## Trait toolbox (see UnitTrait).
+@export var traits: Array[UnitTrait] = []
+## Budget factor for the wave generator (elites cost more than base units).
+@export var threat: float = 1.0
 ## Boss phases (HP thresholds, descending). Empty = boss without skills.
 @export var boss_phases: Array[BossPhase] = []
 ## Visual size multiplier of the token.
