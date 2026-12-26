@@ -29,6 +29,7 @@ func _initialize() -> void:
 	_gen_zirael()
 	_gen_harkim()
 	_gen_m9_bosses()
+	_gen_m10_bosses()
 	print("GEN_ENEMIES_DONE created=%d kept=%d patched=%d" % [created, kept, patched])
 	quit()
 
@@ -71,8 +72,9 @@ func _hero_token(hero_id: String) -> Texture2D:
 func _u(id: String, fid: String, tc: int, stats: Array, opt := {}) -> UnitData:
 	var u := UnitData.new()
 	u.id = id
-	u.name_key = "UNIT_%s_NAME" % id.to_upper()
-	u.desc_key = "UNIT_%s_DESC" % id.to_upper()
+	var text: String = opt.get("texts_of", id).to_upper()
+	u.name_key = "UNIT_%s_NAME" % text
+	u.desc_key = "UNIT_%s_DESC" % text
 	u.faction_id = fid
 	u.target_class = tc
 	u.max_hp = stats[0]
@@ -88,6 +90,7 @@ func _u(id: String, fid: String, tc: int, stats: Array, opt := {}) -> UnitData:
 	u.threat = opt.get("threat", 1.0)
 	u.visual_scale = opt.get("scale", 1.0)
 	u.token = opt.get("token", null)
+	u.flees = opt.get("flees", false)
 	for t in opt.get("traits", []):
 		u.traits.append(t)
 	if opt.has("boss"):
@@ -412,6 +415,76 @@ func _gen_m9_bosses() -> void:
 			unmasked,
 		] })
 	_add_bosses("myrkur", [etrusial, ascharam])
+
+
+# ---------------------------------------------------------------------------
+# Bosses of the Gol'dagath campaign (M10)
+# ---------------------------------------------------------------------------
+func _gen_m10_bosses() -> void:
+	var warrior: UnitData = load(UNITS % "gol_clan_warrior")
+	var guard: UnitData = load(UNITS % "gol_hall_guard")
+	var spirit: UnitData = load(UNITS % "gol_ice_spirit")
+	var berserker: UnitData = load(UNITS % "gol_berserker")
+	var militia: UnitData = load(UNITS % "zir_militia")
+	var ember: UnitData = load(UNITS % "drc_ember")
+	var myrk: UnitData = load(UNITS % "myr_myrk")
+	var brood: UnitData = load(UNITS % "myr_myrk_brood")
+
+	# Act 1: Blutsonne's daughter. Her wounds close; she submits instead of dying.
+	var voice := _ph(0.5, [_ab(K.SLAM, 10.0, 2.0, 1.4, { "radius": 1.9 }), _ab(K.SHIELD, 18.0, 5.0, 0.15, { "duration": 5.0 })], "BOSS_PHASE_ARNORA")
+	voice.dialog = _story_dialog("gol_a1_09_boss")
+	var arnora := _u("gol_boss_arnora", "goldagath", T.MELEE, [5200, 150, 25, 1.7, 0.4, 1.1], {
+		"bounty": 12, "flees": true, "scale": 1.4, "token": _hero_token("gol_arnora"), "traits": [_t(TK.REGEN, 12.0)], "boss": [
+			_ph(1.0, [_ab(K.SUMMON, 15.0, 4.0, 1.0, { "unit": spirit, "count": 2 })]), voice] })
+	# Act 2: the king in the circle of the renowned.
+	var fallen := _ph(0.25, [_ab(K.ENRAGE, 15.0, 0.5, 0.8, { "duration": 9.0 }), _ab(K.SLAM, 9.0, 3.0, 1.6, { "radius": 2.0 })], "BOSS_PHASE_BLUTSONNE_2")
+	fallen.dialog = _story_dialog("gol_a2_08_boss")
+	var king := _u("gol_boss_blutsonne", "goldagath", T.MELEE, [9500, 210, 45, 1.7, 0.4, 1.0], { "bounty": 18, "scale": 1.8, "boss": [
+		_ph(1.0, [_ab(K.SUMMON, 15.0, 4.0, 1.0, { "unit": guard, "count": 2 }), _ab(K.SLAM, 12.0, 7.0, 1.3, { "radius": 1.8 })]),
+		_ph(0.6, [_ab(K.LEAP, 13.0, 2.0, 1.6), _ab(K.SHIELD, 18.0, 5.0, 0.2, { "duration": 6.0 })], "BOSS_PHASE_BLUTSONNE"), fallen] })
+	# Act 3, Darkness: those who can no longer follow her.
+	var regin := _u("gol_boss_regin", "goldagath", T.MELEE, [8500, 175, 55, 1.8, 0.4, 0.9], { "bounty": 15, "boss": [
+		_ph(1.0, [_ab(K.SHIELD, 15.0, 4.0, 0.2, { "duration": 6.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": warrior, "count": 3 })]),
+		_ph(0.5, [_ab(K.SLAM, 10.0, 2.0, 1.5, { "radius": 1.8 }), _ab(K.SUMMON, 16.0, 5.0, 1.0, { "unit": berserker, "count": 2 })], "BOSS_PHASE_REGIN")] })
+	var reithur := _u("gol_boss_reithur", "goldagath", T.MELEE, [7000, 210, 50, 1.6, 0.42, 1.0], {
+		"bounty": 15, "token": _hero_token("gol_reithur"), "boss": [
+			_ph(1.0, [_ab(K.SLAM, 12.0, 5.0, 1.3, { "radius": 1.7 })]),
+			_ph(0.5, [_ab(K.ENRAGE, 17.0, 1.0, 0.6, { "duration": 8.0 }), _ab(K.SHIELD, 18.0, 5.0, 0.2, { "duration": 5.0 })], "BOSS_PHASE_REITHUR")] })
+	_add_bosses("goldagath", [arnora, king, regin, reithur])
+
+	# Act 3, Darkness 1: Lorin without the power she took. He escapes.
+	var robbed := _u("drc_boss_lorin_robbed", "dragon", T.MELEE, [9000, 215, 45, 1.7, 0.4, 1.0], {
+		"bounty": 15, "flees": true, "scale": 1.7, "token": _hero_token("zir_myth"), "boss": [
+			_ph(1.0, [_ab(K.SLAM, 11.0, 4.0, 1.3, { "radius": 1.8 })]),
+			_ph(0.5, [_ab(K.SUMMON, 14.0, 2.0, 1.0, { "unit": ember, "count": 4 }), _ab(K.ENRAGE, 18.0, 5.0, 0.5, { "duration": 8.0 })], "BOSS_PHASE_ROBBED")] })
+	# Finale of Darkness: the same fight as in Zirael's campaign, seen from the other side.
+	var dive := _ph(0.5, [_ab(K.SHIELD, 18.0, 1.0, 0.2, { "duration": 6.0 }), _ab(K.LEAP, 14.0, 5.0, 1.5)], "BOSS_PHASE_LORIN_DIVE")
+	dive.dialog = _story_dialog("gol_a3n_07_boss")
+	var free := _u("drc_boss_lorin_friend", "dragon", T.MELEE, [13000, 245, 50, 1.7, 0.4, 1.0], {
+		"bounty": 20, "scale": 1.8, "token": _hero_token("zir_myth"), "texts_of": "drc_boss_lorin", "boss": [
+			_ph(1.0, [_ab(K.SLAM, 10.0, 4.0, 1.4, { "radius": 1.8 })]),
+			dive,
+			_ph(0.2, [_ab(K.ENRAGE, 14.0, 0.5, 0.8, { "duration": 10.0 })], "BOSS_PHASE_LORIN_FREE")] })
+	_add_bosses("dragon", [robbed, free])
+
+	# Act 3, Chaos: the drowned man and the army behind him.
+	var laugh := _ph(0.6, [_ab(K.ENRAGE, 16.0, 1.0, 0.5, { "duration": 8.0 }), _ab(K.LEAP, 13.0, 4.0, 1.6)], "BOSS_PHASE_FALA")
+	laugh.dialog = _story_dialog("gol_a3c_07_boss")
+	var fala := _u("myr_boss_fala", "myrkur", T.MELEE, [15000, 250, 45, 1.4, 0.42, 1.1], {
+		"bounty": 20, "scale": 1.6, "token": _hero_token("gol_fala"), "traits": [_t(TK.REGEN, 15.0)], "boss": [
+			_ph(1.0, [_ab(K.SUMMON, 13.0, 3.0, 1.0, { "unit": myrk, "count": 5 }), _ab(K.SLAM, 12.0, 6.0, 1.3, { "radius": 1.8 })]),
+			laugh,
+			_ph(0.3, [_ab(K.SUMMON, 10.0, 0.5, 1.0, { "unit": brood, "count": 3 }), _ab(K.SHIELD, 18.0, 4.0, 0.2, { "duration": 6.0 })], "BOSS_PHASE_FALA_2")] })
+	# Act 1, Hall of Fires: a lesser lord of the Black Water.
+	var lordling := _u("myr_boss_lordling", "myrkur", T.MELEE, [3800, 140, 25, 1.9, 0.42, 0.9], { "bounty": 10, "scale": 1.5, "boss": [
+		_ph(1.0, [_ab(K.SUMMON, 15.0, 4.0, 1.0, { "unit": myrk, "count": 3 })]),
+		_ph(0.4, [_ab(K.ENRAGE, 18.0, 1.0, 0.4, { "duration": 6.0 })], "BOSS_PHASE_MYRK_LORD")] })
+	_add_bosses("myrkur", [fala, lordling])
+	var captain := _u("zir_boss_captain", "zireal", T.MELEE, [7000, 175, 55, 1.9, 0.4, 0.9], {
+		"bounty": 14, "flees": true, "token": _hero_token("zir_warden"), "boss": [
+			_ph(1.0, [_ab(K.SHIELD, 15.0, 4.0, 0.2, { "duration": 6.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": militia, "count": 3 })]),
+			_ph(0.5, [_ab(K.SLAM, 10.0, 2.0, 1.4, { "radius": 1.6 })], "BOSS_PHASE_CAPTAIN_T")] })
+	_add_bosses("zireal", [captain])
 
 
 func _add_bosses(roster_id: String, bosses: Array) -> void:

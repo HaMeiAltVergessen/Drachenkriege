@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_oala4"]
+
+[resource]
+script = ExtResource("1_oala4")
+id = "walrus_coat"
+name_key = "ITEM_WALRUS_COAT_NAME"
+slot = 1
+rarity = 1
+hp_min = 200
+hp_max = 290
+attack_min = 0
+attack_max = 0
+defense_min = 8
+defense_max = 14
+haste_min = 0
+haste_max = 0

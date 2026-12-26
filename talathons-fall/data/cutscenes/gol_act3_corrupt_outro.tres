@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_qvg0j"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_p4qf3"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_saw1f"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_jmkdr"]
+
+[sub_resource type="Resource" id="Resource_kc373"]
+script = ExtResource("2_p4qf3")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_ACT3_CORRUPT_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_6dyv5"]
+script = ExtResource("2_p4qf3")
+speaker_name_key = "SPEAKER_DRAGON"
+text_key = "CS_GOL_ACT3_CORRUPT_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_rpuym"]
+script = ExtResource("2_p4qf3")
+speaker_name_key = "HERO_GOL_GROM_NAME"
+text_key = "CS_GOL_ACT3_CORRUPT_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_vguf8"]
+script = ExtResource("2_p4qf3")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_ACT3_CORRUPT_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_qivx6"]
+script = ExtResource("2_p4qf3")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_ACT3_CORRUPT_OUTRO_5"
+
+[sub_resource type="Resource" id="Resource_cpysb"]
+script = ExtResource("3_saw1f")
+id = "gol_act3_corrupt_outro_1"
+lines = Array[ExtResource("2_p4qf3")]([SubResource("Resource_kc373"), SubResource("Resource_6dyv5"), SubResource("Resource_rpuym"), SubResource("Resource_vguf8"), SubResource("Resource_qivx6")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_2wcg2"]
+script = ExtResource("1_qvg0j")
+image_id = "cs_gol_a3c_end"
+color = Color(0.07, 0.17, 0.24, 1)
+title_key = ""
+dialog = SubResource("Resource_cpysb")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_5wmcc"]
+script = ExtResource("2_p4qf3")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_ACT3_CORRUPT_OUTRO_6"
+
+[sub_resource type="Resource" id="Resource_2xbhb"]
+script = ExtResource("3_saw1f")
+id = "gol_act3_corrupt_outro_2"
+lines = Array[ExtResource("2_p4qf3")]([SubResource("Resource_5wmcc")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_jcjbl"]
+script = ExtResource("1_qvg0j")
+image_id = "cs_gol_a3c_egg"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_2xbhb")
+zoom = true
+
+[resource]
+script = ExtResource("4_jmkdr")
+id = "gol_act3_corrupt_outro"
+panels = Array[ExtResource("1_qvg0j")]([SubResource("Resource_2wcg2"), SubResource("Resource_jcjbl")])
+music_key = ""

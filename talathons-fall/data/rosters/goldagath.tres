@@ -1,13 +1,17 @@
-[gd_resource type="Resource" script_class="EnemyRoster" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=20 format=3]
 
 [ext_resource type="Resource" path="res://data/units/gol_cliff_jumper.tres" id="1_fgbs2"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_j56wc"]
 [ext_resource type="Resource" path="res://data/units/gol_boss_feuerkopf.tres" id="3_xumqn"]
 [ext_resource type="Resource" path="res://data/units/gol_boss_grom.tres" id="4_21d4l"]
 [ext_resource type="Resource" path="res://data/units/gol_boss_iskor.tres" id="5_d0wwt"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_arnora.tres" id="6_d0wwt"]
 [ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="6_gdw6u"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_blutsonne.tres" id="7_gdw6u"]
 [ext_resource type="Resource" path="res://data/units/gol_hall_guard.tres" id="7_rio2r"]
 [ext_resource type="Resource" path="res://data/units/gol_berserker.tres" id="8_d453p"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_regin.tres" id="8_rio2r"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_reithur.tres" id="9_d453p"]
 [ext_resource type="Resource" path="res://data/units/gol_ice_spirit.tres" id="9_ypdw5"]
 [ext_resource type="Resource" path="res://data/units/gol_clan_warrior.tres" id="10_npkwl"]
 [ext_resource type="Resource" path="res://data/units/gol_spear_thrower.tres" id="11_jo865"]
@@ -39,5 +43,5 @@ flyer = ExtResource("9_ypdw5")
 assassin = ExtResource("1_fgbs2")
 siege = ExtResource("13_cj8lg")
 elites = Array[ExtResource("6_gdw6u")]([SubResource("Resource_7fx3a"), SubResource("Resource_ameo8")])
-bosses = Array[ExtResource("2_j56wc")]([ExtResource("3_xumqn"), ExtResource("4_21d4l"), ExtResource("5_d0wwt")])
+bosses = Array[ExtResource("2_j56wc")]([ExtResource("3_xumqn"), ExtResource("4_21d4l"), ExtResource("5_d0wwt"), ExtResource("6_d0wwt"), ExtResource("7_gdw6u"), ExtResource("8_rio2r"), ExtResource("9_d453p")])
 summons = Array[ExtResource("2_j56wc")]([])

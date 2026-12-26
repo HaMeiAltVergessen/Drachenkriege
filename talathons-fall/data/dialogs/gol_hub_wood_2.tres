@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_jd7ov"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="2_iuch8"]
+
+[sub_resource type="Resource" id="Resource_psqi1"]
+script = ExtResource("1_jd7ov")
+speaker_name_key = "SPEAKER_BEGGAR"
+text_key = "DIALOG_GOL_HUB_WOOD_2_1"
+
+[sub_resource type="Resource" id="Resource_myu22"]
+script = ExtResource("1_jd7ov")
+speaker_name_key = "HERO_GOL_ISKOR_NAME"
+text_key = "DIALOG_GOL_HUB_WOOD_2_2"
+
+[resource]
+script = ExtResource("2_iuch8")
+id = "gol_hub_wood_2"
+lines = Array[ExtResource("1_jd7ov")]([SubResource("Resource_psqi1"), SubResource("Resource_myu22")])
+requires_cleared = "gol_a2_05"

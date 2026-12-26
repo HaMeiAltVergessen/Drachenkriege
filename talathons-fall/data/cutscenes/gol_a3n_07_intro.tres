@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_lgkri"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_ybl5x"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_1swj8"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_q6jbd"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_5uhyl"]
+
+[sub_resource type="Resource" id="Resource_nonkl"]
+script = ExtResource("2_ybl5x")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A3N_07_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_sbiew"]
+script = ExtResource("2_ybl5x")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_GOL_A3N_07_INTRO_2"
+portrait = ExtResource("3_1swj8")
+
+[sub_resource type="Resource" id="Resource_boc4p"]
+script = ExtResource("2_ybl5x")
+speaker_name_key = "HERO_GOL_GROM_NAME"
+text_key = "CS_GOL_A3N_07_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_32exh"]
+script = ExtResource("2_ybl5x")
+speaker_name_key = "HERO_GOL_ARNORA_NAME"
+text_key = "CS_GOL_A3N_07_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_3opwq"]
+script = ExtResource("2_ybl5x")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_A3N_07_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_i6ik2"]
+script = ExtResource("2_ybl5x")
+speaker_name_key = "HERO_GOL_FALA_NAME"
+text_key = "CS_GOL_A3N_07_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_i205c"]
+script = ExtResource("4_q6jbd")
+id = "gol_a3n_07_intro_1"
+lines = Array[ExtResource("2_ybl5x")]([SubResource("Resource_nonkl"), SubResource("Resource_sbiew"), SubResource("Resource_boc4p"), SubResource("Resource_32exh"), SubResource("Resource_3opwq"), SubResource("Resource_i6ik2")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_65jdi"]
+script = ExtResource("1_lgkri")
+image_id = "cs_gol_a3n_07_1"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = "MAP_GOL_A3N_07_NAME"
+dialog = SubResource("Resource_i205c")
+zoom = true
+
+[resource]
+script = ExtResource("5_5uhyl")
+id = "gol_a3n_07_intro"
+panels = Array[ExtResource("1_lgkri")]([SubResource("Resource_65jdi")])
+music_key = ""

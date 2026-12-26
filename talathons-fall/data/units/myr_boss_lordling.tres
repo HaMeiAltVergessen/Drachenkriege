@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_7kdiw"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_f6uol"]
+[ext_resource type="Resource" path="res://data/units/myr_myrk.tres" id="3_0ux5j"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_3iod7"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_d6rpp"]
+
+[sub_resource type="Resource" id="Resource_ik1rq"]
+script = ExtResource("2_f6uol")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 4.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_0ux5j")
+summon_count = 3
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_avwgd"]
+script = ExtResource("1_7kdiw")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_f6uol")]([SubResource("Resource_ik1rq")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_chymg"]
+script = ExtResource("2_f6uol")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 18.0
+first_delay = 1.0
+power = 0.4
+radius = 1.5
+duration = 6.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_dnmfb"]
+script = ExtResource("1_7kdiw")
+hp_threshold = 0.4
+abilities = Array[ExtResource("2_f6uol")]([SubResource("Resource_chymg")])
+announce_key = "BOSS_PHASE_MYRK_LORD"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("4_3iod7")
+id = "myr_boss_lordling"
+name_key = "UNIT_MYR_BOSS_LORDLING_NAME"
+desc_key = "UNIT_MYR_BOSS_LORDLING_DESC"
+faction_id = "myrkur"
+target_class = 0
+max_hp = 3800
+attack = 140
+defense = 25
+attack_interval = 1.9
+move_speed = 0.42
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 10
+is_boss = true
+traits = Array[ExtResource("5_d6rpp")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_7kdiw")]([SubResource("Resource_avwgd"), SubResource("Resource_dnmfb")])
+flees = false
+visual_scale = 1.5

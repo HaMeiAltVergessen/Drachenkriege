@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="FactionData" load_steps=67 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/act_data.gd" id="1_w2orm"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act1_intro.tres" id="2_2ck5g"]
+[ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="2_k4ruv"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="3_qn6pv"]
+[ext_resource type="Resource" path="res://data/barracks/gol_barracks_clan.tres" id="4_ankqj"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_01.tres" id="4_mopqy"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_02.tres" id="5_4oasg"]
+[ext_resource type="Resource" path="res://data/barracks/gol_barracks_cliff.tres" id="5_thend"]
+[ext_resource type="Script" path="res://scripts/resources/city_data.gd" id="6_2kfee"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_04.tres" id="6_4mk58"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_03.tres" id="6_5wq5s"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="7_1ls6d"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_05.tres" id="7_t21ha"]
+[ext_resource type="Script" path="res://scripts/resources/faction_data.gd" id="8_rpo0v"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_06.tres" id="8_w0ufe"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_07.tres" id="9_jyfjq"]
+[ext_resource type="TileSet" path="res://assets/tiles/goldagath_iso_tileset.tres" id="9_nf63k"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_08.tres" id="10_3ulfe"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="10_jxved"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act2_intro.tres" id="11_5wq5s"]
+[ext_resource type="Resource" path="res://data/towers/gol_stake_wall.tres" id="11_y5vf7"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_01.tres" id="12_2ixhr"]
+[ext_resource type="Resource" path="res://data/waves/gol_a1_09.tres" id="12_mmdlw"]
+[ext_resource type="Resource" path="res://data/towers/gol_hearth.tres" id="12_mwqbo"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_02.tres" id="13_mmdlw"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_03.tres" id="14_yr4u4"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_04.tres" id="15_uap3q"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_05.tres" id="16_ty5ut"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_07.tres" id="17_p54jq"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act2_outro.tres" id="18_jvrmo"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act3_noble_intro.tres" id="19_du866"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_06.tres" id="19_yr4u4"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_02.tres" id="20_lv45i"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_03.tres" id="21_4bdwq"]
+[ext_resource type="Resource" path="res://data/waves/gol_a2_08.tres" id="21_uap3q"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_05.tres" id="22_uyat2"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_06.tres" id="23_uqdvk"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act3_noble_outro.tres" id="24_mxopr"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_01.tres" id="24_ty5ut"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act3_corrupt_intro.tres" id="25_a624y"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_01.tres" id="26_tpqiw"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_02.tres" id="27_jxcdp"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_04.tres" id="27_p54jq"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_03.tres" id="28_8ra2p"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_04.tres" id="29_yyw33"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3n_07.tres" id="30_jvrmo"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_05.tres" id="30_qage2"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_06.tres" id="31_u1weu"]
+[ext_resource type="Resource" path="res://data/cutscenes/gol_act3_corrupt_outro.tres" id="32_mmgca"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_thorg_1.tres" id="38_3qgyb"]
+[ext_resource type="Resource" path="res://data/waves/gol_a3c_07.tres" id="39_du866"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_thorg_2.tres" id="39_ndrnh"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_wood_1.tres" id="40_hsfnq"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_wood_2.tres" id="41_vmelg"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_furu_1.tres" id="42_fe6v6"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_furu_2.tres" id="43_pbc7a"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_vatn_1.tres" id="44_b5q52"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_hub_vatn_2.tres" id="45_8twvt"]
+
+[sub_resource type="Resource" id="Resource_wcytr"]
+script = ExtResource("1_w2orm")
+id = "gol_act1"
+name_key = "ACT_GOL_ACT1_NAME"
+act_number = 1
+variant = 0
+maps = Array[ExtResource("2_k4ruv")]([ExtResource("4_mopqy"), ExtResource("5_4oasg"), ExtResource("6_5wq5s"), ExtResource("6_4mk58"), ExtResource("7_t21ha"), ExtResource("8_w0ufe"), ExtResource("9_jyfjq"), ExtResource("10_3ulfe"), ExtResource("12_mmdlw")])
+demo_playable = false
+intro = ExtResource("2_2ck5g")
+map_color = Color(0.12, 0.16, 0.21, 1)
+
+[sub_resource type="Resource" id="Resource_oqq23"]
+script = ExtResource("1_w2orm")
+id = "gol_act2"
+name_key = "ACT_GOL_ACT2_NAME"
+act_number = 2
+variant = 0
+maps = Array[ExtResource("2_k4ruv")]([ExtResource("12_2ixhr"), ExtResource("13_mmdlw"), ExtResource("14_yr4u4"), ExtResource("15_uap3q"), ExtResource("16_ty5ut"), ExtResource("19_yr4u4"), ExtResource("17_p54jq"), ExtResource("21_uap3q")])
+demo_playable = false
+intro = ExtResource("11_5wq5s")
+outro = ExtResource("18_jvrmo")
+map_color = Color(0.13, 0.17, 0.21, 1)
+
+[sub_resource type="Resource" id="Resource_pgkfq"]
+script = ExtResource("1_w2orm")
+id = "gol_act3_noble"
+name_key = "ACT_GOL_ACT3_NOBLE_NAME"
+act_number = 3
+variant = 1
+maps = Array[ExtResource("2_k4ruv")]([ExtResource("24_ty5ut"), ExtResource("20_lv45i"), ExtResource("21_4bdwq"), ExtResource("27_p54jq"), ExtResource("22_uyat2"), ExtResource("23_uqdvk"), ExtResource("30_jvrmo")])
+demo_playable = false
+intro = ExtResource("19_du866")
+outro = ExtResource("24_mxopr")
+map_color = Color(0.11, 0.11, 0.17, 1)
+
+[sub_resource type="Resource" id="Resource_6swd2"]
+script = ExtResource("1_w2orm")
+id = "gol_act3_corrupt"
+name_key = "ACT_GOL_ACT3_CORRUPT_NAME"
+act_number = 3
+variant = 2
+maps = Array[ExtResource("2_k4ruv")]([ExtResource("26_tpqiw"), ExtResource("27_jxcdp"), ExtResource("28_8ra2p"), ExtResource("29_yyw33"), ExtResource("30_qage2"), ExtResource("31_u1weu"), ExtResource("39_du866")])
+demo_playable = false
+intro = ExtResource("25_a624y")
+outro = ExtResource("32_mmgca")
+map_color = Color(0.22, 0.12, 0.1, 1)
+
+[sub_resource type="Resource" id="Resource_h03g1"]
+script = ExtResource("6_2kfee")
+id = "gol_thorg"
+name_key = "CITY_GOL_THORG_NAME"
+map_pos = Vector2(0.42, 0.18)
+services = Array[int]([0, 1])
+dialogs = Array[ExtResource("7_1ls6d")]([ExtResource("38_3qgyb"), ExtResource("39_ndrnh")])
+
+[sub_resource type="Resource" id="Resource_rec0e"]
+script = ExtResource("6_2kfee")
+id = "gol_wood"
+name_key = "CITY_GOL_WOOD_NAME"
+map_pos = Vector2(0.28, 0.52)
+services = Array[int]([2])
+dialogs = Array[ExtResource("7_1ls6d")]([ExtResource("40_hsfnq"), ExtResource("41_vmelg")])
+
+[sub_resource type="Resource" id="Resource_ax01k"]
+script = ExtResource("6_2kfee")
+id = "gol_furu"
+name_key = "CITY_GOL_FURU_NAME"
+map_pos = Vector2(0.72, 0.42)
+services = Array[int]([3])
+dialogs = Array[ExtResource("7_1ls6d")]([ExtResource("42_fe6v6"), ExtResource("43_pbc7a")])
+
+[sub_resource type="Resource" id="Resource_vr2vw"]
+script = ExtResource("6_2kfee")
+id = "gol_vatnsborg"
+name_key = "CITY_GOL_VATNSBORG_NAME"
+map_pos = Vector2(0.54, 0.76)
+services = Array[int]([4])
+dialogs = Array[ExtResource("7_1ls6d")]([ExtResource("44_b5q52"), ExtResource("45_8twvt")])
+
+[resource]
+script = ExtResource("8_rpo0v")
+id = "goldagath"
+name_key = "FACTION_GOLDAGATH_NAME"
+playable = true
+color = Color(0.45, 0.72, 0.9, 1)
+tileset = ExtResource("9_nf63k")
+material_id = "mat_goldagath"
+material_name_key = "MATERIAL_GOLDAGATH_NAME"
+starter_hero_id = "gol_grom"
+unlocks_faction_id = ""
+acts = Array[ExtResource("1_w2orm")]([SubResource("Resource_wcytr"), SubResource("Resource_oqq23"), SubResource("Resource_pgkfq"), SubResource("Resource_6swd2")])
+cities = Array[ExtResource("6_2kfee")]([SubResource("Resource_h03g1"), SubResource("Resource_rec0e"), SubResource("Resource_ax01k"), SubResource("Resource_vr2vw")])
+towers = Array[ExtResource("10_jxved")]([ExtResource("11_y5vf7"), ExtResource("12_mwqbo")])
+barracks = Array[ExtResource("3_qn6pv")]([ExtResource("4_ankqj"), ExtResource("5_thend")])

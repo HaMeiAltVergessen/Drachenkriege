@@ -445,6 +445,7 @@ start_resource = 18
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0
+enemy_strength = 1.1
 lives = 3
 prep_time = 60.0
 retreat_refund_ratio = 0.35

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyRoster" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=21 format=3]
 
 [ext_resource type="Resource" path="res://data/units/myr_wraith.tres" id="1_mfdug"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_qbtr6"]
@@ -8,8 +8,10 @@
 [ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="5_35w13"]
 [ext_resource type="Resource" path="res://data/units/myr_ascharam.tres" id="6_m1wxi"]
 [ext_resource type="Resource" path="res://data/units/myr_myrk_brood.tres" id="6_mra0k"]
+[ext_resource type="Resource" path="res://data/units/myr_boss_fala.tres" id="7_35w13"]
 [ext_resource type="Resource" path="res://data/units/myr_light_priest.tres" id="7_mufsi"]
 [ext_resource type="Resource" path="res://data/units/myr_deep_myrk.tres" id="8_egceu"]
+[ext_resource type="Resource" path="res://data/units/myr_boss_lordling.tres" id="8_mra0k"]
 [ext_resource type="Resource" path="res://data/units/myr_gargoyle.tres" id="9_cih7x"]
 [ext_resource type="Resource" path="res://data/units/myr_myrk.tres" id="10_ha2y7"]
 [ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="11_1t8fq"]
@@ -48,5 +50,5 @@ flyer = ExtResource("9_cih7x")
 assassin = ExtResource("1_mfdug")
 siege = ExtResource("13_ek4vx")
 elites = Array[ExtResource("5_35w13")]([SubResource("Resource_ieyxe"), SubResource("Resource_7s6hh"), SubResource("Resource_p5b7o")])
-bosses = Array[ExtResource("2_qbtr6")]([ExtResource("3_0t0te"), ExtResource("4_m1wxi"), ExtResource("5_0t0te"), ExtResource("6_m1wxi")])
+bosses = Array[ExtResource("2_qbtr6")]([ExtResource("3_0t0te"), ExtResource("4_m1wxi"), ExtResource("5_0t0te"), ExtResource("6_m1wxi"), ExtResource("7_35w13"), ExtResource("8_mra0k")])
 summons = Array[ExtResource("2_qbtr6")]([])

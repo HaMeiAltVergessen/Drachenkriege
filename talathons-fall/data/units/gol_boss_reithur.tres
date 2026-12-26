@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_rf01r"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_eysjk"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="3_vu2ie"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="4_r8qkx"]
+
+[sub_resource type="Resource" id="Resource_m45m5"]
+script = ExtResource("2_eysjk")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 12.0
+first_delay = 5.0
+power = 1.3
+radius = 1.7
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_vw43r"]
+script = ExtResource("1_rf01r")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_eysjk")]([SubResource("Resource_m45m5")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_a7r8q"]
+script = ExtResource("2_eysjk")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 17.0
+first_delay = 1.0
+power = 0.6
+radius = 1.5
+duration = 8.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_ni261"]
+script = ExtResource("2_eysjk")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 5.0
+power = 0.2
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_kbswm"]
+script = ExtResource("1_rf01r")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_eysjk")]([SubResource("Resource_a7r8q"), SubResource("Resource_ni261")])
+announce_key = "BOSS_PHASE_REITHUR"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("3_vu2ie")
+id = "gol_boss_reithur"
+name_key = "UNIT_GOL_BOSS_REITHUR_NAME"
+desc_key = "UNIT_GOL_BOSS_REITHUR_DESC"
+faction_id = "goldagath"
+target_class = 0
+max_hp = 7000
+attack = 210
+defense = 50
+attack_interval = 1.6
+move_speed = 0.42
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("4_r8qkx")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_rf01r")]([SubResource("Resource_vw43r"), SubResource("Resource_kbswm")])
+flees = false
+visual_scale = 1.6

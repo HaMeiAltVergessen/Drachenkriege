@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_gjkfi"]
+
+[resource]
+script = ExtResource("1_gjkfi")
+id = "spirit_call"
+name_key = "ABILITY_SPIRIT_CALL_NAME"
+desc_key = "ABILITY_SPIRIT_CALL_DESC"
+kind = 1
+power = 2.2
+radius = 3.5
+duration = 0.0
+cooldown = 24.0
+summon_count = 0
+lifesteal = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

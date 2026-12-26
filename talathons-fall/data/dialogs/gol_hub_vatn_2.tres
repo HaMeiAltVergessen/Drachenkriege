@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_y8lt3"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="2_dpn10"]
+
+[sub_resource type="Resource" id="Resource_k3ij1"]
+script = ExtResource("1_y8lt3")
+speaker_name_key = "HERO_GOL_THORA_NAME"
+text_key = "DIALOG_GOL_HUB_VATN_2_1"
+
+[sub_resource type="Resource" id="Resource_8s7ik"]
+script = ExtResource("1_y8lt3")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "DIALOG_GOL_HUB_VATN_2_2"
+
+[resource]
+script = ExtResource("2_dpn10")
+id = "gol_hub_vatn_2"
+lines = Array[ExtResource("1_y8lt3")]([SubResource("Resource_k3ij1"), SubResource("Resource_8s7ik")])
+requires_cleared = "gol_a2_08"

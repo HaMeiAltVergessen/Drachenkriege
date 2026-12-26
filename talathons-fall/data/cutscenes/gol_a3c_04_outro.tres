@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_j3mtk"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_qopjd"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="3_3lq40"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_fd6kn"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_vik8r"]
+
+[sub_resource type="Resource" id="Resource_hj6kw"]
+script = ExtResource("2_qopjd")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A3C_04_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_4ea6m"]
+script = ExtResource("2_qopjd")
+speaker_name_key = "HERO_GOL_GROM_NAME"
+text_key = "CS_GOL_A3C_04_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_1f6sf"]
+script = ExtResource("2_qopjd")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_GOL_A3C_04_OUTRO_3"
+portrait = ExtResource("3_3lq40")
+
+[sub_resource type="Resource" id="Resource_urpl0"]
+script = ExtResource("4_fd6kn")
+id = "gol_a3c_04_outro_1"
+lines = Array[ExtResource("2_qopjd")]([SubResource("Resource_hj6kw"), SubResource("Resource_4ea6m"), SubResource("Resource_1f6sf")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_8h4lv"]
+script = ExtResource("1_j3mtk")
+image_id = "cs_gol_a3c_04_2"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_urpl0")
+zoom = true
+
+[resource]
+script = ExtResource("5_vik8r")
+id = "gol_a3c_04_outro"
+panels = Array[ExtResource("1_j3mtk")]([SubResource("Resource_8h4lv")])
+music_key = ""

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_nvidx"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_nx46x"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_hucoi"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_exwn1"]
+
+[sub_resource type="Resource" id="Resource_s18an"]
+script = ExtResource("2_nx46x")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A1_03_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_qvrm7"]
+script = ExtResource("2_nx46x")
+speaker_name_key = "SPEAKER_TJOSEN"
+text_key = "CS_GOL_A1_03_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_rdulk"]
+script = ExtResource("2_nx46x")
+speaker_name_key = "SPEAKER_MESSENGER"
+text_key = "CS_GOL_A1_03_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_gbi0c"]
+script = ExtResource("2_nx46x")
+speaker_name_key = "HERO_GOL_ISKOR_NAME"
+text_key = "CS_GOL_A1_03_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_vkutp"]
+script = ExtResource("2_nx46x")
+speaker_name_key = "HERO_GOL_GROM_NAME"
+text_key = "CS_GOL_A1_03_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_k25w8"]
+script = ExtResource("2_nx46x")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_A1_03_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_iar8r"]
+script = ExtResource("3_hucoi")
+id = "gol_a1_03_intro_1"
+lines = Array[ExtResource("2_nx46x")]([SubResource("Resource_s18an"), SubResource("Resource_qvrm7"), SubResource("Resource_rdulk"), SubResource("Resource_gbi0c"), SubResource("Resource_vkutp"), SubResource("Resource_k25w8")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_5msiy"]
+script = ExtResource("1_nvidx")
+image_id = "cs_gol_a1_03_1"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = "MAP_GOL_A1_03_NAME"
+dialog = SubResource("Resource_iar8r")
+zoom = true
+
+[resource]
+script = ExtResource("4_exwn1")
+id = "gol_a1_03_intro"
+panels = Array[ExtResource("1_nvidx")]([SubResource("Resource_5msiy")])
+music_key = ""

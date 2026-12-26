@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_4ac0t"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_oiwr7"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_onef6"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_0p7kq"]
+
+[sub_resource type="Resource" id="Resource_27ca3"]
+script = ExtResource("2_oiwr7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A2_07_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_dj1i0"]
+script = ExtResource("2_oiwr7")
+speaker_name_key = "SPEAKER_BEGGAR"
+text_key = "CS_GOL_A2_07_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_qduj7"]
+script = ExtResource("2_oiwr7")
+speaker_name_key = "HERO_GOL_ISKOR_NAME"
+text_key = "CS_GOL_A2_07_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_u5t00"]
+script = ExtResource("2_oiwr7")
+speaker_name_key = "HERO_GOL_REITHUR_NAME"
+text_key = "CS_GOL_A2_07_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_8oqg3"]
+script = ExtResource("2_oiwr7")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_A2_07_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_t7fp4"]
+script = ExtResource("3_onef6")
+id = "gol_a2_07_intro_1"
+lines = Array[ExtResource("2_oiwr7")]([SubResource("Resource_27ca3"), SubResource("Resource_dj1i0"), SubResource("Resource_qduj7"), SubResource("Resource_u5t00"), SubResource("Resource_8oqg3")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_mr6yf"]
+script = ExtResource("1_4ac0t")
+image_id = "cs_gol_a2_07_1"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = "MAP_GOL_A2_07_NAME"
+dialog = SubResource("Resource_t7fp4")
+zoom = true
+
+[resource]
+script = ExtResource("4_0p7kq")
+id = "gol_a2_07_intro"
+panels = Array[ExtResource("1_4ac0t")]([SubResource("Resource_mr6yf")])
+music_key = ""

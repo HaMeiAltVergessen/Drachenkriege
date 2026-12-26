@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_e0ugs"]
+
+[resource]
+script = ExtResource("1_e0ugs")
+id = "grimm_wakes"
+name_key = "ABILITY_GRIMM_WAKES_NAME"
+desc_key = "ABILITY_GRIMM_WAKES_DESC"
+kind = 0
+power = 2.4
+radius = 1.6
+duration = 0.0
+cooldown = 20.0
+summon_count = 0
+lifesteal = 0.35
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

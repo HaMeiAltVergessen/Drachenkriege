@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_2n2xv"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_knopg"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_omj8h"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_4jg3t"]
+
+[sub_resource type="Resource" id="Resource_bpdhh"]
+script = ExtResource("2_knopg")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A1_09_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_aqu0a"]
+script = ExtResource("2_knopg")
+speaker_name_key = "SPEAKER_DRAGON"
+text_key = "CS_GOL_A1_09_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_bgiu0"]
+script = ExtResource("3_omj8h")
+id = "gol_a1_09_intro_1"
+lines = Array[ExtResource("2_knopg")]([SubResource("Resource_bpdhh"), SubResource("Resource_aqu0a")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_uxywp"]
+script = ExtResource("1_2n2xv")
+image_id = "cs_gol_a1_09_1"
+color = Color(0.16, 0.24, 0.32, 1)
+title_key = "MAP_GOL_A1_09_NAME"
+dialog = SubResource("Resource_bgiu0")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_ivpm4"]
+script = ExtResource("2_knopg")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A1_09_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_axe7u"]
+script = ExtResource("2_knopg")
+speaker_name_key = "HERO_GOL_ARNORA_NAME"
+text_key = "CS_GOL_A1_09_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_2s7l7"]
+script = ExtResource("2_knopg")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_A1_09_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_kj8cx"]
+script = ExtResource("2_knopg")
+speaker_name_key = "HERO_GOL_ARNORA_NAME"
+text_key = "CS_GOL_A1_09_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_xocey"]
+script = ExtResource("3_omj8h")
+id = "gol_a1_09_intro_2"
+lines = Array[ExtResource("2_knopg")]([SubResource("Resource_ivpm4"), SubResource("Resource_axe7u"), SubResource("Resource_2s7l7"), SubResource("Resource_kj8cx")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_mfhv8"]
+script = ExtResource("1_2n2xv")
+image_id = "cs_gol_a1_09_2"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = ""
+dialog = SubResource("Resource_xocey")
+zoom = true
+
+[resource]
+script = ExtResource("4_4jg3t")
+id = "gol_a1_09_intro"
+panels = Array[ExtResource("1_2n2xv")]([SubResource("Resource_uxywp"), SubResource("Resource_mfhv8")])
+music_key = ""

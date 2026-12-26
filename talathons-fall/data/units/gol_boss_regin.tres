@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_vx1bc"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_fsqq5"]
+[ext_resource type="Resource" path="res://data/units/gol_clan_warrior.tres" id="3_umd3j"]
+[ext_resource type="Resource" path="res://data/units/gol_berserker.tres" id="4_82ftd"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_u5ot3"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_6c276"]
+
+[sub_resource type="Resource" id="Resource_57e6t"]
+script = ExtResource("2_fsqq5")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 15.0
+first_delay = 4.0
+power = 0.2
+radius = 1.5
+duration = 6.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_0v5lt"]
+script = ExtResource("2_fsqq5")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 6.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_umd3j")
+summon_count = 3
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_dxqtr"]
+script = ExtResource("1_vx1bc")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_fsqq5")]([SubResource("Resource_57e6t"), SubResource("Resource_0v5lt")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_mkqsy"]
+script = ExtResource("2_fsqq5")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 2.0
+power = 1.5
+radius = 1.8
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_s5jwh"]
+script = ExtResource("2_fsqq5")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 16.0
+first_delay = 5.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("4_82ftd")
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_i8rt4"]
+script = ExtResource("1_vx1bc")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_fsqq5")]([SubResource("Resource_mkqsy"), SubResource("Resource_s5jwh")])
+announce_key = "BOSS_PHASE_REGIN"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("5_u5ot3")
+id = "gol_boss_regin"
+name_key = "UNIT_GOL_BOSS_REGIN_NAME"
+desc_key = "UNIT_GOL_BOSS_REGIN_DESC"
+faction_id = "goldagath"
+target_class = 0
+max_hp = 8500
+attack = 175
+defense = 55
+attack_interval = 1.8
+move_speed = 0.4
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("6_6c276")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_vx1bc")]([SubResource("Resource_dxqtr"), SubResource("Resource_i8rt4")])
+flees = false
+visual_scale = 1.6

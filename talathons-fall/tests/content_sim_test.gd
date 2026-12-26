@@ -45,14 +45,16 @@ func _run() -> void:
 		if not r["victory"]:
 			print("    WARN balance: the reference bot loses %s - check difficulty / layout" % id)
 		expect(r["time"] < MAX_TIME, "%s finishes" % id)
-		if id == "zir_a1_01":
+		if id in ["zir_a1_01", "gol_a1_01"]:
 			expect(r["victory"], "first map must be winnable by the naive bot")
 	if part.x != 0 or not only_maps.is_empty():
 		return
 	# A new player owns only the starter hero: map 1 must be winnable with it + buildings.
-	var start := _play(ContentDB.get_waveset("zir_a1_01"), ContentDB.get_faction("zireal").starter_hero_id)
-	print("  zir_a1_01 (starter only): %s  lives %d  kills %d  leaks %d" % ["WIN" if start["victory"] else "LOSS", start["lives"], start["kills"], start["leaks"]])
-	expect(start["victory"], "first map must be winnable with only the starter hero")
+	for id in ["zir_a1_01", "gol_a1_01"]:
+		var ws := ContentDB.get_waveset(id)
+		var start := _play(ws, ContentDB.get_faction(ws.faction_id).starter_hero_id)
+		print("  %s (starter only): %s  lives %d  kills %d  leaks %d" % [id, "WIN" if start["victory"] else "LOSS", start["lives"], start["kills"], start["leaks"]])
+		expect(start["victory"], "%s must be winnable with only the starter hero" % id)
 	if part.y == 1:
 		_roster_probes()
 

@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_iy34k"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_aa7wn"]
+[ext_resource type="Resource" path="res://data/units/gol_ice_spirit.tres" id="3_gj68e"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_a1_09_boss.tres" id="4_17xco"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_i3un7"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_5peg6"]
+
+[sub_resource type="Resource" id="Resource_le1cf"]
+script = ExtResource("2_aa7wn")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 4.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_gj68e")
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_n0pw0"]
+script = ExtResource("1_iy34k")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_aa7wn")]([SubResource("Resource_le1cf")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_5qwve"]
+script = ExtResource("2_aa7wn")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 2.0
+power = 1.4
+radius = 1.9
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_ps5s1"]
+script = ExtResource("2_aa7wn")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 5.0
+power = 0.15
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_e1qp6"]
+script = ExtResource("1_iy34k")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_aa7wn")]([SubResource("Resource_5qwve"), SubResource("Resource_ps5s1")])
+announce_key = "BOSS_PHASE_ARNORA"
+dialog = ExtResource("4_17xco")
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_q8lyq"]
+script = ExtResource("6_5peg6")
+kind = 3
+value = 12.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("5_i3un7")
+id = "gol_boss_arnora"
+name_key = "UNIT_GOL_BOSS_ARNORA_NAME"
+desc_key = "UNIT_GOL_BOSS_ARNORA_DESC"
+faction_id = "goldagath"
+target_class = 0
+max_hp = 5200
+attack = 150
+defense = 25
+attack_interval = 1.7
+move_speed = 0.4
+attack_range = 1.1
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 12
+is_boss = true
+traits = Array[ExtResource("6_5peg6")]([SubResource("Resource_q8lyq")])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_iy34k")]([SubResource("Resource_n0pw0"), SubResource("Resource_e1qp6")])
+flees = true
+visual_scale = 1.4

@@ -1,4 +1,5 @@
-# Structure of the Zirael story: who speaks in which scene, over which picture.
+# Structure of the Zirael story: who speaks in which scene, over which picture
+# (Gol'dagath: campaign_story_gol.gd; the builders below serve both).
 # The texts live in localization/text.csv (CS_<ID>_<n> / DIALOG_<ID>_<n>, numbered
 # through the whole scene); this file only fixes speakers, pictures and order.
 # Used by tools/gen_campaign.gd and tools/gen_enemies.gd.
@@ -116,11 +117,23 @@ const HUB := {
 }
 
 
+## The tables of the campaign a scene belongs to (by its id prefix).
+static func _tables(id: String) -> Dictionary:
+	if id.begins_with("gol_"):
+		return { "speakers": CampaignStoryGol.SPEAKERS, "cutscenes": CampaignStoryGol.CUTSCENES,
+			"dialogs": CampaignStoryGol.DIALOGS, "hub": CampaignStoryGol.HUB }
+	return { "speakers": SPEAKERS, "cutscenes": CUTSCENES, "dialogs": DIALOGS, "hub": HUB }
+
+
+static func has_cutscene(id: String) -> bool:
+	return _tables(id)["cutscenes"].has(id)
+
+
 static func _dialog(id: String, speakers: String, key_prefix: String, first: int) -> DialogData:
 	var d := DialogData.new()
 	d.id = id
 	for i in speakers.length():
-		var who: Array = SPEAKERS[speakers[i]]
+		var who: Array = _tables(id)["speakers"][speakers[i]]
 		var l := DialogLine.new()
 		l.speaker_name_key = who[0]
 		l.text_key = "%s_%d" % [key_prefix, first + i]
@@ -131,9 +144,11 @@ static func _dialog(id: String, speakers: String, key_prefix: String, first: int
 
 
 static func build_dialog(id: String) -> DialogData:
-	var d := _dialog(id, HUB[id][0] if HUB.has(id) else DIALOGS[id], "DIALOG_" + id.to_upper(), 1)
-	if HUB.has(id):
-		d.requires_cleared = HUB[id][1]
+	var t := _tables(id)
+	var hub: Dictionary = t["hub"]
+	var d := _dialog(id, hub[id][0] if hub.has(id) else t["dialogs"][id], "DIALOG_" + id.to_upper(), 1)
+	if hub.has(id):
+		d.requires_cleared = hub[id][1]
 	return d
 
 
@@ -143,7 +158,7 @@ static func build_cutscene(id: String, music := "") -> CutsceneData:
 	c.id = id
 	c.music_key = music
 	var line := 1
-	for spec in CUTSCENES[id]:
+	for spec in _tables(id)["cutscenes"][id]:
 		var p := CutscenePanel.new()
 		p.image_id = spec[0]
 		p.color = COLORS[spec[1]]

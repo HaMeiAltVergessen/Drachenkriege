@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_66a8u"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_8qt7t"]
+[ext_resource type="Resource" path="res://data/units/drc_ember.tres" id="3_u46is"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_76b5l"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="5_nwejc"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_8v7sl"]
+
+[sub_resource type="Resource" id="Resource_ep1jr"]
+script = ExtResource("2_8qt7t")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 11.0
+first_delay = 4.0
+power = 1.3
+radius = 1.8
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_pxtqn"]
+script = ExtResource("1_66a8u")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_8qt7t")]([SubResource("Resource_ep1jr")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_g57ik"]
+script = ExtResource("2_8qt7t")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 14.0
+first_delay = 2.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_u46is")
+summon_count = 4
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_qo7od"]
+script = ExtResource("2_8qt7t")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 18.0
+first_delay = 5.0
+power = 0.5
+radius = 1.5
+duration = 8.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_vle36"]
+script = ExtResource("1_66a8u")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_8qt7t")]([SubResource("Resource_g57ik"), SubResource("Resource_qo7od")])
+announce_key = "BOSS_PHASE_ROBBED"
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("4_76b5l")
+id = "drc_boss_lorin_robbed"
+name_key = "UNIT_DRC_BOSS_LORIN_ROBBED_NAME"
+desc_key = "UNIT_DRC_BOSS_LORIN_ROBBED_DESC"
+faction_id = "dragon"
+target_class = 0
+max_hp = 9000
+attack = 215
+defense = 45
+attack_interval = 1.7
+move_speed = 0.4
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("6_8v7sl")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_66a8u")]([SubResource("Resource_pxtqn"), SubResource("Resource_vle36")])
+flees = true
+visual_scale = 1.7
+token = ExtResource("5_nwejc")

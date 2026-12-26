@@ -1,12 +1,13 @@
 # Campaign content generator (M7): the 24 shared map layouts + prologue layout,
-# the Zirael prologue (tutorial) and the whole Zirael campaign (waves by WaveGen,
-# story structure in campaign_story.gd). On an empty project run this script, then
+# the Zirael prologue (tutorial) and the campaigns of Zirael (below) and Gol'dagath
+# (campaign_gol.gd): waves by WaveGen, story structure in campaign_story*.gd. On an empty project run this script, then
 # gen_enemies.gd (it needs the heroes), then this one again (it needs the bosses).
 # Like gen_placeholder_content.gd it never overwrites existing files (-- --force
 # does); a few explicit, logged patches fill in fields that are still empty.
 #   godot --headless --path . --script res://tools/gen_campaign.gd [-- --force]
 extends SceneTree
 
+const Placeholder := preload("res://tools/gen_placeholder_content.gd")
 const MAPS := "res://data/maps/%s.tres"
 const WAVES := "res://data/waves/%s.tres"
 const UNITS := "res://data/units/%s.tres"
@@ -15,7 +16,9 @@ const CUTSCENES := "res://data/cutscenes/%s.tres"
 
 ## Zirael, act by act. Story beats: STORY.md. Map fields:
 ##   id, layout, roster (default: the act's), boss, survive (seconds), guests + guest_level,
-##   absent, limit, tileset, difficulty, hero (reward) + hero_transform, level, energy
+##   escorts ([[boss, waves before the last], ...]), absent, limit, tileset,
+##   difficulty (number of enemies), strength (their HP and attack, the main balance lever),
+##   hero (reward) + hero_transform, level, energy
 ## The maps zir_a1_01-03 come from gen_placeholder_content.gd and are only patched.
 const LORIN := ["zir_myth"]
 const ZIR_ACTS := [
@@ -30,12 +33,12 @@ const ZIR_ACTS := [
 	] },
 	{ "id": "zir_act2", "act": 2, "first": 0, "count": 8, "gold": Vector2i(150, 15), "start": 18,
 		"loot": "loot_act2", "roster": "goldagath", "color": Color(0.13, 0.17, 0.21), "maps": [
-		{ "id": "zir_a2_01", "layout": "layout_a2_01" },
-		{ "id": "zir_a2_02", "layout": "layout_a2_02", "roster": "myrkur", "guests": LORIN, "guest_level": 3, "tileset": "fog" },
-		{ "id": "zir_a2_03", "layout": "layout_a2_03", "tileset": "goldagath" },
-		{ "id": "zir_a2_04", "layout": "layout_a2_04", "tileset": "goldagath", "hero": "zir_liliana" },
-		{ "id": "zir_a2_05", "layout": "layout_a2_05", "tileset": "goldagath", "survive": 180.0 },
-		{ "id": "zir_a2_06", "layout": "layout_a2_06", "tileset": "goldagath", "boss": "gol_boss_feuerkopf", "difficulty": 0.85 },
+		{ "id": "zir_a2_01", "layout": "layout_a2_01", "strength": 1.4 },
+		{ "id": "zir_a2_02", "layout": "layout_a2_02", "strength": 1.5, "roster": "myrkur", "guests": LORIN, "guest_level": 3, "tileset": "fog" },
+		{ "id": "zir_a2_03", "layout": "layout_a2_03", "strength": 1.1, "tileset": "goldagath" },
+		{ "id": "zir_a2_04", "layout": "layout_a2_04", "strength": 1.3, "tileset": "goldagath", "hero": "zir_liliana" },
+		{ "id": "zir_a2_05", "layout": "layout_a2_05", "strength": 1.4, "tileset": "goldagath", "survive": 180.0 },
+		{ "id": "zir_a2_06", "layout": "layout_a2_06", "strength": 1.2, "tileset": "goldagath", "boss": "gol_boss_feuerkopf", "difficulty": 0.85 },
 		{ "id": "zir_a2_07", "layout": "layout_a2_07", "tileset": "goldagath" },
 		{ "id": "zir_a2_08", "layout": "layout_a2_08", "roster": "dragon", "tileset": "goldagath", "boss": "drc_dragon_woman",
 			"guests": LORIN, "guest_level": 3, "level": true },
@@ -43,12 +46,12 @@ const ZIR_ACTS := [
 	{ "id": "zir_act3_noble", "act": 3, "first": 0, "count": 7, "gold": Vector2i(260, 20), "start": 22,
 		"loot": "loot_act3", "roster": "goldagath", "color": Color(0.22, 0.20, 0.13), "tileset": "goldagath",
 		"limit": 5, "energy": 3, "maps": [
-		{ "id": "zir_a3n_01", "layout": "layout_a3_01", "absent": ["zir_liliana", "zir_myth"] },
-		{ "id": "zir_a3n_02", "layout": "layout_a3_02", "roster": "dragon", "boss": "drc_leviathan", "absent": ["zir_liliana", "zir_myth"] },
-		{ "id": "zir_a3n_03", "layout": "layout_a3_03", "absent": ["zir_liliana", "zir_myth"] },
+		{ "id": "zir_a3n_01", "layout": "layout_a3_01", "strength": 1.3, "absent": ["zir_liliana", "zir_myth"] },
+		{ "id": "zir_a3n_02", "layout": "layout_a3_02", "strength": 1.1, "roster": "dragon", "boss": "drc_leviathan", "absent": ["zir_liliana", "zir_myth"] },
+		{ "id": "zir_a3n_03", "layout": "layout_a3_03", "strength": 1.4, "absent": ["zir_liliana", "zir_myth"] },
 		{ "id": "zir_a3n_04", "layout": "layout_a3_04", "boss": "gol_boss_grom", "level": true, "absent": ["zir_liliana", "zir_myth"] },
-		{ "id": "zir_a3n_05", "layout": "layout_a3_05", "roster": "myrkur", "survive": 210.0, "absent": ["zir_liliana", "zir_myth"] },
-		{ "id": "zir_a3n_06", "layout": "layout_a3_06", "roster": "myrkur", "boss": "myr_boss_etrusial", "difficulty": 0.85,
+		{ "id": "zir_a3n_05", "layout": "layout_a3_05", "strength": 1.8, "roster": "myrkur", "survive": 210.0, "absent": ["zir_liliana", "zir_myth"] },
+		{ "id": "zir_a3n_06", "layout": "layout_a3_06", "strength": 1.3, "roster": "myrkur", "boss": "myr_boss_etrusial", "difficulty": 0.85,
 			"absent": ["zir_liliana", "zir_myth", "zir_etrusial"] },
 		{ "id": "zir_a3n_07", "layout": "layout_a3_07", "roster": "dragon", "boss": "drc_boss_lorin", "energy": 2, "limit": 6,
 			"hero": "zir_myth", "hero_transform": Enums.TransformState.NOBLE, "absent": ["zir_liliana", "zir_myth", "zir_etrusial"] },
@@ -56,13 +59,13 @@ const ZIR_ACTS := [
 	{ "id": "zir_act3_corrupt", "act": 3, "first": 0, "count": 7, "gold": Vector2i(260, 20), "start": 22,
 		"loot": "loot_act3", "roster": "myrkur", "color": Color(0.22, 0.12, 0.10), "tileset": "goldagath",
 		"limit": 6, "energy": 3, "guests": LORIN, "guest_level": 4, "absent": ["zir_bladesinger"], "maps": [
-		{ "id": "zir_a3c_01", "layout": "layout_a3_01", "roster": "zireal" },
-		{ "id": "zir_a3c_02", "layout": "layout_a3_02", "survive": 210.0 },
-		{ "id": "zir_a3c_03", "layout": "layout_a3_03", "roster": "goldagath" },
-		{ "id": "zir_a3c_04", "layout": "layout_a3_04", "roster": "zireal", "boss": "zir_boss_egon", "level": true },
-		{ "id": "zir_a3c_05", "layout": "layout_a3_05" },
-		{ "id": "zir_a3c_06", "layout": "layout_a3_06", "guest_level": 5 },
-		{ "id": "zir_a3c_07", "layout": "layout_a3_07", "boss": "myr_ascharam", "energy": 2, "guest_level": 5, "hero": "zir_myth" },
+		{ "id": "zir_a3c_01", "layout": "layout_a3_01", "strength": 1.4, "roster": "zireal" },
+		{ "id": "zir_a3c_02", "layout": "layout_a3_02", "strength": 1.8, "survive": 210.0 },
+		{ "id": "zir_a3c_03", "layout": "layout_a3_03", "strength": 1.4, "roster": "goldagath" },
+		{ "id": "zir_a3c_04", "layout": "layout_a3_04", "strength": 1.3, "roster": "zireal", "boss": "zir_boss_egon", "level": true },
+		{ "id": "zir_a3c_05", "layout": "layout_a3_05", "strength": 1.6 },
+		{ "id": "zir_a3c_06", "layout": "layout_a3_06", "strength": 1.6, "guest_level": 5 },
+		{ "id": "zir_a3c_07", "layout": "layout_a3_07", "strength": 1.6, "boss": "myr_ascharam", "energy": 2, "guest_level": 5, "hero": "zir_myth" },
 	] },
 ]
 ## City -> base conversations (texts and conditions: campaign_story.gd).
@@ -82,15 +85,18 @@ func _initialize() -> void:
 	var errors := _gen_layouts()
 	_gen_bosses()
 	_gen_zirael_heroes()
+	_gen_goldagath()
 	# Maps first, the faction last: it references them (and fails to load while any is missing).
 	var prologue := _gen_prologue()
 	_gen_loot()
 	_patch_first_maps()
 	var maps := {}   # act id -> Array[WaveSet]
-	for act in ZIR_ACTS:
+	for act in ZIR_ACTS + CampaignGol.ACTS:
 		maps[act["id"]] = _gen_act(act)
 	_fill_story(prologue)
-	_patch_zirael(prologue, maps)
+	_patch_faction("zireal", ZIR_ACTS, ZIR_HUB, maps, prologue)
+	_patch_faction("goldagath", CampaignGol.ACTS, CampaignGol.HUB, maps)
+	_unlock("zireal", "goldagath")
 	_gen_tilesets()
 	print("GEN_CAMPAIGN_DONE created=%d kept=%d patched=%d layout_errors=%d" % [created, kept, patched, errors])
 	quit(1 if errors > 0 else 0)
@@ -319,6 +325,91 @@ func _gen_zirael_heroes() -> void:
 
 
 # ---------------------------------------------------------------------------
+# Gol'dagath: heroes, buildings, items and the faction itself (numbers in campaign_gol.gd)
+# ---------------------------------------------------------------------------
+func _gen_goldagath() -> void:
+	for a in CampaignGol.ABILITIES:
+		_hero_ability(a[0], a[1], a[2], a[3], a[4], a[5] if a.size() > 5 else {})
+	for id in CampaignGol.HEROES:
+		var f: Dictionary = CampaignGol.HEROES[id].duplicate()
+		f["faction_id"] = "goldagath"
+		f["ability"] = load("res://data/abilities/%s.tres" % f["ability"])
+		f["range_pattern"] = _pattern(f["reach"][0], f["reach"][1])
+		f.erase("reach")
+		_hero(id, f)
+	var towers := []
+	for id in CampaignGol.TOWERS:
+		var t := TowerData.new()
+		t.id = id
+		t.name_key = "TOWER_%s_NAME" % id.to_upper()
+		t.faction_id = "goldagath"
+		for k in CampaignGol.TOWERS[id]:
+			t.set(k, CampaignGol.TOWERS[id][k])
+		t.ability = load("res://data/abilities/%s.tres" % CampaignGol.TOWERS[id]["ability"])
+		Placeholder.add_tower_levels(t)
+		towers.append(_save(t, "res://data/towers/%s.tres" % id))
+	var barracks := []
+	for id in CampaignGol.BARRACKS:
+		var s: Dictionary = CampaignGol.BARRACKS[id]
+		var u := UnitData.new()
+		u.id = s["unit"]
+		u.name_key = "UNIT_%s_NAME" % u.id.to_upper()
+		u.desc_key = "UNIT_%s_DESC" % u.id.to_upper()
+		u.faction_id = "goldagath"
+		u.target_class = Enums.TargetClass.MELEE
+		for k in s["stats"]:
+			u.set(k, s["stats"][k])
+		var b := BarracksData.new()
+		b.id = id
+		b.name_key = "BARRACKS_%s_NAME" % id.to_upper()
+		b.faction_id = "goldagath"
+		b.unit = _save(u, UNITS % u.id)
+		b.cost = s["cost"]
+		b.max_hp = s["max_hp"]
+		b.respawn_time = s["respawn_time"]
+		b.squad_size = 2
+		Placeholder.add_barracks_levels(b)
+		barracks.append(_save(b, "res://data/barracks/%s.tres" % id))
+	for id in CampaignGol.ITEMS:
+		var e := EquipmentData.new()
+		e.id = id
+		e.name_key = "ITEM_%s_NAME" % id.to_upper()
+		for k in CampaignGol.ITEMS[id]:
+			e.set(k, CampaignGol.ITEMS[id][k])
+		_save(e, "res://data/items/%s.tres" % id)
+	var g := FactionData.new()
+	g.id = "goldagath"
+	g.name_key = "FACTION_GOLDAGATH_NAME"
+	g.color = Color(0.45, 0.72, 0.9)
+	g.material_id = "mat_goldagath"
+	g.material_name_key = "MATERIAL_GOLDAGATH_NAME"
+	g.starter_hero_id = "gol_grom"
+	g.tileset = _tileset("goldagath")
+	for spec in CampaignGol.ACTS:
+		var act := ActData.new()
+		act.id = spec["id"]
+		act.name_key = "ACT_%s_NAME" % act.id.to_upper()
+		act.act_number = spec["act"]
+		act.variant = spec.get("variant", Enums.ActVariant.NONE)
+		g.acts.append(act)
+	for spec in CampaignGol.CITIES:
+		var c := CityData.new()
+		c.id = spec[0]
+		c.name_key = "CITY_%s_NAME" % c.id.to_upper()
+		c.map_pos = spec[1]
+		c.services.assign(spec[2])
+		g.cities.append(c)
+	g.towers.assign(towers)
+	g.barracks.assign(barracks)
+	_save(g, "res://data/factions/goldagath.tres")
+
+
+func _tileset(skin: String) -> TileSet:
+	var path := "res://assets/tiles/%s_iso_tileset.tres" % skin
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+# ---------------------------------------------------------------------------
 # Dialog / cutscene helpers
 # ---------------------------------------------------------------------------
 # lines: [[speaker_key, text_key, portrait_path or ""], ...]
@@ -453,16 +544,17 @@ func _gen_prologue() -> WaveSet:
 	return _save(ws, WAVES % ws.id)
 
 
-func _patch_zirael(prologue: WaveSet, new_maps: Dictionary) -> void:
-	var z: FactionData = load("res://data/factions/zireal.tres")
+# Acts, story scenes and base conversations of one campaign, where still missing.
+func _patch_faction(fid: String, acts: Array, hub: Dictionary, new_maps: Dictionary, prologue: WaveSet = null) -> void:
+	var z: FactionData = load("res://data/factions/%s.tres" % fid)
 	if z == null:
-		printerr("zireal.tres does not load")
+		printerr("%s.tres does not load" % fid)
 		return
 	var why := []
-	if z.prologue == null:
+	if z.prologue == null and prologue != null:
 		z.prologue = prologue
 		why.append("prologue")
-	for spec in ZIR_ACTS:
+	for spec in acts:
 		var act: ActData = null
 		for a in z.acts:
 			if a.id == spec["id"]:
@@ -479,20 +571,27 @@ func _patch_zirael(prologue: WaveSet, new_maps: Dictionary) -> void:
 		act.maps.sort_custom(func(a, b): return a.id < b.id)
 		for part in ["intro", "outro"]:
 			var id := "%s_%s" % [act.id, part]
-			if act.get(part) == null and CampaignStory.CUTSCENES.has(id):
+			if act.get(part) == null and CampaignStory.has_cutscene(id):
 				act.set(part, _story(id))
 				why.append(id)
 		if act.map_color != spec["color"]:
 			act.map_color = spec["color"]
 			why.append(act.id + " colour")
 	for c in z.cities:
-		for id in ZIR_HUB.get(c.id, []):
+		for id in hub.get(c.id, []):
 			var d: DialogData = _save(CampaignStory.build_dialog(id), DIALOGS % id)
 			if d not in c.dialogs:
 				c.dialogs.append(d)
 				why.append(id)
 	if not why.is_empty():
 		_patch(z, ", ".join(PackedStringArray(why)))
+
+
+func _unlock(fid: String, next: String) -> void:
+	var f: FactionData = load("res://data/factions/%s.tres" % fid)
+	if f.unlocks_faction_id == "":
+		f.unlocks_faction_id = next
+		_patch(f, "unlocks " + next)
 
 
 func _story(id: String) -> CutsceneData:
@@ -504,7 +603,7 @@ func _fill_story(ws: WaveSet) -> void:
 	var why := []
 	for part in ["intro", "outro"]:
 		var id := "%s_%s" % [ws.id, part]
-		if ws.get(part) == null and CampaignStory.CUTSCENES.has(id):
+		if ws.get(part) == null and CampaignStory.has_cutscene(id):
 			ws.set(part, _story(id))
 			why.append(part)
 	if not why.is_empty():
@@ -517,14 +616,25 @@ func _fill_story(ws: WaveSet) -> void:
 func _gen_loot() -> void:
 	var ids := ["iron_blade", "leather_coat", "swift_amulet", "runed_spear", "chain_mail", "ember_charm",
 		"wrath_edge", "dragon_scale", "zireal_sigil", "talathons_claw"]
+	_loot_tables(ids, "loot")
+	# The north finds its own things.
+	var gol := ids.duplicate()
+	for id in CampaignGol.REPLACES:
+		gol[gol.find(CampaignGol.REPLACES[id])] = id
+	_loot_tables(gol, "loot_gol")
+
+
+func _loot_tables(ids: Array, prefix: String) -> void:
 	for spec in [
-		["loot_act2", [2, 2, 2, 3, 3, 3, 0.6, 0.6, 0.6, 0.1], 2, 0.8],
-		["loot_act2_boss", [0, 0, 0, 3, 3, 3, 2, 2, 2, 0.4], 3, 1.0],
-		["loot_act3", [0, 0, 0, 3, 3, 3, 1.5, 1.5, 1.5, 0.3], 2, 0.9],
-		["loot_act3_boss", [0, 0, 0, 1, 1, 1, 3, 3, 3, 1], 3, 1.0],
+		["_act1", [6, 6, 6, 3, 3, 3, 1, 1, 1, 0.2], 2, 0.6],
+		["_act1_boss", [0, 0, 0, 3, 3, 3, 1, 1, 1, 0.2], 3, 1.0],
+		["_act2", [2, 2, 2, 3, 3, 3, 0.6, 0.6, 0.6, 0.1], 2, 0.8],
+		["_act2_boss", [0, 0, 0, 3, 3, 3, 2, 2, 2, 0.4], 3, 1.0],
+		["_act3", [0, 0, 0, 3, 3, 3, 1.5, 1.5, 1.5, 0.3], 2, 0.9],
+		["_act3_boss", [0, 0, 0, 1, 1, 1, 3, 3, 3, 1], 3, 1.0],
 	]:
 		var t := LootTable.new()
-		t.id = spec[0]
+		t.id = prefix + spec[0]
 		for i in ids.size():
 			if spec[1][i] > 0:
 				t.items.append(load("res://data/items/%s.tres" % ids[i]))
@@ -535,15 +645,17 @@ func _gen_loot() -> void:
 
 
 # ---------------------------------------------------------------------------
-# One act of the Zirael campaign
+# One act of a campaign
 # ---------------------------------------------------------------------------
 func _gen_act(act: Dictionary) -> Array[WaveSet]:
 	var out: Array[WaveSet] = []
 	for i in act["maps"].size():
 		var spec: Dictionary = act.duplicate()
 		spec.merge(act["maps"][i], true)   # map fields win over the act's defaults
-		if spec.has("boss") and not ResourceLoader.exists(UNITS % spec["boss"]):
-			print("  %s waits for boss %s: run gen_enemies.gd, then this generator again" % [spec["id"], spec["boss"]])
+		var missing: Array = ([spec["boss"]] if spec.has("boss") else []) + spec.get("escorts", []).map(func(e): return e[0])
+		missing = missing.filter(func(id): return not ResourceLoader.exists(UNITS % id))
+		if not missing.is_empty():
+			print("  %s waits for %s: run gen_enemies.gd, then this generator again" % [spec["id"], str(missing)])
 			continue
 		var ws := _save(_build_map(spec, act["first"] + i), WAVES % spec["id"]) as WaveSet
 		_patch_guests(ws, spec)
@@ -567,7 +679,7 @@ func _build_map(spec: Dictionary, idx: int) -> WaveSet:
 	ws.id = spec["id"]
 	ws.name_key = "MAP_%s_NAME" % ws.id.to_upper()
 	ws.subtitle_key = "MAP_%s_SUB" % ws.id.to_upper()
-	ws.faction_id = "zireal"
+	ws.faction_id = spec.get("faction", "zireal")
 	ws.enemy_faction_id = roster_id if roster_id != "" else "myrkur"
 	ws.act = act
 	ws.layout = layout
@@ -576,6 +688,7 @@ func _build_map(spec: Dictionary, idx: int) -> WaveSet:
 		"seed": hash(ws.id), "act": act, "step": step,
 		"waves": WaveGen.wave_count(act, step, boss != null), "roster": roster,
 		"paths": layout.paths.size(), "flyer_path": _flyer_path(spec["layout"]), "boss": boss,
+		"escorts": spec.get("escorts", []).map(func(e): return [load(UNITS % e[0]), e[1]]),
 		"budget": WaveGen.BASE_BUDGET[act] * float(spec.get("difficulty", 1.0)),
 	})
 	if spec.has("tileset"):
@@ -602,6 +715,7 @@ func _build_map(spec: Dictionary, idx: int) -> WaveSet:
 	ws.reward_hero_id = spec.get("hero", "")
 	ws.reward_hero_transform = spec.get("hero_transform", Enums.TransformState.NONE)
 	ws.absent_heroes.assign(spec.get("absent", []))
+	ws.enemy_strength = spec.get("strength", 1.0)
 	return ws
 
 
@@ -613,6 +727,9 @@ func _patch_guests(ws: WaveSet, spec: Dictionary) -> void:
 			ws.guest_heroes.append(load("res://data/heroes/%s.tres" % id))
 		ws.guest_level = spec["guest_level"]
 		why.append("guests")
+	if ws.enemy_strength == 1.0 and spec.get("strength", 1.0) != 1.0:
+		ws.enemy_strength = spec["strength"]   # maps from before M10
+		why.append("strength %.1f" % ws.enemy_strength)
 	if ws.reward_hero_id == "" and spec.get("hero", "") != "":
 		ws.reward_hero_id = spec["hero"]
 		why.append("reward hero")

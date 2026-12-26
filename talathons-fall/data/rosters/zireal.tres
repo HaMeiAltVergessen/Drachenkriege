@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="EnemyRoster" load_steps=18 format=3]
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=19 format=3]
 
 [ext_resource type="Resource" path="res://data/units/zir_bladerunner.tres" id="1_wk57x"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_ficr6"]
 [ext_resource type="Resource" path="res://data/units/zir_boss_thorgrimm.tres" id="3_qgxym"]
 [ext_resource type="Resource" path="res://data/units/zir_boss_egon.tres" id="4_7c0la"]
 [ext_resource type="Resource" path="res://data/units/zir_boss_lorin.tres" id="5_cklks"]
+[ext_resource type="Resource" path="res://data/units/zir_boss_captain.tres" id="6_ficr6"]
 [ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="6_pmho2"]
 [ext_resource type="Resource" path="res://data/units/zir_spearman.tres" id="7_3ghkc"]
 [ext_resource type="Resource" path="res://data/units/zir_templar.tres" id="8_pa0n7"]
@@ -47,5 +48,5 @@ flyer = ExtResource("10_u67s2")
 assassin = ExtResource("1_wk57x")
 siege = ExtResource("14_bhar4")
 elites = Array[ExtResource("6_pmho2")]([SubResource("Resource_0fd63"), SubResource("Resource_a5h40"), SubResource("Resource_88ogp")])
-bosses = Array[ExtResource("2_ficr6")]([ExtResource("3_qgxym"), ExtResource("4_7c0la"), ExtResource("5_cklks")])
+bosses = Array[ExtResource("2_ficr6")]([ExtResource("3_qgxym"), ExtResource("4_7c0la"), ExtResource("5_cklks"), ExtResource("6_ficr6")])
 summons = Array[ExtResource("2_ficr6")]([])

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_wt0g6"]
+
+[resource]
+script = ExtResource("1_wt0g6")
+id = "dread_gaze"
+name_key = "ABILITY_DREAD_GAZE_NAME"
+desc_key = "ABILITY_DREAD_GAZE_DESC"
+kind = 4
+power = 0.0
+radius = 1.8
+duration = 2.5
+cooldown = 20.0
+summon_count = 0
+lifesteal = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

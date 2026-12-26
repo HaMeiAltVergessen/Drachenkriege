@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_j1hda"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_yv1l5"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_xo1t8"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="4_fwmsv"]
+
+[sub_resource type="Resource" id="Resource_qvhar"]
+script = ExtResource("2_yv1l5")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A2_02_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_ngget"]
+script = ExtResource("2_yv1l5")
+speaker_name_key = "HERO_GOL_GROM_NAME"
+text_key = "CS_GOL_A2_02_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_a1gal"]
+script = ExtResource("3_xo1t8")
+id = "gol_a2_02_outro_1"
+lines = Array[ExtResource("2_yv1l5")]([SubResource("Resource_qvhar"), SubResource("Resource_ngget")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_1ogu7"]
+script = ExtResource("1_j1hda")
+image_id = "cs_gol_a2_02_2"
+color = Color(0.22, 0.21, 0.2, 1)
+title_key = ""
+dialog = SubResource("Resource_a1gal")
+zoom = true
+
+[resource]
+script = ExtResource("4_fwmsv")
+id = "gol_a2_02_outro"
+panels = Array[ExtResource("1_j1hda")]([SubResource("Resource_1ogu7")])
+music_key = ""

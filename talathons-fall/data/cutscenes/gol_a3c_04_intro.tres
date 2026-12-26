@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_ogief"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_sphq2"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="3_a2xkt"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_tbh67"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_ynkqa"]
+
+[sub_resource type="Resource" id="Resource_4wp21"]
+script = ExtResource("2_sphq2")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A3C_04_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_ru78k"]
+script = ExtResource("2_sphq2")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_GOL_A3C_04_INTRO_2"
+portrait = ExtResource("3_a2xkt")
+
+[sub_resource type="Resource" id="Resource_5wgkp"]
+script = ExtResource("2_sphq2")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_A3C_04_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_ccdrc"]
+script = ExtResource("2_sphq2")
+speaker_name_key = "HERO_GOL_REITHUR_NAME"
+text_key = "CS_GOL_A3C_04_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_emqj4"]
+script = ExtResource("2_sphq2")
+speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
+text_key = "CS_GOL_A3C_04_INTRO_5"
+portrait = ExtResource("3_a2xkt")
+
+[sub_resource type="Resource" id="Resource_pgn60"]
+script = ExtResource("4_tbh67")
+id = "gol_a3c_04_intro_1"
+lines = Array[ExtResource("2_sphq2")]([SubResource("Resource_4wp21"), SubResource("Resource_ru78k"), SubResource("Resource_5wgkp"), SubResource("Resource_ccdrc"), SubResource("Resource_emqj4")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_j41jf"]
+script = ExtResource("1_ogief")
+image_id = "cs_gol_a3c_04_1"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = "MAP_GOL_A3C_04_NAME"
+dialog = SubResource("Resource_pgn60")
+zoom = true
+
+[resource]
+script = ExtResource("5_ynkqa")
+id = "gol_a3c_04_intro"
+panels = Array[ExtResource("1_ogief")]([SubResource("Resource_j41jf")])
+music_key = ""

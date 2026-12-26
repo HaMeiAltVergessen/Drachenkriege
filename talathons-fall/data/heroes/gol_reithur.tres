@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/dread_gaze.tres" id="1_7ugyj"]
+[ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_4mk5k"]
+[ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_jgmpf"]
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_ytp21"]
+
+[resource]
+script = ExtResource("4_ytp21")
+id = "gol_reithur"
+name_key = "HERO_GOL_REITHUR_NAME"
+faction_id = "goldagath"
+tier = 0
+hero_class = 0
+placement = 0
+max_hp = 1400
+attack = 105
+defense = 55
+attack_interval = 1.15
+block = 2
+holds_line = true
+range_pattern = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 0)])
+heals = false
+target_priority = 0
+deploy_cost = 11
+redeploy_cooldown = 20.0
+ability = ExtResource("1_7ugyj")
+ability_noble = ExtResource("3_jgmpf")
+ability_corrupt = ExtResource("2_4mk5k")
+blood_rage = 0.3
+splash_radius = 0.0
+wave_growth = 0.0
+wave_growth_max = 1.0
+overload_waves = 0
+overload_power = 0.2
+overload_radius = 1.5
+overload_interval = 4.0
+min_return_hp_ratio = 0.0
+recruitable = true
+recruit_gold = 280
+recruit_material = 2

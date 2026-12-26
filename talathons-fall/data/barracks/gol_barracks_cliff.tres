@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BarracksData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="1_xx1fu"]
+[ext_resource type="Resource" path="res://data/units/gol_icebiter.tres" id="2_1teii"]
+[ext_resource type="Script" path="res://scripts/resources/barracks_level.gd" id="3_iwdpb"]
+
+[sub_resource type="Resource" id="Resource_ilakl"]
+script = ExtResource("3_iwdpb")
+cost = 10
+troop_mult = 1.325
+
+[sub_resource type="Resource" id="Resource_yro2v"]
+script = ExtResource("3_iwdpb")
+cost = 14
+troop_mult = 1.65
+
+[resource]
+script = ExtResource("1_xx1fu")
+id = "gol_barracks_cliff"
+name_key = "BARRACKS_GOL_BARRACKS_CLIFF_NAME"
+faction_id = "goldagath"
+cost = 12
+max_hp = 800
+unit = ExtResource("2_1teii")
+squad_size = 2
+respawn_time = 13.0
+color = Color(0.55, 0.7, 0.85, 1)
+upgrades = Array[ExtResource("3_iwdpb")]([SubResource("Resource_ilakl"), SubResource("Resource_yro2v")])

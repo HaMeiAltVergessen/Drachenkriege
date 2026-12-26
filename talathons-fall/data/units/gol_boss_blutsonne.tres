@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_7w1dn"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_yi0uu"]
+[ext_resource type="Resource" path="res://data/units/gol_hall_guard.tres" id="3_gb6bm"]
+[ext_resource type="Resource" path="res://data/dialogs/gol_a2_08_boss.tres" id="4_hp0xb"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_uegmy"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_5ktya"]
+
+[sub_resource type="Resource" id="Resource_hdpq2"]
+script = ExtResource("2_yi0uu")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 4.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_gb6bm")
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_kxgvp"]
+script = ExtResource("2_yi0uu")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 12.0
+first_delay = 7.0
+power = 1.3
+radius = 1.8
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_qbra2"]
+script = ExtResource("1_7w1dn")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_yi0uu")]([SubResource("Resource_hdpq2"), SubResource("Resource_kxgvp")])
+announce_key = ""
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_qo0g5"]
+script = ExtResource("2_yi0uu")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 13.0
+first_delay = 2.0
+power = 1.6
+radius = 1.5
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_was2f"]
+script = ExtResource("2_yi0uu")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 5.0
+power = 0.2
+radius = 1.5
+duration = 6.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_jk0rb"]
+script = ExtResource("1_7w1dn")
+hp_threshold = 0.6
+abilities = Array[ExtResource("2_yi0uu")]([SubResource("Resource_qo0g5"), SubResource("Resource_was2f")])
+announce_key = "BOSS_PHASE_BLUTSONNE"
+form_name_key = ""
+form_scale = 0.0
+
+[sub_resource type="Resource" id="Resource_djcfb"]
+script = ExtResource("2_yi0uu")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 15.0
+first_delay = 0.5
+power = 0.8
+radius = 1.5
+duration = 9.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_ue1w4"]
+script = ExtResource("2_yi0uu")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 9.0
+first_delay = 3.0
+power = 1.6
+radius = 2.0
+duration = 5.0
+summon_count = 2
+max_alive = 0
+
+[sub_resource type="Resource" id="Resource_kjqgq"]
+script = ExtResource("1_7w1dn")
+hp_threshold = 0.25
+abilities = Array[ExtResource("2_yi0uu")]([SubResource("Resource_djcfb"), SubResource("Resource_ue1w4")])
+announce_key = "BOSS_PHASE_BLUTSONNE_2"
+dialog = ExtResource("4_hp0xb")
+form_name_key = ""
+form_scale = 0.0
+
+[resource]
+script = ExtResource("5_uegmy")
+id = "gol_boss_blutsonne"
+name_key = "UNIT_GOL_BOSS_BLUTSONNE_NAME"
+desc_key = "UNIT_GOL_BOSS_BLUTSONNE_DESC"
+faction_id = "goldagath"
+target_class = 0
+max_hp = 9500
+attack = 210
+defense = 45
+attack_interval = 1.7
+move_speed = 0.4
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 18
+is_boss = true
+traits = Array[ExtResource("6_5ktya")]([])
+threat = 1.0
+blood_rage = 0.0
+boss_phases = Array[ExtResource("1_7w1dn")]([SubResource("Resource_qbra2"), SubResource("Resource_jk0rb"), SubResource("Resource_kjqgq")])
+flees = false
+visual_scale = 1.8

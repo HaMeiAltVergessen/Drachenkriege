@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_1ah15"]
+[ext_resource type="Resource" path="res://data/items/runed_spear.tres" id="2_wq4be"]
+[ext_resource type="Resource" path="res://data/items/walrus_coat.tres" id="3_gva7b"]
+[ext_resource type="Resource" path="res://data/items/ember_charm.tres" id="4_lyf5w"]
+[ext_resource type="Resource" path="res://data/items/myrk_blade.tres" id="5_avcvu"]
+[ext_resource type="Resource" path="res://data/items/dragon_scale.tres" id="6_b5qsl"]
+[ext_resource type="Resource" path="res://data/items/hall_horn.tres" id="7_p3saf"]
+[ext_resource type="Resource" path="res://data/items/talathons_claw.tres" id="8_0x2pw"]
+[ext_resource type="Script" path="res://scripts/resources/loot_table.gd" id="9_eh81g"]
+
+[resource]
+script = ExtResource("9_eh81g")
+id = "loot_gol_act3"
+items = Array[ExtResource("1_1ah15")]([ExtResource("2_wq4be"), ExtResource("3_gva7b"), ExtResource("4_lyf5w"), ExtResource("5_avcvu"), ExtResource("6_b5qsl"), ExtResource("7_p3saf"), ExtResource("8_0x2pw")])
+weights = Array[float]([3.0, 3.0, 3.0, 1.5, 1.5, 1.5, 0.3])
+rolls = 2
+drop_chance = 0.9

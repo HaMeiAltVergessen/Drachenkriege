@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/spirit_call.tres" id="1_i8yx5"]
+[ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_831wr"]
+[ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_ojkr3"]
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_jia0y"]
+
+[resource]
+script = ExtResource("4_jia0y")
+id = "gol_thora"
+name_key = "HERO_GOL_THORA_NAME"
+faction_id = "goldagath"
+tier = 0
+hero_class = 2
+placement = 1
+max_hp = 850
+attack = 68
+defense = 20
+attack_interval = 2.2
+block = 0
+holds_line = true
+range_pattern = Array[Vector2i]([Vector2i(-2, 0), Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(2, 0)])
+heals = true
+target_priority = 0
+deploy_cost = 10
+redeploy_cooldown = 20.0
+ability = ExtResource("1_i8yx5")
+ability_noble = ExtResource("3_ojkr3")
+ability_corrupt = ExtResource("2_831wr")
+blood_rage = 0.6
+splash_radius = 0.0
+wave_growth = 0.0
+wave_growth_max = 1.0
+overload_waves = 0
+overload_power = 0.2
+overload_radius = 1.5
+overload_interval = 4.0
+min_return_hp_ratio = 0.0
+recruitable = true
+recruit_gold = 300
+recruit_material = 3

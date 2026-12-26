@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_kpdum"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_bgb3q"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_8jl5r"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_dcbtb"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_tsoj2"]
+
+[sub_resource type="Resource" id="Resource_fjvdx"]
+script = ExtResource("2_bgb3q")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_A3N_01_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_omno3"]
+script = ExtResource("2_bgb3q")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_GOL_A3N_01_OUTRO_2"
+portrait = ExtResource("3_8jl5r")
+
+[sub_resource type="Resource" id="Resource_54s48"]
+script = ExtResource("2_bgb3q")
+speaker_name_key = "HERO_GOL_ISKOR_NAME"
+text_key = "CS_GOL_A3N_01_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_e1wk1"]
+script = ExtResource("4_dcbtb")
+id = "gol_a3n_01_outro_1"
+lines = Array[ExtResource("2_bgb3q")]([SubResource("Resource_fjvdx"), SubResource("Resource_omno3"), SubResource("Resource_54s48")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_srdtd"]
+script = ExtResource("1_kpdum")
+image_id = "cs_gol_a3n_01_2"
+color = Color(0.26, 0.3, 0.34, 1)
+title_key = ""
+dialog = SubResource("Resource_e1wk1")
+zoom = true
+
+[resource]
+script = ExtResource("5_tsoj2")
+id = "gol_a3n_01_outro"
+panels = Array[ExtResource("1_kpdum")]([SubResource("Resource_srdtd")])
+music_key = ""

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=6 format=3]
+
+[ext_resource type="Resource" path="res://data/abilities/stake_volley.tres" id="1_hdqow"]
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="2_cn3uw"]
+[ext_resource type="Script" path="res://scripts/resources/tower_level.gd" id="3_gpih2"]
+
+[sub_resource type="Resource" id="Resource_6ang5"]
+script = ExtResource("3_gpih2")
+cost = 10
+attack = 142
+attack_interval = 1.7
+
+[sub_resource type="Resource" id="Resource_mdmui"]
+script = ExtResource("3_gpih2")
+cost = 14
+attack = 191
+attack_interval = 1.44
+
+[resource]
+script = ExtResource("2_cn3uw")
+id = "gol_stake_wall"
+name_key = "TOWER_GOL_STAKE_WALL_NAME"
+faction_id = "goldagath"
+cost = 12
+max_hp = 900
+attack = 105
+attack_interval = 2.0
+attack_range = 3.2
+splash_radius = 0.0
+can_hit_flyers = true
+target_priority = 1
+ability = ExtResource("1_hdqow")
+color = Color(0.55, 0.42, 0.3, 1)
+upgrades = Array[ExtResource("3_gpih2")]([SubResource("Resource_6ang5"), SubResource("Resource_mdmui")])
