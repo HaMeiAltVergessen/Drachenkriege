@@ -56,6 +56,12 @@ func _ready() -> void:
 		else:
 			grid.add_child(UITheme.label(tr("UI_DIFF_LOCKED"), 20, Color(1.0, 0.5, 0.4)))
 
+	grid.add_child(_row_label(tr("UI_SHOW_HINTS")))
+	var hints := CheckButton.new()
+	hints.button_pressed = Settings.show_hints
+	hints.toggled.connect(func(v): Settings.set_show_hints(v))
+	grid.add_child(hints)
+
 	grid.add_child(_row_label(tr("UI_AUTO_TOWER_ABILITIES")))
 	var auto := CheckButton.new()
 	auto.button_pressed = Settings.auto_tower_abilities

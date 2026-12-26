@@ -49,6 +49,11 @@ enum BossAbilityKind { SUMMON, SLAM, SHIELD, LEAP, ENRAGE }
 ## How a map is won (WaveSet.victory).
 enum Victory { ALL_WAVES, SURVIVE, KILL_BOSS }
 
+## Tutorial step: when it appears and what completes it (see TutorialStep).
+enum TutorialShow { AFTER_PREVIOUS, WAVE, BLOCK, SECONDS }
+enum TutorialUntil { ACK, DEPLOY_HERO, BUILD, START_WAVES, ABILITY, RETREAT, UPGRADE }
+enum TutorialFocus { NONE, HERO_CARD, BUILDING_CARD, NEXT_WAVE, SELECTION }
+
 
 static func tier_name_key(t: int) -> String:
 	match t:

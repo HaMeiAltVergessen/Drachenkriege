@@ -10,6 +10,8 @@ extends Resource
 @export var announce_key: String = ""
 ## Optional story beat: the match pauses and plays this dialog when the wave starts.
 @export var event_dialog: DialogData
+## Guest heroes leave the field when this wave starts (e.g. Lorin's seals close).
+@export var guests_leave: bool = false
 
 
 func duration() -> float:

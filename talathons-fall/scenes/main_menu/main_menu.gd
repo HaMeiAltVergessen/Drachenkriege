@@ -55,10 +55,15 @@ func _difficulty_picker() -> void:
 	vb.add_child(cancel)
 
 
+# New game: straight into the faction prologue (tutorial) when there is one.
 func _start(diff: int) -> void:
 	GameState.start_new_game("zireal", diff)
 	SaveManager.save_game()
-	SceneRouter.goto("base")
+	var f := ContentDB.get_faction("zireal")
+	if f != null and f.prologue != null:
+		SceneRouter.goto_match(f.prologue)
+	else:
+		SceneRouter.goto("base")
 
 
 func _confirm(text: String, on_yes: Callable) -> void:

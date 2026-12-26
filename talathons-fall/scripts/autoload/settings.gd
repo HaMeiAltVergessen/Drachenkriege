@@ -17,6 +17,8 @@ var music_volume: float = 0.8
 var sfx_volume: float = 1.0
 ## Tower abilities fire automatically when charged (default: manual).
 var auto_tower_abilities: bool = false
+## Tutorial hints in matches.
+var show_hints: bool = true
 ## Initial match camera zoom (1 = native).
 var camera_zoom: float = 1.0
 var locale: String = "de"
@@ -36,6 +38,11 @@ func set_scale(s: float) -> void:
 
 func set_auto_tower_abilities(v: bool) -> void:
 	auto_tower_abilities = v
+	_commit()
+
+
+func set_show_hints(v: bool) -> void:
+	show_hints = v
 	_commit()
 
 
@@ -115,6 +122,7 @@ func _load() -> void:
 	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
 	sfx_volume = float(cfg.get_value("audio", "sfx_volume", sfx_volume))
 	auto_tower_abilities = bool(cfg.get_value("gameplay", "auto_tower_abilities", auto_tower_abilities))
+	show_hints = bool(cfg.get_value("gameplay", "show_hints", show_hints))
 	var l := str(cfg.get_value("general", "locale", locale))
 	locale = l if l in LOCALES else "de"
 
@@ -127,5 +135,6 @@ func _save() -> void:
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
 	cfg.set_value("gameplay", "auto_tower_abilities", auto_tower_abilities)
+	cfg.set_value("gameplay", "show_hints", show_hints)
 	cfg.set_value("general", "locale", locale)
 	cfg.save(CONFIG_PATH)

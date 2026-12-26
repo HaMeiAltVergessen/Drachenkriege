@@ -707,8 +707,8 @@ func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 	var hp: Dictionary = result.get("hero_hp", {})
 	for id in hp:
 		var h := ContentDB.get_hero(id)
-		if h == null:
-			continue
+		if h == null or not is_owned(id):
+			continue   # guest heroes keep nothing
 		var value := int(hp[id])
 		# Safety valve: the starter never comes back below its minimum.
 		var floor_hp := int(ceil(hero_max_hp(id) * h.min_return_hp_ratio))

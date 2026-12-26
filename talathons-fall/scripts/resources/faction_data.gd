@@ -15,6 +15,8 @@ extends Resource
 ## Campaign unlocked when this faction picks its act-3 side ("" = none).
 @export var unlocks_faction_id: String = ""
 @export var acts: Array[ActData] = []
+## Tutorial map played right after a new game (outside the acts, replayable).
+@export var prologue: WaveSet
 @export var cities: Array[CityData] = []
 @export var towers: Array[TowerData] = []
 @export var barracks: Array[BarracksData] = []

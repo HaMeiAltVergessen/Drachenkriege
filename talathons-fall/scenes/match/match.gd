@@ -42,6 +42,13 @@ var _dialog_root: Control
 ## Story dialogs waiting to be shown (several can fire in one step).
 var _story_queue: Array[DialogData] = []
 var _story_playing := false
+var tut: TutorialRunner = null
+var _hint_panel: PanelContainer
+var _hint_speaker: Label
+var _hint_text: Label
+var _hint_ok: Button
+var _hint_arrow: Label
+var _hint_target: Control = null
 
 
 func _ready() -> void:
@@ -72,12 +79,84 @@ func _ready() -> void:
 	sim.boss_ability_used.connect(_on_boss_ability)
 	sim.story_event.connect(_on_story_event)
 	sim.potion_used.connect(func(_id, _a): AudioManager.play_sfx("potion"))
+	sim.guests_left.connect(func(_ids): _toast_text(tr("UI_GUESTS_LEFT"), 3.0))
 	_build_hud()
 	InputRouter.tapped.connect(_on_tap)
 	InputRouter.long_pressed.connect(_on_long_press)
 	Settings.changed.connect(_on_settings_changed)
 	AudioManager.play_music(ws.music_key)
-	_toast_text(tr("UI_PREP_HINT"), 4.0)
+	if not ws.tutorial.is_empty() and Settings.show_hints:
+		_start_tutorial()
+	else:
+		_toast_text(tr("UI_PREP_HINT"), 4.0)
+
+
+# ---------------------------------------------------------------------------
+# Tutorial hints
+# ---------------------------------------------------------------------------
+func _start_tutorial() -> void:
+	tut = TutorialRunner.new()
+	tut.setup(ws.tutorial)
+	tut.step_shown.connect(_show_hint)
+	tut.step_done.connect(func(_s): _hide_hint())
+	tut.finished.connect(_hide_hint)
+	sim.wave_started.connect(func(i):
+		if i == 0:
+			tut.notify(Enums.TutorialUntil.START_WAVES))
+	sim.ability_used.connect(func(src, _ab, _at):
+		if src is SimUnit:
+			tut.notify(Enums.TutorialUntil.ABILITY))
+	sim.building_upgraded.connect(func(_b): tut.notify(Enums.TutorialUntil.UPGRADE))
+
+
+func _tut_notify(action: int) -> void:
+	if tut != null:
+		tut.notify(action)
+
+
+func _show_hint(st: TutorialStep) -> void:
+	_hint_speaker.text = tr(st.speaker_key) if st.speaker_key != "" else ""
+	_hint_speaker.visible = st.speaker_key != ""
+	_hint_text.text = tr(st.text_key)
+	_hint_ok.visible = st.until == Enums.TutorialUntil.ACK
+	_hint_panel.visible = true
+	FX.punch(_hint_panel, 1.05)
+	_hint_target = _focus_control(st)
+
+
+func _hide_hint() -> void:
+	_hint_panel.visible = false
+	_hint_target = null
+	_hint_arrow.visible = false
+
+
+func _focus_control(st: TutorialStep) -> Control:
+	match st.focus:
+		Enums.TutorialFocus.HERO_CARD, Enums.TutorialFocus.BUILDING_CARD:
+			var want_hero := st.focus == Enums.TutorialFocus.HERO_CARD
+			for id in _cards:
+				var c: Dictionary = _cards[id]
+				if (c["card"]["kind"] == "hero") == want_hero and (st.focus_id == "" or id == st.focus_id):
+					return c["button"]
+		Enums.TutorialFocus.NEXT_WAVE:
+			return _next_btn
+		Enums.TutorialFocus.SELECTION:
+			return _sel_panel
+	return null
+
+
+# A bobbing arrow above the focused control.
+func _place_hint_arrow() -> void:
+	var show := _hint_target != null and _hint_target.is_visible_in_tree()
+	_hint_arrow.visible = show
+	if not show:
+		return
+	var r := _hint_target.get_global_rect()
+	var bob := sin(Time.get_ticks_msec() / 160.0) * 6.0
+	var above := r.position.y > 200.0
+	_hint_arrow.text = "▼" if above else "▲"
+	_hint_arrow.position = Vector2(r.position.x + r.size.x * 0.5 - 20.0,
+		(r.position.y - 46.0 if above else r.end.y + 4.0) + bob)
 
 
 func _exit_tree() -> void:
@@ -88,9 +167,15 @@ func _exit_tree() -> void:
 func _hero_entries() -> Array:
 	var out := []
 	var limit := ws.hero_limit()
+	for g in ws.guest_heroes:
+		var abilities: Array[AbilityData] = []
+		if g.ability != null:
+			abilities.append(g.ability)
+		out.append({ "id": g.id, "data": g, "stats": Progression.hero_stats(g, ws.guest_level, Enums.TransformState.NONE, {}),
+			"abilities": abilities, "guest": true })
 	for id in GameState.team_ids:
 		var h := ContentDB.get_hero(id)
-		if h == null or out.size() >= limit:
+		if h == null or out.size() >= limit or ws.guest_heroes.has(h):
 			continue
 		out.append({ "id": id, "data": h, "stats": GameState.hero_stats(id),
 			"hp": GameState.hero_current_hp(id), "abilities": GameState.hero_abilities(id) })
@@ -120,7 +205,10 @@ func _quicktest_waveset() -> WaveSet:
 func _process(delta: float) -> void:
 	if sim == null:
 		return
-	if not paused and not ended:
+	if tut != null:
+		tut.update(sim)
+		_place_hint_arrow()
+	if not paused and not ended and not (tut != null and tut.wants_pause()):
 		var remaining := delta * speed
 		while remaining > 0.0001:
 			var dt := minf(STEP, remaining)
@@ -170,6 +258,7 @@ func _try_place(cell: Vector2i) -> void:
 			_select(sim.build(_card["data"], cell))
 	if err == MatchSim.DeployError.OK:
 		AudioManager.play_sfx("ui_confirm")
+		_tut_notify(Enums.TutorialUntil.DEPLOY_HERO if _card["kind"] == "hero" else Enums.TutorialUntil.BUILD)
 		_set_card({})
 	elif err == MatchSim.DeployError.TILE_KIND:
 		_set_card({})   # tapping elsewhere cancels placement
@@ -193,6 +282,7 @@ func _error_key(err: int) -> String:
 func _retreat(hero: SimUnit) -> void:
 	var refund := sim.retreat(hero)
 	_toast_text(tr("UI_RETREATED") % refund)
+	_tut_notify(Enums.TutorialUntil.RETREAT)
 	if _selected == hero:
 		_select(null)
 
@@ -355,6 +445,49 @@ func _build_hud() -> void:
 	_boss_box.add_child(_boss_bar)
 	_dialog_root = root
 
+	# Tutorial hint (left side, the selection panel lives on the right)
+	_hint_panel = UITheme.panel(Color(0.08, 0.07, 0.11, 0.94), Color(0.55, 0.85, 1.0), 2)
+	_hint_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	_hint_panel.offset_left = 12
+	_hint_panel.offset_right = 400
+	_hint_panel.offset_top = -150
+	_hint_panel.offset_bottom = 110
+	_hint_panel.visible = false
+	root.add_child(_hint_panel)
+	_hud_blockers.append(_hint_panel)
+	var hv := UITheme.vbox(8)
+	var hm := UITheme.margin(12)
+	hm.add_child(hv)
+	_hint_panel.add_child(hm)
+	_hint_speaker = UITheme.label("", 20, UITheme.ACCENT)
+	_hint_speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	hv.add_child(_hint_speaker)
+	_hint_text = UITheme.label("", 18, UITheme.TEXT, true)
+	_hint_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_hint_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	hv.add_child(_hint_text)
+	var hb := UITheme.hbox(8)
+	hv.add_child(hb)
+	var skip := UITheme.button(tr("UI_TUTORIAL_SKIP"), 16)
+	skip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	skip.pressed.connect(func():
+		if tut != null:
+			tut.skip_all())
+	hb.add_child(skip)
+	_hint_ok = UITheme.button(tr("UI_GOT_IT"), 18, "ui_confirm")
+	_hint_ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hint_ok.pressed.connect(func():
+		if tut != null:
+			tut.acknowledge())
+	hb.add_child(_hint_ok)
+	_hint_arrow = UITheme.label("▼", 40, Color(0.55, 0.85, 1.0))
+	_hint_arrow.add_theme_color_override("font_outline_color", Color.BLACK)
+	_hint_arrow.add_theme_constant_override("outline_size", 8)
+	_hint_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint_arrow.custom_minimum_size = Vector2(40, 40)
+	_hint_arrow.visible = false
+	root.add_child(_hint_arrow)
+
 	_pause_menu = _build_pause_menu()
 	root.add_child(_pause_menu)
 	_end_overlay = Control.new()
@@ -431,7 +564,9 @@ func _update_hud() -> void:
 			var hp_now: float = slot["unit"].hp if slot["unit"] != null else float(slot["hp"])
 			c["hp"].value = hp_now / maxf(1.0, float(slot["max_hp"]))
 			var status := ""
-			if slot["hp"] <= 0 and slot["unit"] == null:
+			if slot["gone"]:
+				status = tr("UI_SEALED")
+			elif slot["hp"] <= 0 and slot["unit"] == null:
 				status = tr("UI_FALLEN")
 			elif slot["unit"] != null:
 				status = tr("UI_DEPLOYED")

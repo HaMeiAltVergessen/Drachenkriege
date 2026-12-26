@@ -34,6 +34,8 @@ func _run() -> void:
 	_test_victory_conditions()
 	_test_story_events()
 	_test_potions()
+	_test_tutorial_runner()
+	_test_guest_heroes()
 	for s in _sims:
 		s.dispose()
 
@@ -683,3 +685,90 @@ func _test_potions() -> void:
 	s.heroes["x"]["hp"] = 0
 	expect(not s.can_use_potion("x"), "fallen heroes cannot drink")
 	expect_eq(s.result()["potions_used"], 2, "used potions reported")
+
+
+func _step(show: int, until: int, value := 0.0) -> TutorialStep:
+	var st := TutorialStep.new()
+	st.show_when = show
+	st.until = until
+	st.show_value = value
+	return st
+
+
+func _test_tutorial_runner() -> void:
+	var w := WaveData.new()
+	var g := SpawnGroup.new()
+	g.unit = _unit(Enums.TargetClass.MELEE, 5000, 0, 2.0)
+	g.count = 1
+	w.groups.append(g)
+	var s := _sim(_ws([w, WaveData.new()] as Array[WaveData]), [_hero("w", Enums.Placement.PATH, 2, 0)])
+	var t := TutorialRunner.new()
+	t.setup([
+		_step(Enums.TutorialShow.AFTER_PREVIOUS, Enums.TutorialUntil.ACK),
+		_step(Enums.TutorialShow.AFTER_PREVIOUS, Enums.TutorialUntil.DEPLOY_HERO),
+		_step(Enums.TutorialShow.AFTER_PREVIOUS, Enums.TutorialUntil.START_WAVES),
+		_step(Enums.TutorialShow.BLOCK, Enums.TutorialUntil.ACK),
+		_step(Enums.TutorialShow.WAVE, Enums.TutorialUntil.ACK, 1.0),
+	] as Array[TutorialStep])
+	var shown := []
+	t.step_shown.connect(func(st): shown.append(st))
+	var finished := [false]
+	t.finished.connect(func(): finished[0] = true)
+	t.update(s)
+	expect_eq(shown.size(), 1, "first hint shows at once")
+	expect(t.wants_pause(), "ACK hint pauses the match")
+	t.notify(Enums.TutorialUntil.DEPLOY_HERO)
+	expect_eq(t.index, 0, "wrong action does not complete an ACK hint")
+	t.acknowledge()
+	t.update(s)
+	expect(not t.wants_pause(), "action hints do not pause")
+	t.notify(Enums.TutorialUntil.BUILD)
+	expect_eq(t.index, 1, "only the requested action completes")
+	s.deploy_hero("w", Vector2i(5, 2))
+	t.notify(Enums.TutorialUntil.DEPLOY_HERO)
+	t.update(s)
+	s.call_next_wave()
+	t.notify(Enums.TutorialUntil.START_WAVES)
+	t.update(s)
+	expect(t.current == null, "block hint waits for the first block")
+	_run_for(s, 4.0)
+	t.update(s)
+	expect(t.current != null and t.current.show_when == Enums.TutorialShow.BLOCK, "block hint after the first block")
+	t.acknowledge()
+	t.update(s)
+	expect(t.current == null, "wave hint waits for wave 2")
+	s.call_next_wave()
+	t.update(s)
+	expect(t.current != null, "wave hint at wave 2")
+	t.acknowledge()
+	expect(finished[0] and not t.active(), "tutorial finished")
+
+	var t2 := TutorialRunner.new()
+	t2.setup([_step(Enums.TutorialShow.AFTER_PREVIOUS, Enums.TutorialUntil.ACK)] as Array[TutorialStep])
+	t2.update(s)
+	t2.skip_all()
+	expect(not t2.active() and not t2.wants_pause(), "skip ends the tutorial")
+
+
+func _test_guest_heroes() -> void:
+	var guest := _hero("lorin", Enums.Placement.PATH, 3, 500)
+	guest["guest"] = true
+	var w0 := WaveData.new()
+	var w1 := WaveData.new()
+	w1.guests_leave = true
+	var s := _sim(_ws([w0, w1] as Array[WaveData]), [guest, _hero("w", Enums.Placement.PATH, 2, 0)])
+	var left := []
+	s.guests_left.connect(func(ids): left.append_array(ids))
+	expect(s.deploy_hero("lorin", Vector2i(5, 2)) != null, "guest can be deployed")
+	s.call_next_wave()
+	expect(s.heroes["lorin"]["unit"] != null, "guest stays during wave 1")
+	s.call_next_wave()
+	expect(s.heroes["lorin"]["unit"] == null, "guest leaves when its wave starts")
+	expect_eq(left, ["lorin"], "guests_left signal")
+	expect_eq(s.can_deploy_hero("lorin", Vector2i(8, 2)), MatchSim.DeployError.FALLEN, "guest cannot come back")
+	expect(s.deploy_hero("w", Vector2i(8, 2)) != null, "own heroes unaffected")
+	# Guests never write HP into the save.
+	GameState.start_new_game("zireal")
+	var mx := GameState.hero_max_hp("zir_myth")
+	GameState.apply_match_result(ContentDB.get_waveset("zir_a1_01"), { "victory": false, "hero_hp": { "zir_myth": 1 } })
+	expect(not GameState.is_owned("zir_myth") and not GameState.hero_hp.has("zir_myth"), "guest HP ignored (max %d)" % mx)

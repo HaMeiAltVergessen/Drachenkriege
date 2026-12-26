@@ -65,6 +65,13 @@ func _ready() -> void:
 # Acts 1/2 plus act 3: only the chosen branch once the side is picked.
 func _visible_acts() -> Array[ActData]:
 	var out: Array[ActData] = []
+	if _faction.prologue != null:
+		var pro := ActData.new()
+		pro.name_key = "UI_PROLOGUE"
+		pro.act_number = 0
+		pro.demo_playable = true
+		pro.maps = [_faction.prologue] as Array[WaveSet]
+		out.append(pro)
 	var side := GameState.chosen_side(_faction.id)
 	for a in _faction.acts:
 		if a.act_number == 3 and side != Enums.ActVariant.NONE and a.variant != side:

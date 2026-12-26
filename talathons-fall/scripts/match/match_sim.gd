@@ -22,6 +22,7 @@ signal boss_ability_used(u: SimUnit, ability: BossAbility)
 ## Story beat during the match (wave event or boss phase); the scene pauses and plays it.
 signal story_event(dialog: DialogData)
 signal potion_used(hero_id: String, amount: int)
+signal guests_left(ids: Array)
 
 enum Phase { PREP, RUNNING, ENDED }
 enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST, TILE_KIND, OCCUPIED, ENDED, NOT_ALLOWED, MAX_LEVEL }
@@ -89,6 +90,7 @@ func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) ->
 			"data": e["data"], "stats": stats, "max_hp": int(stats["max_hp"]),
 			"hp": clampi(int(e.get("hp", stats["max_hp"])), 0, int(stats["max_hp"])),
 			"unit": null, "cooldown_left": 0.0, "abilities": abilities, "ability_cd": cds,
+			"guest": bool(e.get("guest", false)), "gone": false,
 		}
 
 
@@ -177,8 +179,25 @@ func _start_wave(i: int) -> void:
 	_spawn_queue.sort_custom(func(a, b): return a["t"] < b["t"])
 	next_wave_timer = wave.duration() + wave.next_delay
 	wave_started.emit(i)
+	if wave.guests_leave:
+		dismiss_guests()
 	if wave.event_dialog != null:
 		story_event.emit(wave.event_dialog)
+
+
+# Guest heroes leave for good (their card stays greyed out).
+func dismiss_guests() -> void:
+	var ids := []
+	for id in heroes:
+		var slot: Dictionary = heroes[id]
+		if not slot["guest"] or slot["gone"]:
+			continue
+		slot["gone"] = true
+		if slot["unit"] != null:
+			_remove(slot["unit"], "retreated")
+		ids.append(id)
+	if not ids.is_empty():
+		guests_left.emit(ids)
 
 
 func _tick_spawns() -> void:
@@ -234,7 +253,7 @@ func can_deploy_hero(id: String, c: Vector2i) -> int:
 		return DeployError.UNKNOWN
 	var slot: Dictionary = heroes[id]
 	var h: HeroData = slot["data"]
-	if slot["hp"] <= 0:
+	if slot["hp"] <= 0 or slot["gone"]:
 		return DeployError.FALLEN
 	if slot["unit"] != null:
 		return DeployError.ALREADY_DEPLOYED

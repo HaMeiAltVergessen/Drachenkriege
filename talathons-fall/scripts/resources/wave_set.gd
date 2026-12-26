@@ -31,6 +31,11 @@ extends Resource
 @export var subtitle_key: String = ""
 ## Station on the act map, 0..1 of the map area (Vector2.ZERO = automatic layout).
 @export var station_pos: Vector2 = Vector2.ZERO
+## Tutorial hints of this map (shown unless the player turned hints off).
+@export var tutorial: Array[TutorialStep] = []
+## Heroes lent for this map only (not owned, HP not kept), e.g. Lorin in the prologue.
+@export var guest_heroes: Array[HeroData] = []
+@export_range(1, 5) var guest_level: int = 5
 
 @export_group("Match economy")
 @export var start_resource: int = 10
