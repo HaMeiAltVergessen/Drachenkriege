@@ -5,10 +5,12 @@
 #
 # spec = {
 #   "seed": int, "act": 1..3, "step": 0..1 (position of the map in its act),
-#   "waves": int, "roster": { "melee", "ranged", "flyer", "assassin", "siege": UnitData },
+#   "waves": int, "roster": EnemyRoster or { "melee", "ranged", "flyer", "assassin", "siege": UnitData },
 #   "paths": int, "flyer_path": int (-1 = none), "boss": UnitData or null,
 #   "budget": float (optional base override)
 # }
+# An EnemyRoster also brings elites: from their min_act on they take their share
+# of the role budget, costed at COST x UnitData.threat.
 class_name WaveGen
 
 const COST := { "melee": 1.0, "ranged": 1.6, "flyer": 1.6, "assassin": 2.0, "siege": 5.0 }
@@ -80,29 +82,50 @@ static func build(spec: Dictionary) -> Array[WaveData]:
 		else:
 			w.announce_key = ANNOUNCE.get(kind, "")
 		for role in weights:
-			var unit: UnitData = spec["roster"].get(role)
-			if unit == null:
-				continue
 			var share: float = budget * float(weights[role])
-			var cost: float = COST[role]
-			if share < cost * 0.6:
-				continue
-			var count := maxi(1, int(round(share / cost)))
-			var interval: float = INTERVAL[role] / (1.0 + 0.3 * float(spec.get("step", 0.0)))
-			var delay: float = DELAY[role]
-			if role == "flyer" and int(spec.get("flyer_path", -1)) >= 0:
-				w.groups.append(_group(unit, count, interval, delay, int(spec["flyer_path"])))
-			elif count >= 4 and _ground_paths(spec).size() > 1:
-				# split bigger groups over two routes
-				var a := _main_path(spec, rng)
-				var b := _other_path(spec, rng, a)
-				w.groups.append(_group(unit, count - count / 2, interval, delay, a))
-				w.groups.append(_group(unit, count / 2, interval, delay + 0.5, b))
-			else:
-				w.groups.append(_group(unit, count, interval, delay, _main_path(spec, rng)))
+			for pick in _units_for(spec["roster"], role, act, share):
+				_add_groups(w, spec, rng, role, pick[0], pick[1])
 		w.next_delay = 0.0 if i == n - 1 else 16.0 + 2.0 * float(act)
 		out.append(w)
 	return out
+
+
+# [[UnitData, budget share], ...] for one role: the base unit plus the elites of this act.
+static func _units_for(roster, role: String, act: int, share: float) -> Array:
+	var out := []
+	if roster is EnemyRoster:
+		var rest := share
+		for e in (roster as EnemyRoster).elites_for(role, act):
+			var part := share * e.share
+			out.append([e.unit, part])
+			rest -= part
+		var base := (roster as EnemyRoster).base(role)
+		if base != null:
+			out.push_front([base, maxf(0.0, rest)])
+	else:
+		var unit: UnitData = roster.get(role)
+		if unit != null:
+			out.append([unit, share])
+	return out
+
+
+static func _add_groups(w: WaveData, spec: Dictionary, rng: RandomNumberGenerator, role: String, unit: UnitData, share: float) -> void:
+	var cost: float = COST[role] * maxf(0.1, unit.threat)
+	if share < cost * 0.6:
+		return
+	var count := maxi(1, int(round(share / cost)))
+	var interval: float = INTERVAL[role] * sqrt(maxf(1.0, unit.threat)) / (1.0 + 0.3 * float(spec.get("step", 0.0)))
+	var delay: float = DELAY[role]
+	if role == "flyer" and int(spec.get("flyer_path", -1)) >= 0:
+		w.groups.append(_group(unit, count, interval, delay, int(spec["flyer_path"])))
+	elif count >= 4 and _ground_paths(spec).size() > 1:
+		# split bigger groups over two routes
+		var a := _main_path(spec, rng)
+		var b := _other_path(spec, rng, a)
+		w.groups.append(_group(unit, count - count / 2, interval, delay, a))
+		w.groups.append(_group(unit, count / 2, interval, delay + 0.5, b))
+	else:
+		w.groups.append(_group(unit, count, interval, delay, _main_path(spec, rng)))
 
 
 static func _group(unit: UnitData, count: int, interval: float, delay: float, path: int) -> SpawnGroup:

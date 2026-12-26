@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_bocfc"]
 [ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_br2nq"]
 [ext_resource type="Texture2D" path="res://assets/units/enemies/demon_lord_face.png" id="2_ogdtr"]
-[ext_resource type="Resource" path="res://data/units/myr_imp.tres" id="3_vlssc"]
+[ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="3_vlssc"]
 
 [sub_resource type="Resource" id="Resource_2d3o1"]
 script = ExtResource("2_br2nq")
@@ -54,9 +54,9 @@ announce_key = "BOSS_PHASE_RAGE"
 
 [resource]
 script = ExtResource("1_2qdgs")
-id = "myr_demon_lord"
-name_key = "UNIT_MYR_DEMON_LORD_NAME"
-faction_id = "myrkur"
+id = "drc_demon_lord"
+name_key = "UNIT_DRC_DEMON_LORD_NAME"
+faction_id = "dragon"
 target_class = 0
 max_hp = 4500
 attack = 180

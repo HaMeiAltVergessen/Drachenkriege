@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="5_yxvam"]
 [ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="6_1jj4m"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="6_jl0op"]
-[ext_resource type="Resource" path="res://data/units/myr_imp.tres" id="7_8ke0k"]
+[ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="7_8ke0k"]
 [ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="8_uflfl"]
 [ext_resource type="Resource" path="res://data/units/myr_gargoyle.tres" id="9_7he5x"]
 

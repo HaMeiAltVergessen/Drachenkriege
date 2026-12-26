@@ -7,12 +7,12 @@
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="4_bcbyh"]
 [ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="5_64vs6"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="5_bcbyh"]
-[ext_resource type="Resource" path="res://data/units/myr_imp.tres" id="6_ru0d5"]
+[ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="6_ru0d5"]
 [ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="7_ffyqa"]
 [ext_resource type="Resource" path="res://data/units/myr_wraith.tres" id="8_8mam2"]
 [ext_resource type="Resource" path="res://data/units/myr_gargoyle.tres" id="9_0hkpx"]
 [ext_resource type="Resource" path="res://data/units/myr_colossus.tres" id="10_2tq5e"]
-[ext_resource type="Resource" path="res://data/units/myr_demon_lord.tres" id="11_23aey"]
+[ext_resource type="Resource" path="res://data/units/drc_demon_lord.tres" id="11_23aey"]
 
 [sub_resource type="Resource" id="Resource_5m4yt"]
 script = ExtResource("5_64vs6")

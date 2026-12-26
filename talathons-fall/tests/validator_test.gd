@@ -37,7 +37,7 @@ func _run() -> void:
 	ws.layout = good
 	var w := WaveData.new()
 	var g := SpawnGroup.new()
-	g.unit = ContentDB.get_unit("myr_imp")
+	g.unit = ContentDB.get_unit("drc_imp")
 	g.path_index = 3
 	w.groups.append(g)
 	ws.waves = [w] as Array[WaveData]

@@ -230,8 +230,8 @@ func _test_difficulty() -> void:
 	var sim := MatchSim.new()
 	sim.setup(ws, [])
 	sim.enemy_hp_mult = 2.0
-	var u := sim.spawn_enemy(ContentDB.get_unit("myr_imp"))
-	expect_eq(u.max_hp, ContentDB.get_unit("myr_imp").max_hp * 2.0, "enemy HP scaled")
+	var u := sim.spawn_enemy(ContentDB.get_unit("drc_imp"))
+	expect_eq(u.max_hp, ContentDB.get_unit("drc_imp").max_hp * 2.0, "enemy HP scaled")
 	expect_eq(u.hp, u.max_hp, "spawned at full scaled HP")
 	sim.dispose()
 

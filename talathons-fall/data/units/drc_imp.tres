@@ -5,9 +5,9 @@
 
 [resource]
 script = ExtResource("1_rtncx")
-id = "myr_imp"
-name_key = "UNIT_MYR_IMP_NAME"
-faction_id = "myrkur"
+id = "drc_imp"
+name_key = "UNIT_DRC_IMP_NAME"
+faction_id = "dragon"
 target_class = 0
 max_hp = 350
 attack = 45

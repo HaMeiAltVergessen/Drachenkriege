@@ -7,6 +7,7 @@ func _run() -> void:
 	tag = "CAMPAIGN"
 	_test_layouts()
 	_test_wave_gen()
+	_test_wave_gen_elites()
 	_test_zirael()
 	_test_bosses()
 	_test_placeholder_tokens()
@@ -34,7 +35,7 @@ func _test_layouts() -> void:
 func _spec(seed: int) -> Dictionary:
 	return {
 		"seed": seed, "act": 2, "step": 0.5, "waves": 8, "paths": 3, "flyer_path": 2, "boss": null,
-		"roster": { "melee": ContentDB.get_unit("myr_imp"), "ranged": ContentDB.get_unit("myr_hexer"),
+		"roster": { "melee": ContentDB.get_unit("drc_imp"), "ranged": ContentDB.get_unit("myr_hexer"),
 			"flyer": ContentDB.get_unit("myr_gargoyle"), "assassin": ContentDB.get_unit("myr_wraith"),
 			"siege": ContentDB.get_unit("myr_colossus") },
 	}
@@ -100,7 +101,7 @@ func _test_zirael() -> void:
 
 
 func _test_bosses() -> void:
-	for id in ["myr_demon_lord", "myr_light_herald"]:
+	for id in ["drc_demon_lord", "myr_light_herald"]:
 		var u := ContentDB.get_unit(id)
 		expect(u != null and u.is_boss, "%s is a boss" % id)
 		expect(u.boss_phases.size() >= 2, "%s has phases" % id)
@@ -122,3 +123,43 @@ func _test_placeholder_tokens() -> void:
 	expect(PlaceholderArt.token_of(u) != a, "class changes the glyph")
 	var h := ContentDB.get_hero("zir_warden")
 	expect_eq(PlaceholderArt.token_of(h), h.token, "real art wins")
+
+
+func _test_wave_gen_elites() -> void:
+	var r := EnemyRoster.new()
+	r.melee = ContentDB.get_unit("drc_imp")
+	r.ranged = ContentDB.get_unit("myr_hexer")
+	r.flyer = ContentDB.get_unit("myr_gargoyle")
+	r.assassin = ContentDB.get_unit("myr_wraith")
+	r.siege = ContentDB.get_unit("myr_colossus")
+	var elite := UnitData.new()
+	elite.id = "test_elite"
+	elite.target_class = Enums.TargetClass.MELEE
+	elite.threat = 2.0
+	var e := RosterElite.new()
+	e.role = "melee"
+	e.unit = elite
+	e.min_act = 2
+	e.share = 0.5
+	r.elites = [e] as Array[RosterElite]
+	expect(r.missing_classes().is_empty(), "roster covers all classes")
+	var count := func(waves: Array[WaveData], id: String) -> int:
+		var n := 0
+		for w in waves:
+			for g in w.groups:
+				if g.unit.id == id:
+					n += g.count
+		return n
+	var spec := _spec(5)
+	spec["roster"] = r
+	spec["act"] = 1
+	var act1 := WaveGen.build(spec)
+	expect_eq(count.call(act1, "test_elite"), 0, "no elites before min_act")
+	spec["act"] = 2
+	var act2 := WaveGen.build(spec)
+	var n_elite: int = count.call(act2, "test_elite")
+	var n_base: int = count.call(act2, "drc_imp")
+	expect(n_elite > 0, "elites from min_act on")
+	expect(n_elite < n_base, "threat 2 elites are fewer than base units (%d vs %d)" % [n_elite, n_base])
+	var dict_spec := _spec(5)
+	expect_eq(_sig(WaveGen.build(dict_spec)), _sig(WaveGen.build(_spec(5))), "dict rosters still work")

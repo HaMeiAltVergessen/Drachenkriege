@@ -155,11 +155,11 @@ func _phase(threshold: float, abilities: Array, announce := "") -> BossPhase:
 
 func _gen_bosses() -> void:
 	var K := Enums.BossAbilityKind
-	var imp: UnitData = load(UNITS % "myr_imp")
+	var imp: UnitData = load(UNITS % "drc_imp")
 	var wraith: UnitData = load(UNITS % "myr_wraith")
 
 	# Act-1 mid boss (zir_a1_03, existing unit): fill in phases if none yet.
-	var lord: UnitData = load(UNITS % "myr_demon_lord")
+	var lord: UnitData = load(UNITS % "drc_demon_lord")
 	if lord.boss_phases.is_empty():
 		var summon := _ability(K.SUMMON, "BOSS_SKILL_SUMMON", 15.0, 3.0, 1.0)
 		summon.summon_unit = imp
@@ -286,7 +286,7 @@ func _gen_prologue() -> WaveSet:
 		["SPEAKER_NARRATOR", "DIALOG_ZIR_P_00_SEAL_2"],
 		["HERO_ZIR_MYTH_NAME", "DIALOG_ZIR_P_00_SEAL_3", lorin_tex]])
 
-	var imp: UnitData = load(UNITS % "myr_imp")
+	var imp: UnitData = load(UNITS % "drc_imp")
 	var hex: UnitData = load(UNITS % "myr_hexer")
 	var gar: UnitData = load(UNITS % "myr_gargoyle")
 	var ws := WaveSet.new()
@@ -365,7 +365,7 @@ func _patch_zirael(prologue: WaveSet, act1_new: Array[WaveSet]) -> void:
 # ---------------------------------------------------------------------------
 func _gen_zirael_act1() -> Array[WaveSet]:
 	var roster := {
-		"melee": load(UNITS % "myr_imp"), "ranged": load(UNITS % "myr_hexer"),
+		"melee": load(UNITS % "drc_imp"), "ranged": load(UNITS % "myr_hexer"),
 		"flyer": load(UNITS % "myr_gargoyle"), "assassin": load(UNITS % "myr_wraith"),
 		"siege": load(UNITS % "myr_colossus"),
 	}

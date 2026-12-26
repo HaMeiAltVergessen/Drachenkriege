@@ -41,7 +41,7 @@ Allgemein: isometric 3/4 view, full body, centered, transparent background, pain
 |---|---|---|
 | zir_warden, zir_archer, zir_mender, zir_herald, zir_bladesinger, zir_myth | Held | Platzhalter (Eldmyrdur) |
 | zir_footman, zir_spearman, zir_spirit_blade | Truppe | Platzhalter |
-| myr_imp, myr_hexer, myr_gargoyle, myr_wraith, myr_colossus, myr_demon_lord | Gegner | Platzhalter |
+| drc_imp, myr_hexer, myr_gargoyle, myr_wraith, myr_colossus, drc_demon_lord | Gegner | Platzhalter |
 | zir_ballista, zir_sun_spire, 2 Kasernen-Skins | Gebäude | fehlt (Block-Grafik) |
 | Zireal-Tileset | Kacheln | fehlt (prozedural) |
 | Referenzeinheit Iso-Stiltest | Held | 🧑 offen (M1) |

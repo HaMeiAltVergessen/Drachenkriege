@@ -163,7 +163,7 @@ func _gen_units() -> Dictionary:
 	var E := "res://assets/units/enemies/%s_face.png"
 	var P := "res://assets/units/troops/%s_face.png"
 	var list := []
-	var imp := _unit("myr_imp", "myrkur", T.MELEE, 350, 45, 5, 1.1, 1.0, 0.8, false, E % "imp")
+	var imp := _unit("drc_imp", "dragon", T.MELEE, 350, 45, 5, 1.1, 1.0, 0.8, false, E % "imp")
 	var hexer := _unit("myr_hexer", "myrkur", T.RANGED, 280, 55, 0, 2.0, 0.8, 2.5, true, E % "hex_priest")
 	hexer.bounty = 2
 	var garg := _unit("myr_gargoyle", "myrkur", T.FLYER, 300, 40, 10, 1.5, 1.25, 1.5, true, E % "gargoyle")
@@ -175,7 +175,7 @@ func _gen_units() -> Dictionary:
 	coloss.block_weight = 2
 	coloss.bounty = 4
 	coloss.visual_scale = 1.3
-	var lord := _unit("myr_demon_lord", "myrkur", T.MELEE, 4500, 180, 40, 2.0, 0.45, 0.9, false, E % "demon_lord")
+	var lord := _unit("drc_demon_lord", "dragon", T.MELEE, 4500, 180, 40, 2.0, 0.45, 0.9, false, E % "demon_lord")
 	lord.leak_damage = 3
 	lord.block_weight = 3
 	lord.bounty = 10
@@ -462,12 +462,12 @@ func _wave(groups: Array, next_delay := 18.0, announce := "") -> WaveData:
 
 
 func _gen_wavesets(un: Dictionary, ly: Dictionary, lt: Dictionary, dl: Dictionary) -> Dictionary:
-	var imp: UnitData = un["myr_imp"]
+	var imp: UnitData = un["drc_imp"]
 	var hex: UnitData = un["myr_hexer"]
 	var gar: UnitData = un["myr_gargoyle"]
 	var wra: UnitData = un["myr_wraith"]
 	var col: UnitData = un["myr_colossus"]
-	var lord: UnitData = un["myr_demon_lord"]
+	var lord: UnitData = un["drc_demon_lord"]
 	var out := {}
 
 	var w1 := WaveSet.new()

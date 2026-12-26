@@ -23,7 +23,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 
 ## Namen
 - Dateien/Ordner `snake_case`, Klassen `PascalCase` (`class_name`), Konstanten `UPPER_CASE`.
-- Content-IDs: `<fraktion>_<name>` (`zir_warden`, `myr_imp`); Karten `zir_a<akt>_<nr>`; Layouts `layout_a<akt>_<nr>`.
+- Content-IDs: `<fraktion>_<name>` (`zir_warden`, `drc_imp`); Karten `zir_a<akt>_<nr>`; Layouts `layout_a<akt>_<nr>`.
 - Loc-Keys: `HERO_<ID>_NAME`, `UNIT_<ID>_NAME`, `ABILITY_<ID>_NAME/_DESC`, `ITEM_<ID>_NAME`, `MAP_<ID>_NAME`, `UI_*`.
   Platzhaltertexte beginnen mit `[PH]`. Neue Texte immer in `localization/text.csv` (Spalten `keys,de,en`).
 

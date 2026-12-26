@@ -15,7 +15,7 @@ var _enemy: UnitData
 
 
 func _ready() -> void:
-	_enemy = ContentDB.get_unit("myr_imp")
+	_enemy = ContentDB.get_unit("drc_imp")
 	_start()
 	var layer := CanvasLayer.new()
 	add_child(layer)

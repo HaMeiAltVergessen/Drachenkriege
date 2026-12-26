@@ -15,6 +15,7 @@ var items: Dictionary = {}       # id -> EquipmentData
 var loot_tables: Dictionary = {} # id -> LootTable
 var factions: Dictionary = {}    # id -> FactionData
 var dialogs: Dictionary = {}     # id -> DialogData
+var rosters: Dictionary = {}     # id -> EnemyRoster
 var target_rules: TargetRuleSet
 var economy: EconomyConfig
 
@@ -35,6 +36,7 @@ func reload() -> void:
 	loot_tables = _load_dir("loot")
 	factions = _load_dir("factions")
 	dialogs = _load_dir("dialogs")
+	rosters = _load_dir("rosters")
 	var rules_path := DATA_ROOT + "/rules/target_rules.tres"
 	target_rules = load(rules_path) if ResourceLoader.exists(rules_path) else TargetRuleSet.make_default()
 	var eco_path := DATA_ROOT + "/rules/economy.tres"
@@ -91,6 +93,18 @@ func _load_dir(sub: String) -> Dictionary:
 # ---------------------------------------------------------------------------
 # Lookups
 # ---------------------------------------------------------------------------
+func get_roster(id: String) -> EnemyRoster:
+	return rosters.get(id, null)
+
+
+## The roster a unit belongs to (by faction id), or null.
+func roster_of(u: UnitData) -> EnemyRoster:
+	for r in rosters.values():
+		if u in r.all_units():
+			return r
+	return rosters.get(u.faction_id, null)
+
+
 func get_hero(id: String) -> HeroData:
 	return heroes.get(id, null)
 
