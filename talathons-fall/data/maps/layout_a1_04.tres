@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MapLayout" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/map_path.gd" id="1_2d6it"]
+[ext_resource type="Script" path="res://scripts/resources/map_layout.gd" id="2_egoi2"]
+
+[sub_resource type="Resource" id="Resource_3b2ee"]
+script = ExtResource("1_2d6it")
+cells = Array[Vector2i]([Vector2i(0, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4), Vector2i(7, 4), Vector2i(8, 4), Vector2i(9, 4), Vector2i(10, 4), Vector2i(11, 4), Vector2i(12, 4), Vector2i(13, 4), Vector2i(14, 4), Vector2i(15, 4)])
+
+[resource]
+script = ExtResource("2_egoi2")
+id = "layout_a1_04"
+name_key = "MAP_LAYOUT_A1_04_NAME"
+size = Vector2i(16, 9)
+paths = Array[ExtResource("1_2d6it")]([SubResource("Resource_3b2ee")])
+deploy_path_cells = Array[Vector2i]([Vector2i(4, 4), Vector2i(8, 4), Vector2i(12, 4)])
+deploy_edge_cells = Array[Vector2i]([Vector2i(4, 5), Vector2i(4, 3), Vector2i(8, 5), Vector2i(8, 3), Vector2i(12, 5), Vector2i(12, 3)])
+build_slots = Array[Vector2i]([Vector2i(2, 2), Vector2i(6, 6), Vector2i(10, 2), Vector2i(14, 6)])
+blocked_cells = Array[Vector2i]([Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(9, 6), Vector2i(10, 6), Vector2i(11, 6), Vector2i(5, 6), Vector2i(9, 2), Vector2i(11, 2)])
+hero_limit = 4

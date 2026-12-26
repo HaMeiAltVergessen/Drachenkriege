@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_d0g3k"]
+[ext_resource type="Resource" path="res://data/dialogs/zir_p_00_intro_1.tres" id="2_6fg5w"]
+[ext_resource type="Resource" path="res://data/dialogs/zir_p_00_intro_2.tres" id="3_4myx1"]
+[ext_resource type="Resource" path="res://data/dialogs/zir_p_00_intro_3.tres" id="4_fibpn"]
+[ext_resource type="Resource" path="res://data/dialogs/zir_p_00_intro_4.tres" id="5_0w01l"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_i85jm"]
+
+[sub_resource type="Resource" id="Resource_5igng"]
+script = ExtResource("1_d0g3k")
+image_id = "cs_zir_p_00_1"
+color = Color(0.3, 0.32, 0.31, 1)
+title_key = "MAP_ZIR_P_00_NAME"
+dialog = ExtResource("2_6fg5w")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_5huoj"]
+script = ExtResource("1_d0g3k")
+image_id = "cs_zir_p_00_2"
+color = Color(0.16, 0.22, 0.32, 1)
+title_key = ""
+dialog = ExtResource("3_4myx1")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_fie1o"]
+script = ExtResource("1_d0g3k")
+image_id = "cs_zir_p_00_3"
+color = Color(0.28, 0.2, 0.16, 1)
+title_key = ""
+dialog = ExtResource("4_fibpn")
+zoom = true
+
+[sub_resource type="Resource" id="Resource_0sm4x"]
+script = ExtResource("1_d0g3k")
+image_id = "cs_zir_p_00_4"
+color = Color(0.3, 0.32, 0.31, 1)
+title_key = ""
+dialog = ExtResource("5_0w01l")
+zoom = true
+
+[resource]
+script = ExtResource("6_i85jm")
+id = "zir_p_00_intro"
+panels = Array[ExtResource("1_d0g3k")]([SubResource("Resource_5igng"), SubResource("Resource_5huoj"), SubResource("Resource_fie1o"), SubResource("Resource_0sm4x")])
+music_key = "main_theme"

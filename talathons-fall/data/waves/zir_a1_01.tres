@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=23 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=25 format=3]
 
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_i7f76"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_01.tres" id="1_k2ga2"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1.tres" id="2_j1on1"]
 [ext_resource type="Resource" path="res://data/dialogs/zir_a1_01_intro.tres" id="3_i7f76"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="4_jl0op"]
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="5_yxvam"]
 [ext_resource type="Script" path="res://scripts/resources/spawn_group.gd" id="6_1jj4m"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="6_jl0op"]
 [ext_resource type="Resource" path="res://data/units/myr_imp.tres" id="7_8ke0k"]
 [ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="8_uflfl"]
 [ext_resource type="Resource" path="res://data/units/myr_gargoyle.tres" id="9_7he5x"]
@@ -23,6 +25,7 @@ script = ExtResource("5_yxvam")
 groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_sivfg")])
 next_delay = 18.0
 announce_key = ""
+guests_leave = false
 
 [sub_resource type="Resource" id="Resource_6nuu6"]
 script = ExtResource("6_1jj4m")
@@ -37,6 +40,7 @@ script = ExtResource("5_yxvam")
 groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_6nuu6")])
 next_delay = 18.0
 announce_key = ""
+guests_leave = false
 
 [sub_resource type="Resource" id="Resource_8rcv8"]
 script = ExtResource("6_1jj4m")
@@ -59,6 +63,7 @@ script = ExtResource("5_yxvam")
 groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_8rcv8"), SubResource("Resource_udn5f")])
 next_delay = 18.0
 announce_key = ""
+guests_leave = false
 
 [sub_resource type="Resource" id="Resource_yqyqd"]
 script = ExtResource("6_1jj4m")
@@ -81,6 +86,7 @@ script = ExtResource("5_yxvam")
 groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_yqyqd"), SubResource("Resource_peln1")])
 next_delay = 18.0
 announce_key = ""
+guests_leave = false
 
 [sub_resource type="Resource" id="Resource_2pki7"]
 script = ExtResource("6_1jj4m")
@@ -103,6 +109,7 @@ script = ExtResource("5_yxvam")
 groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_2pki7"), SubResource("Resource_dl0gu")])
 next_delay = 0.0
 announce_key = "WAVE_FINAL"
+guests_leave = false
 
 [resource]
 script = ExtResource("4_jl0op")
@@ -115,8 +122,15 @@ layout = ExtResource("1_k2ga2")
 waves = Array[ExtResource("5_yxvam")]([SubResource("Resource_6wa10"), SubResource("Resource_lsgn2"), SubResource("Resource_fgwbd"), SubResource("Resource_aqe2e"), SubResource("Resource_ia2vs")])
 hero_limit_override = -1
 is_boss = false
+victory = 0
+survive_seconds = 180.0
 music_key = "battle"
 pre_dialog = ExtResource("3_i7f76")
+subtitle_key = "MAP_ZIR_A1_01_SUB"
+station_pos = Vector2(0, 0)
+tutorial = Array[ExtResource("6_jl0op")]([])
+guest_heroes = Array[ExtResource("1_i7f76")]([])
+guest_level = 5
 start_resource = 10
 resource_regen = 1.0
 resource_cap = 99
@@ -128,5 +142,5 @@ reward_gold = 60
 reward_material = 1
 reward_energy = 0
 loot_table = ExtResource("2_j1on1")
-raises_hero_level = true
+raises_hero_level = false
 reward_hero_id = ""

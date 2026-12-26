@@ -17,11 +17,21 @@ var unit_visuals: Dictionary = {}       # SimUnit -> UnitVisual
 var building_visuals: Dictionary = {}   # SimBuilding -> BuildingVisual
 
 
+# Campaign look of a map: the WaveSet override, else the faction's tileset.
+static func skin_for(ws: WaveSet) -> TileSet:
+	if ws == null:
+		return null
+	if ws.tileset != null:
+		return ws.tileset
+	var f := ContentDB.get_faction(ws.faction_id)
+	return f.tileset if f != null else null
+
+
 func start(p_sim: MatchSim) -> void:
 	sim = p_sim
 	map = MapView.new()
 	add_child(map)
-	map.build(sim.layout)
+	map.build(sim.layout, MatchWorld.skin_for(sim.ws))
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
 	add_child(entities)
@@ -85,7 +95,7 @@ func visual_of(obj: Object) -> Node2D:
 
 func _on_unit_spawned(u: SimUnit) -> void:
 	var v := UnitVisual.new()
-	var tex: Texture2D = u.data.token
+	var tex: Texture2D = PlaceholderArt.token_of(u.data)
 	var frames: SpriteFrames = u.data.sprite_frames
 	var ring := RING_ENEMY
 	var mult := 1.0

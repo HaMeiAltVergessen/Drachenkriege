@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_uvnll"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="2_jopvr"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_uekx8"]
+
+[sub_resource type="Resource" id="Resource_r8sl4"]
+script = ExtResource("1_uvnll")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_ZIR_P_00_SEAL_1"
+portrait = ExtResource("2_jopvr")
+
+[sub_resource type="Resource" id="Resource_pkuec"]
+script = ExtResource("1_uvnll")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "DIALOG_ZIR_P_00_SEAL_2"
+
+[sub_resource type="Resource" id="Resource_jphq4"]
+script = ExtResource("1_uvnll")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_ZIR_P_00_SEAL_3"
+portrait = ExtResource("2_jopvr")
+
+[resource]
+script = ExtResource("3_uekx8")
+id = "zir_p_00_seal"
+lines = Array[ExtResource("1_uvnll")]([SubResource("Resource_r8sl4"), SubResource("Resource_pkuec"), SubResource("Resource_jphq4")])

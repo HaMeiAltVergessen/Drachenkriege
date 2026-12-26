@@ -24,9 +24,19 @@ func _run() -> void:
 			_check(l.name_key, "layout %s" % l.id)
 		for w in ContentDB.wavesets.values():
 			_check(w.name_key, "waveset %s" % w.id)
+			_check(w.subtitle_key, "waveset %s subtitle" % w.id)
 			for wave in w.waves:
 				_check(wave.announce_key, "waveset %s announce" % w.id)
+				_check_dialog(wave.event_dialog)
+				for g in wave.groups:
+					if g.unit != null:
+						_check_boss(g.unit)
 			_check_dialog(w.pre_dialog)
+			_check_cutscene(w.intro)
+			_check_cutscene(w.outro)
+			for st in w.tutorial:
+				_check(st.text_key, "waveset %s tutorial" % w.id)
+				_check(st.speaker_key, "waveset %s tutorial speaker" % w.id)
 		for i in ContentDB.items.values():
 			_check(i.name_key, "item %s" % i.id)
 		for f in ContentDB.factions.values():
@@ -34,10 +44,14 @@ func _run() -> void:
 			_check(f.material_name_key, "faction %s material" % f.id)
 			for a in f.acts:
 				_check(a.name_key, "act %s" % a.id)
+				_check_cutscene(a.intro)
+				_check_cutscene(a.outro)
 			for c in f.cities:
 				_check(c.name_key, "city %s" % c.id)
 		for d in ContentDB.dialogs.values():
 			_check_dialog(d)
+		for d in Enums.Difficulty.values():
+			_check(Enums.difficulty_name_key(d), "difficulty")
 		for t in Enums.HeroTier.values():
 			_check(Enums.tier_name_key(t), "tier")
 		for c in Enums.HeroClass.values():
@@ -100,3 +114,19 @@ func _check(key: String, where: String) -> void:
 		var entry := "%s [%s] (%s)" % [key, TranslationServer.get_locale(), where]
 		if entry not in _missing:
 			_missing.append(entry)
+
+
+func _check_cutscene(c: CutsceneData) -> void:
+	if c == null:
+		return
+	for p in c.panels:
+		_check(p.title_key, "cutscene %s title" % c.id)
+		_check_dialog(p.dialog)
+
+
+func _check_boss(u: UnitData) -> void:
+	for ph in u.boss_phases:
+		_check(ph.announce_key, "boss %s phase" % u.id)
+		_check_dialog(ph.dialog)
+		for ab in ph.abilities:
+			_check(ab.name_key, "boss %s skill" % u.id)

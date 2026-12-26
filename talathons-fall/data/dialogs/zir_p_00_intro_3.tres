@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_wajk3"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="2_4ftio"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_h6s5d"]
+
+[sub_resource type="Resource" id="Resource_xvpgc"]
+script = ExtResource("1_wajk3")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_P_00_3_1"
+portrait = ExtResource("2_4ftio")
+
+[sub_resource type="Resource" id="Resource_s5lgd"]
+script = ExtResource("1_wajk3")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_ZIR_P_00_3_2"
+portrait = ExtResource("2_4ftio")
+
+[resource]
+script = ExtResource("3_h6s5d")
+id = "zir_p_00_intro_3"
+lines = Array[ExtResource("1_wajk3")]([SubResource("Resource_xvpgc"), SubResource("Resource_s5lgd")])

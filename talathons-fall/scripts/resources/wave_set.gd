@@ -36,6 +36,8 @@ extends Resource
 ## Heroes lent for this map only (not owned, HP not kept), e.g. Lorin in the prologue.
 @export var guest_heroes: Array[HeroData] = []
 @export_range(1, 5) var guest_level: int = 5
+## Tileset override for this map (e.g. the grey fog of the prologue); null = faction tileset.
+@export var tileset: TileSet
 
 @export_group("Match economy")
 @export var start_resource: int = 10

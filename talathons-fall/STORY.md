@@ -31,9 +31,15 @@ die an Lorin zerbricht, und ein Krieg, den keiner gewinnen kann.
 ### Prolog ✅ (eine Karte vor Akt 1 = Tutorial)
 | Karte | Beat | Beleg |
 |---|---|---|
-| `zir_p_00` Reich der Nebel | ✅ **Tutorial-Karte.** Lorin auf dem Weg ins Tal von Isora, mit voller Macht kurz **spielbar** (Teaser auf den Mythos), dann greifen die Siegel. Thorgrimm führt durch die Grundlagen (Setzen, Blocken, Rückzug, Turm, Fähigkeit). | 📖 Prolog |
+| `zir_p_00` Reich der Nebel | 💡 Texte entworfen (`CS_ZIR_P_00_*`, `DIALOG_ZIR_P_00_SEAL_*`, `TUT_P00_*`). ✅ **Tutorial-Karte.** Lorin auf dem Weg ins Tal von Isora, mit voller Macht kurz **spielbar** (Teaser auf den Mythos), dann greifen die Siegel. Thorgrimm führt durch die Grundlagen (Setzen, Blocken, Rückzug, Turm, Fähigkeit). | 📖 Prolog |
+
+❓ Im Roman ist Lorin im Prolog allein. Thorgrimm steht als zweiter Held auf der Karte, damit das Tutorial Blocken mit
+zwei Helden zeigen kann. 💡 Alternativen: Prolog als Erinnerung an einen gemeinsamen Kampf, oder ein namenloser Söldner statt
+Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 
 ### Akt 1 — Lassau (9 Karten)
+💡 Kartennamen und Untertitel (`MAP_ZIR_A1_0x_NAME/_SUB`) sind eingetragen. Der Akt-1-Boss ist vorerst ein
+`[PH] Herold des Lichts` (Myrkurs helles Gesicht), bis M8 die Gegner-Rosters baut.
 💡 Wechsel aus **Rückblenden** auf die Kinderabenteuer, in denen Lorin die Gruppe rettet (Kap. 15), und der
 **Gegenwart** in Lassau.
 

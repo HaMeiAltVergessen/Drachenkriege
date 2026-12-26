@@ -71,7 +71,7 @@ func _hero_card(h: HeroData) -> Button:
 	var b := Button.new()
 	b.toggle_mode = true
 	b.custom_minimum_size = Vector2(190, 110)
-	b.icon = h.token
+	b.icon = PlaceholderArt.token_of(h)
 	UITheme.style_toggle(b, 72)
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var hp := GameState.hero_current_hp(h.id)

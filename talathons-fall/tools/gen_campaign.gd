@@ -1,0 +1,520 @@
+# Campaign content generator (M7): the 24 shared map layouts + prologue layout,
+# the Zirael prologue (tutorial) and Zirael act 1 (maps 4-9 composed by WaveGen).
+# Like gen_placeholder_content.gd it never overwrites existing files (-- --force
+# does); a few explicit, logged patches fill in fields that are still empty.
+#   godot --headless --path . --script res://tools/gen_campaign.gd [-- --force]
+extends SceneTree
+
+const MAPS := "res://data/maps/%s.tres"
+const WAVES := "res://data/waves/%s.tres"
+const UNITS := "res://data/units/%s.tres"
+const DIALOGS := "res://data/dialogs/%s.tres"
+const CUTSCENES := "res://data/cutscenes/%s.tres"
+
+## Zirael act 1, maps 4-9 (1-3 exist and are kept). Story beats: STORY.md.
+const ZIR_ACT1 := [
+	{ "id": "zir_a1_04", "layout": "layout_a1_04" },
+	{ "id": "zir_a1_05", "layout": "layout_a1_05", "difficulty": 0.65 },
+	{ "id": "zir_a1_06", "layout": "layout_a1_06" },
+	{ "id": "zir_a1_07", "layout": "layout_a1_07" },
+	{ "id": "zir_a1_08", "layout": "layout_a1_08" },
+	{ "id": "zir_a1_09", "layout": "layout_a1_09", "boss": "myr_light_herald", "hero": "zir_bladesinger", "difficulty": 0.85 },
+]
+
+var force := false
+var created := 0
+var kept := 0
+var patched := 0
+
+
+func _initialize() -> void:
+	force = "--force" in OS.get_cmdline_user_args()
+	var errors := _gen_layouts()
+	_gen_bosses()
+	# Maps first, the faction last: it references them (and fails to load while any is missing).
+	var prologue := _gen_prologue()
+	var act1 := _gen_zirael_act1()
+	_patch_zirael(prologue, act1)
+	_gen_tilesets()
+	print("GEN_CAMPAIGN_DONE created=%d kept=%d patched=%d layout_errors=%d" % [created, kept, patched, errors])
+	quit(1 if errors > 0 else 0)
+
+
+func _save(res: Resource, path: String) -> Resource:
+	if FileAccess.file_exists(path) and not force:
+		kept += 1
+		return load(path)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	res.take_over_path(path)
+	var err := ResourceSaver.save(res, path)
+	if err != OK:
+		push_error("save failed %s: %d" % [path, err])
+	created += 1
+	return res
+
+
+# Saves a change to an existing resource (only used for fill-in patches).
+func _patch(res: Resource, why: String) -> void:
+	ResourceSaver.save(res, res.resource_path)
+	patched += 1
+	print("  patched %s: %s" % [res.resource_path, why])
+
+
+func _tex(path: String) -> Texture2D:
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+# ---------------------------------------------------------------------------
+# Layouts
+# ---------------------------------------------------------------------------
+static func build_layout(spec: Dictionary) -> MapLayout:
+	var l := MapLayout.new()
+	l.id = spec["id"]
+	l.name_key = "MAP_%s_NAME" % l.id.to_upper()
+	l.size = spec["size"]
+	l.hero_limit = spec.get("limit", 4)
+	var path_cells := {}
+	for pts in spec["paths"]:
+		var p := MapPath.new()
+		for i in pts.size():
+			var c: Vector2i = pts[i]
+			if i == 0:
+				p.cells.append(c)
+			else:
+				var prev: Vector2i = p.cells[p.cells.size() - 1]
+				var step := Vector2i(signi(c.x - prev.x), signi(c.y - prev.y))
+				while prev != c:
+					prev += step
+					p.cells.append(prev)
+		for c in p.cells:
+			path_cells[c] = true
+		l.paths.append(p)
+	for c in spec["dpath"]:
+		l.deploy_path_cells.append(c)
+	for c in spec["builds"]:
+		l.build_slots.append(c)
+	for c in spec.get("blocked", []):
+		l.blocked_cells.append(c)
+	# Edge tiles: free neighbours of the deploy path tiles (+ explicit extras).
+	var taken := {}
+	for c in l.build_slots:
+		taken[c] = true
+	for c in l.blocked_cells:
+		taken[c] = true
+	var edges: Array[Vector2i] = []
+	for c in l.deploy_path_cells:
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if l.in_bounds(n) and not path_cells.has(n) and not taken.has(n) and n not in edges:
+				edges.append(n)
+	for c in spec.get("edge", []):
+		if c not in edges:
+			edges.append(c)
+	l.deploy_edge_cells = edges
+	return l
+
+
+func _gen_layouts() -> int:
+	var errors := 0
+	for spec in CampaignLayouts.all():
+		var l := build_layout(spec)
+		var r := MapValidator.validate_layout(l)
+		for e in r["errors"]:
+			printerr("  %s: %s" % [l.id, e])
+			errors += 1
+		for w in r["warnings"]:
+			print("  %s (warn): %s" % [l.id, w])
+		if r["errors"].is_empty():
+			_save(l, MAPS % l.id)
+	return errors
+
+
+# ---------------------------------------------------------------------------
+# Bosses (phases from the M7 toolbox)
+# ---------------------------------------------------------------------------
+func _ability(kind: int, name_key: String, cd: float, first: float, power: float, radius := 1.5, duration := 5.0) -> BossAbility:
+	var a := BossAbility.new()
+	a.kind = kind
+	a.name_key = name_key
+	a.cooldown = cd
+	a.first_delay = first
+	a.power = power
+	a.radius = radius
+	a.duration = duration
+	return a
+
+
+func _phase(threshold: float, abilities: Array, announce := "") -> BossPhase:
+	var p := BossPhase.new()
+	p.hp_threshold = threshold
+	for a in abilities:
+		p.abilities.append(a)
+	p.announce_key = announce
+	return p
+
+
+func _gen_bosses() -> void:
+	var K := Enums.BossAbilityKind
+	var imp: UnitData = load(UNITS % "myr_imp")
+	var wraith: UnitData = load(UNITS % "myr_wraith")
+
+	# Act-1 mid boss (zir_a1_03, existing unit): fill in phases if none yet.
+	var lord: UnitData = load(UNITS % "myr_demon_lord")
+	if lord.boss_phases.is_empty():
+		var summon := _ability(K.SUMMON, "BOSS_SKILL_SUMMON", 15.0, 3.0, 1.0)
+		summon.summon_unit = imp
+		summon.summon_count = 3
+		lord.boss_phases = [
+			_phase(1.0, [_ability(K.SLAM, "BOSS_SKILL_SLAM", 12.0, 5.0, 1.2, 1.6)]),
+			_phase(0.5, [summon, _ability(K.ENRAGE, "BOSS_SKILL_ENRAGE", 18.0, 2.0, 0.4, 0.0, 6.0)], "BOSS_PHASE_RAGE"),
+		] as Array[BossPhase]
+		_patch(lord, "boss phases")
+
+	# Act-1 boss (zir_a1_09): Myrkur's bright face, placeholder until M8.
+	var herald := UnitData.new()
+	herald.id = "myr_light_herald"
+	herald.name_key = "UNIT_MYR_LIGHT_HERALD_NAME"
+	herald.faction_id = "myrkur"
+	herald.target_class = Enums.TargetClass.MELEE
+	herald.max_hp = 5000
+	herald.attack = 160
+	herald.defense = 35
+	herald.attack_interval = 1.8
+	herald.move_speed = 0.35
+	herald.attack_range = 0.9
+	herald.block_weight = 3
+	herald.leak_damage = 3
+	herald.bounty = 12
+	herald.is_boss = true
+	herald.visual_scale = 1.6
+	herald.token = _tex("res://assets/units/enemies/hex_priest_face.png")
+	var escorts := _ability(K.SUMMON, "BOSS_SKILL_SUMMON", 14.0, 4.0, 1.0)
+	escorts.summon_unit = wraith
+	escorts.summon_count = 2
+	herald.boss_phases = [
+		_phase(1.0, [_ability(K.SHIELD, "BOSS_SKILL_SHIELD", 16.0, 6.0, 0.25, 0.0, 6.0), escorts]),
+		_phase(0.5, [_ability(K.LEAP, "BOSS_SKILL_LEAP", 14.0, 2.0, 1.5),
+			_ability(K.ENRAGE, "BOSS_SKILL_ENRAGE", 20.0, 3.0, 0.5, 0.0, 8.0)], "BOSS_PHASE_HERALD"),
+	] as Array[BossPhase]
+	_save(herald, UNITS % herald.id)
+
+
+# ---------------------------------------------------------------------------
+# Dialog / cutscene helpers
+# ---------------------------------------------------------------------------
+# lines: [[speaker_key, text_key, portrait_path or ""], ...]
+func _dialog(id: String, lines: Array) -> DialogData:
+	var d := DialogData.new()
+	d.id = id
+	for l in lines:
+		var dl := DialogLine.new()
+		dl.speaker_name_key = l[0]
+		dl.text_key = l[1]
+		dl.portrait = _tex(l[2]) if l.size() > 2 and l[2] != "" else null
+		d.lines.append(dl)
+	return _save(d, DIALOGS % id)
+
+
+# panels: [[image_id, title_key, color, dialog or null], ...]
+func _cutscene(id: String, panels: Array, music := "") -> CutsceneData:
+	var c := CutsceneData.new()
+	c.id = id
+	c.music_key = music
+	for p in panels:
+		var cp := CutscenePanel.new()
+		cp.image_id = p[0]
+		cp.title_key = p[1]
+		cp.color = p[2]
+		cp.dialog = p[3]
+		c.panels.append(cp)
+	return _save(c, CUTSCENES % id)
+
+
+func _step(text: String, until: int, focus := Enums.TutorialFocus.NONE, focus_id := "",
+		show := Enums.TutorialShow.AFTER_PREVIOUS, value := 0.0) -> TutorialStep:
+	var s := TutorialStep.new()
+	s.text_key = text
+	s.until = until
+	s.focus = focus
+	s.focus_id = focus_id
+	s.show_when = show
+	s.show_value = value
+	return s
+
+
+func _wave(groups: Array, next_delay := 18.0, announce := "") -> WaveData:
+	var w := WaveData.new()
+	for g in groups:
+		var s := SpawnGroup.new()
+		s.unit = g[0]
+		s.count = g[1]
+		s.interval = g[2]
+		s.delay = g[3] if g.size() > 3 else 0.0
+		s.path_index = g[4] if g.size() > 4 else 0
+		w.groups.append(s)
+	w.next_delay = next_delay
+	w.announce_key = announce
+	return w
+
+
+# ---------------------------------------------------------------------------
+# Prologue: Reich der Nebel (tutorial, Lorin as a guest)
+# ---------------------------------------------------------------------------
+func _gen_prologue() -> WaveSet:
+	var fog := Color(0.30, 0.32, 0.31)
+	var memory := Color(0.16, 0.22, 0.32)
+	var lorin_tex := ""
+	var myth: HeroData = load("res://data/heroes/zir_myth.tres")
+	if myth != null and myth.token != null:
+		lorin_tex = myth.token.resource_path
+	var intro := _cutscene("zir_p_00_intro", [
+		["cs_zir_p_00_1", "MAP_ZIR_P_00_NAME", fog, _dialog("zir_p_00_intro_1", [
+			["SPEAKER_NARRATOR", "CS_ZIR_P_00_1_1"],
+			["HERO_ZIR_MYTH_NAME", "CS_ZIR_P_00_1_2", lorin_tex]])],
+		["cs_zir_p_00_2", "", memory, _dialog("zir_p_00_intro_2", [
+			["HERO_ZIR_MYTH_NAME", "CS_ZIR_P_00_2_1", lorin_tex],
+			["SPEAKER_NARRATOR", "CS_ZIR_P_00_2_2"]])],
+		["cs_zir_p_00_3", "", Color(0.28, 0.20, 0.16), _dialog("zir_p_00_intro_3", [
+			["HERO_ZIR_MYTH_NAME", "CS_ZIR_P_00_3_1", lorin_tex],
+			["HERO_ZIR_MYTH_NAME", "CS_ZIR_P_00_3_2", lorin_tex]])],
+		["cs_zir_p_00_4", "", fog, _dialog("zir_p_00_intro_4", [
+			["SPEAKER_NARRATOR", "CS_ZIR_P_00_4_1"],
+			["HERO_ZIR_MYTH_NAME", "CS_ZIR_P_00_4_2", lorin_tex]])],
+	], "main_theme")
+	var seal := _dialog("zir_p_00_seal", [
+		["HERO_ZIR_MYTH_NAME", "DIALOG_ZIR_P_00_SEAL_1", lorin_tex],
+		["SPEAKER_NARRATOR", "DIALOG_ZIR_P_00_SEAL_2"],
+		["HERO_ZIR_MYTH_NAME", "DIALOG_ZIR_P_00_SEAL_3", lorin_tex]])
+
+	var imp: UnitData = load(UNITS % "myr_imp")
+	var hex: UnitData = load(UNITS % "myr_hexer")
+	var gar: UnitData = load(UNITS % "myr_gargoyle")
+	var ws := WaveSet.new()
+	ws.id = "zir_p_00"
+	ws.name_key = "MAP_ZIR_P_00_NAME"
+	ws.subtitle_key = "MAP_ZIR_P_00_SUB"
+	ws.faction_id = "zireal"
+	ws.act = 0
+	ws.layout = load(MAPS % "layout_p_00")
+	ws.intro = intro
+	ws.prep_time = 600.0   # the tutorial asks the player to start the waves
+	ws.start_resource = 30
+	ws.resource_regen = 1.2
+	ws.guest_heroes = [myth] as Array[HeroData]
+	ws.guest_level = 5
+	var w2 := _wave([[imp, 5, 1.6]], 20.0)
+	w2.guests_leave = true
+	w2.event_dialog = seal
+	ws.waves = [
+		_wave([[imp, 4, 2.2]], 22.0),
+		_wave([[imp, 5, 1.8], [hex, 1, 2.0, 4.0]], 20.0),
+		w2,
+		_wave([[imp, 5, 1.8], [gar, 2, 2.5, 3.0]], 20.0, "WAVE_AIR"),
+		_wave([[imp, 6, 1.6], [hex, 2, 2.5, 3.0]], 0.0, "WAVE_FINAL"),
+	] as Array[WaveData]
+	var U := Enums.TutorialUntil
+	var F := Enums.TutorialFocus
+	var S := Enums.TutorialShow
+	ws.tutorial = [
+		_step("TUT_P00_1", U.ACK),
+		_step("TUT_P00_2", U.DEPLOY_HERO, F.HERO_CARD, "zir_myth"),
+		_step("TUT_P00_3", U.DEPLOY_HERO, F.HERO_CARD, "zir_warden"),
+		_step("TUT_P00_4", U.BUILD, F.BUILDING_CARD),
+		_step("TUT_P00_5", U.START_WAVES, F.NEXT_WAVE),
+		_step("TUT_P00_6", U.ACK, F.NONE, "", S.BLOCK),
+		_step("TUT_P00_7", U.ABILITY, F.SELECTION, "", S.WAVE, 1.0),
+		_step("TUT_P00_8", U.UPGRADE, F.SELECTION),
+		_step("TUT_P00_9", U.ACK, F.NONE, "", S.WAVE, 2.0),
+		_step("TUT_P00_10", U.RETREAT, F.SELECTION),
+		_step("TUT_P00_11", U.ACK),
+	] as Array[TutorialStep]
+	ws.reward_gold = 40
+	ws.reward_material = 0
+	ws.loot_table = null
+	return _save(ws, WAVES % ws.id)
+
+
+func _patch_zirael(prologue: WaveSet, act1_new: Array[WaveSet]) -> void:
+	var z: FactionData = load("res://data/factions/zireal.tres")
+	if z == null:
+		printerr("zireal.tres does not load")
+		return
+	var why := []
+	if z.prologue == null:
+		z.prologue = prologue
+		why.append("prologue")
+	var act := z.act(1)
+	for ws in act1_new:
+		var found := false
+		for m in act.maps:
+			if m != null and m.id == ws.id:
+				found = true
+		if not found:
+			act.maps.append(ws)
+			why.append(ws.id)
+	# drop broken references (maps deleted for regeneration)
+	for i in range(act.maps.size() - 1, -1, -1):
+		if act.maps[i] == null:
+			act.maps.remove_at(i)
+	if not why.is_empty():
+		_patch(z, ", ".join(PackedStringArray(why)))
+
+
+# ---------------------------------------------------------------------------
+# Zirael act 1
+# ---------------------------------------------------------------------------
+func _gen_zirael_act1() -> Array[WaveSet]:
+	var roster := {
+		"melee": load(UNITS % "myr_imp"), "ranged": load(UNITS % "myr_hexer"),
+		"flyer": load(UNITS % "myr_gargoyle"), "assassin": load(UNITS % "myr_wraith"),
+		"siege": load(UNITS % "myr_colossus"),
+	}
+	var out: Array[WaveSet] = []
+	var n_maps := 9
+	var loot: LootTable = load("res://data/loot/loot_act1.tres")
+	var loot_boss: LootTable = load("res://data/loot/loot_act1_boss.tres")
+	for i in ZIR_ACT1.size():
+		var spec: Dictionary = ZIR_ACT1[i]
+		var idx := i + 3   # 0-based position in the act
+		var step := float(idx) / float(n_maps - 1)
+		var layout: MapLayout = load(MAPS % spec["layout"])
+		var boss: UnitData = load(UNITS % spec["boss"]) if spec.has("boss") else null
+		var ws := WaveSet.new()
+		ws.id = spec["id"]
+		ws.name_key = "MAP_%s_NAME" % ws.id.to_upper()
+		ws.subtitle_key = "MAP_%s_SUB" % ws.id.to_upper()
+		ws.faction_id = "zireal"
+		ws.enemy_faction_id = "myrkur"
+		ws.act = 1
+		ws.layout = layout
+		ws.waves = WaveGen.build({
+			"seed": hash(ws.id), "act": 1, "step": step,
+			"waves": WaveGen.wave_count(1, step, boss != null), "roster": roster,
+			"paths": layout.paths.size(), "flyer_path": _flyer_path(spec["layout"]), "boss": boss,
+			"budget": WaveGen.BASE_BUDGET[1] * float(spec.get("difficulty", 1.0)),
+		})
+		ws.start_resource = 14
+		ws.resource_regen = 1.0
+		ws.reward_gold = 70 + 12 * idx
+		ws.reward_material = 1 + idx / 3
+		ws.loot_table = loot
+		if boss != null:
+			ws.is_boss = true
+			ws.victory = Enums.Victory.KILL_BOSS
+			ws.music_key = "boss"
+			ws.start_resource = 20
+			ws.reward_gold = int(ws.reward_gold * 1.5)
+			ws.reward_material += 2
+			ws.raises_hero_level = true
+			ws.reward_hero_id = spec.get("hero", "")
+			ws.loot_table = loot_boss
+		out.append(_save(ws, WAVES % ws.id))
+
+	# Story fields + decided changes on the existing maps 1-3.
+	for id in ["zir_a1_01", "zir_a1_02", "zir_a1_03"]:
+		var ws: WaveSet = load(WAVES % id)
+		var why := []
+		if ws.subtitle_key == "":
+			ws.subtitle_key = "MAP_%s_SUB" % id.to_upper()
+			why.append("subtitle")
+		if id != "zir_a1_03" and ws.raises_hero_level:
+			ws.raises_hero_level = false   # story levels come from act bosses
+			why.append("no level-up")
+		if id == "zir_a1_03" and ws.reward_hero_id == "zir_bladesinger":
+			ws.reward_hero_id = ""   # Egon joins after zir_a1_09 (as in the novel)
+			why.append("Egon moved to zir_a1_09")
+		if not why.is_empty():
+			_patch(ws, ", ".join(PackedStringArray(why)))
+	return out
+
+
+func _flyer_path(layout_id: String) -> int:
+	for spec in CampaignLayouts.all():
+		if spec["id"] == layout_id:
+			return int(spec.get("flyer", -1))
+	return -1
+
+
+# ---------------------------------------------------------------------------
+# Campaign tilesets (placeholder colours per world, ARTBOOK.md 1.3). Same atlas
+# layout as the placeholder tileset: ground, path, deploy path (gold rim),
+# deploy edge (blue rim), build slot (white rim), blocked. Two passes: the PNG
+# must be imported before the TileSet can reference it (run --import, then again).
+# ---------------------------------------------------------------------------
+const TILE := Vector2i(128, 64)
+const RIM_GOLD := Color(0.95, 0.78, 0.30)
+const RIM_BLUE := Color(0.40, 0.65, 0.95)
+const RIM_WHITE := Color(0.92, 0.92, 0.95)
+const SKINS := {
+	"zireal": [Color(0.47, 0.40, 0.28), Color(0.76, 0.66, 0.47), Color(0.52, 0.50, 0.47), Color(0.22, 0.18, 0.13)],
+	"goldagath": [Color(0.15, 0.18, 0.22), Color(0.62, 0.65, 0.68), Color(0.36, 0.36, 0.40), Color(0.06, 0.07, 0.09)],
+	"azar": [Color(0.24, 0.19, 0.17), Color(0.62, 0.36, 0.24), Color(0.40, 0.36, 0.33), Color(0.10, 0.08, 0.07)],
+	"fog": [Color(0.32, 0.35, 0.32), Color(0.58, 0.59, 0.55), Color(0.45, 0.46, 0.45), Color(0.18, 0.19, 0.18)],
+}
+
+
+func _gen_tilesets() -> void:
+	var made := {}
+	for skin in SKINS:
+		var pal: Array = SKINS[skin]
+		var ground: Color = pal[0]
+		var path: Color = pal[1]
+		var tiles := [
+			[ground, ground.darkened(0.2), false],
+			[path, path.darkened(0.18), false],
+			[path.lightened(0.05), RIM_GOLD, true],
+			[ground, RIM_BLUE, true],
+			[pal[2], RIM_WHITE, true],
+			[pal[3], pal[3].darkened(0.35), false],
+		]
+		var png := "res://assets/tiles/%s_iso.png" % skin
+		if not FileAccess.file_exists(png) or force:
+			var img := Image.create(TILE.x * tiles.size(), TILE.y, false, Image.FORMAT_RGBA8)
+			img.fill(Color(0, 0, 0, 0))
+			for i in tiles.size():
+				_draw_diamond(img, i * TILE.x, tiles[i][0], tiles[i][1], tiles[i][2])
+			DirAccess.make_dir_recursive_absolute("res://assets/tiles")
+			img.save_png(ProjectSettings.globalize_path(png))
+			print("  wrote %s (run --import, then this generator again)" % png)
+			continue
+		if not ResourceLoader.exists(png):
+			continue
+		var ts := TileSet.new()
+		ts.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
+		ts.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
+		ts.tile_size = TILE
+		var src := TileSetAtlasSource.new()
+		src.texture = load(png)
+		src.texture_region_size = TILE
+		for i in tiles.size():
+			src.create_tile(Vector2i(i, 0))
+		ts.add_source(src, 0)
+		made[skin] = _save(ts, "res://assets/tiles/%s_iso_tileset.tres" % skin)
+	if made.has("zireal"):
+		var z: FactionData = load("res://data/factions/zireal.tres")
+		if z.tileset == null:
+			z.tileset = made["zireal"]
+			_patch(z, "tileset")
+	if made.has("fog"):
+		var p: WaveSet = load(WAVES % "zir_p_00")
+		if p.tileset == null:
+			p.tileset = made["fog"]
+			_patch(p, "fog tileset")
+
+
+func _draw_diamond(img: Image, ox: int, fill: Color, edge: Color, rim: bool) -> void:
+	var hw := TILE.x / 2.0
+	var hh := TILE.y / 2.0
+	for y in TILE.y:
+		for x in TILE.x:
+			var d := absf(x + 0.5 - hw) / hw + absf(y + 0.5 - hh) / hh
+			if d > 1.0:
+				continue
+			var c: Color = fill
+			if (rim and d > 0.90) or (not rim and d > 0.96):
+				c = edge
+			else:
+				var n := sin((ox + x) * 12.9898 + y * 78.233) * 43758.5453
+				n = n - floor(n)
+				c = c.lightened((n - 0.5) * 0.06)
+			img.set_pixel(ox + x, y, c)

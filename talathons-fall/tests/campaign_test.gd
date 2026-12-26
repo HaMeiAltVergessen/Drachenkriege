@@ -1,0 +1,124 @@
+# Campaign content (M7): the 24 shared layouts + prologue, deterministic wave
+# generation, Zirael prologue/act 1 wiring, boss phases.
+extends TestSuite
+
+
+func _run() -> void:
+	tag = "CAMPAIGN"
+	_test_layouts()
+	_test_wave_gen()
+	_test_zirael()
+	_test_bosses()
+	_test_placeholder_tokens()
+
+
+func _test_layouts() -> void:
+	var specs := CampaignLayouts.all()
+	var ids := {}
+	for spec in specs:
+		expect(not ids.has(spec["id"]), "unique layout id %s" % spec["id"])
+		ids[spec["id"]] = true
+		var r := MapValidator.validate_layout(load("res://tools/gen_campaign.gd").build_layout(spec))
+		expect(r["errors"].is_empty(), "%s valid: %s" % [spec["id"], str(r["errors"])])
+		if spec.has("flyer"):
+			expect(int(spec["flyer"]) < spec["paths"].size(), "%s flyer route exists" % spec["id"])
+	var per_act := { 1: 0, 2: 0, 3: 0 }
+	for id in ContentDB.layouts:
+		for a in [1, 2, 3]:
+			if id.begins_with("layout_a%d_" % a):
+				per_act[a] += 1
+	expect_eq(per_act, { 1: 9, 2: 8, 3: 7 }, "24 layouts: 9 / 8 / 7")
+	expect(ContentDB.layouts.has("layout_p_00"), "prologue layout")
+
+
+func _spec(seed: int) -> Dictionary:
+	return {
+		"seed": seed, "act": 2, "step": 0.5, "waves": 8, "paths": 3, "flyer_path": 2, "boss": null,
+		"roster": { "melee": ContentDB.get_unit("myr_imp"), "ranged": ContentDB.get_unit("myr_hexer"),
+			"flyer": ContentDB.get_unit("myr_gargoyle"), "assassin": ContentDB.get_unit("myr_wraith"),
+			"siege": ContentDB.get_unit("myr_colossus") },
+	}
+
+
+func _sig(waves: Array[WaveData]) -> String:
+	var s := ""
+	for w in waves:
+		for g in w.groups:
+			s += "%s:%d:%d|" % [g.unit.id, g.count, g.path_index]
+		s += "/"
+	return s
+
+
+func _test_wave_gen() -> void:
+	var a := WaveGen.build(_spec(42))
+	expect_eq(_sig(a), _sig(WaveGen.build(_spec(42))), "same seed, same waves")
+	expect(_sig(a) != _sig(WaveGen.build(_spec(7))), "other seed, other waves")
+	expect_eq(a.size(), 8, "wave count from spec")
+	for i in a.size():
+		for g in a[i].groups:
+			if g.unit.target_class == Enums.TargetClass.FLYER:
+				expect_eq(g.path_index, 2, "flyers use the flyer route")
+			else:
+				expect(g.path_index != 2, "ground units stay off the flyer route")
+			if i < 3:
+				expect(g.unit.target_class != Enums.TargetClass.SIEGE, "no siege in the first three waves")
+	expect(WaveGen.budget_for(_spec(1), 5) > WaveGen.budget_for(_spec(1), 0), "budget grows per wave")
+	for act in [1, 2, 3]:
+		var r: Vector2i = MapValidator.WAVE_TARGETS[act]
+		expect_eq(WaveGen.wave_count(act, 0.0, false), r.x, "act %d first map: min waves" % act)
+		expect_eq(WaveGen.wave_count(act, 0.3, true), r.y, "act %d boss: max waves" % act)
+	var boss := _spec(3)
+	boss["boss"] = ContentDB.get_unit("myr_light_herald")
+	var bw := WaveGen.build(boss)
+	var last: WaveData = bw[bw.size() - 1]
+	expect(last.groups[0].unit.is_boss and last.announce_key == "WAVE_BOSS_GENERIC", "boss leads the final wave")
+
+
+func _test_zirael() -> void:
+	var z := ContentDB.get_faction("zireal")
+	expect(z.prologue != null and z.prologue.id == "zir_p_00", "prologue wired")
+	var p := z.prologue
+	expect(not p.tutorial.is_empty(), "prologue has tutorial steps")
+	expect(p.guest_heroes.size() == 1 and p.guest_heroes[0].id == "zir_myth", "Lorin is the guest")
+	var seals := p.waves.filter(func(w): return w.guests_leave)
+	expect_eq(seals.size(), 1, "one wave closes the seals")
+	expect(seals[0].event_dialog != null, "seal wave tells the story")
+	expect(p.intro != null and p.intro.panels.size() == 4, "prologue intro: 4 panels (ARTBOOK)")
+	var act := z.act(1)
+	expect_eq(act.maps.size(), 9, "act 1 has 9 maps")
+	for i in act.maps.size():
+		expect_eq(act.maps[i].id, "zir_a1_%02d" % (i + 1), "act 1 order")
+		var r := MapValidator.validate_waveset(act.maps[i])
+		expect(r["errors"].is_empty(), "%s valid: %s" % [act.maps[i].id, str(r["errors"])])
+		expect(act.maps[i].subtitle_key != "", "%s has a story subtitle" % act.maps[i].id)
+	var finale := act.maps[8]
+	expect(finale.is_boss and finale.victory == Enums.Victory.KILL_BOSS, "act 1 finale is a boss map")
+	expect_eq(finale.reward_hero_id, "zir_bladesinger", "Egon joins after the act 1 boss")
+	expect_eq(act.maps[2].reward_hero_id, "", "no longer after zir_a1_03")
+	var raising := act.maps.filter(func(m): return m.raises_hero_level).map(func(m): return m.id)
+	expect_eq(raising, ["zir_a1_03", "zir_a1_09"], "story levels from the act bosses")
+
+
+func _test_bosses() -> void:
+	for id in ["myr_demon_lord", "myr_light_herald"]:
+		var u := ContentDB.get_unit(id)
+		expect(u != null and u.is_boss, "%s is a boss" % id)
+		expect(u.boss_phases.size() >= 2, "%s has phases" % id)
+		var last := 2.0
+		for ph in u.boss_phases:
+			expect(ph.hp_threshold < last, "%s thresholds descend" % id)
+			last = ph.hp_threshold
+			expect(ph.abilities.size() >= 1 and ph.abilities.size() <= 3, "%s: 1-3 skills per phase" % id)
+
+
+func _test_placeholder_tokens() -> void:
+	var u := UnitData.new()
+	u.faction_id = "myrkur"
+	u.target_class = Enums.TargetClass.FLYER
+	var a := PlaceholderArt.token_of(u)
+	expect(a != null and a.get_width() == PlaceholderArt.SIZE, "generated token for a unit without art")
+	expect_eq(PlaceholderArt.token_of(u), a, "tokens are cached")
+	u.target_class = Enums.TargetClass.SIEGE
+	expect(PlaceholderArt.token_of(u) != a, "class changes the glyph")
+	var h := ContentDB.get_hero("zir_warden")
+	expect_eq(PlaceholderArt.token_of(h), h.token, "real art wins")

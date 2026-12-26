@@ -1,20 +1,28 @@
-[gd_resource type="Resource" script_class="FactionData" load_steps=24 format=3]
+[gd_resource type="Resource" script_class="FactionData" load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/act_data.gd" id="1_h32fb"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="2_y66nh"]
 [ext_resource type="Resource" path="res://data/waves/zir_a1_01.tres" id="3_g21d2"]
 [ext_resource type="Resource" path="res://data/waves/zir_a1_02.tres" id="4_knbgo"]
 [ext_resource type="Resource" path="res://data/waves/zir_a1_03.tres" id="5_qbke5"]
+[ext_resource type="Resource" path="res://data/waves/zir_a1_04.tres" id="6_2tgk8"]
 [ext_resource type="Script" path="res://scripts/resources/barracks_data.gd" id="6_guimh"]
+[ext_resource type="Resource" path="res://data/waves/zir_a1_05.tres" id="7_kxiax"]
 [ext_resource type="Resource" path="res://data/barracks/zir_barracks_footman.tres" id="7_ol0jg"]
 [ext_resource type="Resource" path="res://data/barracks/zir_barracks_spear.tres" id="8_2tgk8"]
+[ext_resource type="Resource" path="res://data/waves/zir_a1_06.tres" id="8_r35jj"]
 [ext_resource type="Script" path="res://scripts/resources/city_data.gd" id="9_kxiax"]
+[ext_resource type="Resource" path="res://data/waves/zir_a1_07.tres" id="9_mqa3x"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="10_r35jj"]
+[ext_resource type="Resource" path="res://data/waves/zir_a1_08.tres" id="10_w55gf"]
+[ext_resource type="Resource" path="res://data/waves/zir_a1_09.tres" id="11_5h880"]
 [ext_resource type="Resource" path="res://data/dialogs/zir_hub_warden_1.tres" id="11_mqa3x"]
 [ext_resource type="Script" path="res://scripts/resources/faction_data.gd" id="12_w55gf"]
+[ext_resource type="Resource" path="res://data/waves/zir_p_00.tres" id="12_y66nh"]
 [ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="13_5h880"]
 [ext_resource type="Resource" path="res://data/towers/zir_ballista.tres" id="14_6qb8c"]
 [ext_resource type="Resource" path="res://data/towers/zir_sun_spire.tres" id="15_0mdfl"]
+[ext_resource type="TileSet" path="res://assets/tiles/zireal_iso_tileset.tres" id="20_kxiax"]
 
 [sub_resource type="Resource" id="Resource_n85ty"]
 script = ExtResource("1_h32fb")
@@ -22,8 +30,9 @@ id = "zir_act1"
 name_key = "ACT_ZIR_ACT1_NAME"
 act_number = 1
 variant = 0
-maps = Array[ExtResource("2_y66nh")]([ExtResource("3_g21d2"), ExtResource("4_knbgo"), ExtResource("5_qbke5")])
+maps = Array[ExtResource("2_y66nh")]([ExtResource("3_g21d2"), ExtResource("4_knbgo"), ExtResource("5_qbke5"), ExtResource("6_2tgk8"), ExtResource("7_kxiax"), ExtResource("8_r35jj"), ExtResource("9_mqa3x"), ExtResource("10_w55gf"), ExtResource("11_5h880")])
 demo_playable = true
+map_color = Color(0.16, 0.14, 0.12, 1)
 
 [sub_resource type="Resource" id="Resource_uswh0"]
 script = ExtResource("1_h32fb")
@@ -33,6 +42,7 @@ act_number = 2
 variant = 0
 maps = Array[ExtResource("2_y66nh")]([])
 demo_playable = false
+map_color = Color(0.16, 0.14, 0.12, 1)
 
 [sub_resource type="Resource" id="Resource_u6142"]
 script = ExtResource("1_h32fb")
@@ -42,6 +52,7 @@ act_number = 3
 variant = 1
 maps = Array[ExtResource("2_y66nh")]([])
 demo_playable = false
+map_color = Color(0.16, 0.14, 0.12, 1)
 
 [sub_resource type="Resource" id="Resource_uwg7e"]
 script = ExtResource("1_h32fb")
@@ -51,6 +62,7 @@ act_number = 3
 variant = 2
 maps = Array[ExtResource("2_y66nh")]([])
 demo_playable = false
+map_color = Color(0.16, 0.14, 0.12, 1)
 
 [sub_resource type="Resource" id="Resource_qusde"]
 script = ExtResource("9_kxiax")
@@ -90,10 +102,13 @@ id = "zireal"
 name_key = "FACTION_ZIREAL_NAME"
 playable = true
 color = Color(0.86, 0.62, 0.28, 1)
+tileset = ExtResource("20_kxiax")
 material_id = "mat_zireal"
 material_name_key = "MATERIAL_ZIREAL_NAME"
 starter_hero_id = "zir_warden"
+unlocks_faction_id = ""
 acts = Array[ExtResource("1_h32fb")]([SubResource("Resource_n85ty"), SubResource("Resource_uswh0"), SubResource("Resource_u6142"), SubResource("Resource_uwg7e")])
+prologue = ExtResource("12_y66nh")
 cities = Array[ExtResource("9_kxiax")]([SubResource("Resource_qusde"), SubResource("Resource_3rlbk"), SubResource("Resource_gkeqf"), SubResource("Resource_4f4cs")])
 towers = Array[ExtResource("13_5h880")]([ExtResource("14_6qb8c"), ExtResource("15_0mdfl")])
 barracks = Array[ExtResource("6_guimh")]([ExtResource("7_ol0jg"), ExtResource("8_2tgk8")])

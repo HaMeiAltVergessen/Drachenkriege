@@ -16,10 +16,13 @@ var ground: TileMapLayer
 var overlay: MapOverlay
 
 
-func build(p_layout: MapLayout) -> void:
+## skin: campaign tileset (WaveSet / FactionData); else the layout's own, else the placeholder.
+func build(p_layout: MapLayout, skin: TileSet = null) -> void:
 	layout = p_layout
 	ground = TileMapLayer.new()
-	ground.tile_set = layout.tileset if layout.tileset != null else load(PLACEHOLDER_TILESET)
+	if skin == null:
+		skin = layout.tileset
+	ground.tile_set = skin if skin != null else load(PLACEHOLDER_TILESET)
 	add_child(ground)
 	for x in layout.size.x:
 		for y in layout.size.y:

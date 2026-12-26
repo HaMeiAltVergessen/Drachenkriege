@@ -382,7 +382,7 @@ func _build_hud() -> void:
 	scroll.add_child(cards)
 	for id in sim.heroes:
 		var h: HeroData = sim.heroes[id]["data"]
-		cards.add_child(_make_card(id, tr(h.name_key), h.token, h.deploy_cost, { "kind": "hero", "id": id, "data": h }, true))
+		cards.add_child(_make_card(id, tr(h.name_key), PlaceholderArt.token_of(h), h.deploy_cost, { "kind": "hero", "id": id, "data": h }, true))
 	cards.add_child(VSeparator.new())
 	var f := ContentDB.get_faction(ws.faction_id)
 	if f != null:
@@ -392,7 +392,7 @@ func _build_hud() -> void:
 		for b in buildings:
 			if not sim.allowed_buildings.is_empty() and b.id not in sim.allowed_buildings:
 				continue
-			var tex: Texture2D = b.texture if b.texture != null else (b.unit.token if b is BarracksData and b.unit != null else _swatch(b.color))
+			var tex: Texture2D = b.texture if b.texture != null else (PlaceholderArt.token_of(b.unit) if b is BarracksData and b.unit != null else _swatch(b.color))
 			cards.add_child(_make_card(b.id, tr(b.name_key), tex, b.cost, { "kind": "building", "id": b.id, "data": b }, false))
 
 	# Selection panel (right)
@@ -538,7 +538,7 @@ func _update_hud() -> void:
 	_lives_label.text = "♥ %d" % sim.lives
 	var total := sim.total_waves()
 	if sim.phase == MatchSim.Phase.PREP:
-		_wave_label.text = tr("UI_PREP") % int(ceil(sim.prep_left))
+		_wave_label.text = tr("UI_PREP_OPEN") if sim.prep_left > 120.0 else tr("UI_PREP") % int(ceil(sim.prep_left))
 		_next_btn.text = tr("UI_START_WAVES")
 		_next_btn.disabled = false
 	elif ws.victory == Enums.Victory.SURVIVE:

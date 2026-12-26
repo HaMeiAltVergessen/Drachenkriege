@@ -170,7 +170,7 @@ func _test_map_locks() -> void:
 
 func _test_match_result() -> void:
 	_fresh()
-	var ws := ContentDB.get_waveset("zir_a1_03")
+	var ws := ContentDB.get_waveset("zir_a1_09")   # act-1 boss: Egon + story level
 	GameState.own("zir_archer")
 	var mx := GameState.hero_max_hp("zir_warden")
 	var defeat := GameState.apply_match_result(ws, { "victory": false, "hero_hp": { "zir_warden": 0, "zir_archer": 0 } })

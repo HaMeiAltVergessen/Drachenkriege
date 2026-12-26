@@ -125,9 +125,10 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [x] 🤖 **7.2 Save & Meta:** Wirtschaft je Feldzug (Migration alter Spielstände nach Zirael), Schwierigkeit (Schwer gesperrt), Sterne, Wiederholungs-Belohnung (50 %), Feldzug-Freischaltung über die Seitenwahl.
 - [x] 🤖 **7.3 Match-Systeme:** Siegbedingungen (alle Wellen / überleben / Boss), Boss-Phasen + Fähigkeiten-Baukasten + HP-Leiste, Boss-Leak = Niederlage, Ereignis-Dialoge mitten im Match, Heil-Tränke (2 im Loadout), Sterne am Matchende.
 - [x] 🤖 **7.4 Story-Präsentation:** Cutscene-Szene (Bild-Panels + Dialog) vor/nach Karten und an Akt-Grenzen, Kampagnenkarte als gezeichneter Weg, Hauptmenü mit Schwierigkeits- und Feldzugwahl.
-- [ ] 🤖 **7.5 Tutorial-Prolog `zir_p_00`:** Tutorial-Schritte als Daten + Overlay, Lorin als Gast-Held, überspringbar.
-- [ ] 🤖 **7.6 Content-Werkzeuge:** `tools/gen_campaign.gd` mit 24 handentworfenen Layouts, Wellen-Generator (Archetypen × Budget-Kurve), Balance-Bericht aus `content_sim_test`, prozedurale Platzhalter-Token, Tilesets je Fraktion. **Nachweis:** Zirael Akt 1 mit 9 Karten neu erzeugt.
-- [ ] 🤖 Headless-Tests für alles Neue.
+- [x] 🤖 **7.5 Tutorial-Prolog `zir_p_00`:** Tutorial-Schritte als Daten + Overlay, Lorin als Gast-Held, überspringbar.
+- [x] 🤖 **7.6 Content-Werkzeuge:** `tools/gen_campaign.gd` mit 24 handentworfenen Layouts, Wellen-Generator (Archetypen × Budget-Kurve), Balance-Bericht aus `content_sim_test`, prozedurale Platzhalter-Token, Tilesets je Fraktion. **Nachweis:** Zirael Akt 1 mit 9 Karten neu erzeugt.
+- [x] 🤖 Headless-Tests für alles Neue (`campaign_test`, Boss/Tutorial/Trank/Feldzug-Tests, Balance-Bericht).
+- [ ] 🧑 Prolog und Akt 1 anspielen: Tutorial verständlich? Texte (💡-Entwürfe) passend? Thorgrimm im Prolog ok?
 - *Done:* Neues Spiel → Schwierigkeit → Prolog-Tutorial → Kampagnenkarte → Zirael Akt 1 (9 Karten mit Intro/Outro, Boss mit Phasen, Sterne). Alle 24 Layouts bestehen den Validator, alle Tests sind grün.
 
 ## 👹 M8 — Gegner-Roster

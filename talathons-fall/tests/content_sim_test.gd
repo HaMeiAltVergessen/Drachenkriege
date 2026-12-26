@@ -7,6 +7,9 @@ extends TestSuite
 const DT := 1.0 / 30.0
 const MAX_TIME := 900.0
 
+## Build count per slot in the current run.
+var _built := {}
+
 
 func _run() -> void:
 	tag = "CONTENT_SIM"
@@ -16,8 +19,12 @@ func _run() -> void:
 		if ws.layout == null:
 			continue
 		var r := _play(ws)
-		print("  %s: %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)" % [id, "WIN" if r["victory"] else "LOSS",
-			r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"]] + ("  leaked: %s" % str(r["leaked"]) if not r["leaked"].is_empty() else ""))
+		var stars := Progression.stars_for(r["lives"], ws.lives) if r["victory"] else 0
+		print("  %s: %s %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)" % [id, "WIN " if r["victory"] else "LOSS",
+			"★".repeat(stars) + "☆".repeat(3 - stars), r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"]]
+			+ ("  leaked: %s" % str(r["leaked"]) if not r["leaked"].is_empty() else ""))
+		if not r["victory"]:
+			print("    WARN balance: the reference bot loses %s - check difficulty / layout" % id)
 		expect(r["time"] < MAX_TIME, "%s finishes" % id)
 		if id == "zir_a1_01":
 			expect(r["victory"], "first map must be winnable by the naive bot")
@@ -31,11 +38,13 @@ func _play(ws: WaveSet, only := "") -> Dictionary:
 	# Story level the player has on this map = 1 + level-raising maps before it.
 	var level := 1
 	var owned_later: Array[String] = []
-	for m in ContentDB.get_faction(ws.faction_id).all_maps():
-		if m == ws:
-			break
-		if m.raises_hero_level:
-			level += 1
+	var maps := ContentDB.get_faction(ws.faction_id).all_maps()
+	if ws in maps:   # the prologue sits outside the acts: level 1
+		for m in maps:
+			if m == ws:
+				break
+			if m.raises_hero_level:
+				level += 1
 	for m in ContentDB.wavesets.values():
 		if m.reward_hero_id != "" and (m == ws or ContentDB.get_faction(ws.faction_id).all_maps().find(m) > ContentDB.get_faction(ws.faction_id).all_maps().find(ws)):
 			owned_later.append(m.reward_hero_id)
@@ -57,11 +66,22 @@ func _play(ws: WaveSet, only := "") -> Dictionary:
 	builds.append_array(f.towers)
 	builds.append_array(f.barracks)
 	var t := 0.0
+	_built.clear()
 	while sim.phase != MatchSim.Phase.ENDED and t < MAX_TIME:
 		_bot(sim, ws, builds)
+		if sim.phase == MatchSim.Phase.PREP and ws.prep_time > 120.0 and t > 5.0:
+			sim.call_next_wave()   # tutorial maps wait for the player
 		sim.step(DT)
 		t += DT
 	var r := sim.result()
+	if sim.phase != MatchSim.Phase.ENDED:
+		# Report what keeps the map from ending (stalemates are content bugs).
+		var stuck := []
+		for e in sim.alive_enemies():
+			var tgt := Targeting.enemy_target(e, sim.rules, sim.alive_defenders(), sim.buildings)
+			stuck.append("%s@%s prog %.1f/%.0f target %s" % [e.data.id, str(e.pos.snapped(Vector2(0.1, 0.1))), e.progress, e.path.length(),
+				(tgt.data.id if tgt != null and tgt.data != null else str(tgt))])
+		print("    STUCK: ", stuck)
 	r["lives"] = sim.lives
 	r["time"] = t
 	r["level"] = level
@@ -85,6 +105,9 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 		if h.placement == Enums.Placement.PATH:
 			# like a player: block where the most routes share the tile
 			cells.sort_custom(func(a, b): return _routes_through(ws.layout, a) > _routes_through(ws.layout, b))
+		else:
+			# ranged: stand where the most routes pass within reach
+			cells.sort_custom(func(a, b): return _routes_near(ws.layout, a) > _routes_near(ws.layout, b))
 		var placed := false
 		var saving := false
 		for c in cells:
@@ -103,8 +126,10 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 	for c in ws.layout.build_slots:
 		var data: Resource = builds[i % builds.size()]
 		i += 1
-		if sim.can_build(data, c) == MatchSim.DeployError.OK:
+		# A player would not rebuild the same slot forever under a siege unit.
+		if int(_built.get(c, 0)) < 2 and sim.can_build(data, c) == MatchSim.DeployError.OK:
 			sim.build(data, c)
+			_built[c] = int(_built.get(c, 0)) + 1
 	# spare resource goes into upgrades, towers first
 	for b in sim.buildings:
 		if b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.OK:
@@ -119,4 +144,14 @@ func _routes_through(l: MapLayout, c: Vector2i) -> int:
 	for p in l.paths:
 		if c in p.cells:
 			n += 1
+	return n
+
+
+func _routes_near(l: MapLayout, c: Vector2i) -> int:
+	var n := 0
+	for p in l.paths:
+		for pc in p.cells:
+			if Vector2(pc - c).length() <= 2.0:
+				n += 1
+				break
 	return n

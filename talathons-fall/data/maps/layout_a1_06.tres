@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MapLayout" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/map_path.gd" id="1_xw0yd"]
+[ext_resource type="Script" path="res://scripts/resources/map_layout.gd" id="2_uq8mg"]
+
+[sub_resource type="Resource" id="Resource_dvfb7"]
+script = ExtResource("1_xw0yd")
+cells = Array[Vector2i]([Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 1), Vector2i(8, 1), Vector2i(9, 1), Vector2i(10, 1), Vector2i(11, 1), Vector2i(11, 2), Vector2i(11, 3), Vector2i(11, 4), Vector2i(10, 4), Vector2i(9, 4), Vector2i(8, 4), Vector2i(7, 4), Vector2i(6, 4), Vector2i(5, 4), Vector2i(4, 4), Vector2i(3, 4), Vector2i(2, 4), Vector2i(2, 5), Vector2i(2, 6), Vector2i(2, 7), Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7), Vector2i(9, 7), Vector2i(10, 7), Vector2i(11, 7), Vector2i(12, 7), Vector2i(13, 7)])
+
+[resource]
+script = ExtResource("2_uq8mg")
+id = "layout_a1_06"
+name_key = "MAP_LAYOUT_A1_06_NAME"
+size = Vector2i(14, 10)
+paths = Array[ExtResource("1_xw0yd")]([SubResource("Resource_dvfb7")])
+deploy_path_cells = Array[Vector2i]([Vector2i(6, 1), Vector2i(11, 3), Vector2i(6, 4), Vector2i(2, 6), Vector2i(8, 7)])
+deploy_edge_cells = Array[Vector2i]([Vector2i(6, 0), Vector2i(12, 3), Vector2i(10, 3), Vector2i(6, 5), Vector2i(6, 3), Vector2i(3, 6), Vector2i(1, 6), Vector2i(8, 8), Vector2i(8, 6)])
+build_slots = Array[Vector2i]([Vector2i(6, 2), Vector2i(9, 3), Vector2i(5, 5), Vector2i(9, 6), Vector2i(12, 5)])
+blocked_cells = Array[Vector2i]([])
+hero_limit = 5
