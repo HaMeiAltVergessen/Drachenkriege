@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_uymv7"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_5vjwr"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_2uppj"]
+[ext_resource type="Resource" path="res://data/units/drc_ember.tres" id="4_8nea4"]
+
+[sub_resource type="Resource" id="Resource_06mgw"]
+script = ExtResource("3_2uppj")
+kind = 0
+value = 0.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+spawn = ExtResource("4_8nea4")
+count = 3
+
+[resource]
+script = ExtResource("2_5vjwr")
+id = "drc_fire_brood"
+name_key = "UNIT_DRC_FIRE_BROOD_NAME"
+desc_key = "UNIT_DRC_FIRE_BROOD_DESC"
+faction_id = "dragon"
+target_class = 4
+max_hp = 1500
+attack = 140
+defense = 25
+attack_interval = 2.5
+move_speed = 0.5
+attack_range = 1.6
+is_ranged = false
+block_weight = 2
+block_capacity = 1
+holds_line = false
+leak_damage = 2
+bounty = 5
+is_boss = false
+traits = Array[ExtResource("3_2uppj")]([SubResource("Resource_06mgw")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_uymv7")]([])
+visual_scale = 1.3

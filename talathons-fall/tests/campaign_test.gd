@@ -8,6 +8,7 @@ func _run() -> void:
 	_test_layouts()
 	_test_wave_gen()
 	_test_wave_gen_elites()
+	_test_rosters()
 	_test_zirael()
 	_test_bosses()
 	_test_placeholder_tokens()
@@ -163,3 +164,31 @@ func _test_wave_gen_elites() -> void:
 	expect(n_elite < n_base, "threat 2 elites are fewer than base units (%d vs %d)" % [n_elite, n_base])
 	var dict_spec := _spec(5)
 	expect_eq(_sig(WaveGen.build(dict_spec)), _sig(WaveGen.build(_spec(5))), "dict rosters still work")
+
+
+func _test_rosters() -> void:
+	for id in ["myrkur", "dragon", "goldagath", "zireal", "harkim"]:
+		var r := ContentDB.get_roster(id)
+		expect(r != null, "roster %s exists" % id)
+		if r == null:
+			continue
+		expect(r.missing_classes().is_empty(), "roster %s covers all 5 target classes: missing %s" % [id, str(r.missing_classes())])
+		expect(not r.bosses.is_empty(), "roster %s has a boss" % id)
+		expect(r.elites.size() >= 2 and r.elites.size() <= 3, "roster %s has 2-3 elites" % id)
+		for b in r.bosses:
+			expect(b.is_boss and not b.boss_phases.is_empty(), "%s: boss with phases" % b.id)
+		for e in r.elites:
+			expect(e.unit.threat > 1.0, "%s: elite threat > 1" % e.unit.id)
+			expect(EnemyRoster.ROLE_CLASS[e.role] == e.unit.target_class, "%s: elite role matches its class" % e.unit.id)
+		for u in r.all_units():
+			expect(u.move_speed > 0.0, "%s walks" % u.id)
+			expect(ContentDB.roster_of(u) == r, "%s maps back to roster %s" % [u.id, id])
+			for t in u.traits:
+				if t.kind == Enums.TraitKind.SPLIT:
+					expect(t.spawn != null and t.spawn in r.all_units(), "%s: SPLIT child is part of the roster" % u.id)
+	var traits := {}
+	for r in ContentDB.rosters.values():
+		for u in r.all_units():
+			for t in u.traits:
+				traits[t.kind] = true
+	expect_eq(traits.size(), Enums.TraitKind.size(), "every trait is used by some enemy")

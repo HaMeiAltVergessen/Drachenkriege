@@ -38,8 +38,8 @@ zwei Helden zeigen kann. 💡 Alternativen: Prolog als Erinnerung an einen gemei
 Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 
 ### Akt 1 — Lassau (9 Karten)
-💡 Kartennamen und Untertitel (`MAP_ZIR_A1_0x_NAME/_SUB`) sind eingetragen. Der Akt-1-Boss ist vorerst ein
-`[PH] Herold des Lichts` (Myrkurs helles Gesicht), bis M8 die Gegner-Rosters baut.
+💡 Kartennamen und Untertitel (`MAP_ZIR_A1_0x_NAME/_SUB`) sind eingetragen. Akt-1-Boss ist der 💡
+**Herold des Lichts** (Ascharams Stimme, Myrkurs helles Gesicht). Die Rückblenden-Karten zeigen Dämonen (`drc_`), die Gegenwart Myrkur.
 💡 Wechsel aus **Rückblenden** auf die Kinderabenteuer, in denen Lorin die Gruppe rettet (Kap. 15), und der
 **Gegenwart** in Lassau.
 

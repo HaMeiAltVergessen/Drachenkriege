@@ -894,6 +894,9 @@ func _test_traits_stealth_raise() -> void:
 	_run_for(s, 1.5)
 	expect(e.hp < 999.0, "tower fires once revealed")
 	expect(tower.alive, "tower alive")
+	var e2 := s.spawn_enemy(sneaky)
+	s._hit(e2, tower, 0.0)
+	expect(not e2.stealthed(), "striking reveals")
 	# RAISE_DEAD: an ally dying near the necromancer rises again (once per cooldown).
 	var necro := _unit(Enums.TargetClass.RANGED, 300, 0, 0.0)
 	var raise := _trait(Enums.TraitKind.RAISE_DEAD)

@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_jsvms"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_egbvs"]
+[ext_resource type="Resource" path="res://data/units/drc_ember.tres" id="3_f0mei"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_106s0"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_rap1f"]
+
+[sub_resource type="Resource" id="Resource_88l3d"]
+script = ExtResource("2_egbvs")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 4.0
+power = 1.4
+radius = 2.0
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_hcayc"]
+script = ExtResource("2_egbvs")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 16.0
+first_delay = 6.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_f0mei")
+summon_count = 5
+
+[sub_resource type="Resource" id="Resource_1k7jo"]
+script = ExtResource("1_jsvms")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_egbvs")]([SubResource("Resource_88l3d"), SubResource("Resource_hcayc")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_twqyb"]
+script = ExtResource("2_egbvs")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 20.0
+first_delay = 1.0
+power = 0.25
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_si7b1"]
+script = ExtResource("2_egbvs")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 9.0
+first_delay = 3.0
+power = 1.6
+radius = 2.2
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_4lxn1"]
+script = ExtResource("1_jsvms")
+hp_threshold = 0.6
+abilities = Array[ExtResource("2_egbvs")]([SubResource("Resource_twqyb"), SubResource("Resource_si7b1")])
+announce_key = "BOSS_PHASE_SURT_1"
+
+[sub_resource type="Resource" id="Resource_fdrwu"]
+script = ExtResource("2_egbvs")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 15.0
+first_delay = 0.5
+power = 0.8
+radius = 1.5
+duration = 10.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_ucx3p"]
+script = ExtResource("2_egbvs")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 12.0
+first_delay = 4.0
+power = 2.0
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_ulqkp"]
+script = ExtResource("1_jsvms")
+hp_threshold = 0.25
+abilities = Array[ExtResource("2_egbvs")]([SubResource("Resource_fdrwu"), SubResource("Resource_ucx3p")])
+announce_key = "BOSS_PHASE_SURT_2"
+
+[sub_resource type="Resource" id="Resource_h5hyq"]
+script = ExtResource("5_rap1f")
+kind = 4
+value = 20.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 4.0
+count = 2
+
+[resource]
+script = ExtResource("4_106s0")
+id = "drc_surt"
+name_key = "UNIT_DRC_SURT_NAME"
+desc_key = "UNIT_DRC_SURT_DESC"
+faction_id = "dragon"
+target_class = 0
+max_hp = 11000
+attack = 240
+defense = 50
+attack_interval = 2.0
+move_speed = 0.35
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 20
+is_boss = true
+traits = Array[ExtResource("5_rap1f")]([SubResource("Resource_h5hyq")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_jsvms")]([SubResource("Resource_1k7jo"), SubResource("Resource_4lxn1"), SubResource("Resource_ulqkp")])
+visual_scale = 1.8

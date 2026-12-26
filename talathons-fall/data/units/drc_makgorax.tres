@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_bdpks"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_s0q10"]
+[ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="3_tbulm"]
+[ext_resource type="Resource" path="res://data/units/drc_awakened_shard.tres" id="4_u4ied"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="5_1rrxq"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_o2q5c"]
+
+[sub_resource type="Resource" id="Resource_ht082"]
+script = ExtResource("2_s0q10")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_tbulm")
+summon_count = 4
+
+[sub_resource type="Resource" id="Resource_ktbua"]
+script = ExtResource("2_s0q10")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 16.0
+first_delay = 8.0
+power = 1.5
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_lyfuv"]
+script = ExtResource("1_bdpks")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_s0q10")]([SubResource("Resource_ht082"), SubResource("Resource_ktbua")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_pyett"]
+script = ExtResource("2_s0q10")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 18.0
+first_delay = 1.0
+power = 0.6
+radius = 1.5
+duration = 8.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_5i272"]
+script = ExtResource("2_s0q10")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 12.0
+first_delay = 4.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("4_u4ied")
+summon_count = 1
+
+[sub_resource type="Resource" id="Resource_03jge"]
+script = ExtResource("1_bdpks")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_s0q10")]([SubResource("Resource_pyett"), SubResource("Resource_5i272")])
+announce_key = "BOSS_PHASE_MAKGORAX"
+
+[resource]
+script = ExtResource("5_1rrxq")
+id = "drc_makgorax"
+name_key = "UNIT_DRC_MAKGORAX_NAME"
+desc_key = "UNIT_DRC_MAKGORAX_DESC"
+faction_id = "dragon"
+target_class = 0
+max_hp = 8000
+attack = 210
+defense = 45
+attack_interval = 1.9
+move_speed = 0.4
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("6_o2q5c")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_bdpks")]([SubResource("Resource_lyfuv"), SubResource("Resource_03jge")])
+visual_scale = 1.6

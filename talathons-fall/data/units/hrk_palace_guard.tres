@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_rd67h"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_xdck4"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_s5fqe"]
+
+[sub_resource type="Resource" id="Resource_o6jq6"]
+script = ExtResource("3_s5fqe")
+kind = 2
+value = 0.4
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("2_xdck4")
+id = "hrk_palace_guard"
+name_key = "UNIT_HRK_PALACE_GUARD_NAME"
+desc_key = "UNIT_HRK_PALACE_GUARD_DESC"
+faction_id = "harkim"
+target_class = 0
+max_hp = 1000
+attack = 65
+defense = 45
+attack_interval = 1.4
+move_speed = 0.75
+attack_range = 0.8
+is_ranged = false
+block_weight = 2
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 3
+is_boss = false
+traits = Array[ExtResource("3_s5fqe")]([SubResource("Resource_o6jq6")])
+threat = 2.2
+boss_phases = Array[ExtResource("1_rd67h")]([])
+visual_scale = 1.15

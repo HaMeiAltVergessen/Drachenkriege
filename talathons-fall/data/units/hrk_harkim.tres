@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_mu1mq"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_n4gbe"]
+[ext_resource type="Resource" path="res://data/units/hrk_risen.tres" id="3_luhx7"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_nc38r"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_n3c82"]
+
+[sub_resource type="Resource" id="Resource_6nudi"]
+script = ExtResource("2_n4gbe")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 13.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_luhx7")
+summon_count = 4
+
+[sub_resource type="Resource" id="Resource_mspxu"]
+script = ExtResource("2_n4gbe")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 6.0
+power = 0.2
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_24d2q"]
+script = ExtResource("1_mu1mq")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_n4gbe")]([SubResource("Resource_6nudi"), SubResource("Resource_mspxu")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_4epej"]
+script = ExtResource("2_n4gbe")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 16.0
+first_delay = 0.5
+power = 0.7
+radius = 1.5
+duration = 10.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_2dkp7"]
+script = ExtResource("2_n4gbe")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 9.0
+first_delay = 2.0
+power = 1.6
+radius = 2.2
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_1no5u"]
+script = ExtResource("2_n4gbe")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 14.0
+first_delay = 5.0
+power = 1.5
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_klyaq"]
+script = ExtResource("1_mu1mq")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_n4gbe")]([SubResource("Resource_4epej"), SubResource("Resource_2dkp7"), SubResource("Resource_1no5u")])
+announce_key = "BOSS_PHASE_HARKIM_SHARD"
+
+[sub_resource type="Resource" id="Resource_v70i6"]
+script = ExtResource("5_n3c82")
+kind = 5
+value = 0.0
+power = 0.5
+radius = 3.0
+interval = 8.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("4_nc38r")
+id = "hrk_harkim"
+name_key = "UNIT_HRK_HARKIM_NAME"
+desc_key = "UNIT_HRK_HARKIM_DESC"
+faction_id = "harkim"
+target_class = 1
+max_hp = 10000
+attack = 220
+defense = 40
+attack_interval = 1.8
+move_speed = 0.35
+attack_range = 2.0
+is_ranged = true
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 20
+is_boss = true
+traits = Array[ExtResource("5_n3c82")]([SubResource("Resource_v70i6")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_mu1mq")]([SubResource("Resource_24d2q"), SubResource("Resource_klyaq")])
+visual_scale = 1.8

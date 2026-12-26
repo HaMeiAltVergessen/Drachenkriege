@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=18 format=3]
+
+[ext_resource type="Resource" path="res://data/units/zir_bladerunner.tres" id="1_wk57x"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_ficr6"]
+[ext_resource type="Resource" path="res://data/units/zir_boss_thorgrimm.tres" id="3_qgxym"]
+[ext_resource type="Resource" path="res://data/units/zir_boss_egon.tres" id="4_7c0la"]
+[ext_resource type="Resource" path="res://data/units/zir_boss_lorin.tres" id="5_cklks"]
+[ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="6_pmho2"]
+[ext_resource type="Resource" path="res://data/units/zir_spearman.tres" id="7_3ghkc"]
+[ext_resource type="Resource" path="res://data/units/zir_templar.tres" id="8_pa0n7"]
+[ext_resource type="Resource" path="res://data/units/zir_field_healer.tres" id="9_vcvsg"]
+[ext_resource type="Resource" path="res://data/units/zir_falcon.tres" id="10_u67s2"]
+[ext_resource type="Resource" path="res://data/units/zir_footman.tres" id="11_dyjeo"]
+[ext_resource type="Resource" path="res://data/units/zir_crossbow.tres" id="12_52wba"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_roster.gd" id="13_ad85k"]
+[ext_resource type="Resource" path="res://data/units/zir_ballista.tres" id="14_bhar4"]
+
+[sub_resource type="Resource" id="Resource_0fd63"]
+script = ExtResource("6_pmho2")
+role = "melee"
+unit = ExtResource("7_3ghkc")
+min_act = 1
+share = 0.3
+
+[sub_resource type="Resource" id="Resource_a5h40"]
+script = ExtResource("6_pmho2")
+role = "melee"
+unit = ExtResource("8_pa0n7")
+min_act = 2
+share = 0.25
+
+[sub_resource type="Resource" id="Resource_88ogp"]
+script = ExtResource("6_pmho2")
+role = "ranged"
+unit = ExtResource("9_vcvsg")
+min_act = 2
+share = 0.3
+
+[resource]
+script = ExtResource("13_ad85k")
+id = "zireal"
+name_key = "ROSTER_ZIREAL_NAME"
+color = Color(0.86, 0.62, 0.28, 1)
+melee = ExtResource("11_dyjeo")
+ranged = ExtResource("12_52wba")
+flyer = ExtResource("10_u67s2")
+assassin = ExtResource("1_wk57x")
+siege = ExtResource("14_bhar4")
+elites = Array[ExtResource("6_pmho2")]([SubResource("Resource_0fd63"), SubResource("Resource_a5h40"), SubResource("Resource_88ogp")])
+bosses = Array[ExtResource("2_ficr6")]([ExtResource("3_qgxym"), ExtResource("4_7c0la"), ExtResource("5_cklks")])
+summons = Array[ExtResource("2_ficr6")]([])

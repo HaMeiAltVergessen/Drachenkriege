@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_hdiml"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_x121k"]
+[ext_resource type="Resource" path="res://data/units/zir_footman.tres" id="3_req43"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_qvty8"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="5_lj8id"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_lmu7g"]
+
+[sub_resource type="Resource" id="Resource_h6n24"]
+script = ExtResource("2_x121k")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 15.0
+first_delay = 4.0
+power = 0.25
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_wakxt"]
+script = ExtResource("2_x121k")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 6.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_req43")
+summon_count = 3
+
+[sub_resource type="Resource" id="Resource_y1egs"]
+script = ExtResource("1_hdiml")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_x121k")]([SubResource("Resource_h6n24"), SubResource("Resource_wakxt")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_mbcto"]
+script = ExtResource("2_x121k")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 2.0
+power = 1.4
+radius = 1.6
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_upw3f"]
+script = ExtResource("1_hdiml")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_x121k")]([SubResource("Resource_mbcto")])
+announce_key = "BOSS_PHASE_THORGRIMM"
+
+[resource]
+script = ExtResource("4_qvty8")
+id = "zir_boss_thorgrimm"
+name_key = "UNIT_ZIR_BOSS_THORGRIMM_NAME"
+desc_key = "UNIT_ZIR_BOSS_THORGRIMM_DESC"
+faction_id = "zireal"
+target_class = 0
+max_hp = 7000
+attack = 190
+defense = 60
+attack_interval = 1.9
+move_speed = 0.4
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("6_lmu7g")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_hdiml")]([SubResource("Resource_y1egs"), SubResource("Resource_upw3f")])
+visual_scale = 1.6
+token = ExtResource("5_lj8id")

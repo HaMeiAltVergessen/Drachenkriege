@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_bg86r"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_rn15v"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_lm8dj"]
+
+[sub_resource type="Resource" id="Resource_h8j8q"]
+script = ExtResource("3_lm8dj")
+kind = 7
+value = 0.5
+power = 0.8
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("2_rn15v")
+id = "drc_awakened_shard"
+name_key = "UNIT_DRC_AWAKENED_SHARD_NAME"
+desc_key = "UNIT_DRC_AWAKENED_SHARD_DESC"
+faction_id = "dragon"
+target_class = 0
+max_hp = 900
+attack = 80
+defense = 20
+attack_interval = 1.2
+move_speed = 0.9
+attack_range = 0.8
+is_ranged = false
+block_weight = 2
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 3
+is_boss = false
+traits = Array[ExtResource("3_lm8dj")]([SubResource("Resource_h8j8q")])
+threat = 2.5
+boss_phases = Array[ExtResource("1_bg86r")]([])
+visual_scale = 1.2

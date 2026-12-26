@@ -8,7 +8,7 @@
 #   BURN        its hits set the target on fire: `value` damage/s for `duration` s
 #   RAISE_DEAD  an allied (non-boss) unit dying within `radius` rises again as `spawn`
 #               (or a copy at half HP when empty); cooldown `interval`
-#   STEALTH     towers cannot target it until it is blocked or takes damage
+#   STEALTH     towers cannot target it until it is blocked, takes damage or strikes
 #   BERSERK     below `value` HP ratio: +`power` attack and +`power`/2 move speed (once)
 class_name UnitTrait
 extends Resource

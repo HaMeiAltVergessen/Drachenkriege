@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_adblp"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_qmicu"]
+[ext_resource type="Resource" path="res://data/units/hrk_palace_guard.tres" id="3_aqpap"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_m2kpk"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_8r5t5"]
+
+[sub_resource type="Resource" id="Resource_e2r2w"]
+script = ExtResource("2_qmicu")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 16.0
+first_delay = 4.0
+power = 0.2
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_ngqrr"]
+script = ExtResource("2_qmicu")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 15.0
+first_delay = 6.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_aqpap")
+summon_count = 1
+
+[sub_resource type="Resource" id="Resource_30xh4"]
+script = ExtResource("1_adblp")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_qmicu")]([SubResource("Resource_e2r2w"), SubResource("Resource_ngqrr")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_363xe"]
+script = ExtResource("2_qmicu")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 11.0
+first_delay = 2.0
+power = 1.3
+radius = 1.6
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_nu20o"]
+script = ExtResource("1_adblp")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_qmicu")]([SubResource("Resource_363xe")])
+announce_key = "BOSS_PHASE_CAPTAIN"
+
+[resource]
+script = ExtResource("4_m2kpk")
+id = "hrk_palace_captain"
+name_key = "UNIT_HRK_PALACE_CAPTAIN_NAME"
+desc_key = "UNIT_HRK_PALACE_CAPTAIN_DESC"
+faction_id = "harkim"
+target_class = 0
+max_hp = 5500
+attack = 180
+defense = 45
+attack_interval = 1.8
+move_speed = 0.4
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 12
+is_boss = true
+traits = Array[ExtResource("5_8r5t5")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_adblp")]([SubResource("Resource_30xh4"), SubResource("Resource_nu20o")])
+visual_scale = 1.6

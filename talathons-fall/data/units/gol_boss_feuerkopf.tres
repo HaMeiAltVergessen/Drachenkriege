@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_mj74t"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_08ktt"]
+[ext_resource type="Resource" path="res://data/units/gol_clan_warrior.tres" id="3_ouly4"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_3k5n1"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_w7jsn"]
+
+[sub_resource type="Resource" id="Resource_8478y"]
+script = ExtResource("2_08ktt")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 14.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_ouly4")
+summon_count = 3
+
+[sub_resource type="Resource" id="Resource_n18fh"]
+script = ExtResource("2_08ktt")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 12.0
+first_delay = 6.0
+power = 1.2
+radius = 1.6
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_g4mfk"]
+script = ExtResource("1_mj74t")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_08ktt")]([SubResource("Resource_8478y"), SubResource("Resource_n18fh")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_7wdc0"]
+script = ExtResource("2_08ktt")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 18.0
+first_delay = 1.0
+power = 0.5
+radius = 1.5
+duration = 8.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_ug6qv"]
+script = ExtResource("1_mj74t")
+hp_threshold = 0.5
+abilities = Array[ExtResource("2_08ktt")]([SubResource("Resource_7wdc0")])
+announce_key = "BOSS_PHASE_FEUERKOPF"
+
+[sub_resource type="Resource" id="Resource_d53xd"]
+script = ExtResource("5_w7jsn")
+kind = 4
+value = 10.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("4_3k5n1")
+id = "gol_boss_feuerkopf"
+name_key = "UNIT_GOL_BOSS_FEUERKOPF_NAME"
+desc_key = "UNIT_GOL_BOSS_FEUERKOPF_DESC"
+faction_id = "goldagath"
+target_class = 0
+max_hp = 5500
+attack = 180
+defense = 35
+attack_interval = 1.8
+move_speed = 0.4
+attack_range = 0.9
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 12
+is_boss = true
+traits = Array[ExtResource("5_w7jsn")]([SubResource("Resource_d53xd")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_mj74t")]([SubResource("Resource_g4mfk"), SubResource("Resource_ug6qv")])
+visual_scale = 1.6

@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_e23o2"]
 [ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_ml3ie"]
 [ext_resource type="Resource" path="res://data/units/myr_wraith.tres" id="3_mkbt7"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_y7hnr"]
 [ext_resource type="Texture2D" path="res://assets/units/enemies/hex_priest_face.png" id="5_0upsh"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_ml3ie"]
 
 [sub_resource type="Resource" id="Resource_abnh1"]
 script = ExtResource("2_ml3ie")
@@ -67,6 +68,7 @@ announce_key = "BOSS_PHASE_HERALD"
 script = ExtResource("4_y7hnr")
 id = "myr_light_herald"
 name_key = "UNIT_MYR_LIGHT_HERALD_NAME"
+desc_key = "UNIT_MYR_LIGHT_HERALD_DESC"
 faction_id = "myrkur"
 target_class = 0
 max_hp = 5000
@@ -82,6 +84,8 @@ holds_line = false
 leak_damage = 3
 bounty = 12
 is_boss = true
+traits = Array[ExtResource("6_ml3ie")]([])
+threat = 1.0
 boss_phases = Array[ExtResource("1_e23o2")]([SubResource("Resource_cns6f"), SubResource("Resource_na6kb")])
 visual_scale = 1.6
 token = ExtResource("5_0upsh")

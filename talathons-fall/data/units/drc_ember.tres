@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_i6l25"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_jxr8l"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_ium0h"]
+
+[resource]
+script = ExtResource("2_jxr8l")
+id = "drc_ember"
+name_key = "UNIT_DRC_EMBER_NAME"
+desc_key = "UNIT_DRC_EMBER_DESC"
+faction_id = "dragon"
+target_class = 0
+max_hp = 130
+attack = 25
+defense = 0
+attack_interval = 0.9
+move_speed = 1.3
+attack_range = 0.8
+is_ranged = false
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 1
+is_boss = false
+traits = Array[ExtResource("3_ium0h")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_i6l25")]([])
+visual_scale = 1.0

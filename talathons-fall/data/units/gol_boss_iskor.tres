@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_5yvls"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_ma11r"]
+[ext_resource type="Resource" path="res://data/units/gol_cliff_jumper.tres" id="3_gm68j"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_cw0sm"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="5_tmjan"]
+
+[sub_resource type="Resource" id="Resource_xnnlb"]
+script = ExtResource("2_ma11r")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 12.0
+first_delay = 5.0
+power = 1.8
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_fkdia"]
+script = ExtResource("2_ma11r")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 16.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_gm68j")
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_erksc"]
+script = ExtResource("1_5yvls")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_ma11r")]([SubResource("Resource_xnnlb"), SubResource("Resource_fkdia")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_2mjg1"]
+script = ExtResource("2_ma11r")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 15.0
+first_delay = 1.0
+power = 0.7
+radius = 1.5
+duration = 8.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_1dqkf"]
+script = ExtResource("2_ma11r")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 9.0
+first_delay = 3.0
+power = 2.0
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_52tij"]
+script = ExtResource("1_5yvls")
+hp_threshold = 0.4
+abilities = Array[ExtResource("2_ma11r")]([SubResource("Resource_2mjg1"), SubResource("Resource_1dqkf")])
+announce_key = "BOSS_PHASE_ISKOR"
+
+[sub_resource type="Resource" id="Resource_08obq"]
+script = ExtResource("5_tmjan")
+kind = 6
+value = 0.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("4_cw0sm")
+id = "gol_boss_iskor"
+name_key = "UNIT_GOL_BOSS_ISKOR_NAME"
+desc_key = "UNIT_GOL_BOSS_ISKOR_DESC"
+faction_id = "goldagath"
+target_class = 3
+max_hp = 6500
+attack = 230
+defense = 35
+attack_interval = 1.5
+move_speed = 0.55
+attack_range = 1.2
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 15
+is_boss = true
+traits = Array[ExtResource("5_tmjan")]([SubResource("Resource_08obq")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_5yvls")]([SubResource("Resource_erksc"), SubResource("Resource_52tij")])
+visual_scale = 1.6

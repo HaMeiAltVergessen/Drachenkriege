@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
 
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_j17e4"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_v7rng"]
 [ext_resource type="Texture2D" path="res://assets/units/enemies/gargoyle_face.png" id="2_001sj"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="4_o1pmy"]
 
 [resource]
 script = ExtResource("1_v7rng")
 id = "myr_gargoyle"
 name_key = "UNIT_MYR_GARGOYLE_NAME"
+desc_key = "UNIT_MYR_GARGOYLE_DESC"
 faction_id = "myrkur"
 target_class = 2
 max_hp = 300
@@ -18,8 +21,12 @@ attack_range = 1.5
 is_ranged = true
 block_weight = 1
 block_capacity = 1
+holds_line = false
 leak_damage = 1
 bounty = 2
 is_boss = false
+traits = Array[ExtResource("4_o1pmy")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_j17e4")]([])
 visual_scale = 1.0
 token = ExtResource("2_001sj")

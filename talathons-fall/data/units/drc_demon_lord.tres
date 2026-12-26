@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_2qdgs"]
 [ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_bocfc"]
 [ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_br2nq"]
 [ext_resource type="Texture2D" path="res://assets/units/enemies/demon_lord_face.png" id="2_ogdtr"]
 [ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="3_vlssc"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_25ac7"]
 
 [sub_resource type="Resource" id="Resource_2d3o1"]
 script = ExtResource("2_br2nq")
@@ -56,6 +57,7 @@ announce_key = "BOSS_PHASE_RAGE"
 script = ExtResource("1_2qdgs")
 id = "drc_demon_lord"
 name_key = "UNIT_DRC_DEMON_LORD_NAME"
+desc_key = "UNIT_DRC_DEMON_LORD_DESC"
 faction_id = "dragon"
 target_class = 0
 max_hp = 4500
@@ -71,6 +73,8 @@ holds_line = false
 leak_damage = 3
 bounty = 10
 is_boss = true
+traits = Array[ExtResource("6_25ac7")]([])
+threat = 1.0
 boss_phases = Array[ExtResource("1_bocfc")]([SubResource("Resource_y8fe6"), SubResource("Resource_8lefm")])
 visual_scale = 1.6
 token = ExtResource("2_ogdtr")

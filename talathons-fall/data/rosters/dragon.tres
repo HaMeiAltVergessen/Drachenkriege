@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=17 format=3]
+
+[ext_resource type="Resource" path="res://data/units/drc_shard_bearer.tres" id="1_tbx3g"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_ifrp5"]
+[ext_resource type="Resource" path="res://data/units/drc_demon_lord.tres" id="3_x4co3"]
+[ext_resource type="Resource" path="res://data/units/drc_makgorax.tres" id="4_6rijt"]
+[ext_resource type="Resource" path="res://data/units/drc_surt.tres" id="5_yyay8"]
+[ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="6_dqny2"]
+[ext_resource type="Resource" path="res://data/units/drc_awakened_shard.tres" id="7_lmmot"]
+[ext_resource type="Resource" path="res://data/units/drc_hellhound.tres" id="8_352dx"]
+[ext_resource type="Resource" path="res://data/units/drc_whelp.tres" id="9_cwtrg"]
+[ext_resource type="Resource" path="res://data/units/drc_imp.tres" id="10_rek2h"]
+[ext_resource type="Resource" path="res://data/units/drc_ember_spitter.tres" id="11_wf2bu"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_roster.gd" id="12_v31kp"]
+[ext_resource type="Resource" path="res://data/units/drc_fire_brood.tres" id="13_utdhw"]
+[ext_resource type="Resource" path="res://data/units/drc_ember.tres" id="14_5neij"]
+
+[sub_resource type="Resource" id="Resource_n70nh"]
+script = ExtResource("6_dqny2")
+role = "melee"
+unit = ExtResource("7_lmmot")
+min_act = 2
+share = 0.3
+
+[sub_resource type="Resource" id="Resource_m5kfk"]
+script = ExtResource("6_dqny2")
+role = "assassin"
+unit = ExtResource("8_352dx")
+min_act = 2
+share = 0.4
+
+[resource]
+script = ExtResource("12_v31kp")
+id = "dragon"
+name_key = "ROSTER_DRAGON_NAME"
+color = Color(0.85, 0.32, 0.12, 1)
+melee = ExtResource("10_rek2h")
+ranged = ExtResource("11_wf2bu")
+flyer = ExtResource("9_cwtrg")
+assassin = ExtResource("1_tbx3g")
+siege = ExtResource("13_utdhw")
+elites = Array[ExtResource("6_dqny2")]([SubResource("Resource_n70nh"), SubResource("Resource_m5kfk")])
+bosses = Array[ExtResource("2_ifrp5")]([ExtResource("3_x4co3"), ExtResource("4_6rijt"), ExtResource("5_yyay8")])
+summons = Array[ExtResource("2_ifrp5")]([ExtResource("14_5neij")])

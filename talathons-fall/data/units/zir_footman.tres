@@ -1,25 +1,32 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
 
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_feio2"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_gobta"]
 [ext_resource type="Texture2D" path="res://assets/units/troops/crusader_face.png" id="2_4815k"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="4_y7sg1"]
 
 [resource]
 script = ExtResource("1_gobta")
 id = "zir_footman"
 name_key = "UNIT_ZIR_FOOTMAN_NAME"
+desc_key = "UNIT_ZIR_FOOTMAN_DESC"
 faction_id = "zireal"
 target_class = 0
 max_hp = 450
 attack = 35
 defense = 25
 attack_interval = 1.2
-move_speed = 0.0
+move_speed = 0.9
 attack_range = 0.8
 is_ranged = false
 block_weight = 1
 block_capacity = 1
+holds_line = false
 leak_damage = 1
 bounty = 1
 is_boss = false
+traits = Array[ExtResource("4_y7sg1")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_feio2")]([])
 visual_scale = 1.0
 token = ExtResource("2_4815k")

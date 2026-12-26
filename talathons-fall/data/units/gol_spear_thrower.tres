@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_c7lxa"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_cgdaa"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_mx5f7"]
+
+[resource]
+script = ExtResource("2_cgdaa")
+id = "gol_spear_thrower"
+name_key = "UNIT_GOL_SPEAR_THROWER_NAME"
+desc_key = "UNIT_GOL_SPEAR_THROWER_DESC"
+faction_id = "goldagath"
+target_class = 1
+max_hp = 320
+attack = 60
+defense = 5
+attack_interval = 2.1
+move_speed = 0.8
+attack_range = 2.6
+is_ranged = true
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 2
+is_boss = false
+traits = Array[ExtResource("3_mx5f7")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_c7lxa")]([])
+visual_scale = 1.0

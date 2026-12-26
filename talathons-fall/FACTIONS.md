@@ -87,27 +87,32 @@ mit (Kap. 3) · **Starter** 💡: Grom
 ---
 
 ## Gegnerfraktionen
-### Myrkur (bestehende Einheiten, Bilder aus Eldmyrdur)
-Die Gegner decken die Zielregel-Matrix ab: `myr_imp` (Nahkampf), `myr_hexer` (Fernkampf), `myr_gargoyle`
-(Flieger), `myr_wraith` (Attentäter), `myr_colossus` (Belagerer), `myr_demon_lord` (Boss).
-💡 Umdeutung nach Band 1: kleiner Myrk (Nahkampf), großer einäugiger Myrk (Belagerer), Schleimwerfer
-(Fernkampf), Diener der Armee des Lichts (Flieger/Attentäter — Myrkurs „helles" Gesicht).
-**Boss** 💡: ein Myrk-Fürst aus der Tiefe des Schwarzen Wassers.
+Seit M8 sind die Gegner als **Roster** in `data/rosters/` hinterlegt (erzeugt von `tools/gen_enemies.gd`). Jedes Roster deckt
+die 5 Zielklassen ab, dazu kommen 2–3 Elite-Einheiten ab Akt 2/3 und Bosse. Alle Namen und Beschreibungen sind 💡-Entwürfe
+in `localization/text.csv` (`UNIT_<ID>_NAME/_DESC`).
 
-### Der Drache ❓
-Chaos und Feuer, eigene Fraktion. ✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**, die sich
-wieder zusammensetzen wollen. Myrkur jagt die Splitter. ✅ **Die Dämonen dienen dem Drachen** und bringen ihm
-die Splitter (u. a. Mak'gorax, Surt). Einheiten 💡: Dämonen, Splitterträger, erwachte Splitter (Feuerbrut),
-Drachenkinder. ❓ Nur Gegner, oder als DLC spielbar?
+**Traits** (Baukasten, `UnitTrait`): Zerfall, Heilaura, Gepanzert (weniger Turmschaden), Regeneration, Brand,
+Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird oder selbst zuschlägt), Raserei.
 
-✅ `myr_imp` und `myr_demon_lord` (Dämonen, Bilder aus Eldmyrdur) ziehen in die Drachen-Fraktion `drc_` um (M8). Myrkur bekommt eigene Myrk-Einheiten.
+| Roster | Nahkampf / Fernkampf / Flieger / Attentäter / Belagerer | Elite | Bosse |
+|---|---|---|---|
+| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst |
+| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt |
+| **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt) |
+| **Heer von Zireal** `zir_` | Fußsoldat, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin |
+| **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Harkim (Phase 2: Drachensplitter) |
+
+✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**. ✅ **Die Dämonen dienen dem Drachen** und bringen ihm
+die Splitter (u. a. Mak'gorax, Surt). ✅ `myr_imp`/`myr_demon_lord` heißen jetzt `drc_imp`/`drc_demon_lord`.
+❓ Drache nur Gegner, oder als DLC spielbar? ✅ Helden der Spielfraktionen treten als **benannte Bosse** auf (eigene Einheiten, teamneutral).
 
 ### Weitere Feinde je Feldzug 💡
 | Feldzug | Feind |
 |---|---|
-| Zirael | Gol'dagath (Krieg ab Band 1) + Myrkur |
-| Gol'dagath | Myrks an der Spalte, Feuerkopfs Leute, später Zirael |
-| Azar | Harkims erweckte Tote und Besessene. ✅ Harkim = von Myrkur korrumpierter Splitterträger → 💡 Gegner unter Myrkur, Boss mit Drachensplitter-Phase |
+| Zirael | Myrkur, Dämonen in den Rückblenden, ab Akt 2 Gol'dagath-Clans |
+| Gol'dagath | Myrks an der Spalte, Feuerkopfs Leute (Gol'dagath-Roster), ab Akt 2 Zireal |
+| Azar | Harkims Erweckte und Besessene, Palastwachen. ✅ Harkim = von Myrkur korrumpierter Splitterträger → Boss mit Drachensplitter-Phase |
+
 
 ---
 

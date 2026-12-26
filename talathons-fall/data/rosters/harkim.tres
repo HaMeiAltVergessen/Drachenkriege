@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=15 format=3]
+
+[ext_resource type="Resource" path="res://data/units/hrk_possessed.tres" id="1_k55f7"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_iv33f"]
+[ext_resource type="Resource" path="res://data/units/hrk_palace_captain.tres" id="3_k6cnt"]
+[ext_resource type="Resource" path="res://data/units/hrk_harkim.tres" id="4_yl1w6"]
+[ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="5_rh3cn"]
+[ext_resource type="Resource" path="res://data/units/hrk_palace_guard.tres" id="6_y8puu"]
+[ext_resource type="Resource" path="res://data/units/hrk_necromancer.tres" id="7_7j7in"]
+[ext_resource type="Resource" path="res://data/units/hrk_carrion.tres" id="8_j7wtu"]
+[ext_resource type="Resource" path="res://data/units/hrk_risen.tres" id="9_6ajai"]
+[ext_resource type="Resource" path="res://data/units/hrk_grave_archer.tres" id="10_euqlj"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_roster.gd" id="11_kmp4n"]
+[ext_resource type="Resource" path="res://data/units/hrk_bone_giant.tres" id="12_8s2ks"]
+
+[sub_resource type="Resource" id="Resource_l7vpv"]
+script = ExtResource("5_rh3cn")
+role = "melee"
+unit = ExtResource("6_y8puu")
+min_act = 2
+share = 0.3
+
+[sub_resource type="Resource" id="Resource_cskh7"]
+script = ExtResource("5_rh3cn")
+role = "ranged"
+unit = ExtResource("7_7j7in")
+min_act = 2
+share = 0.35
+
+[resource]
+script = ExtResource("11_kmp4n")
+id = "harkim"
+name_key = "ROSTER_HARKIM_NAME"
+color = Color(0.4, 0.62, 0.42, 1)
+melee = ExtResource("9_6ajai")
+ranged = ExtResource("10_euqlj")
+flyer = ExtResource("8_j7wtu")
+assassin = ExtResource("1_k55f7")
+siege = ExtResource("12_8s2ks")
+elites = Array[ExtResource("5_rh3cn")]([SubResource("Resource_l7vpv"), SubResource("Resource_cskh7")])
+bosses = Array[ExtResource("2_iv33f")]([ExtResource("3_k6cnt"), ExtResource("4_yl1w6")])
+summons = Array[ExtResource("2_iv33f")]([])

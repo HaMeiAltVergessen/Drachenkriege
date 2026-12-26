@@ -666,6 +666,7 @@ func _hit(attacker: Object, target: Object, atk: float) -> void:
 		if armor != null and attacker is SimBuilding:
 			amount *= clampf(1.0 - armor.value, 0.0, 1.0)
 	if attacker is SimUnit:
+		attacker.revealed = true   # striking breaks stealth
 		var burn: UnitTrait = attacker.get_trait(Enums.TraitKind.BURN)
 		if burn != null:
 			target.burn_dps = maxf(target.burn_dps, burn.value)

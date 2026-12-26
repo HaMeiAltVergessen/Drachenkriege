@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_h5a40"]
+[ext_resource type="Script" path="res://scripts/resources/boss_ability.gd" id="2_p2sxn"]
+[ext_resource type="Resource" path="res://data/units/zir_templar.tres" id="3_l601a"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="4_0jk1f"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="5_hq1as"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="6_x8dmm"]
+
+[sub_resource type="Resource" id="Resource_uh7bc"]
+script = ExtResource("2_p2sxn")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 10.0
+first_delay = 4.0
+power = 1.5
+radius = 1.8
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_xo3xt"]
+script = ExtResource("2_p2sxn")
+kind = 3
+name_key = "BOSS_SKILL_LEAP"
+cooldown = 14.0
+first_delay = 7.0
+power = 1.5
+radius = 1.5
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_kqyfg"]
+script = ExtResource("1_h5a40")
+hp_threshold = 1.0
+abilities = Array[ExtResource("2_p2sxn")]([SubResource("Resource_uh7bc"), SubResource("Resource_xo3xt")])
+announce_key = ""
+
+[sub_resource type="Resource" id="Resource_5kjni"]
+script = ExtResource("2_p2sxn")
+kind = 2
+name_key = "BOSS_SKILL_SHIELD"
+cooldown = 18.0
+first_delay = 1.0
+power = 0.3
+radius = 1.5
+duration = 6.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_ktafw"]
+script = ExtResource("2_p2sxn")
+kind = 0
+name_key = "BOSS_SKILL_SUMMON"
+cooldown = 14.0
+first_delay = 3.0
+power = 1.0
+radius = 1.5
+duration = 5.0
+summon_unit = ExtResource("3_l601a")
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_6edfx"]
+script = ExtResource("1_h5a40")
+hp_threshold = 0.6
+abilities = Array[ExtResource("2_p2sxn")]([SubResource("Resource_5kjni"), SubResource("Resource_ktafw")])
+announce_key = "BOSS_PHASE_LORIN_1"
+
+[sub_resource type="Resource" id="Resource_av5rj"]
+script = ExtResource("2_p2sxn")
+kind = 4
+name_key = "BOSS_SKILL_ENRAGE"
+cooldown = 14.0
+first_delay = 0.5
+power = 0.9
+radius = 1.5
+duration = 10.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_sj1e7"]
+script = ExtResource("2_p2sxn")
+kind = 1
+name_key = "BOSS_SKILL_SLAM"
+cooldown = 7.0
+first_delay = 2.0
+power = 1.8
+radius = 2.2
+duration = 5.0
+summon_count = 2
+
+[sub_resource type="Resource" id="Resource_htq8w"]
+script = ExtResource("1_h5a40")
+hp_threshold = 0.25
+abilities = Array[ExtResource("2_p2sxn")]([SubResource("Resource_av5rj"), SubResource("Resource_sj1e7")])
+announce_key = "BOSS_PHASE_LORIN_2"
+
+[resource]
+script = ExtResource("4_0jk1f")
+id = "zir_boss_lorin"
+name_key = "UNIT_ZIR_BOSS_LORIN_NAME"
+desc_key = "UNIT_ZIR_BOSS_LORIN_DESC"
+faction_id = "zireal"
+target_class = 0
+max_hp = 12000
+attack = 260
+defense = 55
+attack_interval = 1.7
+move_speed = 0.4
+attack_range = 1.0
+is_ranged = false
+block_weight = 3
+block_capacity = 1
+holds_line = false
+leak_damage = 3
+bounty = 20
+is_boss = true
+traits = Array[ExtResource("6_x8dmm")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_h5a40")]([SubResource("Resource_kqyfg"), SubResource("Resource_6edfx"), SubResource("Resource_htq8w")])
+visual_scale = 1.8
+token = ExtResource("5_hq1as")

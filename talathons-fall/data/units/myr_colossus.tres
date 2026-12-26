@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
 
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_1tggh"]
 [ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_n4d55"]
 [ext_resource type="Texture2D" path="res://assets/units/enemies/bone_colossus_face.png" id="2_o0gyj"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="4_tdher"]
 
 [resource]
 script = ExtResource("1_n4d55")
 id = "myr_colossus"
 name_key = "UNIT_MYR_COLOSSUS_NAME"
+desc_key = "UNIT_MYR_COLOSSUS_DESC"
 faction_id = "myrkur"
 target_class = 4
 max_hp = 1300
@@ -18,8 +21,12 @@ attack_range = 1.6
 is_ranged = false
 block_weight = 2
 block_capacity = 1
+holds_line = false
 leak_damage = 2
 bounty = 4
 is_boss = false
+traits = Array[ExtResource("4_tdher")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_1tggh")]([])
 visual_scale = 1.3
 token = ExtResource("2_o0gyj")

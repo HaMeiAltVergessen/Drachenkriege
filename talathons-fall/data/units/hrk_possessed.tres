@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_x2ffb"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_3f25x"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_qp8a1"]
+
+[sub_resource type="Resource" id="Resource_a3uu5"]
+script = ExtResource("3_qp8a1")
+kind = 7
+value = 0.5
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("2_3f25x")
+id = "hrk_possessed"
+name_key = "UNIT_HRK_POSSESSED_NAME"
+desc_key = "UNIT_HRK_POSSESSED_DESC"
+faction_id = "harkim"
+target_class = 3
+max_hp = 400
+attack = 85
+defense = 10
+attack_interval = 1.3
+move_speed = 1.3
+attack_range = 1.2
+is_ranged = false
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 2
+is_boss = false
+traits = Array[ExtResource("3_qp8a1")]([SubResource("Resource_a3uu5")])
+threat = 1.0
+boss_phases = Array[ExtResource("1_x2ffb")]([])
+visual_scale = 1.0

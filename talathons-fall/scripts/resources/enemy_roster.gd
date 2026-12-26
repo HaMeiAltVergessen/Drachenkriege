@@ -23,6 +23,8 @@ const ROLE_CLASS := {
 @export var elites: Array[RosterElite] = []
 ## Bosses, roughly in act order (boss_for() clamps).
 @export var bosses: Array[UnitData] = []
+## Units that only appear through traits or boss skills (SPLIT children, summons).
+@export var summons: Array[UnitData] = []
 
 
 func base(role: String) -> UnitData:
@@ -53,7 +55,7 @@ func all_units() -> Array[UnitData]:
 	for e in elites:
 		if e.unit != null and e.unit not in out:
 			out.append(e.unit)
-	for b in bosses:
+	for b in bosses + summons:
 		if b != null and b not in out:
 			out.append(b)
 	return out

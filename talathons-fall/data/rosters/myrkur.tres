@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=17 format=3]
+
+[ext_resource type="Resource" path="res://data/units/myr_wraith.tres" id="1_mfdug"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_qbtr6"]
+[ext_resource type="Resource" path="res://data/units/myr_light_herald.tres" id="3_0t0te"]
+[ext_resource type="Resource" path="res://data/units/myr_myrk_lord.tres" id="4_m1wxi"]
+[ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="5_35w13"]
+[ext_resource type="Resource" path="res://data/units/myr_myrk_brood.tres" id="6_mra0k"]
+[ext_resource type="Resource" path="res://data/units/myr_light_priest.tres" id="7_mufsi"]
+[ext_resource type="Resource" path="res://data/units/myr_deep_myrk.tres" id="8_egceu"]
+[ext_resource type="Resource" path="res://data/units/myr_gargoyle.tres" id="9_cih7x"]
+[ext_resource type="Resource" path="res://data/units/myr_myrk.tres" id="10_ha2y7"]
+[ext_resource type="Resource" path="res://data/units/myr_hexer.tres" id="11_1t8fq"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_roster.gd" id="12_5vrex"]
+[ext_resource type="Resource" path="res://data/units/myr_colossus.tres" id="13_ek4vx"]
+
+[sub_resource type="Resource" id="Resource_ieyxe"]
+script = ExtResource("5_35w13")
+role = "melee"
+unit = ExtResource("6_mra0k")
+min_act = 2
+share = 0.3
+
+[sub_resource type="Resource" id="Resource_7s6hh"]
+script = ExtResource("5_35w13")
+role = "ranged"
+unit = ExtResource("7_mufsi")
+min_act = 2
+share = 0.35
+
+[sub_resource type="Resource" id="Resource_p5b7o"]
+script = ExtResource("5_35w13")
+role = "siege"
+unit = ExtResource("8_egceu")
+min_act = 3
+share = 0.5
+
+[resource]
+script = ExtResource("12_5vrex")
+id = "myrkur"
+name_key = "ROSTER_MYRKUR_NAME"
+color = Color(0.55, 0.25, 0.7, 1)
+melee = ExtResource("10_ha2y7")
+ranged = ExtResource("11_1t8fq")
+flyer = ExtResource("9_cih7x")
+assassin = ExtResource("1_mfdug")
+siege = ExtResource("13_ek4vx")
+elites = Array[ExtResource("5_35w13")]([SubResource("Resource_ieyxe"), SubResource("Resource_7s6hh"), SubResource("Resource_p5b7o")])
+bosses = Array[ExtResource("2_qbtr6")]([ExtResource("3_0t0te"), ExtResource("4_m1wxi")])
+summons = Array[ExtResource("2_qbtr6")]([])

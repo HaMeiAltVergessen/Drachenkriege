@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_2jfrv"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_11kwd"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_8txbc"]
+
+[sub_resource type="Resource" id="Resource_ywbre"]
+script = ExtResource("3_8txbc")
+kind = 3
+value = 18.0
+power = 0.5
+radius = 1.5
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("2_11kwd")
+id = "myr_deep_myrk"
+name_key = "UNIT_MYR_DEEP_MYRK_NAME"
+desc_key = "UNIT_MYR_DEEP_MYRK_DESC"
+faction_id = "myrkur"
+target_class = 4
+max_hp = 2200
+attack = 190
+defense = 40
+attack_interval = 2.6
+move_speed = 0.45
+attack_range = 1.6
+is_ranged = false
+block_weight = 2
+block_capacity = 1
+holds_line = false
+leak_damage = 2
+bounty = 6
+is_boss = false
+traits = Array[ExtResource("3_8txbc")]([SubResource("Resource_ywbre")])
+threat = 1.6
+boss_phases = Array[ExtResource("1_2jfrv")]([])
+visual_scale = 1.4

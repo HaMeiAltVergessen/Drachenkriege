@@ -13,6 +13,13 @@ func _run() -> void:
 			_check(h.name_key, "hero %s" % h.id)
 		for u in ContentDB.units.values():
 			_check(u.name_key, "unit %s" % u.id)
+			_check(u.desc_key, "unit %s desc" % u.id)
+			_check_boss(u)
+		for r in ContentDB.rosters.values():
+			_check(r.name_key, "roster %s" % r.id)
+		for t in Enums.TraitKind.values():
+			_check(Enums.trait_name_key(t), "trait")
+			_check(Enums.trait_name_key(t) + "_DESC", "trait desc")
 		for t in ContentDB.towers.values():
 			_check(t.name_key, "tower %s" % t.id)
 		for b in ContentDB.barracks.values():

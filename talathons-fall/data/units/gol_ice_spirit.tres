@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_vtw5o"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_vyi0n"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_6bm0c"]
+
+[resource]
+script = ExtResource("2_vyi0n")
+id = "gol_ice_spirit"
+name_key = "UNIT_GOL_ICE_SPIRIT_NAME"
+desc_key = "UNIT_GOL_ICE_SPIRIT_DESC"
+faction_id = "goldagath"
+target_class = 2
+max_hp = 340
+attack = 45
+defense = 5
+attack_interval = 1.6
+move_speed = 1.2
+attack_range = 1.5
+is_ranged = true
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 2
+is_boss = false
+traits = Array[ExtResource("3_6bm0c")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_vtw5o")]([])
+visual_scale = 1.0

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_rny6j"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_gub8v"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="3_0b6vc"]
+
+[sub_resource type="Resource" id="Resource_ql6of"]
+script = ExtResource("3_0b6vc")
+kind = 1
+value = 40.0
+power = 0.5
+radius = 1.8
+interval = 4.0
+duration = 3.0
+count = 2
+
+[resource]
+script = ExtResource("2_gub8v")
+id = "zir_field_healer"
+name_key = "UNIT_ZIR_FIELD_HEALER_NAME"
+desc_key = "UNIT_ZIR_FIELD_HEALER_DESC"
+faction_id = "zireal"
+target_class = 1
+max_hp = 380
+attack = 30
+defense = 5
+attack_interval = 2.0
+move_speed = 0.75
+attack_range = 2.0
+is_ranged = true
+block_weight = 1
+block_capacity = 1
+holds_line = false
+leak_damage = 1
+bounty = 3
+is_boss = false
+traits = Array[ExtResource("3_0b6vc")]([SubResource("Resource_ql6of")])
+threat = 2.0
+boss_phases = Array[ExtResource("1_rny6j")]([])
+visual_scale = 1.0

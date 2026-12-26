@@ -95,4 +95,7 @@ static func _rect(img: Image, x: int, y: int, w: int, h: int, col: Color) -> voi
 
 static func _faction_color(fid: String) -> Color:
 	var f := ContentDB.get_faction(fid) if ContentDB != null else null
-	return f.color if f != null else Color(0.45, 0.45, 0.5)
+	if f != null:
+		return f.color
+	var r := ContentDB.get_roster(fid) if ContentDB != null else null
+	return r.color if r != null else Color(0.45, 0.45, 0.5)

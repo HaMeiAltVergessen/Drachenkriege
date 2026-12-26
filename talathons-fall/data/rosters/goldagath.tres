@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EnemyRoster" load_steps=16 format=3]
+
+[ext_resource type="Resource" path="res://data/units/gol_cliff_jumper.tres" id="1_fgbs2"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_j56wc"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_feuerkopf.tres" id="3_xumqn"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_grom.tres" id="4_21d4l"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_iskor.tres" id="5_d0wwt"]
+[ext_resource type="Script" path="res://scripts/resources/roster_elite.gd" id="6_gdw6u"]
+[ext_resource type="Resource" path="res://data/units/gol_hall_guard.tres" id="7_rio2r"]
+[ext_resource type="Resource" path="res://data/units/gol_berserker.tres" id="8_d453p"]
+[ext_resource type="Resource" path="res://data/units/gol_ice_spirit.tres" id="9_ypdw5"]
+[ext_resource type="Resource" path="res://data/units/gol_clan_warrior.tres" id="10_npkwl"]
+[ext_resource type="Resource" path="res://data/units/gol_spear_thrower.tres" id="11_jo865"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_roster.gd" id="12_3nwtf"]
+[ext_resource type="Resource" path="res://data/units/gol_ram_crew.tres" id="13_cj8lg"]
+
+[sub_resource type="Resource" id="Resource_7fx3a"]
+script = ExtResource("6_gdw6u")
+role = "melee"
+unit = ExtResource("7_rio2r")
+min_act = 2
+share = 0.3
+
+[sub_resource type="Resource" id="Resource_ameo8"]
+script = ExtResource("6_gdw6u")
+role = "assassin"
+unit = ExtResource("8_d453p")
+min_act = 2
+share = 0.4
+
+[resource]
+script = ExtResource("12_3nwtf")
+id = "goldagath"
+name_key = "ROSTER_GOLDAGATH_NAME"
+color = Color(0.45, 0.72, 0.9, 1)
+melee = ExtResource("10_npkwl")
+ranged = ExtResource("11_jo865")
+flyer = ExtResource("9_ypdw5")
+assassin = ExtResource("1_fgbs2")
+siege = ExtResource("13_cj8lg")
+elites = Array[ExtResource("6_gdw6u")]([SubResource("Resource_7fx3a"), SubResource("Resource_ameo8")])
+bosses = Array[ExtResource("2_j56wc")]([ExtResource("3_xumqn"), ExtResource("4_21d4l"), ExtResource("5_d0wwt")])
+summons = Array[ExtResource("2_j56wc")]([])

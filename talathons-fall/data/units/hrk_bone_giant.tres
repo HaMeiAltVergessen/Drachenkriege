@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_phase.gd" id="1_yx648"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="2_dj8qq"]
+[ext_resource type="Texture2D" path="res://assets/units/enemies/bone_colossus_face.png" id="3_q1sgv"]
+[ext_resource type="Script" path="res://scripts/resources/unit_trait.gd" id="4_su360"]
+
+[resource]
+script = ExtResource("2_dj8qq")
+id = "hrk_bone_giant"
+name_key = "UNIT_HRK_BONE_GIANT_NAME"
+desc_key = "UNIT_HRK_BONE_GIANT_DESC"
+faction_id = "harkim"
+target_class = 4
+max_hp = 1500
+attack = 160
+defense = 30
+attack_interval = 2.6
+move_speed = 0.5
+attack_range = 1.6
+is_ranged = false
+block_weight = 2
+block_capacity = 1
+holds_line = false
+leak_damage = 2
+bounty = 5
+is_boss = false
+traits = Array[ExtResource("4_su360")]([])
+threat = 1.0
+boss_phases = Array[ExtResource("1_yx648")]([])
+visual_scale = 1.35
+token = ExtResource("3_q1sgv")
