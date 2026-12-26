@@ -450,9 +450,20 @@ below by dying embers, fascination and fear in her eyes. [CUTSCENE] [STIL]
 #### Akt 2 und 3 — Schlüsselbilder 💡
 | ID | Moment | Prompt |
 |---|---|---|
-| `cs_gol_a2_intro` | Krieg gegen Zirael | `Two armies on a frozen plain at dawn, golden banners on one side, red sun banners and bone standards on the other, a young woman with twin swords walking alone into the space between. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_intro` | Zwei Fronten | `Two armies on a frozen plain at dawn, golden banners on one side, red sun banners and bone standards on the other, a young woman with twin swords walking alone into the space between, far behind her a black rift in the mountains. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_01_2` | Surts Axt im Feuer | `A huge ancient battle axe lying in the topmost fire of a wooden mountain, its iron glowing but not melting, [ILLYA] sitting beside it with her knees drawn up. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_04_1` | Plateau der Geister | `A high ice plateau with a circle of standing stones, translucent spirits of ice screaming in the wind, an old shaman woman holding a staff against black creatures climbing over the cliff edge. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_08_1` | Thûr Dråck | `A circle of famed northern warriors shoulder to shoulder in a great dark hall, in the middle [ILLYA] facing [BLUTSONNE], torches, breath steaming. [CUTSCENE] [STIL]` |
 | `cs_gol_a2_choice` | Seitenwahl | `[ILLYA] standing waist-deep in black water, before her a giant pale Myrk eye offering cold violet light, behind her the shadow of a dragon of fire, she has to choose. [CUTSCENE] [STIL]` |
-| `cs_gol_a3_myth` | Finale: Illya (Mythos) | `[ILLYA_DRACUL] on top of the burning wooden mountain in the hall of fires, her clan raising weapons below. [CUTSCENE] [STIL]` |
+| `cs_gol_a3_dark` | Der Raub | `A cold morning in a timber chamber, [ILLYA] fully dressed in furs standing at the window, her eyes glowing white, embers flowing into her hand, in the background [LORIN] in his cloak sitting slumped against the wall, exhausted. [CUTSCENE] [STIL]` |
+| `cs_gol_a3n_07_1` | Vier Männer auf dem Eis | `Four men walking across endless ice toward the viewer: a gaunt giant with a rusty greatsword, a short very broad man with a tower shield carrying a small barrel, a white-haired man with a spear, an old one-eyed man with a round shield. [CUTSCENE] [STIL]` |
+| `cs_gol_a3n_end` | Das Ei (Finsternis) | `A throne of bones in a dark hall, a round black egg with a faint inner glow lying on it, [ILLYA] with white eyes standing protectively in front of it. [CUTSCENE] [STIL]` |
+| `cs_gol_a3_chaos` | Schnee schmilzt | `Night over a northern city of black stone, snow sliding from all roofs at once, steam rising, warm orange light behind one window high in the palace. [CUTSCENE] [STIL]` |
+| `cs_gol_a3c_07_1` | Fala im Wasser | `A giant black-haired warrior standing knee-deep in black water, a greatsword with burning red runes in his hand, behind him hundreds of pale eyes opening in the dark sea. [CUTSCENE] [STIL]` |
+| `cs_gol_a3c_end` | Ins Schwarze Wasser | `[ILLYA] walking alone into a black sea without looking back, the water around her steaming, small figures on the shore behind her. [CUTSCENE] [STIL]` |
+| `cs_gol_a3_myth` | Poster: Illya (Mythos) | `[ILLYA_DRACUL] on top of the burning wooden mountain in the hall of fires, her clan raising weapons below. [CUTSCENE] [STIL]` |
+
+💡 Alle übrigen Bild-IDs der 31 Karten stehen in `tools/campaign_story_gol.gd` (je Karte Intro `_1` und Outro `_2`).
 
 ### 2.3 Azar
 

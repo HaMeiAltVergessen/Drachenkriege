@@ -163,15 +163,16 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [ ] 🧑 Akt 2 und beide Enden anspielen, Texte korrigieren (alle Entwürfe 💡), Schwierigkeit einschätzen (der Bot holt überall 3 Sterne).
 - *Done:* Zirael ist auf PC durchspielbar, beide Enden sind erreichbar. Android-Build folgt in M12.
 
-## ❄️ M10 — Feldzug Gol'dagath
+## ❄️ M10 — Feldzug Gol'dagath ✅
 *Ziel: Zweiter Feldzug auf denselben 24 Layouts, eigenes Spielgefühl.*
-- [ ] 🤖 Fraktion `gol`: Material *Myrk-Augen*, 4 Städte (Thorg i dalkum, Holzstadt, Vatnsborg, Furu Borg), Tileset-Reskin.
-- [ ] 🤖 Helden nach `FACTIONS.md`: Grom (Starter), Iskor, Reithur, Eisgeist-Schamane, Fala, Arnora, **Illya (Mythos)**; Fähigkeiten inkl. Dracul-Modus.
-- [ ] 🤖 2 Kasernen (Clankrieger, Klippenspringer), 2 Türme (Pfahlwall, Feuerstelle der Halle).
-- [ ] 🤖 24 Wellensets (Myrks an der Spalte, Feuerkopfs Leute, ab Akt 2 Zirael), Story- und Dialog-Entwürfe nach `STORY.md`.
-- [ ] 🧑 Texte korrigieren. (✅ Arnora ist Verbündete und wird über die Story Legende.)
-- [ ] 🤝 Fraktionsidentität: gleiche Rollen, spürbar andere Werkzeuge.
-- *Done:* Gol'dagath ist vollständig durchspielbar und fühlt sich anders an als Zirael.
+- [x] 🤖 **Systeme**: Feuerblut (`blood_rage`), Dracul-Form mit Aufladung durch Kills (`AbilityKind.FORM`, `charge_kills`), mehrere Bosse je Karte mit eigener Leiste, Gegnerstärke je Karte (`WaveSet.enemy_strength`), Seitenwahl-Texte je Feldzug, Spielstand v5.
+- [x] 🤖 **Fraktion**: Material *Myrk-Augen*, 4 Städte, 2 Kasernen, 2 Türme, 3 eigene Gegenstände. Öffnet mit Ziraels Seitenwahl.
+- [x] 🤖 **Helden**: Grom (Starter), Iskor, Reithur, Thora, Fala, Arnora, **Illya (Mythos)**.
+- [x] 🤖 **31 Karten** mit beiden Akt-3-Seiten, neue Bosse (Arnora, Blutsonne, Regin, Reithur, Fala, Lorin, Hauptmann Thorgrimm). Generator für mehrere Feldzüge (`tools/campaign_gol.gd`).
+- [x] 🤖 **Texte** DE und EN: Intro und Outro je Karte, Akt-Szenen, Boss-Dialoge, 8 Gespräche in der Basis.
+- [x] 🤖 **Balance beider Feldzüge angehoben**: Akt 2 und 3 über die Stärke der einzelnen Gegner (bis 2,0×). Mehr Gegner allein machten es kaum schwerer, weil sie Beute bringen. Der Bot gewinnt alle 63 Karten, meist weiter mit 3 Sternen: Zwischen „ohne Verlust" und „verloren" liegt bei ihm nur ein schmaler Bereich.
+- [ ] 🧑 Texte korrigieren, beide Enden anspielen, Schwierigkeit einschätzen (gesammelt nach M12).
+- *Done:* Gol'dagath ist vom Anfang bis zu beiden Enden durchspielbar und fühlt sich anders an als Zirael.
 
 ## 🔥 M11 — Feldzug Azar
 *Ziel: Dritter Feldzug; Lore-Lücken werden mit Entwürfen überbrückt, nicht abgewartet.*

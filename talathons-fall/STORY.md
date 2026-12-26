@@ -90,25 +90,47 @@ Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 
 ## Gol'dagath — Illya und ihr Gefolge
 **Feinde:** Myrks (Myrkur), Feuerkopfs Leute, ab Akt 2 Zirael. **Grundmotiv:** Eine, die kein Mensch mehr ist,
-und die Frage, wofür sie kämpft.
+und die Frage, wofür sie kämpft. ✅ Es ist **derselbe Krieg wie in Zirael**, von der anderen Seite und an **zwei Fronten**:
+Myrkurs Invasion aus dem höchsten Norden und Ziraels Heer aus dem Süden. Illya ist deshalb nur an Schlüsselstellen Gast.
+Hintergrund (Eldglodi, Surt, Vargo, Relikt): `LORE.md` §4. Umgesetzt in M10, alle Texte sind 💡 bis zur Korrektur.
 
 ### Akt 1 — Vom Ende der Welt nach Vatnsborg (9 Karten) 💡
 | Karte | Beat | Beleg |
 |---|---|---|
-| `gol_a1_01` *Die Spalte* | Monatlicher Myrk-Ansturm, Tutorial mit Grom und Iskor | 📖 Kap. 3 |
+| `gol_a1_01` *Die Spalte* | Monatlicher Myrk-Ansturm, Gast Illya | 📖 Kap. 3 |
 | `gol_a1_02` *Das Schwarze Wasser* | Die Myrks sprechen zu Illya („Unser Herr naht") | 📖 Kap. 3 |
 | `gol_a1_03` *Halle der Feuer* | Ein Bote meldet: Ein Nordmann wird in Lassau gefoltert, Zirael droht mit Krieg. Aufbruch | 📖 Kap. 6 |
 | `gol_a1_04` *Der große Eiswall* | Feuerkopfs Handlanger greifen an | 📖 Kap. 6 |
-| `gol_a1_05` *Am Fuß des Ìsnef* | 💡 Echo des Drachen | 📖 Kap. 6, Prolog |
+| `gol_a1_05` *Am Fuß des Ìsnef* | 💡 Echo des Drachen. Grimm erwacht → **Fala** kämpft mit | 📖 Kap. 6, Prolog |
 | `gol_a1_06` *Die Holzstadt* | Bettler, arm und reich. Der Drache knurrt in Illya | 📖 Kap. 12 |
 | `gol_a1_07` *Straße nach Vatnsborg* | 💡 Durch das Heerlager | 📖 Kap. 23 |
 | `gol_a1_08` *Vatnsborg* | Blutsonne schwört die Namhaften auf den Krieg ein | 📖 Kap. 23 |
-| `gol_a1_09` *Tempel des Eises* | Akt-Boss im Dracul-Modus. Begegnung mit Arnora („Dämon") | 📖 Kap. 23, 24 |
+| `gol_a1_09` *Tempel des Eises* | Gast Illya. ✅ Boss **Arnora** unterliegt, unterwirft sich und kommt mit | 📖 Kap. 23, 24 |
 
-### Akt 2 und 3 💡
-Krieg gegen Zirael, Illyas Plan, Blutsonne zu stürzen, Reithurs Suche nach dem Ursprung der Myrks
-→ **Seitenwahl:** Myrkurs „Herr" (Finsternis) gegen den Drachen in ihr (Chaos). Finale: **Illya (Mythos)**.
-Fala und Arnora werden als Legenden über die Story freigeschaltet.
+### Akt 2 — Zwei Fronten (8 Karten)
+| Karte | Beat |
+|---|---|
+| `gol_a2_01` *Surts Schatten* | ✅ Die Nachricht vom Tod des Vaters, dann bricht die Spalte auf (überleben, Gast Illya) |
+| `gol_a2_02` *Die Pässe* | Ziraels Heer kommt |
+| `gol_a2_03` *Slôd hima drauja* | Illya muss zurück an die Spalte, Grom hält drei Pfade allein |
+| `gol_a2_04` *Plateau der Geister* | ✅ Thoras Heimat. „Einer aus deinem Kreis flüstert mit dem Wasser." (Gast Illya) |
+| `gol_a2_05` *Die Heerstraße* | Überfall auf den Nachschub, Mehl für die Holzstadt |
+| `gol_a2_06` *Der verlorene Eiswall* | ✅ Boss **Thorgrimm**, zieht ab. Fala und Etrusial sehen sich an |
+| `gol_a2_07` *Die Holzstadt brennt* | Zwischen zwei Heeren, der König schickt keine Hilfe |
+| `gol_a2_08` *Thûr Dråck* | ✅ Boss **Blutsonne** (Gast Illya). Danach kommt Lorin, und Illya träumt vom Schwarzen Wasser → **Seitenwahl** |
+
+### Akt 3 — zwei Varianten (je 7 Karten)
+| | Finsternis `gol_a3n_*` | Chaos `gol_a3c_*` |
+|---|---|---|
+| 01 | *Die geraubte Glut*: ✅ Boss **Lorin**, flieht | *Das Knurren*: Der Drache redet, Zirael greift an |
+| 02 | *Die Flotte*: Myrks kämpfen auf unserer Seite | *Der Fjord*: auf dem Leviathan (überleben, Gast Lorin) |
+| 03 | *Verschlossene Tore*: Die Clans fürchten ihre Königin | *Falsche Sonne*: Armee des Lichts, ✅ **Falas Verrat** |
+| 04 | *Der Aufstand*: Boss **Regin Skorrisson** | *Der Streiter*: ✅ Boss **Egon** (Gast Illya) |
+| 05 | *Die letzten Feuer*: Die Gefährten versuchen es noch einmal (überleben) | *Heimkehr*: zurück zur Spalte, Tjosen hat das Feuer gehütet |
+| 06 | *Die Schwester*: Boss **Leviathan**. ✅ Danach gehen **Grom, Iskor und Reithur** gemeinsam | *Thorg i dalkum*: Die Mauer hält (überleben, Gast Illya) |
+| 07 | *Vier Männer auf dem Eis*: ✅ Bosse **Reithur, Iskor, Grom, Lorin** → Illya (Mythos, veredelt) | *Der Ertrunkene*: ✅ Boss **Fala** mit Myrk-Armee (Gäste Illya und Lorin) → Illya (Mythos, verderbt) geht ins Schwarze Wasser |
+
+✅ Arnora bleibt in beiden Enden, Fala nur bei Finsternis, 💡 Thora in beiden. Das Ei wird in beiden Enden nur angedeutet.
 
 ---
 

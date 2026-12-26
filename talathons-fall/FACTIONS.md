@@ -58,16 +58,19 @@ mit (Kap. 3) · **Starter** 💡: Grom
 ### Helden (Entwurf)
 | ID 💡 | Figur | Tier | Klasse / Feld | Fähigkeits-Fantasy 💡 | Erwerb |
 |---|---|---|---|---|---|
-| `gol_grom` | **Grom Schwarzwasser** | Champion | Nahkampf, Block 3 / Pfad | Turmschild-Wall, Axtwirbel | Starter |
-| `gol_iskor` | **Iskor Hvitur dautha** | Champion | Fernkampf / Rand | Speerwurf mit Durchschlag | Anwerben |
-| `gol_reithur` | **Reithur ej gor** | Champion | Support (Aura) / Rand oder Pfad | „Der Mann ohne lebende Feinde": Kopfgeld-Bonus und Furcht-Aura | Anwerben |
-| `gol_shaman` | Eisgeist-Schamane `[PH]` | Champion | Support (Heilung oder Verlangsamung) / Rand | Schneesturm | Anwerben |
-| `gol_fala` | **Fala** mit Grimm | Legende | Mischklasse / Pfad | Die Runen erwachen: Lebensraub, Finsternis trieft | Story |
-| `gol_arnora` | **Arnora** | Legende | Fernkampf/Support / Rand | Eisige Stimme: Fluch, Selbstheilung | Story ✅ Verbündete |
-| `gol_illya` | **Illya frá myrkur og eldur** — Drachenmutter (Halbdrache) | Mythos | Nahkampf, Doppelklingen / Pfad | Sprung hinter die Linie, **Dracul-Modus** (der Drache in ihr bricht kurz hervor) | Feldzug-Finale |
+| `gol_grom` | **Grom Schwarzwasser** | Champion | Nahkampf, Block 3 / Pfad | *Axtwirbel*: trifft alle um ihn | Starter |
+| `gol_iskor` | **Iskor Hvitur dautha** | Champion | Fernkampf / Rand | *Weißer Tod*: ein Speerwurf, fünffacher Schaden | Anwerben |
+| `gol_reithur` | **Reithur ej gor** | Champion | Nahkampf, Block 2 / Pfad | *Keine Feinde, die leben*: betäubt aus Furcht | Anwerben |
+| `gol_thora` | ✅ **Thora** vom Plateau der Geister | Champion | Support (Heilung) / Rand | *Ruf der Geister*: große Flächenheilung | Anwerben |
+| `gol_fala` | **Fala** mit Grimm | Legende | Nahkampf, Block 2 / Pfad | *Grimm erwacht*: Fläche mit Lebensraub | nach `gol_a1_05` |
+| `gol_arnora` | **Arnora** | Legende | Fernkampf mit Fläche / Rand | *Eisige Stimme*: Schaden und Selbstheilung | nach `gol_a1_09` ✅ |
+| `gol_illya` | **Illya frá myrkur og eldur** — Drachenmutter (Halbdrache) | Mythos | Nahkampf, Doppelklingen, Block 2 / Pfad | **Dracul-Modus**: lädt durch 12 gefallene Gegner, dann 10 s doppelter Angriff, Fläche und Lebensraub | Feldzug-Finale |
 
-**Truppen/Türme** 💡: Kaserne „Clankrieger" (Blocker), Kaserne „Klippenspringer" (Schaden) · Turm „Pfahlwall"
-(Einzelziel) · Turm „Feuerstelle der Halle" (Fläche oder Furcht). ❓
+✅ **Fraktionsidentität Feuerblut** (`HeroData.blood_rage`): Je weniger Leben, desto mehr Angriff. Illya, Fala und Thora bis +60 %,
+Truppen +50 %, Arnora und die Nordmänner aus anderen Clans +30 %. Heilen kühlt das Blut also ab.
+
+**Truppen/Türme** 💡: Kaserne „Wellenbrecher" (Blocker), Kaserne „Eisbeißer" (Schaden) · Turm „Pfahlwall"
+(Einzelziel) · Turm „Feuerstelle der Halle" (Fläche). Eigene Beute: Klinge aus dem Schwarzen Wasser, Walrossmantel, Trinkhorn der Halle.
 
 ---
 
@@ -97,10 +100,10 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 
 | Roster | Nahkampf / Fernkampf / Flieger / Attentäter / Belagerer | Elite | Bosse |
 |---|---|---|---|
-| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Maske bricht) |
-| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Lorin (`drc_boss_lorin`, Finsternis-Finale) |
-| **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt) |
-| **Heer von Zireal** `zir_` | Landwehr, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin |
+| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Maske bricht), Myrk-Fürstling, **Fala** |
+| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Lorin (`drc_boss_lorin`, Finsternis-Finale; `_robbed` und `_friend` im Gol'dagath-Feldzug) |
+| **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt), Arnora, Blutsonne, Regin Skorrisson, Reithur |
+| **Heer von Zireal** `zir_` | Landwehr, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin, Hauptmann Thorgrimm (`zir_boss_captain`, zieht ab) |
 | **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Harkim (Phase 2: Drachensplitter) |
 
 ✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**. ✅ **Die Dämonen dienen dem Drachen** und bringen ihm

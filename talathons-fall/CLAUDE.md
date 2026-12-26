@@ -18,12 +18,12 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
 - Dateien/Ordner `snake_case`, Klassen `PascalCase` (`class_name`), Konstanten `UPPER_CASE`.
-- Content-IDs: `<fraktion>_<name>` (`zir_warden`, `drc_imp`); Karten `zir_a<akt>_<nr>`, Akt 3 je Seite `zir_a3n_<nr>` (Finsternis, noble) und `zir_a3c_<nr>` (Chaos, corrupt); Layouts `layout_a<akt>_<nr>`.
+- Content-IDs: `<fraktion>_<name>` (`zir_warden`, `drc_imp`); Karten `zir_a<akt>_<nr>` bzw. `gol_a<akt>_<nr>`, Akt 3 je Seite `zir_a3n_<nr>` (Finsternis, noble) und `zir_a3c_<nr>` (Chaos, corrupt); Layouts `layout_a<akt>_<nr>`.
 - Loc-Keys: `HERO_<ID>_NAME`, `UNIT_<ID>_NAME`, `ABILITY_<ID>_NAME/_DESC`, `ITEM_<ID>_NAME`, `MAP_<ID>_NAME`, `UI_*`.
   Platzhaltertexte beginnen mit `[PH]`. Neue Texte immer in `localization/text.csv` (Spalten `keys,de,en`).
 
@@ -42,6 +42,10 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Story-Ablauf: `SceneRouter.goto_match` / `goto_after_match` spielen Intro/Outro je Karte und Akt (`CutsceneData`).
 - Helden je Karte: `WaveSet.guest_heroes` (geliehen, zählen zum Heldenlimit) und `WaveSet.absent_heroes` (gehören dem Spieler, sind hier aber nicht dabei). Nie aus dem Roster löschen, sonst brechen alte Karten und die zweite Seite.
 - Die zweite Akt-3-Seite öffnet nach dem Finale der gewählten (`GameState.is_side_open`, aus `cleared` abgeleitet).
+- Ein Feldzug = Akte + Basisgespräche als Daten im Generator (`_patch_faction`) + `FactionData`. Szenen-IDs mit `gol_` kommen aus `campaign_story_gol.gd`.
+- Schwierigkeit einer Karte: zuerst `WaveSet.enemy_strength` (HP und Angriff je Gegner). Mehr Gegner bringen auch mehr Beute und helfen dem Spieler oft sogar.
+- Feuerblut (`blood_rage`) und Formen (`AbilityKind.FORM`, Laden über `charge_kills`) gelten nur für die Spielerseite.
+- `KILL_BOSS` endet erst, wenn auch die Bosse späterer Wellen gefallen sind (`escorts` im Generator).
 - `AbilityKind` und andere gespeicherte Enums nur am Ende erweitern (`.tres` speichert die Zahl).
 
 ## Tests

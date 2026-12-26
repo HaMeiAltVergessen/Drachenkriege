@@ -107,7 +107,7 @@ bestätigt · ❓ offen.
   „taucht".
 - ✅ **Die Dämonen dienen dem Drachen** und wollen ihm die Splitter überbringen. Sie gehören damit zur
   Fraktion des Drachen.
-- ✅ **Surt** ist ein Dämon und Illyas Vater.
+- ✅ **Surt** ist ein Dämon und Illyas Vater. Er lebte in Thorg i dalkum und starb im Süden (siehe Abschnitt 4).
 
 ### Orte zwischen den Reichen
 - 📖 **Reich der Nebel / das verfluchte Land**: seit Jahrhunderten tot, ewiger Nebel, Nässe, Kälte.
@@ -164,6 +164,8 @@ Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin 
 - Etrusial ist eine der **mächtigsten Waffen Myrkurs**, versiegelt und verschmolzen mit einem jungen Mann. Myrkur jagt ihn.
 - Er wuchs in einem **geschützten Hain** auf. Lorin und Myrkur fanden ihn dort **gleichzeitig**. Seine **Mutter opferte sich**,
   damit Lorin und Etrusial entkommen konnten. Danach zog Lorin ihn auf.
+- ✅ **Vater: Vargo**, ein Sohn des einen Drachen aus Thorg i dalkum. Er versiegelte Myrkurs Relikt in seinem **ungeborenen Sohn**
+  (siehe Abschnitt 4). Etrusial *ist* also das Relikt, nach dem das Dorf seit 20 Jahren sucht. Im Spiel weiß das niemand.
 - 💡 Der „Meister", den Etrusial laut der Stimme finden wird, bevor er Lorin töten will *(Prolog)*, ist damit **Myrkur**.
   Seine Abwesenheit *(Kap. 14)* wäre das Rufen des Meisters.
 - ❓ Seine Mutter ist als Mutter von Lorins Neffen vermutlich Lorins Schwester (oder Schwägerin). Name?
@@ -187,6 +189,17 @@ Slôd hima drauja. **Kultur:** Clans, Häuptlinge, Skalden und Lieder über Tate
 Norden". Viele spüren keine Kälte und keinen Schmerz.
 📖 Zeitrechnung: Gezählt wird in **Anstürmen** (ein Myrk-Ansturm pro Monat). ❓ Illya rechnet „120 Anstürme ≈
 20 Südländer-Jahre" — das passt nicht zu einem Ansturm pro Monat.
+
+### Thorg i dalkum und die Eldglodi ✅
+- Das nördlichste Dorf der Welt. **Alle Bewohner sind Halbdämonen** und nennen sich **Eldglodi („Feuerblut")**. Seit Jahrhunderten
+  halten sie an der Spalte die Myrks auf.
+- **Feuerblut:** Je weniger Leben ihnen bleibt, desto heißer brodelt ihr Blut und desto verbissener kämpfen sie.
+- **Das Relikt:** Dem Dorf wurde ein Relikt Myrkurs gestohlen. Vor rund 20 Jahren zogen **Surt, Vargo und die neun besten Krieger**
+  nach Süden, um es zurückzuholen. Es ging schief: Vargo versiegelte das Relikt in seinem ungeborenen Sohn (**Etrusial**) und
+  tötete Surt dabei **aus Versehen**. ⚠️ **Im Spiel weiß das niemand**, auch nicht, dass es Vargo war. Erlaubt sind nur Andeutungen.
+- **Vargo** ist ein Sohn des einen Drachen, kein Splitterträger. Illya und er mochten sich nicht.
+- **Plateau der Geister:** Hier leben die mächtigsten Schamanen des Nordens und bilden aus. **Thora** 💡 kommt von dort.
+- ✅ **Zwei Fronten:** Während Zirael von Süden kommt, beginnt aus dem höchsten Norden Myrkurs Invasion.
 
 ### Clans des Nordens des Nordens 📖
 | Clan | Häuptling (heute) | Merkmal |
@@ -213,13 +226,13 @@ Norden". Viele spüren keine Kälte und keinen Schmerz.
 | Figur | Kurzprofil | Beleg |
 |---|---|---|
 | **Illya frá myrkur og eldur** | POV, siehe Abschnitt 6. | Kap. 3, 6, 12, 23, 24 |
-| **Fala** | Riese (einen Kopf größer als Illya), schwarze Haare, matt-violette bzw. pechschwarze Augen, fast nie ein Wort, lacht nie. Bewegt sich unhörbar, spürt offenbar keine Kälte. Zweihänder **Grimm** aus dem Schwarzen Wasser (rote Runen, triefende Finsternis, kreischt wie irres Lachen), Thron aus Wurzelholz. Seltsame Aura. Illya fühlt sich zu ihm hingezogen. | Kap. 3 |
+| **Fala** | Riese (einen Kopf größer als Illya), schwarze Haare, matt-violette bzw. pechschwarze Augen, fast nie ein Wort, lacht nie. Bewegt sich unhörbar, spürt offenbar keine Kälte. Zweihänder **Grimm** aus dem Schwarzen Wasser (rote Runen, triefende Finsternis, kreischt wie irres Lachen), Thron aus Wurzelholz. Seltsame Aura. Illya fühlt sich zu ihm hingezogen. ✅ Aus Thorg i dalkum. Myrks zogen ihn als Kind ins Wasser, er hat sich „angeblich" selbst befreit. Seitdem ist er **befallen und Myrkurs Spion**. | Kap. 3 |
 | **Grom Schwarzwasser** | Klein, aber so breit wie Illya groß ist. Flucht in jedem Satz („Scheiße"), liebt Grog. Zwei Äxte, **Turmschild**, Bank voller Waffen. Ex-Häuptling der Wellenbrecher. Hat im Schwarzen Wasser schwimmend einen Myrk getötet. Treuester Gefolgsmann. | Kap. 3 |
 | **Reithur ej gor** | Alt, fett, narbig, gelbe Augen, Eulengesicht, Schild. „Der Mann, der keine Feinde hat, die leben", einst Herrscher fast des ganzen Nordens. Illya riss ihm ein Auge aus und setzte es wieder ein. Will den Ursprung der Myrks finden und vernichten. | Kap. 3 |
 | **Iskor „Hvitur dautha"** | Weißes Haar, kurzer gepflegter Bart, weißblaue Augen, „gebildeter" Barbar mit Speer und Bogen. Illya hat seinen Streiter getötet (Bruder? „tötet den einen Bruder, verschont den anderen") und ihn trotz Eidbruch verschont. Heute Häuptling der Eisbeißer. | Kap. 3 |
 | **Tjosen** | etwa 14 Jahre, kleinster und schwächster im Clan, Laufbursche, grinst immer | Kap. 3 |
-| **Blutsonne** | König von Gol'dagath, schwört die Namhaften auf den Krieg ein | Kap. 23 |
-| **Arnora** | Blutsonnes Tochter, Priesterin in Furu Borg, wird gemobbt. Ihre Wunden heilen von selbst, eine „eisige Stimme, ihre Stimme" verlangt den Tod einer Priesterin. Die Priesterin ist am Morgen tot (Blutfleck auf Arnoras Robe). Fühlt sich zu Illya hingezogen und nennt sie „Dämon". | Kap. 9, 17, 24 |
+| **Blutsonne** | König von Gol'dagath, schwört die Namhaften auf den Krieg ein. ✅ Fällt im Zweikampf (*Thûr Dråck*) gegen Illya. | Kap. 23 |
+| **Arnora** | Blutsonnes Tochter, Priesterin in Furu Borg, wird gemobbt. Ihre Wunden heilen von selbst, eine „eisige Stimme, ihre Stimme" verlangt den Tod einer Priesterin. Die Priesterin ist am Morgen tot (Blutfleck auf Arnoras Robe). Fühlt sich zu Illya hingezogen und nennt sie „Dämon". ✅ Ihre **Mutter stammt aus Thorg i dalkum**. Sie unterliegt Illya, unterwirft sich und bleibt bei ihr: Beide verbindet etwas Urtümliches. | Kap. 9, 17, 24 |
 | **Feuerkopf** | kriegslüsterner Fürst. Seine Handlanger überfallen Illya am Eiswall. | Kap. 6, 23 |
 | **Regin Skorrisson** | holt Arnora nach Vatnsborg (Skorrisson = ein Haus oder Gefolge) | Kap. 17 |
 | **„Der Nordmann" / „der boi"** | Gefangener in Lassau, aus Thorg i dalkum, schmerzunempfindlich wie Illya. Verhöhnt den Senat: „Ein Fuchs kämpft auch nicht gegen einen Bären." ❓ Name? | Kap. 4, 6 |
@@ -254,7 +267,7 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
 | **Ehemaliger Kriegsoffizier** | ❓ Name. Mitgefangener, sein in Ungnade gefallenes Regiment hilft beim Ausbruch | Kap. 16 |
 | Ardavans Gefährten | ❓ „siehe Buch": Mitgefangene, die mit ihm fliehen | Kap. 16, 20 |
 | **Harkim** | Antagonist. ✅ Ein **von Myrkur korrumpierter Mensch mit der Macht eines Drachensplitters**. Nimmt Städte ohne Blutvergießen ein und erweckt die Gefallenen, die nahezu willenlos, aber ewig mit den Lebenden zusammenleben. Besetzt Körper (den Prinzen). Lorin hoffte, Harkim und Vargo würden sich gegenseitig töten. | Prolog, Kap. 1, 8, 11 |
-| **Vargo** | ❓ Gegenspieler Harkims und Lorins Feind, den Lorin „nicht töten konnte". Ist er Etrusials Vater oder Meister? | Prolog |
+| **Vargo** | Gegenspieler Harkims und Lorins Feind, den Lorin „nicht töten konnte". ✅ **Etrusials Vater**, Sohn des einen Drachen, aus Thorg i dalkum (siehe Abschnitt 4). ❓ Was tat er in den 20 Jahren im Süden? | Prolog |
 
 ---
 
@@ -279,7 +292,7 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
   oder ruft Kreaturen aus dem verbotenen Zeitalter, die auch ihn angreifen.
 
 ### Illya frá myrkur og eldur (Norden) ✅ Mythos
-- 📖 Etwa 20 Südländer-Jahre alt, dunkelblaue Haare, bleiche Haut, glühende Augen bei Erregung.
+- 📖 Etwa 20 Südländer-Jahre alt (❓ Damit sie Surt und Vargo noch kannte, müsste sie eher Mitte 20 sein. Das Spiel nennt keine Zahl), dunkelblaue Haare, bleiche Haut, glühende Augen bei Erregung.
   Spürt keine Kälte und kein Feuer.
 - 📖 **Eldglodi** („Feuerblut"): Ihr Blut ist „verbrannt/erwacht". „Drei Jahre lang auf dem Weg der Toten und
   zurückgekehrt" — danach besiegte sie alle drei Stämme. Lieder über sie: *Die Unzerstörbare*, *Eldglodi*.
@@ -293,17 +306,12 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
   Das „Ei von Illya", das Yskaria im Epilog erhält, stammt aus dieser Mutterschaft.
 - ✅ **Herkunft:** Ihr Vater ist der **Dämon Surt**. Der Drache in ihr ist nur ein **Fragment** (Splitter).
   Myrkur will diesen Splitter, deshalb sprechen die Myrks zu ihr: „Unser Herr naht … du an seiner Seite".
-- ✅ **Was Illya weiß:** nur, dass alle aus ihrem Dorf (Thorg i dalkum) anders sind als der Rest der Welt.
-  Von Surt und dem Splitter weiß sie nichts.
-- 💡 Folgerungen zur Bestätigung:
-  - Eldglodi (Feuerblut), Kälte- und Schmerzlosigkeit und die drei Jahre auf dem „Weg der Toten" sind Zeichen
-    des Splitters bzw. des dämonischen Erbes. Arnora nennt sie „Dämon" — und hat damit buchstäblich recht.
-  - Das „Anderssein" von Thorg i dalkum zeigt sich auch bei Fala (spürt keine Kälte, unhörbar, seltsame Aura)
-    und beim gefangenen Nordmann in Lassau (schmerzunempfindlich, Kap. 4). ❓ Ist das ganze Dorf dämonischen
-    Blutes, und liegt es deshalb an der Spalte?
-  - Als Diener des Drachen müsste Surt Illyas Splitter eigentlich dem Drachen bringen wollen. Das wäre ein
-    Konflikt für spätere Bände.
-  - ❓ Ist der Splitter angeboren (durch Surt) oder später in sie gekommen?
+- ✅ **Was Illya weiß:** Sie wusste schon immer, dass Surt ihr Vater war, und **liebte ihn**. Alle in ihrem Dorf sind Feuerblut.
+  Die Nachricht von seinem Tod erreicht sie erst zu Beginn von Akt 2. Wer ihn getötet hat, erfährt sie nicht.
+- ✅ **Finsternis:** Sie verbringt eine Nacht mit Lorin und raubt ihm dabei einen Teil seiner Macht. Ihre alten Gefährten wollen nicht
+  wahrhaben, was aus ihr wird, und gehen erst kurz vor dem Ende. **Chaos:** Sie geht nach Falas Tod ins Schwarze Wasser (offenes Ende).
+- ✅ **Das Ei** stammt aus der Nacht mit Lorin. Es wird in beiden Enden nur angedeutet.
+- ❓ Ist der Splitter angeboren (durch Surt) oder später in sie gekommen?
 - 💡 Spielmechanik: Doppelklingen, Sprungangriff auf Gegner hinter der Blocklinie. Ultimativ: Dracul-Modus
   (kurzzeitig Drachenmacht, die zur Seitenwahl passt).
 
@@ -317,6 +325,7 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
 |---|---|
 | vor ~1000 Jahren | Der Drache greift Nas'pha'dai an, Krieg gegen Licht, Schatten und die Sechs. Scolarium fällt, das Reich der Nebel stirbt. |
 | vor über 10 Jahren | Lorin trifft Liliana zum ersten Mal. Kinderabenteuer der Gruppe (Wärelf, Reiter, Tempel, Abgrund). |
+| vor ~20 Jahren | ✅ Surt, Vargo und neun Krieger ziehen nach Süden, um Myrkurs Relikt zu holen. Vargo versiegelt es in seinem ungeborenen Sohn Etrusial, Surt stirbt. |
 | vor ~5 Jahren | Lorin rettet den Drachen am Ìsnef. Danach Armee des Lichts, Prozess, Richtkampf, Zerstörung von Kolosseum und Tempel, Kampf mit Ascharam, Versiegelung und Verbannung. |
 | Prolog | Lorin erreicht das Tal von Isora und das Scolarium. |
 | Band 1 | Harkim überrennt den Wall (Süden) · Ein Nordmann wird in Lassau gefoltert · Illya bricht nach Süden auf · Lorin kehrt zurück · Der Kopf des Gesandten kommt im Kasten zurück → **Zirael erklärt Gol'dagath den Krieg** · Egon geht seinen Pakt mit Ascharam ein · Blutsonne ruft zum Krieg · Illya trifft Arnora · Ardavan flieht nach Zirael · Epilog: Yskaria und Lorin im Reich der Träume. |
@@ -342,7 +351,7 @@ angeglichen werden können.
 | Reithur ej gor | Arthur ej gor, Arthur | einäugige Eule |
 | Tjosen | Tjosn | Laufbursche |
 | Ìsnef | Isnef | höchster Berg, Drache |
-| Eldglodi | — | „Feuerblut" |
+| Eldglodi | — | „Feuerblut": die halbdämonischen Bewohner von Thorg i dalkum |
 | Hvitur dautha | — | Beiname Iskors („Weißer Tod"?) |
 | Scolarium Civitas Sepientiae | (Latein: Sapientiae) | Stadt der Magie |
 | Reykja / Gulljurt | — | Rauschkraut / Pfeifenkraut |
@@ -359,8 +368,8 @@ Schwarzwasser. Ist der Beiname vertauscht?
 
 ## 9. Offene Fragen
 1. ✅ ~~Illya und der Drache~~ — Drachenmutter mit Dämonenvater, trägt einen Splitter. Es gibt nur einen
-   Drachen, Myrkur (der „Herr") jagt die Splitter. Vater: Surt. Illya weiß nur, dass ihr Dorf anders ist.
-   Noch offen: Ist der Splitter angeboren? Ist das ganze Dorf dämonischen Blutes?
+   Drachen, Myrkur (der „Herr") jagt die Splitter. Vater: Surt, das weiß sie. ✅ Das ganze Dorf ist halbdämonisch.
+   Noch offen: Ist der Splitter angeboren? Wer stahl das Relikt?
 2. Ist der Drache als Fraktion spielbar (DLC-Feldzug?) oder nur Gegner und Machtquelle der Verderbnis-Seite?
    Wie zeigt sich eine Drachen-Gegnerfraktion, wenn alles nur Splitter sind (Splitterträger, erwachte Splitter)?
 3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?
@@ -369,7 +378,7 @@ Schwarzwasser. Ist der Beiname vertauscht?
    Wie kam Harkim an seinen Splitter, und will Myrkur ihn über Harkim ernten?
 5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?
 6. Thorgrimm: Stammt er aus dem Norden (sein Name, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
-7. Wer sind Aldwin, Vargo, Etrusials Vater (💡 Meister = Myrkur), seine Mutter und der gefangene Nordmann?
+7. ✅ ~~Vargo~~ ist Etrusials Vater. Wer sind Aldwin, Etrusials Mutter und der gefangene Nordmann?
 8. Süden: Wie heißen Hauptstadt, Schamane, Offizier und Ardavans Gefährten? Was zeichnet Ardavan aus?
 9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
 10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?
