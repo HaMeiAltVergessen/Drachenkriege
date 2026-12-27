@@ -18,6 +18,11 @@ extends Resource
 @export var victory: int = Enums.Victory.ALL_WAVES
 ## SURVIVE: seconds counted from the first wave.
 @export var survive_seconds: float = 180.0
+## Never ends: MatchSim takes its waves from EndlessGen, heroes and buildings of all campaigns may join.
+## The last path of the layout is the flyers' route.
+@export var endless: bool = false
+## Endless: bosses of other campaigns that turn up later (the rift remembers them).
+@export var endless_bosses: Array[UnitData] = []
 @export var music_key: String = "battle"
 ## Legacy single dialog before the map (wrapped into a cutscene when intro is empty).
 @export var pre_dialog: DialogData

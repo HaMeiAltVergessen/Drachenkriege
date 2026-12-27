@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/white_death.tres" id="1_3gubf"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_4lv0c"]
+[ext_resource type="Resource" path="res://data/abilities/ice_cliff.tres" id="3_4lv0c"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_h6brw"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_h0twc"]
 
@@ -27,8 +28,11 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_3gubf")
 ability_noble = ExtResource("3_h6brw")
 ability_corrupt = ExtResource("2_4lv0c")
+ability_myth = ExtResource("3_4lv0c")
 blood_rage = 0.3
 splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
 wave_growth = 0.0
 wave_growth_max = 1.0
 overload_waves = 0

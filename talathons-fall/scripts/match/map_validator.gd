@@ -84,7 +84,7 @@ static func validate_waveset(ws: WaveSet) -> Dictionary:
 		var lr := validate_layout(ws.layout)
 		errors.append_array(lr["errors"])
 		warnings.append_array(lr["warnings"])
-	if ws.waves.is_empty():
+	if ws.waves.is_empty() and not ws.endless:
 		errors.append("Keine Wellen.")
 	var n_paths := ws.layout.paths.size() if ws.layout != null else 0
 	for wi in ws.waves.size():
@@ -105,7 +105,7 @@ static func validate_waveset(ws: WaveSet) -> Dictionary:
 			if g.unit.faction_id == ws.faction_id:
 				warnings.append("%s: %s gehört zur Spielerfraktion." % [where, g.unit.id])
 	var target: Vector2i = WAVE_TARGETS.get(ws.act, Vector2i.ZERO)
-	if target != Vector2i.ZERO and (ws.waves.size() < target.x or ws.waves.size() > target.y):
+	if not ws.endless and target != Vector2i.ZERO and (ws.waves.size() < target.x or ws.waves.size() > target.y):
 		warnings.append("%d Wellen – Richtwert für Akt %d sind %d–%d." % [ws.waves.size(), ws.act, target.x, target.y])
 	if ws.start_resource < 8:
 		warnings.append("Startguthaben %d ist knapp (günstigster Held kostet meist ≥ 9)." % ws.start_resource)

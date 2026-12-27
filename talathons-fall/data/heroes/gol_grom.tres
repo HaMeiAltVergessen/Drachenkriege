@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/axe_whirl.tres" id="1_vvfm7"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_fibl8"]
+[ext_resource type="Resource" path="res://data/abilities/black_water.tres" id="3_fibl8"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_snep6"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_tvm1t"]
 
@@ -27,8 +28,11 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_vvfm7")
 ability_noble = ExtResource("3_snep6")
 ability_corrupt = ExtResource("2_fibl8")
+ability_myth = ExtResource("3_fibl8")
 blood_rage = 0.3
 splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
 wave_growth = 0.0
 wave_growth_max = 1.0
 overload_waves = 0

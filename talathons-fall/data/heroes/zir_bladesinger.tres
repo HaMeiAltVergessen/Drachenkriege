@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/blade_dance.tres" id="1_ike7t"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_3f48f"]
+[ext_resource type="Resource" path="res://data/abilities/last_dance.tres" id="3_3f48f"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_i0j27"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="4_44cyn"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_40ryf"]
@@ -19,6 +20,7 @@ attack = 140
 defense = 45
 attack_interval = 1.0
 block = 2
+holds_line = true
 range_pattern = Array[Vector2i]([Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1)])
 heals = false
 target_priority = 0
@@ -27,6 +29,17 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_ike7t")
 ability_noble = ExtResource("3_i0j27")
 ability_corrupt = ExtResource("2_3f48f")
+ability_myth = ExtResource("3_3f48f")
+blood_rage = 0.0
+splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
+wave_growth = 0.0
+wave_growth_max = 1.0
+overload_waves = 0
+overload_power = 0.2
+overload_radius = 1.5
+overload_interval = 4.0
 min_return_hp_ratio = 0.0
 recruitable = false
 recruit_gold = 0

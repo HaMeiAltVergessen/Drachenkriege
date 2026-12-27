@@ -16,6 +16,9 @@ var loot_tables: Dictionary = {} # id -> LootTable
 var factions: Dictionary = {}    # id -> FactionData
 var dialogs: Dictionary = {}     # id -> DialogData
 var rosters: Dictionary = {}     # id -> EnemyRoster
+var blessings: Dictionary = {}   # id -> BlessingData
+## The endless map. Not among the wavesets: it belongs to no campaign.
+var rift: WaveSet
 var target_rules: TargetRuleSet
 var economy: EconomyConfig
 
@@ -37,6 +40,8 @@ func reload() -> void:
 	factions = _load_dir("factions")
 	dialogs = _load_dir("dialogs")
 	rosters = _load_dir("rosters")
+	blessings = _load_dir("blessings")
+	rift = _load_dir("rift").get("rift")
 	var rules_path := DATA_ROOT + "/rules/target_rules.tres"
 	target_rules = load(rules_path) if ResourceLoader.exists(rules_path) else TargetRuleSet.make_default()
 	var eco_path := DATA_ROOT + "/rules/economy.tres"

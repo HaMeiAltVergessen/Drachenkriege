@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_s8rag"]
+
+[resource]
+script = ExtResource("1_s8rag")
+id = "black_water"
+name_key = "ABILITY_BLACK_WATER_NAME"
+desc_key = "ABILITY_BLACK_WATER_DESC"
+kind = 6
+power = 1.0
+radius = 1.4
+duration = 10.0
+cooldown = 32.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

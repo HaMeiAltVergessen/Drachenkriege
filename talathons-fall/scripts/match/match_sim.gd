@@ -29,6 +29,10 @@ signal guests_arrived(ids: Array)
 signal hero_overload(u: SimUnit, started: bool)
 ## A unit trait fired (SPLIT, HEAL_AURA, RAISE_DEAD, BERSERK) - for visuals.
 signal trait_triggered(u: SimUnit, t: UnitTrait)
+## Endless: the boss of a wave fell, the player picks one of these (see choose_blessing).
+signal blessing_offered(options: Array[BlessingData])
+## A power (or both together) grants its lasting favour: Enums.BlessingPower, -1 = the old alliance.
+signal favour_won(power: int)
 
 enum Phase { PREP, RUNNING, ENDED }
 enum DeployError { OK, UNKNOWN, FALLEN, ALREADY_DEPLOYED, COOLDOWN, LIMIT, COST, TILE_KIND, OCCUPIED, ENDED, NOT_ALLOWED, MAX_LEVEL }
@@ -43,6 +47,16 @@ const BURN_SPREAD_RADIUS := 1.2
 const BURN_SPREAD_TIME := 2.0
 ## Fire spirits of fallen own units (WaveSet.spirit_melee / spirit_ranged).
 const MAX_SPIRITS := 6
+## Endless: reinforcements wait while this many enemies are on the field.
+const ENDLESS_MAX_ALIVE := 100
+## Picks of one power that win its favour; both favours = the old alliance.
+const FAVOUR_PICKS := 3
+const FAVOUR_BLAST_RADIUS := 1.3
+## Blast damage as a share of the fallen enemy's max HP.
+const FAVOUR_BLAST := 0.15
+const ALLIANCE_DAMAGE := 0.2
+const BLESSED_BURN_TIME := 3.0
+const BLESSED_SHIELD_INTERVAL := 12.0
 const TROOP_OFFSETS := [Vector2(0.0, 0.0), Vector2(0.22, -0.22), Vector2(-0.22, 0.22), Vector2(0.22, 0.22)]
 
 var ws: WaveSet
@@ -86,6 +100,26 @@ var troop_mults: Dictionary = {}
 var _spawn_queue: Array = []   # [{ "t": float, "unit": UnitData, "path": int }]
 var _uid := 0
 
+# --- Endless map (the rift) ---
+## Blessing id -> level.
+var blessings: Dictionary = {}
+## Picks per Enums.BlessingPower.
+var blessing_picks: Array[int] = [0, 0]
+var favours: Array[bool] = [false, false]
+var alliance := false
+## Options waiting for a choice (empty = none).
+var blessing_options: Array[BlessingData] = []
+var _blessing_pool: Array[BlessingData] = []
+var _blessing_rng := RandomNumberGenerator.new()
+## Enums.BlessingEffect -> value; empty in every campaign match.
+var _mods: Dictionary = {}
+var _ability_count := 0
+var _shield_timer := 0.0
+var _endless_waves: Array[WaveData] = []
+var _endless_seed := 0
+var _endless_roster: EnemyRoster
+var _endless_memories: Array[UnitData] = []
+
 
 # hero_entries: [{ "id", "data": HeroData, "stats": Dictionary, "hp": int, "abilities": Array }]
 func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) -> void:
@@ -114,6 +148,15 @@ func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) ->
 				heroes[id]["away"] = true
 
 
+## Endless maps: call right after setup().
+func setup_endless(roster: EnemyRoster, pool: Array, seed: int) -> void:
+	_endless_roster = roster
+	_endless_memories = ws.endless_bosses
+	_blessing_pool.assign(pool)
+	_endless_seed = seed
+	_blessing_rng.seed = hash([seed, "blessings"])
+
+
 # ---------------------------------------------------------------------------
 # Main loop
 # ---------------------------------------------------------------------------
@@ -121,12 +164,13 @@ func step(dt: float) -> void:
 	if phase == Phase.ENDED or dt <= 0.0:
 		return
 	time += dt
-	resource = minf(float(ws.resource_cap), resource + ws.resource_regen * dt)
+	resource = minf(float(ws.resource_cap), resource + ws.resource_regen * (1.0 + mod(Enums.BlessingEffect.REGEN)) * dt)
 	if phase == Phase.RUNNING:
 		survive_left = maxf(0.0, survive_left - dt)
 	_tick_waves(dt)
 	_tick_spawns()
 	_tick_heroes(dt)
+	_tick_blessings(dt)
 	_tick_buildings(dt)
 	_tick_units(dt)
 	_cleanup()
@@ -153,8 +197,28 @@ func alive_defenders() -> Array[SimUnit]:
 	return out
 
 
+## Endless maps always have one more.
 func total_waves() -> int:
-	return ws.waves.size()
+	return wave_index + 2 if ws.endless else ws.waves.size()
+
+
+func wave(i: int) -> WaveData:
+	if not ws.endless:
+		return ws.waves[i]
+	while _endless_waves.size() <= i:
+		_endless_waves.append(EndlessGen.build(layout, _endless_roster, _endless_memories, _endless_seed, _endless_waves.size()))
+	return _endless_waves[i]
+
+
+## Waves in a row of which nobody is left. Calling waves early does not count them as done.
+func waves_cleared() -> int:
+	var n := wave_index + 1
+	for s in _spawn_queue:
+		n = mini(n, s["wave"])
+	for u in units:
+		if u.alive and u.side == Enums.Side.ENEMY:
+			n = mini(n, u.wave)
+	return n
 
 
 # ---------------------------------------------------------------------------
@@ -190,21 +254,21 @@ func _start_wave(i: int) -> void:
 	wave_index = i
 	if i >= total_waves():
 		return
-	var wave: WaveData = ws.waves[i]
-	for g in wave.groups:
+	var w := wave(i)
+	for g in w.groups:
 		if g.unit == null:
 			continue
 		for k in g.count:
-			_spawn_queue.append({ "t": time + g.delay + g.interval * k, "unit": g.unit, "path": g.path_index })
+			_spawn_queue.append({ "t": time + g.delay + g.interval * k, "unit": g.unit, "path": g.path_index, "wave": i })
 	_spawn_queue.sort_custom(func(a, b): return a["t"] < b["t"])
-	next_wave_timer = wave.duration() + wave.next_delay
+	next_wave_timer = w.duration() + w.next_delay
 	_grow_heroes()
 	wave_started.emit(i)
-	if wave.guests_leave:
+	if w.guests_leave:
 		dismiss_guests()
-	_welcome_guests(wave.guests_arrive)
-	if wave.event_dialog != null:
-		story_event.emit(wave.event_dialog)
+	_welcome_guests(w.guests_arrive)
+	if w.event_dialog != null:
+		story_event.emit(w.event_dialog)
 
 
 # Guest heroes leave for good (their card stays greyed out).
@@ -237,17 +301,25 @@ func _welcome_guests(who: Array[String]) -> void:
 
 func _tick_spawns() -> void:
 	while not _spawn_queue.is_empty() and _spawn_queue[0]["t"] <= time:
+		if ws.endless and alive_enemies().size() >= ENDLESS_MAX_ALIVE:
+			return
 		var s: Dictionary = _spawn_queue.pop_front()
-		spawn_enemy(s["unit"], s["path"])
+		spawn_enemy(s["unit"], s["path"], s["wave"])
 
 
-func spawn_enemy(data: UnitData, path_index := 0) -> SimUnit:
+# from_wave -1 = the wave in progress (minions, split and raised enemies).
+func spawn_enemy(data: UnitData, path_index := 0, from_wave := -1) -> SimUnit:
 	if layout.paths.is_empty():
 		return null
 	var u := _make_unit(data, SimUnit.Kind.ENEMY, Enums.Side.ENEMY, 1.0)
 	u.max_hp *= enemy_hp_mult * ws.enemy_strength
 	u.hp = u.max_hp
 	u.attack *= enemy_attack_mult * ws.enemy_strength
+	u.wave = from_wave if from_wave >= 0 else maxi(0, wave_index)
+	if ws.endless:
+		u.max_hp *= EndlessGen.hp_mult(u.wave) * EndlessGen.boss_factor(data)
+		u.hp = u.max_hp
+		u.attack *= EndlessGen.attack_mult(u.wave)
 	u.path = layout.paths[clampi(path_index, 0, layout.paths.size() - 1)]
 	u.progress = 0.0
 	u.pos = Vector2(u.path.cells[0]) if not u.path.cells.is_empty() else Vector2.ZERO
@@ -278,7 +350,7 @@ func deployed_hero_count() -> int:
 
 
 func hero_cost(id: String) -> int:
-	return (heroes[id]["data"] as HeroData).deploy_cost if heroes.has(id) else 0
+	return int(ceil((heroes[id]["data"] as HeroData).deploy_cost * (1.0 - mod(Enums.BlessingEffect.DEPLOY)))) if heroes.has(id) else 0
 
 
 func can_deploy_hero(id: String, c: Vector2i) -> int:
@@ -302,7 +374,7 @@ func can_deploy_hero(id: String, c: Vector2i) -> int:
 		return DeployError.TILE_KIND
 	if hero_at(c) != null:
 		return DeployError.OCCUPIED
-	if resource_int() < h.deploy_cost:
+	if resource_int() < hero_cost(id):
 		return DeployError.COST
 	return DeployError.OK
 
@@ -313,7 +385,7 @@ func deploy_hero(id: String, c: Vector2i) -> SimUnit:
 	var slot: Dictionary = heroes[id]
 	var h: HeroData = slot["data"]
 	var st: Dictionary = slot["stats"]
-	resource -= h.deploy_cost
+	resource -= hero_cost(id)
 	var u := SimUnit.new()
 	u.kind = SimUnit.Kind.HERO
 	u.side = Enums.Side.PLAYER
@@ -353,7 +425,7 @@ func retreat(u: SimUnit) -> int:
 		return 0
 	var slot: Dictionary = heroes[u.hero_id]
 	var h: HeroData = slot["data"]
-	var refund := int(floor(h.deploy_cost * ws.retreat_refund_ratio))
+	var refund := int(floor(hero_cost(u.hero_id) * ws.retreat_refund_ratio))
 	resource = minf(float(ws.resource_cap), resource + refund)
 	slot["hp"] = int(ceil(u.hp))
 	slot["cooldown_left"] = h.redeploy_cooldown
@@ -385,6 +457,8 @@ func trigger_hero_ability(id: String, index := 0) -> bool:
 	slot["ability_cd"][index] = 0.0 if ab.charge_kills > 0 else ab.cooldown
 	if ab.charge_kills > 0:
 		slot["charge"] = 0
+	else:
+		_favour_recharge(slot, index)
 	_apply_ability(u, ab, u.pos, u.effective_attack(), target)
 	return true
 
@@ -451,10 +525,10 @@ func _dive_mult(slot: Dictionary) -> float:
 func _tick_heroes(dt: float) -> void:
 	for id in heroes:
 		var slot: Dictionary = heroes[id]
-		slot["cooldown_left"] = maxf(0.0, slot["cooldown_left"] - dt)
+		slot["cooldown_left"] = maxf(0.0, slot["cooldown_left"] - dt * (1.0 + 2.0 * mod(Enums.BlessingEffect.DEPLOY)))
 		var cds: Array = slot["ability_cd"]
 		for i in cds.size():
-			cds[i] = maxf(0.0, cds[i] - dt)
+			cds[i] = maxf(0.0, cds[i] - dt * (1.0 + mod(Enums.BlessingEffect.COOLDOWN)))
 		var u: SimUnit = slot["unit"]
 		if u != null and u.overloaded() and phase == Phase.RUNNING:
 			_tick_overload(u, dt)
@@ -578,7 +652,7 @@ func _tick_buildings(dt: float) -> void:
 		if b.is_tower:
 			var t: TowerData = b.data
 			if t.ability != null and t.ability.cooldown > 0.0:
-				b.charge = minf(1.0, b.charge + dt / t.ability.cooldown)
+				b.charge = minf(1.0, b.charge + dt * (1.0 + mod(Enums.BlessingEffect.COOLDOWN)) / t.ability.cooldown)
 				if auto_tower_abilities and b.charge >= 1.0 and not enemies.is_empty():
 					trigger_tower_ability(b)
 			b.cooldown -= dt
@@ -587,7 +661,7 @@ func _tick_buildings(dt: float) -> void:
 			var target := Targeting.tower_target(b.pos(), t.attack_range, t.can_hit_flyers, t.target_priority, enemies)
 			if target == null:
 				continue
-			b.cooldown = b.attack_interval()
+			b.cooldown = b.attack_interval() / (1.0 + 0.5 * mod(Enums.BlessingEffect.TOWERS))
 			b.last_target = target
 			_hit(b, target, b.attack())
 			if t.splash_radius > 0.0:
@@ -782,6 +856,9 @@ static func path_point(p: MapPath, d: float) -> Vector2:
 func _hit(attacker: Object, target: Object, atk: float) -> float:
 	if target == null or not target.alive:
 		return 0.0
+	var blessed := not _mods.is_empty() and _is_own(attacker)
+	if blessed:
+		atk = _blessed_attack(attacker, atk)
 	var amount := Targeting.damage(atk, float(target.defense) if target is SimUnit else 0.0)
 	if target is SimUnit:
 		target.revealed = true
@@ -797,6 +874,8 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 			_ignite(target, atk * (attacker.data as HeroData).burn_power, (attacker.data as HeroData).burn_time)
 	elif attacker is SimBuilding and attacker.is_tower:
 		_ignite(target, atk * (attacker.data as TowerData).burn_power, (attacker.data as TowerData).burn_time)
+	if blessed:
+		_ignite(target, atk * mod(Enums.BlessingEffect.BURN_HITS), BLESSED_BURN_TIME)
 	if target is SimUnit and target.shield_hp > 0.0:
 		var absorbed := minf(target.shield_hp, amount)
 		target.shield_hp -= absorbed
@@ -808,6 +887,8 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 			_kill(target)
 		else:
 			_destroy_building(target)
+	if blessed and attacker is SimUnit and attacker.alive and mod(Enums.BlessingEffect.LIFESTEAL) > 0.0:
+		_heal(attacker, attacker, amount * mod(Enums.BlessingEffect.LIFESTEAL))
 	return amount
 
 
@@ -815,6 +896,8 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 func _ignite(target: Object, dps: float, time_left: float) -> void:
 	if dps <= 0.0 or time_left <= 0.0:
 		return
+	if target is SimUnit and target.side == Enums.Side.ENEMY:
+		dps *= 1.0 + mod(Enums.BlessingEffect.BURN_POWER)
 	target.burn_dps = maxf(target.burn_dps, dps)
 	target.burn_left = maxf(target.burn_left, time_left)
 
@@ -837,11 +920,13 @@ func _kill(u: SimUnit) -> void:
 		killed_types[tid] = int(killed_types.get(tid, 0)) + 1
 		if u.is_boss():
 			bosses_killed += 1
-		resource = minf(float(ws.resource_cap), resource + u.bounty * ws.kill_bonus_mult)
+		resource = minf(float(ws.resource_cap), resource + u.bounty * ws.kill_bonus_mult * (1.0 + mod(Enums.BlessingEffect.BOUNTY)))
 		_on_enemy_death(u)
 	elif u.kind == SimUnit.Kind.HERO:
 		heroes[u.hero_id]["hp"] = 0
 	_remove(u, "fled" if u.is_boss() and (u.data as UnitData).flees else "died")
+	if ws.endless and u.is_boss():
+		_offer_blessing(u.wave)
 	if u.side == Enums.Side.PLAYER:
 		_leave_spirit(u)
 
@@ -935,7 +1020,7 @@ func _boss_pending() -> bool:
 		if (s["unit"] as UnitData).is_boss:
 			return true
 	for i in range(wave_index + 1, total_waves()):
-		for g in ws.waves[i].groups:
+		for g in wave(i).groups:
 			if g.unit != null and g.unit.is_boss:
 				return true
 	return false
@@ -974,7 +1059,7 @@ func result() -> Dictionary:
 		var u: SimUnit = slot["unit"]
 		hp[id] = int(ceil(u.hp)) if u != null and u.alive else int(slot["hp"])
 	return { "victory": phase == Phase.ENDED and lives > 0, "hero_hp": hp, "kills": kills, "leaks": leaks,
-		"lives": lives, "potions_used": potions_used, "killed_types": killed_types.keys() }
+		"lives": lives, "potions_used": potions_used, "waves_cleared": waves_cleared(), "killed_types": killed_types.keys() }
 
 
 # Breaks the reference cycles (blocker <-> blocked, barracks <-> squad) so the
@@ -1027,6 +1112,8 @@ func _apply_ability(source: Object, ab: AbilityData, center: Vector2, atk: float
 			if source is SimUnit:
 				source.form = ab
 				source.form_left = ab.duration
+				if ab.self_cost > 0.0:
+					source.hp = maxf(1.0, source.hp - source.max_hp * ab.self_cost)
 		Enums.AbilityKind.HEAL:
 			for a in alive_defenders():
 				if a.pos.distance_to(center) <= ab.radius:
@@ -1231,7 +1318,10 @@ func _on_enemy_death(u: SimUnit) -> void:
 	if u.burn_dps > 0.0:
 		for e in alive_enemies():
 			if e != u and e.pos.distance_to(u.pos) <= BURN_SPREAD_RADIUS:
-				_ignite(e, u.burn_dps, BURN_SPREAD_TIME)
+				e.burn_dps = maxf(e.burn_dps, u.burn_dps)   # already blessed: must not grow with every spread
+				e.burn_left = maxf(e.burn_left, BURN_SPREAD_TIME)
+	if favours[Enums.BlessingPower.ELDUR]:
+		_blast(u)
 	if u.is_boss() or u.raised or u.burn_dps > 0.0:   # nobody calls ashes back
 		return
 	for r in units:
@@ -1253,6 +1343,119 @@ func _on_enemy_death(u: SimUnit) -> void:
 			r.trait_cds[i] = t.interval
 			trait_triggered.emit(r, t)
 			return
+
+
+# ---------------------------------------------------------------------------
+# Blessings of the rift (Eldur and Galdur). Without a pick nothing here changes a match.
+# ---------------------------------------------------------------------------
+func mod(effect: int) -> float:
+	return _mods.get(effect, 0.0)
+
+
+func _is_own(x: Object) -> bool:
+	return x is SimBuilding or (x is SimUnit and x.side == Enums.Side.PLAYER)
+
+
+# The last boss of a wave fell: draw three blessings, both powers among them if possible.
+func _offer_blessing(from_wave: int) -> void:
+	if phase == Phase.ENDED or not blessing_options.is_empty():
+		return
+	for b in alive_bosses():
+		if b.wave == from_wave:
+			return
+	for s in _spawn_queue:
+		if s["wave"] == from_wave and (s["unit"] as UnitData).is_boss:
+			return
+	var open: Array[BlessingData] = []
+	for b in _blessing_pool:
+		if blessing_level(b.id) < b.max_level():
+			open.append(b)
+	while not open.is_empty() and blessing_options.size() < 3:
+		var pick := open[_blessing_rng.randi_range(0, open.size() - 1)]
+		if blessing_options.size() == 2 and blessing_options[0].power == blessing_options[1].power:
+			var other := open.filter(func(b): return b.power != blessing_options[0].power)
+			if not other.is_empty():
+				pick = other[_blessing_rng.randi_range(0, other.size() - 1)]
+		open.erase(pick)
+		blessing_options.append(pick)
+	if not blessing_options.is_empty():
+		blessing_offered.emit(blessing_options)
+
+
+func blessing_level(id: String) -> int:
+	return int(blessings.get(id, 0))
+
+
+func choose_blessing(b: BlessingData) -> bool:
+	if b not in blessing_options:
+		return false
+	blessing_options = [] as Array[BlessingData]
+	add_blessing(b)
+	return true
+
+
+func add_blessing(b: BlessingData) -> void:
+	var level := mini(b.max_level(), blessing_level(b.id) + 1)
+	blessings[b.id] = level
+	_mods[b.effect] = b.value(level)
+	blessing_picks[b.power] += 1
+	if blessing_picks[b.power] >= FAVOUR_PICKS and not favours[b.power]:
+		favours[b.power] = true
+		favour_won.emit(b.power)
+		if favours[0] and favours[1]:
+			alliance = true
+			lives += 1
+			lives_changed.emit(lives)
+			favour_won.emit(-1)
+
+
+func _blessed_attack(attacker: Object, atk: float) -> float:
+	var bonus := mod(Enums.BlessingEffect.ATTACK)
+	if attacker is SimBuilding:
+		bonus += mod(Enums.BlessingEffect.TOWERS)
+	else:
+		bonus += mod(Enums.BlessingEffect.RAGE) * (1.0 - clampf(attacker.hp_ratio(), 0.0, 1.0))
+	return atk * (1.0 + bonus) * (1.0 + ALLIANCE_DAMAGE if alliance else 1.0)
+
+
+func _tick_blessings(dt: float) -> void:
+	if _mods.is_empty():
+		return
+	var heal := mod(Enums.BlessingEffect.HEAL)
+	var shield := mod(Enums.BlessingEffect.SHIELD)
+	_shield_timer -= dt
+	var renew := shield > 0.0 and _shield_timer <= 0.0
+	if renew:
+		_shield_timer = BLESSED_SHIELD_INTERVAL
+	for u in units:
+		if not u.alive or u.side != Enums.Side.PLAYER:
+			continue
+		if heal > 0.0:
+			u.hp = minf(u.max_hp, u.hp + u.max_hp * heal * dt / 10.0)   # the value counts per 10 s
+		if renew and u.kind == SimUnit.Kind.HERO:
+			u.shield_hp = maxf(u.shield_hp, u.max_hp * shield)
+			u.shield_left = BLESSED_SHIELD_INTERVAL
+
+
+# Eldur's favour: fallen enemies explode. No chain: the blast does not set off others.
+var _blasting := false
+func _blast(u: SimUnit) -> void:
+	if _blasting:
+		return
+	_blasting = true
+	for e in alive_enemies():
+		if e != u and e.pos.distance_to(u.pos) <= FAVOUR_BLAST_RADIUS:
+			_hit(null, e, u.max_hp * FAVOUR_BLAST)
+	_blasting = false
+
+
+# Galdur's favour: every third hero ability is ready again at once.
+func _favour_recharge(slot: Dictionary, index: int) -> void:
+	if not favours[Enums.BlessingPower.GALDUR]:
+		return
+	_ability_count += 1
+	if _ability_count % 3 == 0:
+		slot["ability_cd"][index] = 0.0
 
 
 # ---------------------------------------------------------------------------

@@ -9,6 +9,7 @@ const GOLD := "gold"
 const ENERGY_NOBLE := "energy_noble"
 const ENERGY_CORRUPT := "energy_corrupt"
 const POTION := "potion_heal"
+const CRYSTAL := "void_crystal"
 ## Per-campaign economy: these fields belong to the active faction; the other
 ## factions keep theirs in "wallets" until the player switches campaign.
 const WALLET_FIELDS := ["owned_heroes", "team_ids", "loadout_buildings", "hero_hp", "hero_transform",
@@ -33,6 +34,10 @@ var wallets: Dictionary = {}
 var shared_economy := false
 ## Shared economy: faction_id or RIFT -> its TEAM_FIELDS (the active campaign's are the fields below).
 var teams: Dictionary = {}
+## The endless map: deepest cleared wave, the last run and how often.
+var rift := { "best": 0, "last": 0, "runs": 0 }
+## Person (see person_id) -> steps the ritual has raised them.
+var ascension: Dictionary = {}
 var owned_heroes: Array[String] = []
 ## Last chosen loadout (heroes / buildings).
 var team_ids: Array[String] = []
@@ -66,6 +71,8 @@ var match_potions: int = 0
 var pending_cutscenes: Array[CutsceneData] = []
 var after_cutscene: String = "base"
 var last_result: Dictionary = {}
+## What the running rift match has already paid out (see bank_rift).
+var rift_run: Dictionary = {}
 var last_idle_report: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 
@@ -99,6 +106,9 @@ func reset() -> void:
 	wallets = {}
 	shared_economy = false
 	teams = {}
+	rift = { "best": 0, "last": 0, "runs": 0 }
+	ascension = {}
+	rift_run = {}
 	pending_waveset = null
 	pending_dialog = null
 	last_result = {}
@@ -259,6 +269,19 @@ func merge_wallets() -> bool:
 	return true
 
 
+## The loadout belongs to a campaign or to the rift, which mixes all of them.
+func loadout_of(ws: WaveSet) -> Dictionary:
+	return teams.get(RIFT, { "team_ids": [] as Array[String], "loadout_buildings": [] as Array[String] }) if ws.endless else _team_fields(self)
+
+
+func set_loadout(ws: WaveSet, team: Array[String], buildings: Array[String]) -> void:
+	if ws.endless:
+		teams[RIFT] = { "team_ids": team.duplicate(), "loadout_buildings": buildings.duplicate() }
+	else:
+		set_team(team, ws.hero_limit())
+		loadout_buildings = buildings.duplicate()
+
+
 ## The epilogue is over: merge (once). Asked by the base and after loading.
 func check_endgame() -> bool:
 	return has_seen(SceneRouter.EPILOGUE_ID) and all_campaigns_done() and merge_wallets()
@@ -372,7 +395,7 @@ func hero_stats(id: String) -> Dictionary:
 	var h := ContentDB.get_hero(id)
 	if h == null:
 		return {}
-	return Progression.hero_stats(h, hero_level(id), get_transform(id), equipment_bonus(id))
+	return Progression.hero_stats(h, hero_level(id), get_transform(id), equipment_bonus(id), ascension_of(id))
 
 
 func hero_max_hp(id: String) -> int:
@@ -789,7 +812,62 @@ func hero_abilities(hero_id: String) -> Array[AbilityData]:
 		Enums.TransformState.CORRUPT:
 			if h.ability_corrupt != null:
 				out.append(h.ability_corrupt)
+	var steps := ascension_of(hero_id)
+	if steps > 0:
+		for i in out.size():
+			out[i] = Progression.ascended_ability(out[i], steps)
+		if hero_tier(hero_id) == Enums.HeroTier.MYTH and h.ability_myth != null:
+			out.append(h.ability_myth)
 	return out
+
+
+# ---------------------------------------------------------------------------
+# The ritual (Galdur's citadel): Champion -> Legend -> Myth
+# ---------------------------------------------------------------------------
+## Etrusial and Liliana exist in two campaigns: the same person, one ascension.
+func person_id(hero_id: String) -> String:
+	var h := ContentDB.get_hero(hero_id)
+	return ArtLookup.id_of_key(h.name_key) if h != null else hero_id
+
+
+func ascension_of(hero_id: String) -> int:
+	return int(ascension.get(person_id(hero_id), 0))
+
+
+## The tier the player sees. Healing prices stay with the original tier.
+func hero_tier(hero_id: String) -> int:
+	var h := ContentDB.get_hero(hero_id)
+	return mini(Enums.HeroTier.MYTH, h.tier + ascension_of(hero_id)) if h != null else Enums.HeroTier.CHAMPION
+
+
+func ascend_costs(hero_id: String) -> Dictionary:
+	var h := ContentDB.get_hero(hero_id)
+	var t := hero_tier(hero_id)
+	if h == null or t >= Enums.HeroTier.MYTH:
+		return {}
+	var e := economy()
+	return { CRYSTAL: e.ascend_crystals[t], GOLD: e.ascend_gold[t], material_id(h.faction_id): e.ascend_material[t] }
+
+
+func can_ascend(hero_id: String) -> bool:
+	var costs := ascend_costs(hero_id)
+	return shared_economy and is_owned(hero_id) and not costs.is_empty() and can_afford(costs)
+
+
+func ascend(hero_id: String) -> bool:
+	if not can_ascend(hero_id):
+		return false
+	var pid := person_id(hero_id)
+	var same := owned_heroes.filter(func(id): return person_id(id) == pid)
+	var before := {}
+	for id in same:
+		before[id] = [hero_current_hp(id), hero_max_hp(id)]
+	spend(ascend_costs(hero_id))
+	ascension[pid] = int(ascension.get(pid, 0)) + 1
+	for id in same:
+		_keep_damage(id, before[id][0], before[id][1])
+	roster_changed.emit()
+	return true
 
 
 # ---------------------------------------------------------------------------
@@ -907,6 +985,55 @@ func apply_match_result(ws: WaveSet, result: Dictionary) -> Dictionary:
 
 
 # ---------------------------------------------------------------------------
+# The rift (endless map)
+# ---------------------------------------------------------------------------
+func start_rift() -> void:
+	rift_run = { "waves": 0, "crystals": 0, "gold": 0, "items": [] as Array[String], "best_before": int(rift["best"]) }
+	rift["runs"] = int(rift["runs"]) + 1
+	rift["last"] = 0
+
+
+## Pays every newly cleared wave at once, so an interrupted run loses next to nothing.
+func bank_rift(waves: int) -> bool:
+	if rift_run.is_empty() or waves <= int(rift_run["waves"]):
+		return false
+	for n in range(int(rift_run["waves"]) + 1, waves + 1):
+		var c := economy().rift_crystals(n)
+		add_currency(CRYSTAL, c)
+		rift_run["crystals"] += c
+		if EndlessGen.is_boss_wave(n - 1):
+			var gold := economy().rift_boss_gold + economy().rift_boss_gold_per_wave * n
+			add_currency(GOLD, gold)
+			rift_run["gold"] += gold
+			var lt := _rift_loot(n)
+			if lt != null:
+				for tpl in lt.roll(rng):
+					rift_run["items"].append(grant_item(tpl.id))
+	rift_run["waves"] = waves
+	rift["last"] = waves
+	rift["best"] = maxi(int(rift["best"]), waves)
+	return true
+
+
+# Loot of a random campaign; the act grows with the depth.
+func _rift_loot(n: int) -> LootTable:
+	var act := clampi(n / EndlessGen.BOSS_EVERY, 1, 3)
+	return ContentDB.loot_tables.get("loot_%sact%d_boss" % [["", "gol_", "aza_"][rng.randi_range(0, 2)], act])
+
+
+## End of a run. HP are not touched: nobody keeps wounds from the rift.
+func finish_rift(result: Dictionary) -> Dictionary:
+	bank_rift(int(result.get("waves_cleared", 0)))
+	add_currency(POTION, -int(result.get("potions_used", 0)))
+	var out := rift_run
+	out["victory"] = false
+	out["new_enemies"] = learn_enemies(result.get("killed_types", []))
+	out["record"] = int(out["waves"]) > int(out["best_before"])
+	rift_run = {}
+	return out
+
+
+# ---------------------------------------------------------------------------
 # Developer tools (debug builds only, see the settings screen)
 # ---------------------------------------------------------------------------
 ## Wins the next open story map with full rewards. Returns its id, "" = nothing left.
@@ -938,6 +1065,7 @@ func dev_open_endgame() -> bool:
 	switch_faction(home)
 	mark_dialog_seen(SceneRouter.EPILOGUE_ID)
 	add_currency(GOLD, 10000)
+	add_currency(CRYSTAL, 1000)
 	return check_endgame()
 
 

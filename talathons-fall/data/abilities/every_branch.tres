@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_ap4sn"]
+
+[resource]
+script = ExtResource("1_ap4sn")
+id = "every_branch"
+name_key = "ABILITY_EVERY_BRANCH_NAME"
+desc_key = "ABILITY_EVERY_BRANCH_DESC"
+kind = 0
+power = 4.0
+radius = 4.0
+duration = 0.0
+cooldown = 34.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.25
+charge_kills = 0

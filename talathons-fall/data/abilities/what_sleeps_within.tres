@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_7b6dc"]
+
+[resource]
+script = ExtResource("1_7b6dc")
+id = "what_sleeps_within"
+name_key = "ABILITY_WHAT_SLEEPS_WITHIN_NAME"
+desc_key = "ABILITY_WHAT_SLEEPS_WITHIN_DESC"
+kind = 6
+power = 0.9
+radius = 1.5
+duration = 10.0
+cooldown = 0.0
+summon_count = 0
+lifesteal = 0.2
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 14

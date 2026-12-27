@@ -100,6 +100,8 @@ func to_dict() -> Dictionary:
 		"wallets": GameState.wallets,
 		"shared_economy": GameState.shared_economy,
 		"teams": GameState.teams,
+		"rift": GameState.rift,
+		"ascension": GameState.ascension,
 	}
 
 
@@ -135,6 +137,8 @@ func from_dict(d: Dictionary) -> bool:
 	for key in teams:
 		GameState.teams[str(key)] = { "team_ids": _to_string_array(teams[key].get("team_ids", [])),
 			"loadout_buildings": _to_string_array(teams[key].get("loadout_buildings", [])) }
+	GameState.rift.merge(_int_values(d.get("rift", {})), true)
+	GameState.ascension = _int_values(d.get("ascension", {}))
 	GameState.next_item_uid = int(d.get("next_item_uid", 1))
 	GameState.difficulty = int(d.get("difficulty", Enums.Difficulty.NORMAL))
 	GameState.unlocked_factions = _to_string_array(d.get("unlocked_factions", []))

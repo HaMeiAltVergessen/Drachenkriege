@@ -26,6 +26,7 @@ static func all() -> Array[Dictionary]:
 	out.append_array(act1())
 	out.append_array(act2())
 	out.append_array(act3())
+	out.append_array(endgame())
 	return out
 
 
@@ -36,6 +37,19 @@ static func prologue() -> Array[Dictionary]:
 		  "paths": [[v(0, 3), v(6, 3), v(6, 5), v(13, 5)]],
 		  "dpath": [v(3, 3), v(6, 4), v(9, 5), v(11, 5)],
 		  "builds": [v(4, 1), v(8, 3), v(10, 7)] },
+	]
+
+
+# The endless map (M13). The flyers' route comes last, EndlessGen relies on it.
+static func endgame() -> Array[Dictionary]:
+	return [
+		{ "id": "layout_s_01", "size": v(18, 12), "limit": 6,
+		  "idea": "Die Schwellenwelt: two long roads out of the rift that only merge right before the exit, flyers cut between them.",
+		  "paths": [[v(0, 2), v(8, 2), v(8, 5), v(13, 5), v(13, 7), v(17, 7)], [v(0, 10), v(9, 10), v(9, 7), v(17, 7)],
+			[v(0, 6), v(14, 6), v(14, 7), v(17, 7)]],
+		  "flyer": 2,
+		  "dpath": [v(4, 2), v(8, 4), v(12, 5), v(4, 10), v(9, 8), v(12, 7), v(15, 7)],
+		  "builds": [v(6, 4), v(10, 3), v(3, 4), v(3, 8), v(7, 8), v(11, 9), v(15, 5), v(15, 9)] },
 	]
 
 

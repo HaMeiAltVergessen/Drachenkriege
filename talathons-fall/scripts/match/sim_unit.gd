@@ -6,6 +6,8 @@ extends RefCounted
 enum Kind { HERO, TROOP, SUMMON, ENEMY }
 
 var uid := 0
+## Wave (0-based) this enemy came with; minions belong to the wave in progress.
+var wave := 0
 var kind: int = Kind.ENEMY
 var side: int = Enums.Side.ENEMY
 ## HeroData for heroes, UnitData otherwise.

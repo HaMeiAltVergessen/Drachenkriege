@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_ljugs"]
+
+[resource]
+script = ExtResource("1_ljugs")
+id = "world_fire"
+name_key = "ABILITY_WORLD_FIRE_NAME"
+desc_key = "ABILITY_WORLD_FIRE_DESC"
+kind = 0
+power = 2.4
+radius = 3.5
+duration = 0.0
+cooldown = 32.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.6
+burn_time = 12.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

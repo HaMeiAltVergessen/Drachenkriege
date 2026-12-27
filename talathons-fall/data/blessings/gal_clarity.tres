@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlessingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/blessing_data.gd" id="1_murc1"]
+
+[resource]
+script = ExtResource("1_murc1")
+id = "gal_clarity"
+name_key = "BLESSING_GAL_CLARITY_NAME"
+desc_key = "BLESSING_GAL_CLARITY_DESC"
+power = 1
+effect = 6
+values = Array[float]([0.2, 0.4, 0.6])

@@ -32,6 +32,8 @@ extends Resource
 ## Extra ability after Veredelung / Verderbnis (optional).
 @export var ability_noble: AbilityData
 @export var ability_corrupt: AbilityData
+## Own ability of a hero the ritual has raised to a myth (real myths have none).
+@export var ability_myth: AbilityData
 
 @export_group("Growth")
 ## Fire blood: +attack at 0 HP, growing with the missing HP (0.8 = up to +80 %).

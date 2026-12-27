@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/unleashed.tres" id="1_wugtj"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_fccbi"]
+[ext_resource type="Resource" path="res://data/abilities/world_fire.tres" id="3_fccbi"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_sqnwy"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_4jg18"]
 
@@ -27,6 +28,7 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_wugtj")
 ability_noble = ExtResource("3_sqnwy")
 ability_corrupt = ExtResource("2_fccbi")
+ability_myth = ExtResource("3_fccbi")
 blood_rage = 0.0
 splash_radius = 1.1
 burn_power = 0.25

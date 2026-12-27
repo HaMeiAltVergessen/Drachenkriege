@@ -53,6 +53,12 @@ enum TraitKind { SPLIT, HEAL_AURA, ARMORED, REGEN, BURN, RAISE_DEAD, STEALTH, BE
 ## How a map is won (WaveSet.victory).
 enum Victory { ALL_WAVES, SURVIVE, KILL_BOSS }
 
+## The two powers that bless the heroes in the rift.
+enum BlessingPower { ELDUR, GALDUR }
+
+## What a blessing does (see BlessingData; the rules are in MatchSim). Append only.
+enum BlessingEffect { ATTACK, BURN_HITS, BURN_POWER, LIFESTEAL, RAGE, BOUNTY, COOLDOWN, REGEN, TOWERS, SHIELD, HEAL, DEPLOY }
+
 ## Tutorial step: when it appears and what completes it (see TutorialStep).
 enum TutorialShow { AFTER_PREVIOUS, WAVE, BLOCK, SECONDS }
 enum TutorialUntil { ACK, DEPLOY_HERO, BUILD, START_WAVES, ABILITY, RETREAT, UPGRADE }

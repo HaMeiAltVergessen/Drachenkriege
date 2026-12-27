@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_71cej"]
+[ext_resource type="Resource" path="res://data/units/gol_clansman.tres" id="2_qmmlc"]
+
+[resource]
+script = ExtResource("1_71cej")
+id = "call_of_the_owls"
+name_key = "ABILITY_CALL_OF_THE_OWLS_NAME"
+desc_key = "ABILITY_CALL_OF_THE_OWLS_DESC"
+kind = 2
+power = 1.0
+radius = 0.0
+duration = 16.0
+cooldown = 30.0
+summon_unit = ExtResource("2_qmmlc")
+summon_count = 4
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

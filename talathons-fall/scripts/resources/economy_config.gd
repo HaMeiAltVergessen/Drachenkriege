@@ -31,6 +31,17 @@ extends Resource
 ## Energy needed for Veredelung / Verderbnis.
 @export var transform_cost: int = 5
 
+@export_group("Endgame")
+## Price of the ritual by current tier (Champion -> Legend, Legend -> Myth). Material: the hero's faction.
+@export var ascend_crystals: Array[int] = [180, 480]
+@export var ascend_gold: Array[int] = [2000, 6000]
+@export var ascend_material: Array[int] = [10, 25]
+## Void crystals per cleared wave of the rift; one step more from every depth on.
+@export var rift_depths: Array[int] = [1, 10, 20]
+## Gold per boss wave: base + per wave.
+@export var rift_boss_gold: int = 60
+@export var rift_boss_gold_per_wave: int = 6
+
 @export_group("Rewards")
 ## Gold fraction on repeat clears.
 @export var repeat_gold_ratio: float = 0.5
@@ -49,6 +60,11 @@ extends Resource
 @export var potion_price_gold: int = 40
 ## Potions that can be taken into one match.
 @export var potion_loadout_max: int = 2
+
+
+## Crystals for clearing wave n (1-based).
+func rift_crystals(n: int) -> int:
+	return rift_depths.filter(func(d): return n >= d).size()
 
 
 func heal_mult(tier: int) -> float:

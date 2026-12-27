@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_ed4ti"]
+
+[resource]
+script = ExtResource("1_ed4ti")
+id = "ice_cliff"
+name_key = "ABILITY_ICE_CLIFF_NAME"
+desc_key = "ABILITY_ICE_CLIFF_DESC"
+kind = 4
+power = 0.0
+radius = 3.5
+duration = 3.5
+cooldown = 30.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/to_me_regiment.tres" id="1_p763m"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_eh6ix"]
+[ext_resource type="Resource" path="res://data/abilities/the_whole_regiment.tres" id="3_eh6ix"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_o2lp0"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_d8pg0"]
 
@@ -27,6 +28,7 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_p763m")
 ability_noble = ExtResource("3_o2lp0")
 ability_corrupt = ExtResource("2_eh6ix")
+ability_myth = ExtResource("3_eh6ix")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/blood_oath.tres" id="1_1lmy2"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_h1d16"]
+[ext_resource type="Resource" path="res://data/abilities/twenty_years.tres" id="3_h1d16"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_y01pn"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_3lfgn"]
 
@@ -27,6 +28,7 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_1lmy2")
 ability_noble = ExtResource("3_y01pn")
 ability_corrupt = ExtResource("2_h1d16")
+ability_myth = ExtResource("3_h1d16")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0

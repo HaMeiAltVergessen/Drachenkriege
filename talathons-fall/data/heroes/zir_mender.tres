@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/mending_light.tres" id="1_jou4k"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_q2dh8"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_hdxvu"]
+[ext_resource type="Resource" path="res://data/abilities/lantern_light.tres" id="3_q2dh8"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/mira_face.png" id="4_wt61t"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_ntk3c"]
 
@@ -19,6 +20,7 @@ attack = 70
 defense = 20
 attack_interval = 2.2
 block = 0
+holds_line = true
 range_pattern = Array[Vector2i]([Vector2i(-2, 0), Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(2, 0)])
 heals = true
 target_priority = 0
@@ -27,6 +29,17 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_jou4k")
 ability_noble = ExtResource("3_hdxvu")
 ability_corrupt = ExtResource("2_q2dh8")
+ability_myth = ExtResource("3_q2dh8")
+blood_rage = 0.0
+splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
+wave_growth = 0.0
+wave_growth_max = 1.0
+overload_waves = 0
+overload_power = 0.2
+overload_radius = 1.5
+overload_interval = 4.0
 min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 300

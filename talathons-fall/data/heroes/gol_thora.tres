@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/spirit_call.tres" id="1_i8yx5"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_831wr"]
+[ext_resource type="Resource" path="res://data/abilities/plateau_spirits.tres" id="3_831wr"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_ojkr3"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_jia0y"]
 
@@ -27,8 +28,11 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_i8yx5")
 ability_noble = ExtResource("3_ojkr3")
 ability_corrupt = ExtResource("2_831wr")
+ability_myth = ExtResource("3_831wr")
 blood_rage = 0.6
 splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
 wave_growth = 0.0
 wave_growth_max = 1.0
 overload_waves = 0

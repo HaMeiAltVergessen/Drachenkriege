@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlessingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/blessing_data.gd" id="1_6e7vu"]
+
+[resource]
+script = ExtResource("1_6e7vu")
+id = "gal_veil"
+name_key = "BLESSING_GAL_VEIL_NAME"
+desc_key = "BLESSING_GAL_VEIL_DESC"
+power = 1
+effect = 9
+values = Array[float]([0.12, 0.24, 0.36])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlessingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/blessing_data.gd" id="1_brkkf"]
+
+[resource]
+script = ExtResource("1_brkkf")
+id = "eld_spoils"
+name_key = "BLESSING_ELD_SPOILS_NAME"
+desc_key = "BLESSING_ELD_SPOILS_DESC"
+power = 0
+effect = 5
+values = Array[float]([0.25, 0.5, 0.75])

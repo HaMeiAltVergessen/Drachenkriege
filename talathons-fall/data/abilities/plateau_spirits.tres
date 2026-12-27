@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_ure50"]
+[ext_resource type="Resource" path="res://data/units/gol_ice_spirit.tres" id="2_xnqv0"]
+
+[resource]
+script = ExtResource("1_ure50")
+id = "plateau_spirits"
+name_key = "ABILITY_PLATEAU_SPIRITS_NAME"
+desc_key = "ABILITY_PLATEAU_SPIRITS_DESC"
+kind = 2
+power = 1.0
+radius = 0.0
+duration = 15.0
+cooldown = 30.0
+summon_unit = ExtResource("2_xnqv0")
+summon_count = 3
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0

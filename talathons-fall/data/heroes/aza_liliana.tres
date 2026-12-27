@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/arcane_discharge.tres" id="1_g2v7p"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_ce32s"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_513y2"]
+[ext_resource type="Resource" path="res://data/abilities/every_branch.tres" id="3_ce32s"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/seraphine_face.png" id="4_pqrov"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_61aok"]
 
@@ -28,6 +29,7 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_g2v7p")
 ability_noble = ExtResource("3_513y2")
 ability_corrupt = ExtResource("2_ce32s")
+ability_myth = ExtResource("3_ce32s")
 blood_rage = 0.0
 splash_radius = 1.1
 burn_power = 0.0

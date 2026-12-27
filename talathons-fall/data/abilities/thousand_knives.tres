@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ability_data.gd" id="1_vtdlk"]
+
+[resource]
+script = ExtResource("1_vtdlk")
+id = "thousand_knives"
+name_key = "ABILITY_THOUSAND_KNIVES_NAME"
+desc_key = "ABILITY_THOUSAND_KNIVES_DESC"
+kind = 0
+power = 1.8
+radius = 3.0
+duration = 0.0
+cooldown = 9.0
+summon_count = 0
+lifesteal = 0.0
+burn_power = 0.0
+burn_time = 0.0
+max_stacks = 5
+self_cost = 0.0
+charge_kills = 0
