@@ -69,19 +69,7 @@ func _ready() -> void:
 
 # Lists every playable campaign; locked ones show why.
 func _campaign_picker() -> void:
-	var shade := UITheme.background(Color(0, 0, 0, 0.6))
-	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(shade)
-	var panel := UITheme.panel(UITheme.PANEL, UITheme.ACCENT, 2)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.offset_left = -260
-	panel.offset_right = 260
-	panel.offset_top = -200
-	shade.add_child(panel)
-	var vb := UITheme.vbox(10)
-	var m := UITheme.margin(18)
-	m.add_child(vb)
-	panel.add_child(m)
+	var vb := UITheme.overlay(self)
 	vb.add_child(UITheme.label(tr("UI_SWITCH_CAMPAIGN"), 26, UITheme.ACCENT))
 	for f in ContentDB.playable_factions():
 		var open := GameState.is_faction_unlocked(f.id)
@@ -95,7 +83,7 @@ func _campaign_picker() -> void:
 			SceneRouter.goto("base"))
 		vb.add_child(b)
 	var close := UITheme.button(tr("UI_CLOSE"), 20)
-	close.pressed.connect(shade.queue_free)
+	close.pressed.connect(UITheme.close_overlay.bind(vb))
 	vb.add_child(close)
 
 

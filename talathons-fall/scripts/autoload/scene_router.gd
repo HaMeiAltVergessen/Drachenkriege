@@ -1,4 +1,6 @@
 # Autoload: centralized scene transitions by key, with a soft fade between scenes.
+# Also the one place for the back key (Android back / Esc) and for the app going to
+# the background: scenes may answer with on_back() -> bool and on_app_paused().
 extends Node
 
 const SCENES := {
@@ -36,6 +38,10 @@ const _SCENE_MUSIC := {
 # Fade overlay lives on the autoload so it survives change_scene_to_file.
 var _fade_rect: ColorRect
 var _transitioning := false
+var current_key := "boot"
+var previous_key := ""
+## Where the back key leads; set by UITheme.header, "" = nowhere.
+var back_key := ""
 
 
 func _ready() -> void:
@@ -56,9 +62,50 @@ func goto(key: String) -> void:
 		return
 	if _transitioning:
 		return
+	if key != current_key:
+		previous_key = current_key
+	current_key = key
 	AudioManager.play_sfx("scene_transition")
 	AudioManager.play_music(_SCENE_MUSIC.get(key, ""))
 	_change(SCENES[key])
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			go_back()
+		NOTIFICATION_APPLICATION_PAUSED:
+			app_paused()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		go_back()
+
+
+## One step back: close the topmost overlay, else ask the scene, else its header target.
+func go_back() -> void:
+	if _transitioning:
+		return
+	var overlays := get_tree().get_nodes_in_group(UITheme.OVERLAY_GROUP).filter(func(n): return not n.is_queued_for_deletion())
+	if not overlays.is_empty():
+		overlays[-1].queue_free()
+		return
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("on_back") and scene.on_back():
+		return
+	if back_key != "":
+		goto(back_key)
+
+
+## The system may kill the app from here on: pause a running match and save.
+func app_paused() -> void:
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("on_app_paused"):
+		scene.on_app_paused()
+	if GameState.faction_id != "" and SaveManager.has_save():
+		SaveManager.save_game()
 
 
 # Enter a map: stash the WaveSet for the loadout/match scenes, then switch.
@@ -81,7 +128,7 @@ func goto_match(ws: WaveSet) -> void:
 
 
 # Story after a won map: the map outro and, when the act is now complete, the act outro.
-func goto_after_match(ws: WaveSet, rewards: Dictionary) -> void:
+func goto_after_match(ws: WaveSet, rewards: Dictionary, then_key := "base") -> void:
 	var list: Array[CutsceneData] = []
 	if rewards.get("victory", false):
 		if ws.outro != null:
@@ -89,7 +136,7 @@ func goto_after_match(ws: WaveSet, rewards: Dictionary) -> void:
 		var a := GameState.act_of(ws)
 		if a != null and a.outro != null and not a.maps.is_empty() and a.maps[a.maps.size() - 1] == ws:
 			list.append(a.outro)
-	play_cutscenes(list, "base")
+	play_cutscenes(list, then_key)
 
 
 ## Plays every not-yet-seen cutscene of the list, then switches to then_key.
@@ -110,6 +157,7 @@ func _change(path: String) -> void:
 	_transitioning = true
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	await _fade(1.0)
+	back_key = ""
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
 	await _fade(0.0)

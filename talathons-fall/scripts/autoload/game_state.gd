@@ -47,8 +47,6 @@ var seen_dialogs: Array[String] = []
 var known_enemies: Array[String] = []
 ## Unix time of the last idle/regeneration tick.
 var last_tick_unix: int = 0
-## Full version bought (demo boundary lifted).
-var full_unlocked: bool = false
 
 # --- Transient (scene hand-over) ---------------------------------------------
 var pending_waveset: WaveSet = null
@@ -87,7 +85,6 @@ func reset() -> void:
 	seen_dialogs = [] as Array[String]
 	known_enemies = [] as Array[String]
 	last_tick_unix = 0
-	full_unlocked = false
 	difficulty = Enums.Difficulty.NORMAL
 	unlocked_factions = [] as Array[String]
 	wallets = {}
@@ -546,7 +543,7 @@ func map_lock_reason(ws: WaveSet) -> String:
 	var a := act_of(ws)
 	if a == null:
 		return ""
-	if not a.demo_playable and not full_unlocked:
+	if not a.demo_playable and not Unlock.is_full():
 		return "UI_LOCK_DEMO"
 	if a.act_number == 3 and not is_side_open(a.variant, ws.faction_id):
 		return "UI_LOCK_SIDE"

@@ -11,6 +11,9 @@ const GOOD := Color(0.45, 0.80, 0.45)
 const BAD := Color(0.90, 0.35, 0.32)
 
 
+const OVERLAY_GROUP := "overlay"
+
+
 static func fill(c: Control) -> void:
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
@@ -103,6 +106,7 @@ static func header(title_text: String, back_key := "base") -> HBoxContainer:
 		var back := button(TranslationServer.translate("UI_BACK"), 22)
 		back.custom_minimum_size = Vector2(140, 48)
 		back.pressed.connect(func(): SceneRouter.goto(back_key))
+		SceneRouter.back_key = back_key
 		row.add_child(back)
 	var t := label(title_text, 32, ACCENT)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -121,6 +125,31 @@ static func screen(root: Control, sep := 12) -> VBoxContainer:
 	var vb := vbox(sep)
 	m.add_child(vb)
 	return vb
+
+
+# Modal box over a scene. Returns its vbox; the back key closes the topmost overlay.
+static func overlay(parent: Control, width := 520) -> VBoxContainer:
+	var shade := background(Color(0, 0, 0, 0.65))
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.add_to_group(OVERLAY_GROUP)
+	parent.add_child(shade)
+	var center := CenterContainer.new()
+	fill(center)
+	shade.add_child(center)
+	var p := panel(PANEL, ACCENT, 2)
+	p.custom_minimum_size = Vector2(width, 0)
+	center.add_child(p)
+	var m := margin(20)
+	p.add_child(m)
+	var vb := vbox(12)
+	m.add_child(vb)
+	vb.set_meta("overlay", shade)
+	return vb
+
+
+static func close_overlay(vb: VBoxContainer) -> void:
+	if is_instance_valid(vb) and vb.has_meta("overlay"):
+		vb.get_meta("overlay").queue_free()
 
 
 # Card-like toggle button: clear selected state (accent border) and a fixed-size icon.

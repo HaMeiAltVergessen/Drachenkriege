@@ -9,6 +9,7 @@ const SCALE_PRESETS := [0.8, 1.0, 1.25, 1.5]   # UI/content zoom factors
 const DEFAULT_SCALE := 1.0
 const AUDIO_BUSES := ["Master", "Music", "SFX"]
 const LOCALES := ["de", "en"]
+const SPEEDS := [1.0, 2.0]
 
 var window_scale: float = DEFAULT_SCALE
 # Linear volumes 0..1, one per bus in AUDIO_BUSES.
@@ -17,6 +18,10 @@ var music_volume: float = 0.8
 var sfx_volume: float = 1.0
 ## Tower abilities fire automatically when charged (default: manual).
 var auto_tower_abilities: bool = false
+## Speed a match starts with.
+var match_speed: float = 1.0
+## Damage and healing numbers over units.
+var show_damage: bool = true
 ## Tutorial hints in matches.
 var show_hints: bool = true
 ## Initial match camera zoom (1 = native).
@@ -38,6 +43,16 @@ func set_scale(s: float) -> void:
 
 func set_auto_tower_abilities(v: bool) -> void:
 	auto_tower_abilities = v
+	_commit()
+
+
+func set_match_speed(v: float) -> void:
+	match_speed = v if v in SPEEDS else 1.0
+	_commit()
+
+
+func set_show_damage(v: bool) -> void:
+	show_damage = v
 	_commit()
 
 
@@ -122,6 +137,9 @@ func _load() -> void:
 	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
 	sfx_volume = float(cfg.get_value("audio", "sfx_volume", sfx_volume))
 	auto_tower_abilities = bool(cfg.get_value("gameplay", "auto_tower_abilities", auto_tower_abilities))
+	var sp := float(cfg.get_value("gameplay", "match_speed", match_speed))
+	match_speed = sp if sp in SPEEDS else 1.0
+	show_damage = bool(cfg.get_value("gameplay", "show_damage", show_damage))
 	show_hints = bool(cfg.get_value("gameplay", "show_hints", show_hints))
 	var l := str(cfg.get_value("general", "locale", locale))
 	locale = l if l in LOCALES else "de"
@@ -135,6 +153,8 @@ func _save() -> void:
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
 	cfg.set_value("gameplay", "auto_tower_abilities", auto_tower_abilities)
+	cfg.set_value("gameplay", "match_speed", match_speed)
+	cfg.set_value("gameplay", "show_damage", show_damage)
 	cfg.set_value("gameplay", "show_hints", show_hints)
 	cfg.set_value("general", "locale", locale)
 	cfg.save(CONFIG_PATH)

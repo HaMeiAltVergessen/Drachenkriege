@@ -9,6 +9,8 @@ func _ready() -> void:
 	UITheme.fill(l)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(l)
+	SaveManager.import_legacy()
+	SaveManager.select_slot(Unlock.last_slot)
 	if SaveManager.load_game():
 		GameState.last_idle_report = GameState.apply_elapsed(int(Time.get_unix_time_from_system()))
 		SaveManager.save_game()

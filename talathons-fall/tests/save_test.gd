@@ -19,7 +19,6 @@ func _run() -> void:
 	GameState.troop_levels["zir_barracks_spear"] = 2
 	GameState.mark_dialog_seen("zir_a1_01_intro")
 	GameState.last_tick_unix = 1234567
-	GameState.full_unlocked = true
 	GameState.learn_enemies(["drc_imp", "myr_hexer"])
 	var before := SaveManager.to_dict()
 	var atk: int = GameState.hero_stats("zir_warden")["attack"]
@@ -39,7 +38,6 @@ func _run() -> void:
 	expect_eq(GameState.chosen_side(), Enums.ActVariant.NOBLE, "side restored")
 	expect_eq(GameState.troop_level("zir_barracks_spear"), 2, "troop level restored")
 	expect(GameState.has_seen("zir_a1_01_intro"), "seen dialogs restored")
-	expect(GameState.full_unlocked, "unlock flag restored")
 	expect(GameState.is_enemy_known("myr_hexer") and not GameState.is_enemy_known("myr_wraith"), "bestiary knowledge restored")
 
 	expect_eq(GameState.difficulty, Enums.Difficulty.NORMAL, "difficulty restored")
@@ -117,3 +115,79 @@ func _run() -> void:
 	v5["campaigns"]["goldagath"] = { "cleared": [], "side": Enums.ActVariant.CORRUPT, "stars": {} }
 	expect(SaveManager.from_dict(v5), "v5 save loads")
 	expect(GameState.is_faction_unlocked("azar"), "Azar opens for finished side choices")
+
+	# v6 save (before M12): the purchase moves to the profile and survives a new game.
+	Unlock.reset()
+	var v6 := before.duplicate(true)
+	v6["version"] = 6
+	v6["full_unlocked"] = false
+	expect(SaveManager.from_dict(v6), "v6 save loads")
+	expect(not Unlock.is_full(), "v6 demo save stays a demo")
+	v6["version"] = 6
+	v6["full_unlocked"] = true
+	expect(SaveManager.from_dict(v6), "v6 full version loads")
+	expect(Unlock.is_full(), "v6 purchase moves to the profile")
+	expect(not SaveManager.to_dict().has("full_unlocked"), "and out of the savegame")
+	GameState.start_new_game("zireal")
+	expect(Unlock.is_full(), "a new game keeps the purchase")
+	Unlock.load_profile()
+	expect(Unlock.is_full(), "the purchase is on disk")
+
+	_broken_files(before)
+	_slots(before)
+
+
+# A broken main file falls back to the previous version; a broken one never becomes the backup.
+func _broken_files(d: Dictionary) -> void:
+	var path := SaveManager.save_path
+	SaveManager.delete_save()
+	expect(not SaveManager.has_save() and not SaveManager.load_game(), "nothing left after deleting")
+	expect(SaveManager.from_dict(d.duplicate(true)), "state for the backup test")
+	GameState.currencies["gold"] = 11
+	SaveManager.save_game()
+	GameState.currencies["gold"] = 22
+	SaveManager.save_game()
+	_write(path, "{ \"faction_id\": \"zir")
+	expect(SaveManager.load_game(), "loads the backup when the file is broken")
+	expect_eq(GameState.get_currency("gold"), 11, "backup = the version before")
+	GameState.currencies["gold"] = 33
+	SaveManager.save_game()
+	expect_eq(int(SafeFile.read_json(path + ".bak")["currencies"]["gold"]), 11, "the broken file did not replace the backup")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	expect(SaveManager.has_save() and SaveManager.load_game(), "a crash between the renames loses nothing")
+
+
+func _slots(d: Dictionary) -> void:
+	var old := SaveManager.save_path + ".legacy"
+	_write(old, JSON.stringify(d))
+	expect_eq(SaveManager.first_free_slot(), 1, "all slots start empty")
+	SaveManager.import_legacy(old)
+	expect(SaveManager.slot_used(1) and FileAccess.file_exists(old), "the old savegame is copied to slot 1 and kept")
+	SaveManager.select_slot(1)
+	expect(SaveManager.load_game(), "slot 1 loads the old savegame")
+	var gold := GameState.get_currency("gold")
+	expect_eq(SaveManager.first_free_slot(), 2, "slot 2 is free")
+	SaveManager.select_slot(2)
+	GameState.start_new_game("zireal", Enums.Difficulty.HARD)
+	SaveManager.save_game()
+	expect_eq(SaveManager.slot_info(2)["difficulty"], Enums.Difficulty.HARD, "slot info shows the difficulty")
+	expect_eq(SaveManager.slot_info(1)["cleared"], d["campaigns"]["zireal"]["cleared"].size(), "slot info shows the progress")
+	SaveManager.select_slot(1)
+	expect(SaveManager.load_game(), "back to slot 1")
+	expect_eq(GameState.get_currency("gold"), gold, "slots do not touch each other")
+	Unlock.load_profile()
+	expect_eq(Unlock.last_slot, 1, "the last slot is remembered")
+	_write(SaveManager.slot_pattern % 3, "nonsense")
+	expect(SaveManager.slot_info(3).get("broken", false), "an unreadable slot is reported, not overwritten")
+	expect_eq(SaveManager.first_free_slot(), 0, "a broken slot counts as used")
+	SaveManager.delete_slot(1)
+	expect(GameState.faction_id == "" and SaveManager.slot_info(1).is_empty(), "deleting the active slot clears the game")
+	SaveManager.import_legacy(old)
+	expect(not SaveManager.slot_used(1), "the old savegame does not come back")
+	SafeFile.delete(old)
+
+
+func _write(path: String, text: String) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(text)
+	f.close()

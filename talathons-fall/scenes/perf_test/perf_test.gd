@@ -42,6 +42,7 @@ func _ready() -> void:
 	bar.add_child(def)
 	var back := UITheme.button(tr("UI_BACK"), 20)
 	back.pressed.connect(func(): SceneRouter.goto("main_menu"))
+	SceneRouter.back_key = "main_menu"
 	bar.add_child(back)
 
 

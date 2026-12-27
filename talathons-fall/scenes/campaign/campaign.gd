@@ -126,9 +126,6 @@ func _select_act(a: ActData) -> void:
 	UITheme.fill(line)
 	_map.add_child(line)
 	if a.maps.is_empty():
-		var l := UITheme.label(tr("UI_ACT_COMING"), 22, UITheme.MUTED)
-		l.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-		_map.add_child(l)
 		_show_info(null)
 		return
 	var points: Array[Vector2] = []
@@ -154,7 +151,7 @@ func _select_act(a: ActData) -> void:
 		hint.offset_left = -360
 		hint.offset_right = 360
 		_map.add_child(hint)
-	if not a.demo_playable and not GameState.full_unlocked:
+	if not a.demo_playable and not Unlock.is_full():
 		var demo := UITheme.label(tr("UI_DEMO_END"), 18, UITheme.MUTED, true)
 		demo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 		demo.offset_top = -40

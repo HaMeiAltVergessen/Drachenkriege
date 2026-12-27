@@ -26,6 +26,39 @@ func _run() -> void:
 			GameState.pending_cutscenes = [c] as Array[CutsceneData]
 			GameState.after_cutscene = "base"
 		await _try_scene(SceneRouter.SCENES[key], key)
+	await _back_key()
+
+
+# Overlays close one by one, then the header's target is next.
+func _back_key() -> void:
+	var menu: Control = load(SceneRouter.SCENES["main_menu"]).instantiate()
+	add_child(menu)
+	menu._slot_picker()
+	menu._on_new_game()
+	var overlays := func(): return get_tree().get_nodes_in_group(UITheme.OVERLAY_GROUP).filter(func(n): return not n.is_queued_for_deletion()).size()
+	expect_eq(overlays.call(), 2, "two overlays open")
+	SceneRouter.go_back()
+	expect_eq(overlays.call(), 1, "back closes only the topmost")
+	SceneRouter.go_back()
+	expect_eq(overlays.call(), 0, "then the next")
+	menu.queue_free()
+	var bestiary: Control = load(SceneRouter.SCENES["bestiary"]).instantiate()
+	add_child(bestiary)
+	expect_eq(SceneRouter.back_key, "base", "the header sets the back target")
+	bestiary.queue_free()
+	GameState.pending_waveset = ContentDB.get_waveset("zir_a1_01")
+	var m: Node = load(SceneRouter.SCENES["match"]).instantiate()
+	add_child(m)
+	await get_tree().process_frame
+	m.on_back()
+	expect(m.paused, "back pauses a match")
+	m.on_back()
+	expect(not m.paused, "and resumes it")
+	m.on_app_paused()
+	m.on_app_paused()
+	expect(m.paused, "going to the background pauses, never resumes")
+	m.queue_free()
+	await get_tree().process_frame
 
 
 func _try_scene(path: String, key: String) -> void:

@@ -157,7 +157,7 @@ func _test_map_locks() -> void:
 	for m in z.act(1).maps:
 		GameState.campaign()["cleared"].append(m.id)
 	expect_eq(GameState.map_lock_reason(a2[0]), "UI_LOCK_DEMO", "act 2 behind demo boundary")
-	GameState.full_unlocked = true
+	Unlock.set_full(true)
 	expect(GameState.is_map_unlocked(a2[0]), "full version unlocks act 2")
 	expect(not GameState.needs_side_choice(), "no side choice before act 2 is done")
 	for m in a2:
@@ -180,7 +180,7 @@ func _test_map_locks() -> void:
 
 func _test_leaving_heroes() -> void:
 	_fresh()
-	GameState.full_unlocked = true
+	Unlock.set_full(true)
 	for id in ["zir_bladesinger", "zir_liliana", "zir_etrusial"]:
 		GameState.own(id)
 	var blade := GameState.grant_item("iron_blade")
@@ -195,7 +195,7 @@ func _test_leaving_heroes() -> void:
 	expect(GameState.is_owned("zir_bladesinger"), "still in the roster for older maps")
 	# Darkness: Liliana leaves at once, Etrusial after the fifth map.
 	_fresh()
-	GameState.full_unlocked = true
+	Unlock.set_full(true)
 	GameState.own("zir_liliana")
 	GameState.own("zir_etrusial")
 	blade = GameState.grant_item("iron_blade")
@@ -217,7 +217,7 @@ func _test_leaving_heroes() -> void:
 
 func _test_dev_skip() -> void:
 	_fresh()
-	GameState.full_unlocked = true
+	Unlock.set_full(true)
 	var n := 0
 	while GameState.dev_clear_next_map() != "":
 		n += 1

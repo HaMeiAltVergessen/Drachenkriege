@@ -35,6 +35,8 @@ var _sel_info: Label
 var _sel_buttons: VBoxContainer
 var _pause_menu: Control
 var _end_overlay: Control
+## Leaves the finished match (button and back key).
+var _leave := Callable()
 var _hud_blockers: Array[Control] = []
 var _boss_box: HBoxContainer
 ## Living boss -> { "box", "name", "bar" }; several bosses share the width.
@@ -72,6 +74,7 @@ func _ready() -> void:
 	world = MatchWorld.new()
 	add_child(world)
 	world.start(sim)
+	world.popups = Settings.show_damage
 	sim.ended.connect(_on_ended)
 	sim.wave_started.connect(_on_wave_started)
 	sim.lives_changed.connect(func(_l): _flash_lives())
@@ -95,8 +98,9 @@ func _ready() -> void:
 	Settings.changed.connect(_on_settings_changed)
 	AudioManager.play_music(ws.music_key)
 	if not ws.tutorial.is_empty() and Settings.show_hints:
-		_start_tutorial()
+		_start_tutorial()   # always at 1x
 	else:
+		_set_speed(Settings.match_speed)
 		_toast_text(tr("UI_PREP_HINT"), 4.0)
 
 
@@ -824,7 +828,11 @@ func _play_next_story() -> void:
 
 
 func _toggle_speed() -> void:
-	speed = 2.0 if speed == 1.0 else 1.0
+	_set_speed(2.0 if speed == 1.0 else 1.0)
+
+
+func _set_speed(v: float) -> void:
+	speed = v
 	_speed_btn.text = "%d×" % int(speed)
 
 
@@ -835,7 +843,23 @@ func _toggle_pause() -> void:
 	_pause_menu.visible = paused
 
 
+# Back key: opens or closes the pause menu; after the match it leads on like the button.
+func on_back() -> bool:
+	if ended:
+		if _leave.is_valid():
+			_leave.call()
+	else:
+		_toggle_pause()
+	return true
+
+
+func on_app_paused() -> void:
+	if not paused:
+		_toggle_pause()
+
+
 func _on_settings_changed() -> void:
+	world.popups = Settings.show_damage
 	sim.auto_tower_abilities = Settings.auto_tower_abilities
 
 
@@ -855,11 +879,15 @@ func _build_pause_menu() -> Control:
 	var resume := UITheme.button(tr("UI_RESUME"))
 	resume.pressed.connect(_toggle_pause)
 	box.add_child(resume)
-	var auto := CheckButton.new()
-	auto.text = tr("UI_AUTO_TOWER_ABILITIES")
-	auto.button_pressed = Settings.auto_tower_abilities
-	auto.toggled.connect(func(v): Settings.set_auto_tower_abilities(v))
-	box.add_child(auto)
+	var options := UITheme.button(tr("UI_SETTINGS"), 20)
+	options.pressed.connect(func():
+		var vb := UITheme.overlay(shade, 720)
+		vb.add_child(UITheme.label(tr("UI_SETTINGS"), 26, UITheme.ACCENT))
+		vb.add_child(SettingsPanel.new(true))
+		var close := UITheme.button(tr("UI_CLOSE"), 20)
+		close.pressed.connect(UITheme.close_overlay.bind(vb))
+		vb.add_child(close))
+	box.add_child(options)
 	var give_up := UITheme.button(tr("UI_GIVE_UP"))
 	give_up.pressed.connect(func():
 		paused = false
@@ -930,11 +958,12 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 	vb.add_child(row)
 	var back := UITheme.button(tr("UI_TO_BASE"), 22, "ui_confirm")
 	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	back.pressed.connect(func():
+	_leave = func():
 		if quicktest:
 			SceneRouter.goto("main_menu")
 		else:
-			SceneRouter.goto_after_match(ws, rewards))
+			SceneRouter.goto_after_match(ws, rewards)
+	back.pressed.connect(_leave)
 	row.add_child(back)
 	var again := UITheme.button(tr("UI_RETRY"), 22)
 	again.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -943,7 +972,9 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 			GameState.pending_waveset = null
 			SceneRouter.goto("match")
 		else:
-			SceneRouter.goto_loadout(ws))
+			# the story of a first win plays before the next try
+			GameState.pending_waveset = ws
+			SceneRouter.goto_after_match(ws, rewards, "loadout"))
 	row.add_child(again)
 	_end_overlay.visible = true
 	_end_overlay.modulate.a = 0.0

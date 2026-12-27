@@ -1,16 +1,80 @@
-# Autoload: persists GameState to user://savegame.json as versioned JSON.
+# Autoload: persists GameState as versioned JSON, one file per save slot.
 # Every format change bumps VERSION and adds a step to _migrate().
 extends Node
 
-const SAVE_PATH := "user://savegame.json"
-const VERSION := 6
+const SLOTS := 3
+const SLOT_PATH := "user://save_%d.json"
+## The single savegame from before M12; copied to slot 1 once, never deleted.
+const LEGACY_PATH := "user://savegame.json"
+const VERSION := 7
 
 ## Tests point this at a scratch file so a real savegame is never touched.
-var save_path: String = SAVE_PATH
+var save_path: String = SLOT_PATH % 1
+var slot_pattern: String = SLOT_PATH
+var slot: int = 1
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(save_path)
+	return SafeFile.exists(save_path)
+
+
+# ---------------------------------------------------------------------------
+# Slots
+# ---------------------------------------------------------------------------
+func select_slot(n: int) -> void:
+	slot = clampi(n, 1, SLOTS)
+	save_path = slot_pattern % slot
+	if Unlock.last_slot != slot:
+		Unlock.set_last_slot(slot)
+
+
+func slot_used(n: int) -> bool:
+	return SafeFile.exists(slot_pattern % n)
+
+
+## 0 = every slot is in use.
+func first_free_slot() -> int:
+	for n in range(1, SLOTS + 1):
+		if not slot_used(n):
+			return n
+	return 0
+
+
+## What the menu shows about a slot, without loading it: {} = empty,
+## { "broken": true } = unreadable, else faction_id, difficulty, stars, cleared.
+func slot_info(n: int) -> Dictionary:
+	if not slot_used(n):
+		return {}
+	var d = SafeFile.read_json(slot_pattern % n)
+	if d == null or str(d.get("faction_id", "")) == "":
+		return { "broken": true }
+	var stars := 0
+	var cleared := 0
+	var camps = d.get("campaigns", {})
+	if camps is Dictionary:
+		for c in camps.values():
+			cleared += c.get("cleared", []).size()
+			for v in c.get("stars", {}).values():
+				stars += int(v)
+	return { "faction_id": str(d["faction_id"]), "difficulty": int(d.get("difficulty", Enums.Difficulty.NORMAL)),
+		"stars": stars, "cleared": cleared }
+
+
+func delete_slot(n: int) -> void:
+	SafeFile.delete(slot_pattern % n)
+	if n == slot:
+		GameState.reset()
+
+
+func import_legacy(from := LEGACY_PATH) -> void:
+	if Unlock.legacy_imported:
+		return
+	if FileAccess.file_exists(from) and not slot_used(1):
+		if DirAccess.copy_absolute(ProjectSettings.globalize_path(from), ProjectSettings.globalize_path(slot_pattern % 1)) != OK:
+			push_error("Could not copy the old savegame.")
+			return   # try again next time
+	Unlock.legacy_imported = true
+	Unlock.save_profile()
 
 
 func to_dict() -> Dictionary:
@@ -31,7 +95,6 @@ func to_dict() -> Dictionary:
 		"seen_dialogs": GameState.seen_dialogs,
 		"known_enemies": GameState.known_enemies,
 		"last_tick_unix": GameState.last_tick_unix,
-		"full_unlocked": GameState.full_unlocked,
 		"difficulty": GameState.difficulty,
 		"unlocked_factions": GameState.unlocked_factions,
 		"wallets": GameState.wallets,
@@ -39,23 +102,12 @@ func to_dict() -> Dictionary:
 
 
 func save_game() -> void:
-	var f := FileAccess.open(save_path, FileAccess.WRITE)
-	if f == null:
-		push_error("Could not open save file for writing.")
-		return
-	f.store_string(JSON.stringify(to_dict(), "\t"))
+	SafeFile.write_json(save_path, to_dict())
 
 
 func load_game() -> bool:
-	if not has_save():
-		return false
-	var f := FileAccess.open(save_path, FileAccess.READ)
-	if f == null:
-		return false
-	var parsed = JSON.parse_string(f.get_as_text())
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return false
-	return from_dict(parsed)
+	var d = SafeFile.read_json(save_path)
+	return d != null and from_dict(d)
 
 
 func from_dict(d: Dictionary) -> bool:
@@ -82,7 +134,6 @@ func from_dict(d: Dictionary) -> bool:
 	GameState.seen_dialogs = _to_string_array(d.get("seen_dialogs", []))
 	GameState.known_enemies = _to_string_array(d.get("known_enemies", []))
 	GameState.last_tick_unix = int(d.get("last_tick_unix", 0))
-	GameState.full_unlocked = bool(d.get("full_unlocked", false))
 	GameState.roster_changed.emit()
 	GameState.currencies_changed.emit()
 	return GameState.faction_id != ""
@@ -106,6 +157,12 @@ func _migrate(d: Dictionary) -> Dictionary:
 	if v < 6:
 		d = _open_after_side(d, "goldagath", "azar")
 		v = 6
+	if v < 7:
+		# v7: the purchase moved to the profile, so that a new game keeps it.
+		if bool(d.get("full_unlocked", false)):
+			Unlock.set_full(true)
+		d.erase("full_unlocked")
+		v = 7
 	d["version"] = v
 	return d
 
@@ -199,8 +256,7 @@ func _parse_wallet(w) -> Dictionary:
 
 
 func delete_save() -> void:
-	if has_save():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
+	SafeFile.delete(save_path)
 
 
 func _to_string_array(arr) -> Array[String]:
