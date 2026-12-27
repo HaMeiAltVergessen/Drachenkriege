@@ -77,13 +77,112 @@ func _buttons() -> int:
 func _music() -> void:
 	for key in AudioManager.MUSIC:
 		expect(ResourceLoader.exists(AudioManager.MUSIC[key]), "music file of %s" % key)
-	expect_eq(AudioManager.music_path("battle", "azar"), AudioManager.MUSIC["battle_azar"], "a campaign's own track wins")
-	expect_eq(AudioManager.music_path("battle", "zireal"), AudioManager.MUSIC["battle"], "else the general one")
+		expect(key in Score.TRACKS, "placeholder %s belongs to a track" % key)
+	for key in Score.TRACKS:
+		for f in FACTIONS + [""]:
+			expect(AudioManager.music_path(key, f) != "", "track %s (%s) always finds a file" % [key, f])
+			for k in Score.chain(key, f):
+				expect(k in Score.TRACKS, "stand-in %s of %s is a track" % [k, key])
+	expect_eq(Score.chain("battle_dark", "azar"), ["battle_dark", "battle_azar_2", "battle_azar_1"] as Array[String], "act 3 falls back to the campaign")
 	expect_eq(AudioManager.music_path("nonsense", "azar"), "", "unknown keys stay silent")
 	for key in SceneRouter._SCENE_MUSIC.values():
-		expect(AudioManager.music_path(key) != "", "scene music %s" % key)
-	for ws in ContentDB.wavesets.values():
-		expect(AudioManager.music_path(ws.music_key, ws.faction_id) != "", "music of %s" % ws.id)
+		expect(key == "base" or key in Score.TRACKS, "scene music %s" % key)
+	for ws in ContentDB.wavesets.values() + [ContentDB.rift]:
+		expect(_battle(ws) in Score.TRACKS, "battle track of %s" % ws.id)
+		expect(Score.map_ambience(ws) in Score.AMBIENCES, "ambience of %s" % ws.id)
+	expect_eq(_battle(ContentDB.get_waveset("gol_a1_05")), "battle_goldagath_1", "act 1")
+	expect_eq(_battle(ContentDB.get_waveset("aza_a2_08")), "battle_azar_2", "a boss map starts with battle music")
+	expect_eq(_battle(ContentDB.get_waveset("zir_a3n_03")), "battle_dark", "act 3, darkness")
+	expect_eq(_battle(ContentDB.get_waveset("zir_a3c_03")), "battle_chaos", "act 3, chaos")
+	expect_eq(_battle(ContentDB.rift), "battle_rift", "the rift")
+	var gol := ContentDB.get_waveset("gol_a3n_07")
+	expect_eq(Score.boss(gol, [ContentDB.get_unit("gol_boss_grom")]), "boss_goldagath", "a boss without his own track")
+	expect_eq(Score.boss(gol, [ContentDB.get_unit("gol_boss_grom"), ContentDB.get_unit("drc_boss_lorin_friend")]), "boss_lorin", "his own track goes first")
+	expect_eq(Score.boss(ContentDB.rift, [ContentDB.get_unit("gol_boss_grom")]), "boss_rift", "bosses of the rift")
+	for u in ContentDB.units.values():
+		expect(u.music_key == "" or u.music_key in Score.TRACKS, "track of %s" % u.id)
+	for file in ResourceLoader.list_directory("res://data/cutscenes"):
+		_scene_music(load("res://data/cutscenes/" + file))
+	_playback()
+	_sounds()
+	_documents()
+
+
+func _battle(ws: WaveSet) -> String:
+	var a := GameState.act_of(ws)
+	return Score.battle(ws, a.variant if a != null else Enums.ActVariant.NONE)
+
+
+func _scene_music(c: CutsceneData) -> void:
+	expect(c.music_key == "" or c.music_key in Score.TRACKS, "track of scene %s" % c.id)
+	for p in c.panels:
+		expect(p.music_key == "" or p.music_key in Score.TRACKS, "track of a picture in %s" % c.id)
+		expect(p.ambience == "" or p.ambience in Score.AMBIENCES, "ambience of a picture in %s" % c.id)
+
+
+func _playback() -> void:
+	Unlock.heard_music.clear()
+	AudioManager.play_music("farewell", "azar")
+	expect_eq(AudioManager.current_key, "farewell", "the wanted track counts, not its stand-in")
+	expect("farewell" in Unlock.heard_music, "heard tracks are remembered")
+	Unlock.load_profile()
+	expect("farewell" in Unlock.heard_music, "in the profile")
+	AudioManager.play_boss_music("boss_lorin", "zireal")
+	expect_eq(AudioManager.current_key, "", "silence before the boss")
+	AudioManager.play_music("story")
+	AudioManager.set_muffled("prep", true)
+	AudioManager.set_muffled("pause", true)
+	AudioManager.set_muffled("pause", false)
+	expect(AudioManager.is_muffled(), "one reason left")
+	AudioManager.set_ducked(true)
+	AudioManager.clear_states()
+	expect(not AudioManager.is_muffled() and not AudioManager.is_ducked(), "a new screen starts clean")
+	for bus in Settings.AUDIO_BUSES:
+		expect(AudioServer.get_bus_index(bus) >= 0, "bus %s" % bus)
+	expect_eq(AudioServer.get_bus_effect_count(AudioServer.get_bus_index("Music")), 2, "filter and duck on the music bus")
+
+
+func _sounds() -> void:
+	for wanted in Score.SFX_FALLBACK:
+		expect(wanted in Score.SFX, "sound %s is listed" % wanted)
+		expect(AudioManager.sfx_name(wanted) != "", "sound %s has a stand-in" % wanted)
+	for path in ["res://scripts/match/match_world.gd", "res://scenes/match/match.gd", "res://scenes/ritual/ritual.gd", "res://scripts/ui/dialog_box.gd"]:
+		var re := RegEx.create_from_string("play_sfx\\(\"([a-z_]+)\"")
+		for m in re.search_all(FileAccess.get_file_as_string(path)):
+			expect(m.get_string(1) in Score.SFX, "%s plays the listed sound %s" % [path.get_file(), m.get_string(1)])
+	for pair in [["zir_archer", "hit_arrow"], ["zir_warden", "hit_blunt"], ["zir_mender", "hit_magic"], ["aza_ardavan", "hit_fire"]]:
+		expect_eq(Score.hit(_Attacker.new(ContentDB.get_hero(pair[0]))), pair[1], "attack of %s" % pair[0])
+	for list in [ContentDB.heroes, ContentDB.units, ContentDB.towers]:
+		for d in list.values():
+			expect(Score.hit(_Attacker.new(d)) in Score.SFX, "attack sound of %s" % d.id)
+	for u in ContentDB.units.values():
+		expect(Score.death(u) in Score.SFX, "death sound of %s" % u.id)
+	expect_eq(GameState.person_id("aza_liliana"), GameState.person_id("zir_liliana"), "one voice per person")
+
+
+class _Attacker:
+	var data: Resource
+	func _init(d: Resource) -> void:
+		data = d
+
+
+# The documents name everything the game asks for, and the prompts fit into Suno's field.
+func _documents() -> void:
+	var music := FileAccess.get_file_as_string("res://MUSIC.md")
+	var sound := FileAccess.get_file_as_string("res://SOUND.md")
+	for key in Score.TRACKS:
+		var at := music.find("### `%s`" % key)
+		expect(at >= 0, "MUSIC.md describes %s" % key)
+		var from := music.find("```text\n", at) + 8
+		var prompt := music.substr(from, music.find("\n```", from) - from)
+		expect(prompt.length() > 150 and prompt.length() <= 1000, "prompt of %s has %d characters" % [key, prompt.length()])
+	for key in Score.SFX + Score.AMBIENCES:
+		expect("`%s`" % key in sound, "SOUND.md describes %s" % key)
+	TranslationServer.set_locale("de")
+	for key in Score.SONGS:
+		expect_eq(tr(key.to_upper() + "_TEXT").count("\n"), tr(key.to_upper() + "_MEANING").count("\n"), "line by line: %s" % key)
+		for line in tr(key.to_upper() + "_TEXT").split("\n", false):
+			expect(line in music, "MUSIC.md has the sung line: %s" % line)
 
 
 # No real art yet: the lookup must hand over to the token in the data, then to the drawn one.

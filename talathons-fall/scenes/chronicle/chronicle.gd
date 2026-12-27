@@ -4,6 +4,7 @@ extends Control
 
 const EPILOGUE_TAB := "epilogue"
 const RIFT_TAB := "rift"
+const MUSIC_TAB := "music"
 
 ## Kept while a scene plays, so the player returns to the same list.
 static var _tab := ""
@@ -36,6 +37,8 @@ func _ready() -> void:
 	if GameState.has_seen(ContentDB.rift.intro.id):
 		_add_tab(RIFT_TAB, tr("MAP_RIFT_NAME"))
 		ids.append(RIFT_TAB)
+	_add_tab(MUSIC_TAB, tr("UI_VOLUME_MUSIC"))
+	ids.append(MUSIC_TAB)
 	if _tab not in ids:
 		_tab = GameState.faction_id if GameState.faction_id in ids else ("" if ids.is_empty() else ids[0])
 	_show_tab(_tab)
@@ -100,6 +103,9 @@ func _show_tab(id: String) -> void:
 			if GameState.has_seen(e["scene"].id):
 				_entry(tr(e["title"]) if e["wave"] == 0 else tr("UI_WAVE_ENDLESS") % e["wave"], e["scene"])
 		return
+	if id == MUSIC_TAB:
+		_music_room()
+		return
 	var f := ContentDB.get_faction(id)
 	if f == null:
 		return
@@ -113,6 +119,53 @@ func _show_tab(id: String) -> void:
 			_entry(tr(e["title"]) if e["map"] == "" else "%s – %s" % [tr(e["map"]), tr(e["title"])], e["scene"])
 	if _list.get_children().all(func(c): return c.is_queued_for_deletion()):
 		_list.add_child(UITheme.label(tr("UI_CHRONICLE_EMPTY"), 20, UITheme.MUTED, true))
+
+
+## The music room: tracks heard in any savegame. Developers also see new files not heard yet.
+static func known_tracks() -> Array:
+	return Score.TRACKS.filter(func(k): return k in Unlock.heard_music or (Unlock.dev_tools_allowed() and AudioManager.own_music(k) != ""))
+
+
+func _music_room() -> void:
+	var known := known_tracks()
+	_list.add_child(UITheme.label(tr("UI_MUSIC_HEARD") % [known.size(), Score.TRACKS.size()], 20, UITheme.MUTED, true))
+	for key in known:
+		var text := tr("TRACK_" + key.to_upper())
+		if AudioManager.own_music(key) == "":
+			text += "  " + tr("UI_MUSIC_PLACEHOLDER")
+		var b := UITheme.button(text, 18, "ui_confirm")
+		b.pressed.connect(func():
+			AudioManager.play_music(key, GameState.faction_id)
+			if key in Score.SONGS:
+				_show_lyrics(key))
+		_list.add_child(b)
+
+
+# The sung words next to what they mean.
+func _show_lyrics(key: String) -> void:
+	var vb := UITheme.overlay(self, int(minf(860.0, get_viewport_rect().size.x - 80.0)))
+	vb.add_child(UITheme.label(tr("TRACK_" + key.to_upper()), 26, UITheme.ACCENT))
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(0, minf(400.0, get_viewport_rect().size.y - 220.0))
+	vb.add_child(scroll)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(grid)
+	var sung := tr(key.to_upper() + "_TEXT").split("\n")
+	var meaning := tr(key.to_upper() + "_MEANING").split("\n")
+	for i in sung.size():
+		for part in [[sung[i], Color.WHITE], [meaning[i] if i < meaning.size() else "", UITheme.MUTED]]:
+			var l := UITheme.label(part[0], 18, part[1], true)
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.size_flags_vertical = Control.SIZE_SHRINK_BEGIN   # a wrapped line keeps its partner on top
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			grid.add_child(l)
+	var close := UITheme.button(tr("UI_CLOSE"), 20)
+	close.pressed.connect(UITheme.close_overlay.bind(vb))
+	vb.add_child(close)
 
 
 func _entry(text: String, scene: CutsceneData) -> void:

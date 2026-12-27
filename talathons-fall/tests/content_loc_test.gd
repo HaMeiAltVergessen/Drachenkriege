@@ -73,6 +73,11 @@ func _run() -> void:
 				_check(k, "credits")
 		for k in ["UI_CHRONICLE_ACT_INTRO", "UI_CHRONICLE_ACT_OUTRO", "UI_CHRONICLE_BEFORE", "UI_CHRONICLE_AFTER"]:
 			_check(k, "chronicle")
+		for t in Score.TRACKS:
+			_check("TRACK_" + t.to_upper(), "track")
+		for t in Score.SONGS:
+			_check(t.to_upper() + "_TEXT", "song")
+			_check(t.to_upper() + "_MEANING", "song")
 		for d in Enums.Difficulty.values():
 			_check(Enums.difficulty_name_key(d), "difficulty")
 		for t in Enums.HeroTier.values():
