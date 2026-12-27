@@ -43,7 +43,7 @@ Bitte dazu notieren: Gerät, Schwierigkeit, Karte (Name reicht), Versionsnummer 
 **Worauf der Bot hinweist** (`bash tests/balance_report.sh`)
 - Azar Akt 2 kostet auf Normal mehr Heilung (2301 Gold), als die Karten einbringen (1859). Kommst du mit Basis-Gold und Tränken hin?
 - `gol_a2_03` ist auf Normal die knappste Karte: 1 Stern, Falken fliegen durch.
-- Auf Schwer verliert er 32 von 94 Karten, meist gegen Flieger oder am Ende von Akt 3. Er nutzt aber keine Ausrüstung und keinen Truppenausbau.
+- Auf Schwer verliert er 32 von 94 Karten, meist gegen Flieger oder am Ende von Akt 3. Er trägt akt-typische Ausrüstung, nutzt aber weder Truppenausbau noch Tränke.
 
 ## Offene Textkorrekturen
 Direkt in `localization/text.csv` oder als Notiz. Die **Chronik** im Hauptmenü zeigt jede gesehene Szene noch einmal.

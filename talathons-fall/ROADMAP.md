@@ -199,7 +199,7 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [x] 🤖 **12.5 Ton**: alle 11 Stücke aus Eldmyrdur verteilt, SFX im Kampf, Wunschliste für neue Musik in `MUSIC.md`.
 - [x] 🤖 **12.6 Bilder-Anschluss**: Bilder werden über Dateiname und Ordner erkannt, Liste der fehlenden.
 - [x] 🤖 **12.7 Balance und Ökonomie**: Bot auf Leicht, Normal und Schwer, Ökonomie-Bericht je Akt.
-  Ergebnis: Leicht und Normal 94 von 94, Schwer 62 von 94 (Bot spielt mit Grundausrüstung ohne Truppenausbau). Heilung kostet 0,08 statt 0,1 Gold je HP. Dünn bleibt Azar Akt 2, Material ist reichlich da.
+  Ergebnis: Leicht und Normal 94 von 94, Schwer 62 von 94 (Bot spielt mit akt-typischer Ausrüstung, ohne Truppenausbau und Tränke). Heilung kostet 0,08 statt 0,1 Gold je HP. Dünn bleibt Azar Akt 2, Material ist reichlich da.
 - [x] 🤖 **12.8 Leistung und Builds**: fester Messlauf, Demo und Vollversion für Windows und Android, `docs/PLAYTEST.md`.
 - [x] 🤖 EN-Lokalisierung aller Entwürfe (schon in M9–M11 mitgeschrieben), Loc-Test grün.
 - [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen (Hauptmenü → Leistungstest).
