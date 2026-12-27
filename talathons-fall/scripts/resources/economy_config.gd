@@ -8,7 +8,7 @@ extends Resource
 
 @export_group("Healing")
 ## Gold per missing HP point (before tier multiplier).
-@export var heal_gold_per_hp: float = 0.1
+@export var heal_gold_per_hp: float = 0.08
 ## Multiplier per Enums.HeroTier (Champion, Legend, Myth).
 @export var heal_tier_mult: Array[float] = [1.0, 1.5, 2.5]
 ## Free regeneration in the base: fraction of max HP per real-time hour (also offline).

@@ -1072,6 +1072,19 @@ func _test_no_stalemates() -> void:
 	s.spawn_enemy(_boss([_phase(1.0, [summon] as Array[BossAbility])] as Array[BossPhase], 5000, 0.0))
 	_run_for(s, 20.0)
 	expect_eq(s.alive_enemies().size(), 7, "one boss and at most three summons at a time")
+	# Waiting in the queue behind a full line it calls no more until its minions are gone.
+	s = _sim(_ws(), [_hero("w", Enums.Placement.PATH, 1, 0, 100000)])
+	hero = s.deploy_hero("w", Vector2i(5, 2))
+	s.phase = MatchSim.Phase.RUNNING
+	var front := s.spawn_enemy(minion)
+	front.progress = 4.6
+	_run_for(s, 0.5)
+	var boss := s.spawn_enemy(_boss([_phase(1.0, [summon] as Array[BossAbility])] as Array[BossPhase], 5000, 0.0))
+	boss.progress = 4.4
+	boss.pos = MatchSim.path_point(boss.path, boss.progress)
+	_run_for(s, 10.0)
+	expect(hero != null and front.blocked_by == hero and boss.queued_at == hero, "the boss waits behind its minion")
+	expect_eq(s.alive_enemies().size(), 4, "a waiting boss does not feed the line")
 	# A hero with little block still engages a heavy enemy instead of holding it off forever.
 	var heavy := _unit(Enums.TargetClass.MELEE, 300, 10)
 	heavy.block_weight = 3

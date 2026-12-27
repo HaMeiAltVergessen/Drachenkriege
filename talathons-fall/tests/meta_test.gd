@@ -88,13 +88,13 @@ func _test_heal_and_regen() -> void:
 	var mx := GameState.hero_max_hp("zir_warden")
 	GameState.set_hero_hp("zir_warden", mx - 1000)
 	var cost := GameState.heal_cost("zir_warden")
-	expect_eq(cost, 100, "1000 missing HP * 0.1 gold (champion)")
+	expect_eq(cost, 80, "1000 missing HP * 0.08 gold (champion)")
 	GameState.currencies[GameState.GOLD] = 50
 	expect(not GameState.heal("zir_warden"), "cannot heal without gold")
 	GameState.currencies[GameState.GOLD] = 150
 	expect(GameState.heal("zir_warden"), "paid heal")
 	expect_eq(GameState.hero_current_hp("zir_warden"), mx, "fully healed")
-	expect_eq(GameState.get_currency(GameState.GOLD), 50, "gold spent")
+	expect_eq(GameState.get_currency(GameState.GOLD), 70, "gold spent")
 	GameState.set_hero_hp("zir_warden", 0)
 	expect(GameState.is_fallen("zir_warden"), "0 HP = fallen")
 	GameState.regen_all(0.1)

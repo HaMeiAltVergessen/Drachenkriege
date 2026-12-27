@@ -13,10 +13,16 @@ const BOT_INTERVAL := 0.4
 var _built := {}
 ## Hero id -> seconds without a target.
 var _idle := {}
+## "--difficulty=easy|hard" (default normal). Only on normal a loss of the first maps fails.
+var _difficulty: int = Enums.Difficulty.NORMAL
 
 
 func _run() -> void:
 	tag = "CONTENT_SIM"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--difficulty="):
+			_difficulty = { "easy": Enums.Difficulty.EASY, "hard": Enums.Difficulty.HARD }.get(a.trim_prefix("--difficulty="), Enums.Difficulty.NORMAL)
+	_economy_costs()
 	if "--probes" in OS.get_cmdline_user_args():
 		_roster_probes()
 		return
@@ -39,8 +45,8 @@ func _run() -> void:
 			continue
 		var r := _play(ws)
 		var stars := Progression.stars_for(r["lives"], ws.lives) if r["victory"] else 0
-		print("  %s: %s %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)  gold %d heal %d" % [id, "WIN " if r["victory"] else "LOSS",
-			"★".repeat(stars) + "☆".repeat(3 - stars), r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"], ws.reward_gold, r["heal"]]
+		print("  %s: %s %s  lives %d/%d  kills %d  leaks %d  t=%ds  (hero level %d)  gold %d mat %d heal %d" % [id, "WIN " if r["victory"] else "LOSS",
+			"★".repeat(stars) + "☆".repeat(3 - stars), r["lives"], ws.lives, r["kills"], r["leaks"], int(r["time"]), r["level"], int(ws.reward_gold * ContentDB.economy.reward_mult_for(_difficulty)), ws.reward_material, r["heal"]]
 			+ ("  spirits %d" % r["spirits"] if ws.spirit_melee != null else "") + ("  leaked: %s" % str(r["leaked"]) if not r["leaked"].is_empty() else ""))
 		if not r["victory"]:
 			print("    WARN balance: the reference bot loses %s - check difficulty / layout" % id)
@@ -57,6 +63,22 @@ func _run() -> void:
 		expect(start["victory"], "%s must be winnable with only the starter hero" % id)
 	if part.y == 1:
 		_roster_probes()
+
+
+# What a campaign can spend on (first shard only); tests/economy_report.sh sets it against the income.
+func _economy_costs() -> void:
+	if _shard().x != 0:
+		return
+	var eco := ContentDB.economy
+	for f in ContentDB.playable_factions():
+		var gold := 0
+		var mat := 0
+		for h in ContentDB.recruitable_heroes(f.id):
+			gold += h.recruit_gold
+			mat += h.recruit_material
+		var steps := eco.troop_max_level * (eco.troop_max_level + 1) / 2 * f.barracks.size()
+		print("  costs %s recruit_gold %d recruit_mat %d troops_gold %d troops_mat %d start_gold %d" % [f.id, gold, mat,
+			steps * eco.troop_upgrade_gold_base, steps * eco.troop_upgrade_material, eco.start_gold])
 
 
 # "--shard=i/n": only every n-th map (run_tests.sh runs the parts in parallel).
@@ -146,6 +168,8 @@ func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 	var sim := MatchSim.new()
 	sim.setup(ws, entries, ContentDB.target_rules)
 	sim.auto_tower_abilities = true
+	sim.enemy_hp_mult = ContentDB.economy.hp_mult(_difficulty)
+	sim.enemy_attack_mult = ContentDB.economy.attack_mult(_difficulty)
 	var leaked := {}
 	sim.unit_removed.connect(func(u, why):
 		if why == "leaked":

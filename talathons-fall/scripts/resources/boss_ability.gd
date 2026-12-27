@@ -19,5 +19,5 @@ extends Resource
 @export var summon_unit: UnitData
 @export var summon_count: int = 2
 ## SUMMON: the boss waits while this many of its minions are alive (0 = 3 x summon_count).
-## Keeps a boss stuck in a queue from feeding the line forever.
+## A boss waiting in a queue only summons again once all of them are gone.
 @export var max_alive: int = 0

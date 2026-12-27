@@ -337,6 +337,7 @@ func _test_story_structure() -> void:
 		for w in ws.waves:
 			if w.event_dialog != null:
 				used[w.event_dialog.id] = true
+	used[SceneRouter.EPILOGUE_ID] = true   # played by the router (story_test)
 	for a in z.acts + g.acts + s.acts:
 		for c in [a.intro, a.outro]:
 			if c != null:

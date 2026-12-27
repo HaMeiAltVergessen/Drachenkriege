@@ -1104,6 +1104,10 @@ func _cast_boss_ability(u: SimUnit, ab: BossAbility) -> bool:
 			if ab.summon_unit == null:
 				return false
 			var cap := ab.max_alive if ab.max_alive > 0 else ab.summon_count * 3
+			# Light minions take every slot that frees up, so a boss waiting in the queue
+			# would feed the line forever: it calls new ones only when the last are gone.
+			if u.queued_at != null:
+				cap = 1
 			if alive_enemies().filter(func(e): return e.summoner_uid == u.uid).size() >= cap:
 				return false
 			var idx := maxi(0, layout.paths.find(u.path))
