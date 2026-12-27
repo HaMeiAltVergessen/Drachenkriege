@@ -14,6 +14,11 @@ const POTION := "potion_heal"
 const WALLET_FIELDS := ["owned_heroes", "team_ids", "loadout_buildings", "hero_hp", "hero_transform",
 	"currencies", "item_instances", "equipped", "troop_levels"]
 
+## After the epilogue all campaigns share one economy; only these stay per campaign (see "teams").
+const TEAM_FIELDS := ["team_ids", "loadout_buildings"]
+## Context of the endless map in "teams".
+const RIFT := "rift"
+
 # --- Persistent -------------------------------------------------------------
 var faction_id: String = ""
 ## faction_id -> { "cleared": Array[String] of WaveSet ids, "side": Enums.ActVariant, "stars": { ws_id: 1..3 } }
@@ -24,6 +29,10 @@ var difficulty: int = Enums.Difficulty.NORMAL
 var unlocked_factions: Array[String] = []
 ## faction_id -> stashed WALLET_FIELDS of every inactive campaign.
 var wallets: Dictionary = {}
+## True once the epilogue has merged the campaign economies (opens the endgame).
+var shared_economy := false
+## Shared economy: faction_id or RIFT -> its TEAM_FIELDS (the active campaign's are the fields below).
+var teams: Dictionary = {}
 var owned_heroes: Array[String] = []
 ## Last chosen loadout (heroes / buildings).
 var team_ids: Array[String] = []
@@ -88,6 +97,8 @@ func reset() -> void:
 	difficulty = Enums.Difficulty.NORMAL
 	unlocked_factions = [] as Array[String]
 	wallets = {}
+	shared_economy = false
+	teams = {}
 	pending_waveset = null
 	pending_dialog = null
 	last_result = {}
@@ -186,6 +197,13 @@ func switch_faction(fid: String) -> bool:
 		return false
 	if fid == faction_id:
 		return true
+	if shared_economy:
+		teams[faction_id] = _team_fields(self)
+		faction_id = fid
+		_load_team(teams.get(fid, {}))
+		teams.erase(fid)
+		roster_changed.emit()
+		return true
 	if faction_id != "":
 		wallets[faction_id] = stash_wallet()
 	faction_id = fid
@@ -197,6 +215,57 @@ func switch_faction(fid: String) -> bool:
 	roster_changed.emit()
 	currencies_changed.emit()
 	return true
+
+
+# ---------------------------------------------------------------------------
+# Shared economy (after the epilogue)
+# ---------------------------------------------------------------------------
+func _team_fields(from) -> Dictionary:
+	var out := {}
+	for k in TEAM_FIELDS:
+		out[k] = from[k].duplicate() if from is Dictionary else from.get(k).duplicate()
+	return out
+
+
+func _load_team(t: Dictionary) -> void:
+	for k in TEAM_FIELDS:
+		get(k).assign(t.get(k, []))
+
+
+## Merges every campaign economy into one, for good: amounts add up, the rest is united.
+## Hero, material, barracks and item instance ids are unique across campaigns.
+func merge_wallets() -> bool:
+	if shared_economy or faction_id == "":
+		return false
+	var all := wallets.duplicate()
+	all[faction_id] = stash_wallet()
+	for fid in all:
+		teams[fid] = _team_fields(all[fid])
+	_clear_wallet()
+	for w in all.values():
+		for id in w["owned_heroes"]:
+			if id not in owned_heroes:
+				owned_heroes.append(id)
+		for c in w["currencies"]:
+			currencies[c] = get_currency(c) + int(w["currencies"][c])
+		for k in ["hero_hp", "hero_transform", "item_instances", "equipped", "troop_levels"]:
+			get(k).merge(w[k])
+	_load_team(teams[faction_id])
+	teams.erase(faction_id)
+	wallets = {}
+	shared_economy = true
+	roster_changed.emit()
+	currencies_changed.emit()
+	return true
+
+
+## The epilogue is over: merge (once). Asked by the base and after loading.
+func check_endgame() -> bool:
+	return has_seen(SceneRouter.EPILOGUE_ID) and all_campaigns_done() and merge_wallets()
+
+
+func is_endgame_open() -> bool:
+	return shared_economy
 
 
 func has_seen(dialog_id: String) -> bool:
@@ -767,7 +836,7 @@ func apply_elapsed(now_unix: int) -> Dictionary:
 	var report := { "seconds": secs, "gold": 0, "healed": 0 }
 	if secs <= 0.0:
 		return report
-	report["gold"] = Idle.gold_for(secs, cleared_count(faction_id), economy())
+	report["gold"] = Idle.gold_for(secs, cleared_count("" if shared_economy else faction_id), economy())
 	add_currency(GOLD, report["gold"])
 	report["healed"] = regen_all(Idle.heal_ratio_for(secs, economy()))
 	return report
@@ -849,3 +918,30 @@ func dev_clear_next_map() -> String:
 		return ""
 	apply_match_result(ws, { "victory": true, "lives": ws.lives })
 	return ws.id
+
+
+## Finishes every campaign on its chosen side (default: Darkness), marks the epilogue as seen
+## and opens the endgame with all heroes and a purse to try things out.
+func dev_open_endgame() -> bool:
+	if shared_economy or faction_id == "":
+		return false
+	var home := faction_id
+	for f in ContentDB.playable_factions():
+		unlock_faction(f.id)
+		switch_faction(f.id)
+		for n in [1, 2]:
+			_dev_clear_act(f.act(n))
+		choose_side(Enums.ActVariant.NOBLE, f.id)   # keeps a side chosen before
+		_dev_clear_act(f.act(3, chosen_side(f.id)))
+		for h in ContentDB.heroes_of(f.id):
+			own(h.id)
+	switch_faction(home)
+	mark_dialog_seen(SceneRouter.EPILOGUE_ID)
+	add_currency(GOLD, 10000)
+	return check_endgame()
+
+
+func _dev_clear_act(a: ActData) -> void:
+	for ws in a.maps:
+		if not is_cleared(ws.id):
+			apply_match_result(ws, { "victory": true, "lives": ws.lives })

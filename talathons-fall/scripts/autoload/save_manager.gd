@@ -6,7 +6,7 @@ const SLOTS := 3
 const SLOT_PATH := "user://save_%d.json"
 ## The single savegame from before M12; copied to slot 1 once, never deleted.
 const LEGACY_PATH := "user://savegame.json"
-const VERSION := 7
+const VERSION := 8
 
 ## Tests point this at a scratch file so a real savegame is never touched.
 var save_path: String = SLOT_PATH % 1
@@ -98,6 +98,8 @@ func to_dict() -> Dictionary:
 		"difficulty": GameState.difficulty,
 		"unlocked_factions": GameState.unlocked_factions,
 		"wallets": GameState.wallets,
+		"shared_economy": GameState.shared_economy,
+		"teams": GameState.teams,
 	}
 
 
@@ -128,12 +130,18 @@ func from_dict(d: Dictionary) -> bool:
 	var wallets: Dictionary = d.get("wallets", {})
 	for fid in wallets:
 		GameState.wallets[str(fid)] = _parse_wallet(wallets[fid])
+	GameState.shared_economy = bool(d.get("shared_economy", false))
+	var teams: Dictionary = d.get("teams", {})
+	for key in teams:
+		GameState.teams[str(key)] = { "team_ids": _to_string_array(teams[key].get("team_ids", [])),
+			"loadout_buildings": _to_string_array(teams[key].get("loadout_buildings", [])) }
 	GameState.next_item_uid = int(d.get("next_item_uid", 1))
 	GameState.difficulty = int(d.get("difficulty", Enums.Difficulty.NORMAL))
 	GameState.unlocked_factions = _to_string_array(d.get("unlocked_factions", []))
 	GameState.seen_dialogs = _to_string_array(d.get("seen_dialogs", []))
 	GameState.known_enemies = _to_string_array(d.get("known_enemies", []))
 	GameState.last_tick_unix = int(d.get("last_tick_unix", 0))
+	GameState.check_endgame()   # v7 games that finished the epilogue before the endgame existed
 	GameState.roster_changed.emit()
 	GameState.currencies_changed.emit()
 	return GameState.faction_id != ""
@@ -163,6 +171,7 @@ func _migrate(d: Dictionary) -> Dictionary:
 			Unlock.set_full(true)
 		d.erase("full_unlocked")
 		v = 7
+	v = VERSION   # v8 only adds fields with defaults; the merge itself follows after loading
 	d["version"] = v
 	return d
 

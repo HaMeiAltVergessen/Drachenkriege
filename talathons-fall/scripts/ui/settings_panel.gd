@@ -72,6 +72,14 @@ func _dev_tools() -> void:
 		label.call())
 	label.call()
 	_row("UI_DEV_SKIP", skip)
+	var endgame := UITheme.button(tr("UI_DEV_ENDGAME_OPEN"), 18)
+	endgame.disabled = GameState.is_endgame_open()
+	endgame.pressed.connect(func():
+		GameState.dev_open_endgame()
+		SaveManager.save_game()
+		endgame.disabled = true
+		label.call())
+	_row("UI_DEV_ENDGAME", endgame)
 
 
 func _row(key: String, control: Control) -> void:

@@ -19,6 +19,7 @@ func _ready() -> void:
 	if SceneRouter.epilogue_due():
 		SceneRouter.play_cutscenes.call_deferred([SceneRouter.epilogue()] as Array[CutsceneData], "credits")
 		return
+	GameState.check_endgame()
 	var report := GameState.apply_elapsed(int(Time.get_unix_time_from_system()))
 	if int(report["gold"]) > 0:
 		GameState.last_idle_report = report
@@ -67,7 +68,22 @@ func _ready() -> void:
 	GameState.currencies_changed.connect(_refresh)
 	GameState.roster_changed.connect(_refresh)
 	_open_city(_faction.cities[0] if not _faction.cities.is_empty() else null)
-	_show_idle_report()
+	if GameState.is_endgame_open() and not GameState.has_seen("endgame_open"):
+		GameState.mark_dialog_seen("endgame_open")
+		SaveManager.save_game()
+		_show_merged()
+	else:
+		_show_idle_report()
+
+
+# Once, right after the epilogue: the campaigns now share everything.
+func _show_merged() -> void:
+	var vb := UITheme.overlay(self, 640)
+	vb.add_child(UITheme.label(tr("UI_MERGED_TITLE"), 26, UITheme.ACCENT))
+	vb.add_child(UITheme.label(tr("UI_MERGED_TEXT"), 20, UITheme.TEXT, true))
+	var close := UITheme.button(tr("UI_GOT_IT"), 22, "ui_confirm")
+	close.pressed.connect(UITheme.close_overlay.bind(vb))
+	vb.add_child(close)
 
 
 # Lists every playable campaign; locked ones show why.
