@@ -39,6 +39,7 @@ survive_seconds = 180.0
 endless = true
 endless_bosses = Array[ExtResource("1_wq1w3")]([ExtResource("2_40178"), ExtResource("3_0h22w"), ExtResource("4_fb6bv"), ExtResource("5_pwb88"), ExtResource("6_pvv0i"), ExtResource("7_lqlma"), ExtResource("8_wbunt"), ExtResource("9_ksiyp"), ExtResource("10_obbf7"), ExtResource("11_kfb62"), ExtResource("12_h5ebt"), ExtResource("13_tcajx"), ExtResource("14_8lk14"), ExtResource("15_jqyl3")])
 music_key = "battle"
+ambience = "black_water"
 intro = ExtResource("17_8c688")
 subtitle_key = "MAP_RIFT_SUB"
 station_pos = Vector2(0, 0)

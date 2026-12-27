@@ -17,3 +17,7 @@ extends Resource
 @export var if_side: Enums.ActVariant = Enums.ActVariant.NONE
 ## Slow Ken-Burns zoom while the panel is shown.
 @export var zoom: bool = true
+## The music changes with this picture ("" = it keeps playing).
+@export var music_key: String = ""
+## Background loop (SOUND.md), "" = none.
+@export var ambience: String = ""

@@ -48,6 +48,8 @@ dialog = SubResource("Resource_l68se")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_ddi6y"]
 script = ExtResource("2_8c2j7")
@@ -101,9 +103,12 @@ dialog = SubResource("Resource_karhy")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = "fog"
 
 [resource]
 script = ExtResource("5_skkft")
 id = "rift_intro"
 panels = Array[ExtResource("1_q84ly")]([SubResource("Resource_ccxj4"), SubResource("Resource_arcbp")])
-music_key = ""
+music_key = "epilogue"
+music_far = false

@@ -6,8 +6,10 @@ extends Resource
 
 @export var id: String = ""
 @export var panels: Array[CutscenePanel] = []
-## AudioManager music key; "" = the general story track.
+## Track of the scene (MUSIC.md); "" = "story".
 @export var music_key: String = ""
+## Muffled and distant, like a memory.
+@export var music_far: bool = false
 
 
 ## Wraps a plain dialog (legacy WaveSet.pre_dialog) into a one-panel cutscene.

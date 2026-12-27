@@ -46,10 +46,15 @@ image_id = "cs_zir_a1_08_1"
 color = Color(0.24, 0.18, 0.1, 1)
 title_key = "MAP_ZIR_A1_08_NAME"
 dialog = SubResource("Resource_42e5i")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "camp"
 
 [resource]
 script = ExtResource("6_0fxbf")
 id = "zir_a1_08_intro"
 panels = Array[ExtResource("1_ly3cs")]([SubResource("Resource_uctk4")])
-music_key = ""
+music_key = "song_zireal"
+music_far = false

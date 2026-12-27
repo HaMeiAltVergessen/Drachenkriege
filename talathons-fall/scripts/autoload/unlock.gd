@@ -16,6 +16,8 @@ var profile_path: String = PROFILE_PATH
 var last_slot: int = 1
 ## The savegame from before the slots was copied to slot 1 (once; deleting slot 1 is final).
 var legacy_imported: bool = false
+## Tracks heard so far, for the music room (across all savegames).
+var heard_music: Array[String] = []
 var _full: bool = false
 
 
@@ -44,8 +46,15 @@ func set_last_slot(n: int) -> void:
 	save_profile()
 
 
+func mark_heard(track: String) -> void:
+	if track in Score.TRACKS and track not in heard_music:
+		heard_music.append(track)
+		save_profile()
+
+
 func reset() -> void:
 	_full = false
+	heard_music.clear()
 	last_slot = 1
 	legacy_imported = false
 
@@ -57,7 +66,9 @@ func load_profile() -> void:
 		_full = bool(d.get("full_unlocked", false))
 		last_slot = int(d.get("last_slot", 1))
 		legacy_imported = bool(d.get("legacy_imported", false))
+		heard_music.assign(d.get("heard_music", []))
 
 
 func save_profile() -> void:
-	SafeFile.write_json(profile_path, { "full_unlocked": _full, "last_slot": last_slot, "legacy_imported": legacy_imported })
+	SafeFile.write_json(profile_path, { "full_unlocked": _full, "last_slot": last_slot, "legacy_imported": legacy_imported,
+		"heard_music": heard_music })

@@ -19,6 +19,7 @@ power = 0.15
 radius = 1.5
 duration = 6.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_dw1jd"]
 script = ExtResource("2_3gebo")
@@ -31,6 +32,7 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("3_sdru1")
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_hjyf7"]
 script = ExtResource("1_fbmau")
@@ -50,6 +52,7 @@ power = 1.4
 radius = 2.2
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_oiqjd"]
 script = ExtResource("2_3gebo")
@@ -61,6 +64,7 @@ power = 1.5
 radius = 1.5
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_y3lsn"]
 script = ExtResource("1_fbmau")
@@ -80,6 +84,7 @@ power = 0.7
 radius = 1.5
 duration = 9.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_kh4os"]
 script = ExtResource("2_3gebo")
@@ -92,6 +97,7 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("4_kh5cg")
 summon_count = 5
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_8ilrw"]
 script = ExtResource("1_fbmau")
@@ -122,8 +128,11 @@ holds_line = false
 leak_damage = 3
 bounty = 20
 is_boss = true
+music_key = "boss_ascharam"
+sfx = "magic"
 traits = Array[ExtResource("8_7sngs")]([])
 threat = 1.0
+blood_rage = 0.0
 boss_phases = Array[ExtResource("1_fbmau")]([SubResource("Resource_hjyf7"), SubResource("Resource_y3lsn"), SubResource("Resource_8ilrw")])
 flees = false
 visual_scale = 1.8

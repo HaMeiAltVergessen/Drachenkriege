@@ -47,7 +47,11 @@ image_id = "cs_aza_a1_07_1"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = "MAP_AZA_A1_07_NAME"
 dialog = SubResource("Resource_dvk2j")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_jcqro"]
 script = ExtResource("2_rxvb3")
@@ -71,10 +75,15 @@ image_id = "cs_aza_a1_07_2"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_b072d")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "desert"
 
 [resource]
 script = ExtResource("4_dyegq")
 id = "aza_a1_07_intro"
 panels = Array[ExtResource("1_drvif")]([SubResource("Resource_q1bb7"), SubResource("Resource_7awlx")])
 music_key = ""
+music_far = false

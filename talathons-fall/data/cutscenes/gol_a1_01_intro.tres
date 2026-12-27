@@ -47,10 +47,15 @@ image_id = "cs_gol_a1_01_1"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = "MAP_GOL_A1_01_NAME"
 dialog = SubResource("Resource_tsxdq")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "black_water"
 
 [resource]
 script = ExtResource("4_bbayl")
 id = "gol_a1_01_intro"
 panels = Array[ExtResource("1_7ldmt")]([SubResource("Resource_nggv1")])
 music_key = ""
+music_far = false

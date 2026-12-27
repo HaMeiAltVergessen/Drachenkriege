@@ -43,3 +43,4 @@ min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 250
 recruit_material = 2
+sfx = "arrow"

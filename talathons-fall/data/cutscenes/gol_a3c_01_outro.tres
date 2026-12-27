@@ -35,10 +35,15 @@ image_id = "cs_gol_a3c_01_2"
 color = Color(0.24, 0.18, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_nprsi")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "camp"
 
 [resource]
 script = ExtResource("5_wxof3")
 id = "gol_a3c_01_outro"
 panels = Array[ExtResource("1_keg6a")]([SubResource("Resource_bdxfp")])
-music_key = ""
+music_key = "dragon"
+music_far = false

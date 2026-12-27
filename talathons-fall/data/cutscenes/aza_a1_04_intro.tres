@@ -47,10 +47,15 @@ image_id = "cs_aza_a1_04_1"
 color = Color(0.22, 0.21, 0.2, 1)
 title_key = "MAP_AZA_A1_04_NAME"
 dialog = SubResource("Resource_imx25")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "desert"
 
 [resource]
 script = ExtResource("4_shj6m")
 id = "aza_a1_04_intro"
 panels = Array[ExtResource("1_kg45v")]([SubResource("Resource_fgo8s")])
 music_key = ""
+music_far = false

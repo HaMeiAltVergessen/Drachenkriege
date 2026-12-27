@@ -17,6 +17,7 @@ power = 0.25
 radius = 0.0
 duration = 6.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_31hhm"]
 script = ExtResource("2_ml3ie")
@@ -29,12 +30,15 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("3_mkbt7")
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_cns6f"]
 script = ExtResource("1_e23o2")
 hp_threshold = 1.0
 abilities = Array[ExtResource("2_ml3ie")]([SubResource("Resource_abnh1"), SubResource("Resource_31hhm")])
 announce_key = ""
+form_name_key = ""
+form_scale = 0.0
 
 [sub_resource type="Resource" id="Resource_hqjmd"]
 script = ExtResource("2_ml3ie")
@@ -46,6 +50,7 @@ power = 1.5
 radius = 1.5
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_t0xaa"]
 script = ExtResource("2_ml3ie")
@@ -57,12 +62,15 @@ power = 0.5
 radius = 0.0
 duration = 8.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_na6kb"]
 script = ExtResource("1_e23o2")
 hp_threshold = 0.5
 abilities = Array[ExtResource("2_ml3ie")]([SubResource("Resource_hqjmd"), SubResource("Resource_t0xaa")])
 announce_key = "BOSS_PHASE_HERALD"
+form_name_key = ""
+form_scale = 0.0
 
 [resource]
 script = ExtResource("4_y7hnr")
@@ -84,8 +92,12 @@ holds_line = false
 leak_damage = 3
 bounty = 12
 is_boss = true
+music_key = ""
+sfx = "magic"
 traits = Array[ExtResource("6_ml3ie")]([])
 threat = 1.0
+blood_rage = 0.0
 boss_phases = Array[ExtResource("1_e23o2")]([SubResource("Resource_cns6f"), SubResource("Resource_na6kb")])
+flees = false
 visual_scale = 1.6
 token = ExtResource("5_0upsh")

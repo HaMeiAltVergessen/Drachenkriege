@@ -39,10 +39,15 @@ image_id = "cs_zir_a2_03_2"
 color = Color(0.16, 0.24, 0.32, 1)
 title_key = ""
 dialog = SubResource("Resource_lt3jt")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "ice"
 
 [resource]
 script = ExtResource("5_x2nj7")
 id = "zir_a2_03_outro"
 panels = Array[ExtResource("1_f3m8c")]([SubResource("Resource_hnxef")])
-music_key = ""
+music_key = "dragon"
+music_far = false

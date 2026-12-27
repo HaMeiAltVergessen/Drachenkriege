@@ -42,10 +42,15 @@ image_id = "cs_gol_a2_07_1"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = "MAP_GOL_A2_07_NAME"
 dialog = SubResource("Resource_t7fp4")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "hall"
 
 [resource]
 script = ExtResource("4_0p7kq")
 id = "gol_a2_07_intro"
 panels = Array[ExtResource("1_4ac0t")]([SubResource("Resource_mr6yf")])
 music_key = ""
+music_far = false

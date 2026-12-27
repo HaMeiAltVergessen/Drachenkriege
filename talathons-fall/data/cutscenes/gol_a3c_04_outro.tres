@@ -34,10 +34,15 @@ image_id = "cs_gol_a3c_04_2"
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_urpl0")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("5_vik8r")
 id = "gol_a3c_04_outro"
 panels = Array[ExtResource("1_j3mtk")]([SubResource("Resource_8h4lv")])
-music_key = ""
+music_key = "farewell"
+music_far = false

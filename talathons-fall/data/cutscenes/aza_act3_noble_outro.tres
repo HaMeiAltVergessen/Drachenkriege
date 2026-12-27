@@ -39,7 +39,11 @@ image_id = "cs_aza_a3n_lorin"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_thyd6")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "desert"
 
 [sub_resource type="Resource" id="Resource_u0ww7"]
 script = ExtResource("2_snoxa")
@@ -73,10 +77,15 @@ image_id = "cs_aza_a3n_end"
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_nybfk")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("5_k4geq")
 id = "aza_act3_noble_outro"
 panels = Array[ExtResource("1_g8f8b")]([SubResource("Resource_udyai"), SubResource("Resource_ne2tc")])
-music_key = ""
+music_key = "end_azar_dark"
+music_far = false

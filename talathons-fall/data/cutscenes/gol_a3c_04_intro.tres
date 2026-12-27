@@ -45,10 +45,15 @@ image_id = "cs_gol_a3c_04_1"
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = "MAP_GOL_A3C_04_NAME"
 dialog = SubResource("Resource_pgn60")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("5_ynkqa")
 id = "gol_a3c_04_intro"
 panels = Array[ExtResource("1_ogief")]([SubResource("Resource_j41jf")])
-music_key = ""
+music_key = "false_light"
+music_far = false

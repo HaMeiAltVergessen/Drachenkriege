@@ -16,6 +16,7 @@ power = 0.2
 radius = 1.5
 duration = 6.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_wfmob"]
 script = ExtResource("2_sns5a")
@@ -28,12 +29,15 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("3_netfa")
 summon_count = 1
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_pd3dl"]
 script = ExtResource("1_ohh25")
 hp_threshold = 1.0
 abilities = Array[ExtResource("2_sns5a")]([SubResource("Resource_fy7rg"), SubResource("Resource_wfmob")])
 announce_key = ""
+form_name_key = ""
+form_scale = 0.0
 
 [sub_resource type="Resource" id="Resource_a1xj6"]
 script = ExtResource("2_sns5a")
@@ -45,6 +49,7 @@ power = 1.5
 radius = 1.8
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_wbnfp"]
 script = ExtResource("2_sns5a")
@@ -56,12 +61,15 @@ power = 0.5
 radius = 1.5
 duration = 8.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_x554p"]
 script = ExtResource("1_ohh25")
 hp_threshold = 0.5
 abilities = Array[ExtResource("2_sns5a")]([SubResource("Resource_a1xj6"), SubResource("Resource_wbnfp")])
 announce_key = "BOSS_PHASE_GROM"
+form_name_key = ""
+form_scale = 0.0
 
 [resource]
 script = ExtResource("4_nt5vn")
@@ -83,7 +91,11 @@ holds_line = false
 leak_damage = 3
 bounty = 15
 is_boss = true
+music_key = ""
+sfx = "blade"
 traits = Array[ExtResource("5_cge3r")]([])
 threat = 1.0
+blood_rage = 0.0
 boss_phases = Array[ExtResource("1_ohh25")]([SubResource("Resource_pd3dl"), SubResource("Resource_x554p")])
+flees = false
 visual_scale = 1.6

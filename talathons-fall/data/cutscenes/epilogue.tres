@@ -71,6 +71,8 @@ dialog = SubResource("Resource_bwg88")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_ypm1u"]
 script = ExtResource("2_mnrqu")
@@ -103,6 +105,8 @@ dialog = SubResource("Resource_yn4xt")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = "fog"
 
 [sub_resource type="Resource" id="Resource_wgdhb"]
 script = ExtResource("2_mnrqu")
@@ -136,6 +140,8 @@ dialog = SubResource("Resource_au6vc")
 if_faction = "zireal"
 if_side = 1
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_aovy0"]
 script = ExtResource("2_mnrqu")
@@ -169,6 +175,8 @@ dialog = SubResource("Resource_b0sec")
 if_faction = "zireal"
 if_side = 2
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_s8lgi"]
 script = ExtResource("2_mnrqu")
@@ -202,6 +210,8 @@ dialog = SubResource("Resource_q0q8y")
 if_faction = "goldagath"
 if_side = 1
 zoom = true
+music_key = ""
+ambience = "ice"
 
 [sub_resource type="Resource" id="Resource_n6npy"]
 script = ExtResource("2_mnrqu")
@@ -235,6 +245,8 @@ dialog = SubResource("Resource_uavx6")
 if_faction = "goldagath"
 if_side = 2
 zoom = true
+music_key = ""
+ambience = "harbour"
 
 [sub_resource type="Resource" id="Resource_wflvf"]
 script = ExtResource("2_mnrqu")
@@ -268,6 +280,8 @@ dialog = SubResource("Resource_urrjx")
 if_faction = "azar"
 if_side = 1
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_ea2m1"]
 script = ExtResource("2_mnrqu")
@@ -301,6 +315,8 @@ dialog = SubResource("Resource_20646")
 if_faction = "azar"
 if_side = 2
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_g42ie"]
 script = ExtResource("2_mnrqu")
@@ -334,6 +350,8 @@ dialog = SubResource("Resource_h7alg")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = "fog"
 
 [sub_resource type="Resource" id="Resource_4dcvb"]
 script = ExtResource("2_mnrqu")
@@ -391,6 +409,8 @@ dialog = SubResource("Resource_dfcqu")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = "fog"
 
 [sub_resource type="Resource" id="Resource_g7631"]
 script = ExtResource("2_mnrqu")
@@ -441,6 +461,8 @@ dialog = SubResource("Resource_w6785")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_u1dsb"]
 script = ExtResource("2_mnrqu")
@@ -489,6 +511,8 @@ dialog = SubResource("Resource_dl3wd")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_aoe4y"]
 script = ExtResource("2_mnrqu")
@@ -550,9 +574,12 @@ dialog = SubResource("Resource_fehwf")
 if_faction = ""
 if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("6_cphkn")
 id = "epilogue"
 panels = Array[ExtResource("1_hkjjx")]([SubResource("Resource_cxbd3"), SubResource("Resource_j7lem"), SubResource("Resource_jbidu"), SubResource("Resource_r62vb"), SubResource("Resource_dwjju"), SubResource("Resource_dw01f"), SubResource("Resource_c2lc4"), SubResource("Resource_ax186"), SubResource("Resource_hf0b8"), SubResource("Resource_ukp7t"), SubResource("Resource_lm47x"), SubResource("Resource_y01tm"), SubResource("Resource_77o1o")])
 music_key = "epilogue"
+music_far = false

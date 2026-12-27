@@ -17,6 +17,7 @@ power = 1.5
 radius = 1.8
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_xo3xt"]
 script = ExtResource("2_p2sxn")
@@ -28,12 +29,15 @@ power = 1.5
 radius = 1.5
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_kqyfg"]
 script = ExtResource("1_h5a40")
 hp_threshold = 1.0
 abilities = Array[ExtResource("2_p2sxn")]([SubResource("Resource_uh7bc"), SubResource("Resource_xo3xt")])
 announce_key = ""
+form_name_key = ""
+form_scale = 0.0
 
 [sub_resource type="Resource" id="Resource_5kjni"]
 script = ExtResource("2_p2sxn")
@@ -45,6 +49,7 @@ power = 0.3
 radius = 1.5
 duration = 6.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_ktafw"]
 script = ExtResource("2_p2sxn")
@@ -57,12 +62,15 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("3_l601a")
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_6edfx"]
 script = ExtResource("1_h5a40")
 hp_threshold = 0.6
 abilities = Array[ExtResource("2_p2sxn")]([SubResource("Resource_5kjni"), SubResource("Resource_ktafw")])
 announce_key = "BOSS_PHASE_LORIN_1"
+form_name_key = ""
+form_scale = 0.0
 
 [sub_resource type="Resource" id="Resource_av5rj"]
 script = ExtResource("2_p2sxn")
@@ -74,6 +82,7 @@ power = 0.9
 radius = 1.5
 duration = 10.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_sj1e7"]
 script = ExtResource("2_p2sxn")
@@ -85,12 +94,15 @@ power = 1.8
 radius = 2.2
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_htq8w"]
 script = ExtResource("1_h5a40")
 hp_threshold = 0.25
 abilities = Array[ExtResource("2_p2sxn")]([SubResource("Resource_av5rj"), SubResource("Resource_sj1e7")])
 announce_key = "BOSS_PHASE_LORIN_2"
+form_name_key = ""
+form_scale = 0.0
 
 [resource]
 script = ExtResource("4_0jk1f")
@@ -112,8 +124,12 @@ holds_line = false
 leak_damage = 3
 bounty = 20
 is_boss = true
+music_key = "boss_lorin"
+sfx = ""
 traits = Array[ExtResource("6_x8dmm")]([])
 threat = 1.0
+blood_rage = 0.0
 boss_phases = Array[ExtResource("1_h5a40")]([SubResource("Resource_kqyfg"), SubResource("Resource_6edfx"), SubResource("Resource_htq8w")])
+flees = false
 visual_scale = 1.8
 token = ExtResource("5_hq1as")

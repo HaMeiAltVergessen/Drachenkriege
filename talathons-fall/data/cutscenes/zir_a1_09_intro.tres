@@ -39,7 +39,11 @@ image_id = "cs_zir_a1_09_1"
 color = Color(0.26, 0.2, 0.14, 1)
 title_key = "MAP_ZIR_A1_09_NAME"
 dialog = SubResource("Resource_d56r6")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "city"
 
 [sub_resource type="Resource" id="Resource_s14kx"]
 script = ExtResource("2_bw3ec")
@@ -65,10 +69,15 @@ image_id = "cs_zir_a1_09_3"
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_ywmnt")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = "false_light"
+ambience = ""
 
 [resource]
 script = ExtResource("6_dr7gu")
 id = "zir_a1_09_intro"
 panels = Array[ExtResource("1_um83x")]([SubResource("Resource_lwxit"), SubResource("Resource_5dvo0")])
-music_key = ""
+music_key = "story"
+music_far = false

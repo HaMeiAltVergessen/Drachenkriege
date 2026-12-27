@@ -32,10 +32,15 @@ image_id = "cs_gol_a2_08_2"
 color = Color(0.26, 0.2, 0.14, 1)
 title_key = ""
 dialog = SubResource("Resource_xdrpy")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "hall"
 
 [resource]
 script = ExtResource("4_ji0qb")
 id = "gol_a2_08_outro"
 panels = Array[ExtResource("1_hvwy5")]([SubResource("Resource_6pxb2")])
-music_key = ""
+music_key = "song_goldagath"
+music_far = false

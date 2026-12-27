@@ -112,6 +112,7 @@ func _on_boss_phase(u: SimUnit, _index: int, ph: BossPhase) -> void:
 
 
 func _on_overload(u: SimUnit, _started: bool) -> void:
+	AudioManager.play_sfx("overload")
 	var fx := AbilityFx.new()
 	fx.radius_px = (u.data as HeroData).overload_radius * float(IsoGrid.TILE_SIZE.x) * 0.5
 	fx.color = Color(0.85, 0.3, 1.0)
@@ -124,11 +125,16 @@ func _on_trait(u: SimUnit, t: UnitTrait) -> void:
 	if not is_instance_valid(v):
 		return
 	match t.kind:
+		Enums.TraitKind.SPLIT:
+			AudioManager.play_sfx("split")
 		Enums.TraitKind.BERSERK:
+			AudioManager.play_sfx("berserk")
 			v.flash(Color(2.0, 0.4, 0.3))
 			if popups:
 				FX.popup(entities, v.global_position + Vector2(0, -90), tr("UI_TRAIT_BERSERK"), Color(1.0, 0.4, 0.3))
 		Enums.TraitKind.HEAL_AURA, Enums.TraitKind.RAISE_DEAD:
+			if t.kind == Enums.TraitKind.RAISE_DEAD:
+				AudioManager.play_sfx("raise_dead")
 			v.flash(Color(0.6, 1.6, 0.7) if t.kind == Enums.TraitKind.HEAL_AURA else Color(1.2, 0.7, 1.8))
 
 
@@ -140,12 +146,16 @@ func _on_unit_spawned(u: SimUnit) -> void:
 	var mult := 1.0
 	match u.kind:
 		SimUnit.Kind.HERO:
+			AudioManager.play_sfx("hero_deploy")
+			AudioManager.play_sfx(Score.voice(GameState.person_id(u.hero_id), "call"))
 			var t := GameState.get_transform(u.hero_id)
 			ring = RING_HERO if t == Enums.TransformState.NONE else Enums.transform_color(t)
 			mult = 1.15
 		SimUnit.Kind.TROOP, SimUnit.Kind.SUMMON:
 			ring = RING_TROOP
 			mult = 0.8
+			if u.data == sim.ws.spirit_melee or u.data == sim.ws.spirit_ranged:
+				AudioManager.play_sfx("spirit_rise")
 		_:
 			var ud: UnitData = u.data
 			ring = RING_BOSS if ud.is_boss else RING_ENEMY
@@ -164,9 +174,12 @@ func _on_unit_removed(u: SimUnit, reason: String) -> void:
 	if is_instance_valid(v):
 		v.die(reason)
 	if reason == "died" and u.side == Enums.Side.ENEMY:
-		AudioManager.play_sfx("enemy_death", 0.1, -4.0)
+		AudioManager.play_sfx(Score.death(u.data), 0.1, -4.0)
+	elif reason == "died" and u.kind == SimUnit.Kind.HERO:
+		AudioManager.play_sfx("hero_fall")
+		AudioManager.play_sfx(Score.voice(GameState.person_id(u.hero_id), "hurt"))
 	elif reason == "retreated":
-		AudioManager.play_sfx("equip")
+		AudioManager.play_sfx("hero_retreat")
 
 
 func _on_attacked(attacker: Object, target: Object, amount: float, is_heal: bool) -> void:
@@ -182,7 +195,7 @@ func _on_attacked(attacker: Object, target: Object, amount: float, is_heal: bool
 	elif tv is BuildingVisual and not is_heal:
 		tv.flash()
 	if tv != null and not is_heal:
-		AudioManager.play_sfx("hit", 0.15, -10.0)
+		AudioManager.play_sfx(Score.hit(attacker), 0.15, -10.0)
 	if popups and tv != null and amount >= 1.0:
 		var col := Color(0.5, 1.0, 0.55) if is_heal else (Color(1.0, 0.45, 0.4) if target is SimUnit and target.is_player() else Color(1, 1, 1))
 		FX.popup(entities, tv.global_position + Vector2(randf_range(-10, 10), -70), ("+" if is_heal else "") + str(int(round(amount))), col)
@@ -195,6 +208,7 @@ func _on_building_added(b: SimBuilding) -> void:
 	bv.position = map.grid.to_world(Vector2(b.cell))
 	entities.add_child(bv)
 	building_visuals[b] = bv
+	AudioManager.play_sfx("tower_place" if b.is_tower else "barracks_place")
 	bv.scale = Vector2(1.0, 0.2)
 	bv.create_tween().tween_property(bv, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -204,7 +218,7 @@ func _on_building_upgraded(b: SimBuilding) -> void:
 	if is_instance_valid(bv):
 		var art := ArtLookup.building(b.data, b.level)
 		bv.set_level(b.level, b.max_level(), art if art != null else b.level_texture())
-	AudioManager.play_sfx("level_up")
+	AudioManager.play_sfx("building_upgrade")
 
 
 func _on_building_removed(b: SimBuilding) -> void:
@@ -212,15 +226,18 @@ func _on_building_removed(b: SimBuilding) -> void:
 	building_visuals.erase(b)
 	if is_instance_valid(bv):
 		bv.die()
+	AudioManager.play_sfx("building_destroyed")
 
 
-func _on_ability_used(_source: Object, ab: AbilityData, at: Vector2) -> void:
+func _on_ability_used(source: Object, ab: AbilityData, at: Vector2) -> void:
 	var fx := AbilityFx.new()
 	fx.radius_px = maxf(0.6, ab.radius) * float(IsoGrid.TILE_SIZE.x) * 0.5
 	fx.color = _ability_color(ab.kind)
 	fx.position = map.grid.to_world(at)
 	add_child(fx)
 	AudioManager.play_sfx(_ability_sfx(ab), 0.05)
+	if source is SimUnit and source.kind == SimUnit.Kind.HERO:
+		AudioManager.play_sfx(Score.voice(GameState.person_id(source.hero_id), "call"))
 
 
 func _ability_sfx(ab: AbilityData) -> String:
@@ -229,7 +246,8 @@ func _ability_sfx(ab: AbilityData) -> String:
 		Enums.AbilityKind.BUFF_ATTACK: return "shield"
 		Enums.AbilityKind.STUN: return "debuff"
 		Enums.AbilityKind.SUMMON: return "summon"
-		Enums.AbilityKind.FORM, Enums.AbilityKind.DIVE: return "transform"
+		Enums.AbilityKind.FORM: return "transform"
+		Enums.AbilityKind.DIVE: return "dive"
 	return "dot" if ab.burn_power > 0.0 else "attack"
 
 

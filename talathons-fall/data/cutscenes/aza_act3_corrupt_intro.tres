@@ -44,10 +44,15 @@ image_id = "cs_aza_a3_chaos"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_2c0cd")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "desert"
 
 [resource]
 script = ExtResource("5_cb4gc")
 id = "aza_act3_corrupt_intro"
 panels = Array[ExtResource("1_xqe68")]([SubResource("Resource_k2o5l")])
-music_key = ""
+music_key = "dragon"
+music_far = false

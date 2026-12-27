@@ -36,10 +36,15 @@ image_id = "cs_zir_a1_03_2"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_af8cf")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("6_drtqu")
 id = "zir_a1_03_outro"
 panels = Array[ExtResource("1_u3p1c")]([SubResource("Resource_o7iag")])
-music_key = ""
+music_key = "memory"
+music_far = false

@@ -23,7 +23,10 @@ extends Resource
 @export var endless: bool = false
 ## Endless: bosses of other campaigns that turn up later (the rift remembers them).
 @export var endless_bosses: Array[UnitData] = []
+## "battle"/"boss" = chosen by campaign, act and side (Score); any other key plays as it is.
 @export var music_key: String = "battle"
+## Background loop (SOUND.md); "" = by tileset.
+@export var ambience: String = ""
 ## Legacy single dialog before the map (wrapped into a cutscene when intro is empty).
 @export var pre_dialog: DialogData
 

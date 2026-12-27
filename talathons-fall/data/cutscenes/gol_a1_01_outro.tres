@@ -32,10 +32,15 @@ image_id = "cs_gol_a1_01_2"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_eg4xt")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "black_water"
 
 [resource]
 script = ExtResource("4_2qsx7")
 id = "gol_a1_01_outro"
 panels = Array[ExtResource("1_k7gyb")]([SubResource("Resource_b6ppr")])
 music_key = ""
+music_far = false

@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=80 format=3]
 
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_gt75h"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_ppx3s"]
 [ext_resource type="Resource" path="res://data/heroes/zir_myth.tres" id="2_avnrs"]
 [ext_resource type="Resource" path="res://data/maps/layout_a2_08.tres" id="2_qlwlo"]
@@ -50,6 +51,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_jcosq"), SubResour
 next_delay = 20.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_k3386"]
 script = ExtResource("8_27i7o")
@@ -89,6 +91,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_k3386"), SubResour
 next_delay = 20.0
 announce_key = "WAVE_AIR"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_xngok"]
 script = ExtResource("8_27i7o")
@@ -136,6 +139,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_xngok"), SubResour
 next_delay = 20.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_27uds"]
 script = ExtResource("8_27i7o")
@@ -191,6 +195,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_27uds"), SubResour
 next_delay = 20.0
 announce_key = "WAVE_ASSASSINS"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_uvs3h"]
 script = ExtResource("8_27i7o")
@@ -238,6 +243,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_uvs3h"), SubResour
 next_delay = 20.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_rlgjp"]
 script = ExtResource("8_27i7o")
@@ -285,6 +291,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_rlgjp"), SubResour
 next_delay = 20.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_hbgeb"]
 script = ExtResource("8_27i7o")
@@ -348,6 +355,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_hbgeb"), SubResour
 next_delay = 20.0
 announce_key = "WAVE_SIEGE"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_u15qo"]
 script = ExtResource("8_27i7o")
@@ -403,6 +411,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_u15qo"), SubResour
 next_delay = 20.0
 announce_key = "WAVE_ASSASSINS"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_bvfx1"]
 script = ExtResource("8_27i7o")
@@ -482,6 +491,7 @@ groups = Array[ExtResource("8_27i7o")]([SubResource("Resource_bvfx1"), SubResour
 next_delay = 0.0
 announce_key = "WAVE_BOSS_GENERIC"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [resource]
 script = ExtResource("4_dkyq8")
@@ -496,7 +506,10 @@ hero_limit_override = -1
 is_boss = true
 victory = 2
 survive_seconds = 180.0
+endless = false
+endless_bosses = Array[ExtResource("1_gt75h")]([])
 music_key = "boss"
+ambience = "harbour"
 intro = ExtResource("3_dkyq8")
 outro = ExtResource("6_gt75h")
 subtitle_key = "MAP_ZIR_A2_08_SUB"
@@ -505,12 +518,16 @@ tutorial = Array[ExtResource("6_2t3f1")]([])
 guest_heroes = Array[ExtResource("1_ppx3s")]([ExtResource("2_avnrs")])
 absent_heroes = Array[String]([])
 guest_level = 3
+secret_arrival = false
 tileset = ExtResource("5_gt75h")
 start_resource = 24
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0
+enemy_strength = 1.0
 lives = 3
+spirit_time = 8.0
+spirit_growth = 0.5
 prep_time = 60.0
 retreat_refund_ratio = 0.35
 reward_gold = 382

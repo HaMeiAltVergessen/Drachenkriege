@@ -28,7 +28,11 @@ image_id = "cs_zir_a1_05_2"
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_wi2p4")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_lrnpr"]
 script = ExtResource("2_crij7")
@@ -58,10 +62,15 @@ image_id = "cs_zir_a1_05_3"
 color = Color(0.26, 0.2, 0.14, 1)
 title_key = ""
 dialog = SubResource("Resource_pnhw2")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = "story"
+ambience = "city"
 
 [resource]
 script = ExtResource("5_gee8p")
 id = "zir_a1_05_outro"
 panels = Array[ExtResource("1_mvx5c")]([SubResource("Resource_ivp1s"), SubResource("Resource_26fnk")])
-music_key = ""
+music_key = "memory"
+music_far = false

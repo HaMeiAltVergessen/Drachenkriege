@@ -17,6 +17,7 @@ power = 0.25
 radius = 1.5
 duration = 6.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_wakxt"]
 script = ExtResource("2_x121k")
@@ -29,12 +30,15 @@ radius = 1.5
 duration = 5.0
 summon_unit = ExtResource("3_req43")
 summon_count = 3
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_y1egs"]
 script = ExtResource("1_hdiml")
 hp_threshold = 1.0
 abilities = Array[ExtResource("2_x121k")]([SubResource("Resource_h6n24"), SubResource("Resource_wakxt")])
 announce_key = ""
+form_name_key = ""
+form_scale = 0.0
 
 [sub_resource type="Resource" id="Resource_mbcto"]
 script = ExtResource("2_x121k")
@@ -46,12 +50,15 @@ power = 1.4
 radius = 1.6
 duration = 5.0
 summon_count = 2
+max_alive = 0
 
 [sub_resource type="Resource" id="Resource_upw3f"]
 script = ExtResource("1_hdiml")
 hp_threshold = 0.5
 abilities = Array[ExtResource("2_x121k")]([SubResource("Resource_mbcto")])
 announce_key = "BOSS_PHASE_THORGRIMM"
+form_name_key = ""
+form_scale = 0.0
 
 [resource]
 script = ExtResource("4_qvty8")
@@ -73,8 +80,12 @@ holds_line = false
 leak_damage = 3
 bounty = 15
 is_boss = true
+music_key = ""
+sfx = "blunt"
 traits = Array[ExtResource("6_lmu7g")]([])
 threat = 1.0
+blood_rage = 0.0
 boss_phases = Array[ExtResource("1_hdiml")]([SubResource("Resource_y1egs"), SubResource("Resource_upw3f")])
+flees = false
 visual_scale = 1.6
 token = ExtResource("5_lj8id")

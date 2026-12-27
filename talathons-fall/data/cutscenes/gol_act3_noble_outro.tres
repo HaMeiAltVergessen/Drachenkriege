@@ -42,10 +42,15 @@ image_id = "cs_gol_a3n_end"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_i1ul1")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "black_water"
 
 [resource]
 script = ExtResource("4_lpv0e")
 id = "gol_act3_noble_outro"
 panels = Array[ExtResource("1_qcu8l")]([SubResource("Resource_hp7v2")])
-music_key = ""
+music_key = "end_goldagath_dark"
+music_far = false

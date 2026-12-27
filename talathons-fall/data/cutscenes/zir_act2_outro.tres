@@ -26,7 +26,11 @@ image_id = "cs_zir_a2_choice"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_dydcs")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_fw206"]
 script = ExtResource("2_2l6mn")
@@ -51,7 +55,11 @@ image_id = "cs_zir_a2_choice_light"
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_7og0d")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = "false_light"
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_c5mj3"]
 script = ExtResource("2_2l6mn")
@@ -100,10 +108,15 @@ image_id = "cs_zir_a2_choice_fire"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_gd48n")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = "dragon"
+ambience = ""
 
 [resource]
 script = ExtResource("8_skt1e")
 id = "zir_act2_outro"
 panels = Array[ExtResource("1_aqc1m")]([SubResource("Resource_req5i"), SubResource("Resource_ng6tn"), SubResource("Resource_wv64x")])
-music_key = ""
+music_key = "choice"
+music_far = false

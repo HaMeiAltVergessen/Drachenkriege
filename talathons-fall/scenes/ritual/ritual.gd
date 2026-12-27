@@ -138,7 +138,7 @@ func _ascend(h: HeroData) -> void:
 	if not GameState.ascend(h.id):
 		return
 	SaveManager.save_game()
-	AudioManager.play_sfx("summon_rare")
+	AudioManager.play_sfx("ascend")
 	_rebuild()
 	var tier := GameState.hero_tier(h.id)
 	var flash := UITheme.background(Enums.tier_color(tier).lightened(0.5))

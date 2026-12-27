@@ -64,6 +64,7 @@ func _next_scene() -> bool:
 	_panels = _scene.panels.filter(GameState.panel_applies)
 	_panel_index = -1
 	AudioManager.play_music(_scene.music_key if _scene.music_key != "" else "story", GameState.faction_id)
+	AudioManager.set_muffled("far", _scene.music_far)
 	_next_panel()
 	return true
 
@@ -77,6 +78,9 @@ func _next_panel() -> void:
 
 
 func _show_panel(p: CutscenePanel) -> void:
+	if p.music_key != "":
+		AudioManager.play_music(p.music_key, GameState.faction_id)
+	AudioManager.play_ambience(p.ambience)
 	for ch in _pic_holder.get_children():
 		ch.queue_free()
 	var pic := _picture(p)

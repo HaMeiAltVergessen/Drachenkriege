@@ -24,5 +24,7 @@ extends Resource
 @export var ability: AbilityData
 @export var color: Color = Color(0.85, 0.80, 0.55)
 @export var texture: Texture2D
+## Sound of the shots (arrow, magic, fire, blunt); "" = derived, see Score.hit.
+@export var sfx: String = ""
 ## Upgrade steps bought in the match; upgrades[0] is level 2.
 @export var upgrades: Array[TowerLevel] = []

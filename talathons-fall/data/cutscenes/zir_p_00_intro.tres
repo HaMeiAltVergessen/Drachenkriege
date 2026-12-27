@@ -13,7 +13,11 @@ image_id = "cs_zir_p_00_1"
 color = Color(0.3, 0.32, 0.31, 1)
 title_key = "MAP_ZIR_P_00_NAME"
 dialog = ExtResource("2_6fg5w")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "fog"
 
 [sub_resource type="Resource" id="Resource_5huoj"]
 script = ExtResource("1_d0g3k")
@@ -21,7 +25,11 @@ image_id = "cs_zir_p_00_2"
 color = Color(0.16, 0.22, 0.32, 1)
 title_key = ""
 dialog = ExtResource("3_4myx1")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_fie1o"]
 script = ExtResource("1_d0g3k")
@@ -29,7 +37,11 @@ image_id = "cs_zir_p_00_3"
 color = Color(0.28, 0.2, 0.16, 1)
 title_key = ""
 dialog = ExtResource("4_fibpn")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_0sm4x"]
 script = ExtResource("1_d0g3k")
@@ -37,10 +49,15 @@ image_id = "cs_zir_p_00_4"
 color = Color(0.3, 0.32, 0.31, 1)
 title_key = ""
 dialog = ExtResource("5_0w01l")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "fog"
 
 [resource]
 script = ExtResource("6_i85jm")
 id = "zir_p_00_intro"
 panels = Array[ExtResource("1_d0g3k")]([SubResource("Resource_5igng"), SubResource("Resource_5huoj"), SubResource("Resource_fie1o"), SubResource("Resource_0sm4x")])
 music_key = "main_theme"
+music_far = false

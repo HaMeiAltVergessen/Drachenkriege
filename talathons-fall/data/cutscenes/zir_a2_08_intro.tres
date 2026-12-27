@@ -52,10 +52,15 @@ image_id = "cs_zir_a2_08_1"
 color = Color(0.07, 0.17, 0.24, 1)
 title_key = "MAP_ZIR_A2_08_NAME"
 dialog = SubResource("Resource_r00v3")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "harbour"
 
 [resource]
 script = ExtResource("6_jrr3w")
 id = "zir_a2_08_intro"
 panels = Array[ExtResource("1_rjj70")]([SubResource("Resource_68r7x")])
-music_key = ""
+music_key = "dragon"
+music_far = false

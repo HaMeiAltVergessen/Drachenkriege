@@ -42,7 +42,11 @@ image_id = "cs_gol_a3c_end"
 color = Color(0.07, 0.17, 0.24, 1)
 title_key = ""
 dialog = SubResource("Resource_6dyv5")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "black_water"
 
 [sub_resource type="Resource" id="Resource_vguf8"]
 script = ExtResource("2_p4qf3")
@@ -66,10 +70,15 @@ image_id = "cs_gol_a3c_egg"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_cpysb")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "hall"
 
 [resource]
 script = ExtResource("4_jmkdr")
 id = "gol_act3_corrupt_outro"
 panels = Array[ExtResource("1_qvg0j")]([SubResource("Resource_rpuym"), SubResource("Resource_2wcg2")])
-music_key = ""
+music_key = "end_goldagath_chaos"
+music_far = false

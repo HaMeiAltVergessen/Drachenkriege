@@ -44,10 +44,15 @@ image_id = "cs_gol_a3_chaos"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_qu678")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "hall"
 
 [resource]
 script = ExtResource("5_f31dy")
 id = "gol_act3_corrupt_intro"
 panels = Array[ExtResource("1_gqutb")]([SubResource("Resource_jx5dv")])
-music_key = ""
+music_key = "night"
+music_far = false

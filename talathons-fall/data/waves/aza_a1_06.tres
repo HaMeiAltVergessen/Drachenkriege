@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=36 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_4mihr"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_tw8wn"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_06.tres" id="2_std7n"]
 [ext_resource type="Resource" path="res://data/cutscenes/aza_a1_06_intro.tres" id="2_uqgue"]
 [ext_resource type="Resource" path="res://data/loot/loot_aza_act1.tres" id="3_uqgue"]
@@ -182,7 +183,10 @@ hero_limit_override = -1
 is_boss = false
 victory = 0
 survive_seconds = 180.0
+endless = false
+endless_bosses = Array[ExtResource("1_tw8wn")]([])
 music_key = "battle"
+ambience = "city"
 intro = ExtResource("2_uqgue")
 outro = ExtResource("5_tw8wn")
 subtitle_key = "MAP_AZA_A1_06_SUB"
@@ -191,6 +195,7 @@ tutorial = Array[ExtResource("8_l2jjm")]([])
 guest_heroes = Array[ExtResource("1_4mihr")]([])
 absent_heroes = Array[String]([])
 guest_level = 5
+secret_arrival = false
 tileset = ExtResource("7_8lsbl")
 start_resource = 14
 resource_regen = 1.0

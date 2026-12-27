@@ -7,7 +7,7 @@ signal changed
 const CONFIG_PATH := "user://settings.cfg"
 const SCALE_PRESETS := [0.8, 1.0, 1.25, 1.5]   # UI/content zoom factors
 const DEFAULT_SCALE := 1.0
-const AUDIO_BUSES := ["Master", "Music", "SFX"]
+const AUDIO_BUSES := ["Master", "Music", "SFX", "Ambience"]
 const LOCALES := ["de", "en"]
 const SPEEDS := [1.0, 2.0]
 
@@ -16,6 +16,7 @@ var window_scale: float = DEFAULT_SCALE
 var master_volume: float = 1.0
 var music_volume: float = 0.8
 var sfx_volume: float = 1.0
+var ambience_volume: float = 0.7
 ## Tower abilities fire automatically when charged (default: manual).
 var auto_tower_abilities: bool = false
 ## Speed a match starts with.
@@ -79,6 +80,7 @@ func get_volume(bus_name: String) -> float:
 		"Master": return master_volume
 		"Music": return music_volume
 		"SFX": return sfx_volume
+		"Ambience": return ambience_volume
 	return 1.0
 
 
@@ -88,6 +90,7 @@ func set_volume(bus_name: String, value: float) -> void:
 		"Master": master_volume = value
 		"Music": music_volume = value
 		"SFX": sfx_volume = value
+		"Ambience": ambience_volume = value
 	_commit()
 	_apply_audio()
 
@@ -136,6 +139,7 @@ func _load() -> void:
 	master_volume = float(cfg.get_value("audio", "master_volume", master_volume))
 	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
 	sfx_volume = float(cfg.get_value("audio", "sfx_volume", sfx_volume))
+	ambience_volume = float(cfg.get_value("audio", "ambience_volume", ambience_volume))
 	auto_tower_abilities = bool(cfg.get_value("gameplay", "auto_tower_abilities", auto_tower_abilities))
 	var sp := float(cfg.get_value("gameplay", "match_speed", match_speed))
 	match_speed = sp if sp in SPEEDS else 1.0
@@ -152,6 +156,7 @@ func _save() -> void:
 	cfg.set_value("audio", "master_volume", master_volume)
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
+	cfg.set_value("audio", "ambience_volume", ambience_volume)
 	cfg.set_value("gameplay", "auto_tower_abilities", auto_tower_abilities)
 	cfg.set_value("gameplay", "match_speed", match_speed)
 	cfg.set_value("gameplay", "show_damage", show_damage)

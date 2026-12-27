@@ -38,7 +38,11 @@ image_id = "cs_aza_a3c_end"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_f3lll")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "desert"
 
 [sub_resource type="Resource" id="Resource_j0jt7"]
 script = ExtResource("2_4ihbx")
@@ -80,7 +84,11 @@ image_id = "cs_aza_a3c_lorin"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_q70po")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [sub_resource type="Resource" id="Resource_ykxem"]
 script = ExtResource("2_4ihbx")
@@ -104,10 +112,15 @@ image_id = "cs_aza_a3c_harbour"
 color = Color(0.07, 0.17, 0.24, 1)
 title_key = ""
 dialog = SubResource("Resource_c3eda")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "harbour"
 
 [resource]
 script = ExtResource("5_4gffm")
 id = "aza_act3_corrupt_outro"
 panels = Array[ExtResource("1_y0kad")]([SubResource("Resource_rfxwx"), SubResource("Resource_fi7ns"), SubResource("Resource_so3ad")])
-music_key = ""
+music_key = "end_azar_chaos"
+music_far = false

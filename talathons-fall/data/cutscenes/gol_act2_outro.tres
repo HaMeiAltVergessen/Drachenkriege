@@ -40,7 +40,11 @@ image_id = "cs_gol_a2_guest"
 color = Color(0.26, 0.2, 0.14, 1)
 title_key = ""
 dialog = SubResource("Resource_u81ho")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "hall"
 
 [sub_resource type="Resource" id="Resource_3o6c2"]
 script = ExtResource("2_lbb43")
@@ -79,10 +83,15 @@ image_id = "cs_gol_a2_choice"
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_lucin")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = "choice"
+ambience = "black_water"
 
 [resource]
 script = ExtResource("5_m8yyu")
 id = "gol_act2_outro"
 panels = Array[ExtResource("1_od8ud")]([SubResource("Resource_m0rfj"), SubResource("Resource_u4euk")])
-music_key = ""
+music_key = "night"
+music_far = false

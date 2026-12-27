@@ -33,6 +33,10 @@ extends Resource
 ## Match resource granted on kill (enemy only).
 @export var bounty: int = 1
 @export var is_boss: bool = false
+## Own track of a boss (MUSIC.md); "" = the one of the campaign.
+@export var music_key: String = ""
+## Sound of its attacks (blade, blunt, arrow, magic, fire, claw); "" = derived, see Score.hit.
+@export var sfx: String = ""
 ## Trait toolbox (see UnitTrait).
 @export var traits: Array[UnitTrait] = []
 ## Budget factor for the wave generator (elites cost more than base units).

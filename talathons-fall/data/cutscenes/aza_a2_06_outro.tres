@@ -39,10 +39,15 @@ image_id = "cs_aza_a2_06_2"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_3qu7b")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = "desert"
 
 [resource]
 script = ExtResource("5_u0x3g")
 id = "aza_a2_06_outro"
 panels = Array[ExtResource("1_arlp5")]([SubResource("Resource_88dmk")])
 music_key = ""
+music_far = false

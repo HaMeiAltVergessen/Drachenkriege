@@ -64,6 +64,8 @@ extends Resource
 @export var recruit_material: int = 0
 
 @export_group("Visuals")
+## Sound of the attacks (blade, blunt, arrow, magic, fire); "" = derived, see Score.hit.
+@export var sfx: String = ""
 @export var token: Texture2D
 @export var portrait: Texture2D
 @export var sprite_frames: SpriteFrames

@@ -34,15 +34,15 @@ const FADE_TIME := 0.22
 const _SCENE_MUSIC := {
 	"boot": "main_theme",
 	"main_menu": "main_theme",
-	"credits": "main_theme",
+	"credits": "song_credits",
 	"base": "base",
 	"campaign": "base",
 	"loadout": "base",
 	"heroes": "base",
 	"bestiary": "base",
-	"side_choice": "base",
+	"side_choice": "choice",
 	"chronicle": "story",
-	"rift": "story",
+	"rift": "battle_rift",
 	"ritual": "ritual",
 }
 
@@ -77,8 +77,20 @@ func goto(key: String) -> void:
 		previous_key = current_key
 	current_key = key
 	AudioManager.play_sfx("scene_transition")
-	AudioManager.play_music(_SCENE_MUSIC.get(key, ""), GameState.faction_id)
+	_play_scene_audio(key)
 	_change(SCENES[key])
+
+
+# "base" stands for the track of the current campaign; the rift is heard from afar.
+func _play_scene_audio(key: String) -> void:
+	AudioManager.clear_states()
+	var music: String = _SCENE_MUSIC.get(key, "")
+	AudioManager.play_music(Score.base(GameState.faction_id) if music == "base" else music, GameState.faction_id)
+	AudioManager.set_muffled("far", key == "rift")
+	if key == "ritual" or key == "rift":
+		AudioManager.play_ambience("black_water" if key == "rift" else "fog")
+	elif key not in ["match", "cutscene", "settings"]:
+		AudioManager.play_ambience(Score.base_ambience(GameState.faction_id) if music == "base" else "")
 
 
 func _notification(what: int) -> void:

@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=69 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=70 format=3]
 
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_aylw0"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_v3oqd"]
 [ext_resource type="Resource" path="res://data/maps/layout_a3_02.tres" id="2_a1l3p"]
 [ext_resource type="Resource" path="res://data/heroes/zir_myth.tres" id="2_wblme"]
@@ -42,6 +43,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_x0wqd"), SubResour
 next_delay = 22.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_6v1kx"]
 script = ExtResource("8_1nhev")
@@ -81,6 +83,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_6v1kx"), SubResour
 next_delay = 22.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_1m4kb"]
 script = ExtResource("8_1nhev")
@@ -112,6 +115,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_1m4kb"), SubResour
 next_delay = 22.0
 announce_key = "WAVE_AIR"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_yiyxs"]
 script = ExtResource("8_1nhev")
@@ -151,6 +155,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_yiyxs"), SubResour
 next_delay = 22.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_pbg5u"]
 script = ExtResource("8_1nhev")
@@ -182,6 +187,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_pbg5u"), SubResour
 next_delay = 22.0
 announce_key = "WAVE_ASSASSINS"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_igchk"]
 script = ExtResource("8_1nhev")
@@ -213,6 +219,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_igchk"), SubResour
 next_delay = 22.0
 announce_key = "WAVE_AIR"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_vmpxs"]
 script = ExtResource("8_1nhev")
@@ -244,6 +251,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_vmpxs"), SubResour
 next_delay = 22.0
 announce_key = "WAVE_ASSASSINS"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_v3rex"]
 script = ExtResource("8_1nhev")
@@ -283,6 +291,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_v3rex"), SubResour
 next_delay = 22.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_vnjyp"]
 script = ExtResource("8_1nhev")
@@ -338,6 +347,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_vnjyp"), SubResour
 next_delay = 22.0
 announce_key = "WAVE_SIEGE"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_mwd3b"]
 script = ExtResource("8_1nhev")
@@ -401,6 +411,7 @@ groups = Array[ExtResource("8_1nhev")]([SubResource("Resource_mwd3b"), SubResour
 next_delay = 0.0
 announce_key = "WAVE_FINAL"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [resource]
 script = ExtResource("4_vycdq")
@@ -415,7 +426,10 @@ hero_limit_override = 6
 is_boss = false
 victory = 1
 survive_seconds = 210.0
+endless = false
+endless_bosses = Array[ExtResource("1_aylw0")]([])
 music_key = "battle"
+ambience = "harbour"
 intro = ExtResource("3_vycdq")
 outro = ExtResource("6_aylw0")
 subtitle_key = "MAP_GOL_A3C_02_SUB"
@@ -424,6 +438,7 @@ tutorial = Array[ExtResource("6_r7sed")]([])
 guest_heroes = Array[ExtResource("1_v3oqd")]([ExtResource("2_wblme")])
 absent_heroes = Array[String]([])
 guest_level = 4
+secret_arrival = false
 tileset = ExtResource("5_aylw0")
 start_resource = 22
 resource_regen = 1.0
@@ -431,6 +446,8 @@ resource_cap = 99
 kill_bonus_mult = 1.0
 enemy_strength = 2.0
 lives = 3
+spirit_time = 8.0
+spirit_growth = 0.5
 prep_time = 60.0
 retreat_refund_ratio = 0.35
 reward_gold = 280

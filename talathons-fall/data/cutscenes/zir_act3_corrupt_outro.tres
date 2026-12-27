@@ -52,10 +52,15 @@ image_id = "cs_zir_a3c_end"
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_qrrib")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("6_57fxv")
 id = "zir_act3_corrupt_outro"
 panels = Array[ExtResource("1_uefb2")]([SubResource("Resource_oa4da")])
-music_key = ""
+music_key = "end_zireal_chaos"
+music_far = false

@@ -94,17 +94,20 @@ func _ready() -> void:
 	sim.hero_overload.connect(_on_overload)
 	sim.unit_removed.connect(func(u, why):
 		if why == "fled":
+			AudioManager.play_sfx("boss_fled")
 			_toast_text(tr("UI_BOSS_FLED") % tr(u.display_name_key()), 3.0))
 	sim.guests_left.connect(func(_ids): _toast_text(tr("UI_GUESTS_LEFT"), 3.0))
 	sim.guests_arrived.connect(func(ids):
-		AudioManager.play_sfx("level_up")
+		AudioManager.play_sfx("guest_arrive")
 		_arrival = tr("UI_GUEST_ARRIVED") % ", ".join(PackedStringArray(ids.map(func(id): return tr(sim.heroes[id]["data"].name_key))))
 		_announce_arrival.call_deferred())
 	_build_hud()
 	InputRouter.tapped.connect(_on_tap)
 	InputRouter.long_pressed.connect(_on_long_press)
 	Settings.changed.connect(_on_settings_changed)
-	_play_music(ws.music_key)
+	_play_battle_music()
+	AudioManager.set_muffled("prep", true)   # opens with the first wave
+	AudioManager.play_ambience(Score.map_ambience(ws))
 	if not ws.tutorial.is_empty() and Settings.show_hints:
 		_start_tutorial()   # always at 1x
 	else:
@@ -576,6 +579,8 @@ func _update_hud() -> void:
 			row["box"].queue_free()
 			_bosses.erase(u)
 			_size_boss_bars()
+			if _bosses.is_empty() and not ended:
+				_play_battle_music()
 			continue
 		row["bar"].value = u.hp_ratio()
 		row["bar"].modulate = Color(0.6, 0.85, 1.0) if u.shield_hp > 0.0 else Color(1, 1, 1)
@@ -741,7 +746,7 @@ func _toast_text(text: String, secs := 1.8) -> void:
 
 
 func _flash_lives() -> void:
-	AudioManager.play_sfx("debuff")
+	AudioManager.play_sfx("life_lost")
 	FX.punch(_lives_label, 1.35)
 
 
@@ -751,7 +756,8 @@ func _on_wave_started(i: int) -> void:
 	if wave.announce_key != "":
 		text += "\n" + tr(wave.announce_key)
 	_toast_text(text, 2.5)
-	AudioManager.play_sfx("taunt")
+	AudioManager.play_sfx("wave_start")
+	AudioManager.set_muffled("prep", false)
 	if ws.endless:
 		if GameState.bank_rift(sim.waves_cleared()):
 			SaveManager.save_game()
@@ -783,15 +789,18 @@ func _size_boss_bars() -> void:
 		_bosses[u]["name"].add_theme_font_size_override("font_size", 20 if n <= 2 else 16)
 
 
-# Bosses of act 3 have their own track.
-func _play_music(key: String) -> void:
-	AudioManager.play_music("finale" if key == "boss" and ws.act == 3 else key, GameState.RIFT if ws.endless else ws.faction_id)
+func _play_battle_music() -> void:
+	var a := GameState.act_of(ws)
+	AudioManager.play_music(Score.battle(ws, a.variant if a != null else Enums.ActVariant.NONE), _music_faction())
+
+
+func _music_faction() -> String:
+	return "" if ws.endless else ws.faction_id
 
 
 func _on_boss_spawned(u: SimUnit) -> void:
 	_add_boss_bar(u)
-	_play_music("boss")
-	AudioManager.play_sfx("summon_rare")
+	AudioManager.play_boss_music(Score.boss(ws, _bosses.keys().map(func(b): return b.data)), _music_faction())
 	_toast_text(tr("UI_BOSS_INCOMING") % tr(u.data.name_key), 3.0)
 
 
@@ -801,6 +810,7 @@ func _on_boss_phase(u: SimUnit, index: int, ph: BossPhase) -> void:
 	_bosses[u]["name"].text = tr(u.display_name_key())
 	if index == 0:
 		return
+	AudioManager.play_sfx("boss_phase")
 	FX.punch(_bosses[u]["bar"], 1.15)
 	var text := tr("UI_BOSS_PHASE") % (index + 1)
 	if ph.announce_key != "":
@@ -814,6 +824,7 @@ func _on_overload(u: SimUnit, started: bool) -> void:
 
 
 func _on_boss_ability(_u: SimUnit, ab: BossAbility) -> void:
+	AudioManager.play_sfx("boss_ability")
 	if ab.name_key != "":
 		_toast_text(tr(ab.name_key), 1.5)
 
@@ -843,12 +854,16 @@ func _play_next_story() -> void:
 		return
 	if _story_queue.is_empty() or ended:
 		_story_playing = false
+		AudioManager.set_ducked(false)
 		paused = _pause_menu.visible
 		_announce_arrival()
 		return
 	_story_playing = true
 	paused = true
 	var d: DialogData = _story_queue.pop_front()
+	AudioManager.set_ducked(true)
+	if d.id.begins_with("rift_wave"):
+		AudioManager.play_sfx("whisper_myrkur")
 	var box := DialogBox.new()
 	_dialog_root.add_child(box)
 	box.finished.connect(func():
@@ -867,7 +882,6 @@ const POWER_COLORS := [Color(1.0, 0.55, 0.3), Color(0.55, 0.75, 1.0)]
 func _on_blessing_offered(_options: Array[BlessingData]) -> void:
 	if GameState.bank_rift(sim.waves_cleared()):
 		SaveManager.save_game()
-	_play_music(ws.music_key)
 	if not _story_playing:
 		_play_next_story()
 
@@ -877,7 +891,8 @@ static func power_key(power: int) -> String:
 
 
 func _show_blessings() -> void:
-	AudioManager.play_sfx("level_up")
+	AudioManager.set_ducked(false)
+	AudioManager.play_sfx("blessing_offer")
 	_set_card({})
 	if _toast_tween != null:
 		_toast_tween.kill()
@@ -931,7 +946,7 @@ func blessing_text(b: BlessingData, level: int) -> String:
 
 
 func _on_favour(power: int) -> void:
-	AudioManager.play_sfx("victory")
+	AudioManager.play_sfx("favour")
 	_toast_text(tr("UI_ALLIANCE_WON") if power < 0 else tr("UI_FAVOUR_" + str(Enums.BlessingPower.keys()[power])), 5.0)
 
 
@@ -949,6 +964,7 @@ func _toggle_pause() -> void:
 		return
 	paused = not paused
 	_pause_menu.visible = paused
+	AudioManager.set_muffled("pause", paused)
 	if ws.endless:
 		_pause_blessings.text = "\n".join(PackedStringArray(_blessing_lines()))
 
@@ -1007,6 +1023,7 @@ func _build_pause_menu() -> Control:
 	var give_up := UITheme.button(tr("UI_GIVE_UP"))
 	give_up.pressed.connect(func():
 		paused = false
+		AudioManager.set_muffled("pause", false)
 		shade.visible = false
 		sim._end(false))
 	box.add_child(give_up)

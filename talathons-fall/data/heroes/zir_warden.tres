@@ -44,5 +44,6 @@ min_return_hp_ratio = 0.3
 recruitable = false
 recruit_gold = 0
 recruit_material = 0
+sfx = "blunt"
 token = ExtResource("4_d85t4")
 portrait = ExtResource("4_d85t4")
