@@ -31,9 +31,13 @@ Bitte dazu notieren: Gerät, Schwierigkeit, Karte (Name reicht), Versionsnummer 
 - [ ] Dein alter Spielstand liegt auf Platz 1.
 - [ ] Neues Spiel auf Schwer landet auf einem freien Platz, der alte bleibt.
 
-**Ton**
-- [ ] Passt die Stimmung der Stücke? Sie sind nach Dateinamen verteilt (`MUSIC.md`).
+**Ton** (neu in 0.13.1, noch mit Platzhaltern: Es geht um das Verhalten, nicht um die Stücke)
+- [ ] Musik vor Welle 1 gedämpft, geht mit dem Hornruf auf. In der Pause dumpf, bei Dialogen leiser: angenehm oder störend?
+- [ ] Vor dem Boss ein Schlag und kurze Stille, dann sein Stück, nach seinem Tod wieder Kampfmusik.
+- [ ] Szenen: Wechselt die Musik an den richtigen Stellen (z. B. Ende von Akt 2)? Liste: `docs/AUDIO_LIST.md`.
 - [ ] Sind die Treffer im Kampf zu laut oder zu viel?
+- [ ] Chronik → Musik: gehörte Stücke, Liedtexte mit Übersetzung.
+- [ ] Eigene Stücke: Schleife ohne Knacken, gleiche Lautheit (`MUSIC.md` Abschnitt 1).
 
 **Feldzüge** (Schalter zum Überspringen gibt es im Editor und in der Vollversion unter Einstellungen, in der Demo nicht)
 - [ ] Zirael: beide Enden · Gol'dagath: beide Enden · Azar: beide Enden

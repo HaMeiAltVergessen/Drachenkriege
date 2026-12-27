@@ -7,18 +7,18 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 ## Ordner
 | Pfad | Inhalt |
 |---|---|
-| `scripts/autoload/` | `ContentDB`, `GameState`, `SaveManager` (3 Plätze), `Unlock` (Profil: Kaufstatus, letzter Platz), `SceneRouter`, `Settings`, `AudioManager` |
+| `scripts/autoload/` | `ContentDB`, `GameState`, `SaveManager` (3 Plätze), `Unlock` (Profil: Kaufstatus, letzter Platz), `SceneRouter`, `Settings`, `AudioManager` (Musik, Umgebung, Effekte) |
 | `scripts/input/` | `InputRouter` (Autoload): Tap / Long-Press / Pan / Pinch aus Touch **und** Maus |
 | `scripts/resources/` | Resource-Klassen (`HeroData`, `UnitData`, `TowerData`, `BarracksData`, `MapLayout`, `WaveSet`, …) |
 | `scripts/match/` | `MatchSim` (headless Kampfregeln), `Targeting`, `SimUnit`, `SimBuilding`, `IsoGrid`, Darstellung (`UnitVisual`, …) |
-| `scripts/meta/` | reine Meta-Mathematik (`Progression`, `Idle`) |
+| `scripts/meta/` | reine Meta-Mathematik (`Progression`, `Idle`), `Score` (welches Stück und welcher Klang wann läuft, Ersatzketten) |
 | `scripts/ui/` | `UITheme`, `FX`, `DialogBox`, `PlaceholderArt` (prozedurale Token für Einheiten ohne Bild), `ArtLookup` (Bilder per Dateiname), `SettingsPanel` (Menü und Pause) |
 | `scenes/<name>/` | je Szene `<name>.tscn` + `<name>.gd`; UI wird im Code gebaut (`UITheme`) |
 | `data/<typ>/` | **Content als `.tres`** — wird von `ContentDB` per Ordner-Scan geladen, nie im Code gebaut |
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) (Wellen: `scripts/match/wave_gen.gd`), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `gen_endgame.gd` + `campaign_story_endgame.gd` (Schwellenwelt, Segen, Mythos-Fähigkeiten), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) (Wellen: `scripts/match/wave_gen.gd`), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `gen_endgame.gd` + `campaign_story_endgame.gd` (Schwellenwelt, Segen, Mythos-Fähigkeiten), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`), `gen_score.gd` + `campaign_score.gd` (Stück und Umgebung je Szene, Boss, Karte), `audio_report.gd` (fehlende Klänge → `docs/AUDIO_LIST.md`), `gen_motifs.gd` (Motiv-Vorlagen → `docs/motifs/`) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
@@ -37,7 +37,9 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Dateien in `user://` nur über `SafeFile` schreiben (temporär → `.bak` → umbenennen). Kaufstatus nie im Spielstand, immer `Unlock.is_full()` fragen.
 - Zurück-Taste und App im Hintergrund laufen zentral über `SceneRouter`: Szenen setzen `back_key` oder haben `on_back()` / `on_app_paused()`. Fenster über `UITheme.overlay()` schließt die Zurück-Taste zuerst.
 - Epilog: eine Szene, `CutscenePanel.if_faction` / `if_side` filtert die Bilder nach gewählter Seite. Die Chronik zeigt nur, was in `seen_dialogs` steht.
-- Bilder und Musik: Datei mit dem richtigen Namen ablegen genügt (`ASSETS.md`, `MUSIC.md`), Datei geht vor Platzhalter. Musik-Key + Fraktion geht vor dem allgemeinen Key.
+- Bilder und Musik: Datei mit dem richtigen Namen ablegen genügt (`ASSETS.md`, `MUSIC.md`, `SOUND.md`), Datei geht vor Platzhalter.
+- Klang: Keys stehen nur in `Score` (`TRACKS`, `SFX`, `AMBIENCES`), jeder braucht einen Eintrag in `MUSIC.md` / `SOUND.md` (Test prüft das) und Stücke einen Titel `TRACK_<KEY>`. Fehlt die Datei, läuft die Ersatzkette (`Score.FALLBACK`, `SFX_FALLBACK`). Dumpf und leiser nur über `AudioManager.set_muffled(grund, an)` / `set_ducked`, jeder Szenenwechsel setzt beides zurück.
+- Stück je Szene, Bild, Boss und Karte: Felder `music_key`, `ambience`, `sfx` in den `.tres`. `gen_score.gd` füllt nur leere Felder; nach neu erzeugtem Content erneut starten.
 - Ein Boss in der Warteschlange beschwört erst neu, wenn seine Diener weg sind (sonst Patt).
 - `MatchSim.dispose()` beim Verlassen des Matches aufrufen (bricht Referenzzyklen).
 - Wirtschaft je Feldzug: `GameState` hält die Felder des aktiven Feldzugs, die übrigen liegen in `wallets` (`switch_faction`).

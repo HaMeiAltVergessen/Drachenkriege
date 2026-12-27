@@ -222,16 +222,24 @@ Die Balance der Feldzüge bleibt unangetastet.*
 - [x] 🤖 **13.7 Balance, Tests, Builds** (Version 0.13).
 - [ ] 🧑 Anspielen (Einstellungen → [Entwickler] → „Endgame öffnen"), Texte korrigieren.
 
+## 🎵 Klang (Version 0.13.1)
+*Ziel: Das Spiel kennt jedes Stück und jeden Klang, bevor es sie gibt. Datei ablegen genügt.*
+- [x] 🤖 `MUSIC.md`: 40 Stücke mit Suno-Prompts, Klangregel, Motive, vier Lieder in erfundenen Sprachen. `SOUND.md`: 53 Effekte, 8 Umgebungen, Laute für 20 Figuren.
+- [x] 🤖 Anschluss: Musik je Feldzug, Akt, Seite, Szene und Boss, Wechsel mitten in Szenen, Umgebungen, Verhalten im Kampf, Treffer und Tode nach Art.
+- [x] 🤖 Musikraum in der Chronik, `docs/AUDIO_LIST.md`.
+- [ ] 🧑 Welle 1 in Suno (20 Stücke), Reihenfolge in `MUSIC.md`. Läuft neben dem Playtest.
+- [ ] 🧑 Welle 2 (20 Stücke), Effekte und Stimmen nach `SOUND.md`.
+
 ## 🎨 M14 — Echte Assets
 Asset-Pipeline festzurren (Flux-Standbild je Einheit, Freistellen, Referenz-Einheit als Stiltest — aus M1 offen), dann Rosters, Tilesets,
-Cutscenes nach `ASSETS.md`/`ARTBOOK.md` und neue Musik nach `MUSIC.md`. Der Anschluss steht seit M12: Datei ablegen genügt.
+Cutscenes nach `ASSETS.md`/`ARTBOOK.md`, Musik und Klänge nach `MUSIC.md`/`SOUND.md`. Der Anschluss steht seit M12: Datei ablegen genügt.
 
 **Danach, vor dem Release: Schicksalsschlacht** ✅ — vierte, extrem schwere Schwierigkeit für jeden Feldzug, der auf Schwer geschafft ist.
 Vorher eine kurze Fragenrunde. Sie rechnet mit aufgestiegenen Helden (M13).
 
 ## 🚀 M15 — Monetarisierung & Release
 Unlock-Kauf (Google Play Billing) + Rewarded Ads hinter einer Schnittstelle (`Unlock`; PC läuft ohne), Release-Keystore, Store-Konten, Store-Assets,
-Datenschutzerklärung; Key Art, Poster, Social Media nach `ARTBOOK.md` §3–4. ⚠️ Plugins früh mit Compatibility-Renderer prüfen.
+Datenschutzerklärung; Angabe zu KI-Inhalten (Bilder, Musik) auf Steam, Suno-Bedingungen noch einmal prüfen; Key Art, Poster, Social Media nach `ARTBOOK.md` §3–4. ⚠️ Plugins früh mit Compatibility-Renderer prüfen.
 
 ## ❓ Offene Entscheidungen
 - 🤝 Konkrete Zahlen: Startguthaben, Regeneration, Kosten je Tier, Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten, Justierung über den Balance-Bericht und Playtests. *(M8–M12)*
