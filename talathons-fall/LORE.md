@@ -14,7 +14,7 @@ bestätigt · ❓ offen.
 |---|---|
 | Welt | **Talathon ist der Planet.** |
 | Feldzüge | Je Fraktion ein Erzählstrang aus Band 1 — **Zirael** (Thorgrimm, Egon, Liliana, Lorin), **Norden/Gol'dagath** (Illya), **Süden/Azar** (Ardavan gegen Harkim). |
-| Weitere Bände | Grundspiel = Band 1. Band 2+ kommen später als **DLC** (neue Feldzüge oder Akte). |
+| Weitere Spiele | Dieses Spiel = Band 1, **kein DLC**. Teil 2 wird ein eigenes Spiel: isometrische 2D-Aufbaustrategie mit denselben Mächten in der **Vorzeit**, bevor die Kontinente besiedelt waren. |
 | Myrkur | **Die Myrks sind Myrkur.** Myrkur ist der Herrscher der „Götter": Finsternis, die als Licht erscheinen kann. Dieselbe Macht wie in Eldmyrdur. |
 | Der Drache | **Chaos und Feuer, eine eigene Fraktion.** |
 | Seitenwahl (Ende Akt 2) | **Finsternis gegen Chaos.** „Licht" (Veredelung) heißt: Avatar und damit Sklave der „Götter" werden — gemeinsam stark genug, um dem Drachen standzuhalten. Die Gegenseite (Verderbnis) ist der Bund mit dem Drachen. Gilt in allen drei Feldzügen. |
@@ -24,6 +24,20 @@ bestätigt · ❓ offen.
 ---
 
 ## 2. Kosmologie
+
+### Die drei Mächte ✅ (wie in Eldmyrdur)
+| Macht | Wesen | Herrscher |
+|---|---|---|
+| **Eldur** | Feuer, der Drache | **Alyria** (sie *ist* der Drache) |
+| **Myrkur** | Finsternis, die als Licht erscheinen kann | **Myrkur**, der „Herr" |
+| **Galdur** | Magie | **Murum**, im Norden selbst *Galdur* genannt |
+
+- ✅ Feuer und Magie haben sich einst **gegen Myrkur verbündet**. Das ist lange her. Alle verfolgen eigene Ziele, doch der
+  gemeinsame Feind eint sie.
+- ✅ Alyria und Murum sind kosmische Wesen und erscheinen in diesem Spiel **nie körperlich**. Murum ist zudem **versiegelt** und kaum
+  erreichbar. ⚠️ Das Spiel nennt Murum nicht (💡).
+- ✅ **Noron** ist ein Kind Myrkurs **und** Eldurs und steht zwischen den Stühlen. Er ist die **Stimme**, die in Lorin spricht („Ich bin,
+  was ich will, und mein Wille, das bin ich."), und **Lorin ist sein Avatar**. Im Epilog beschwört er ihn im Reich der Träume neu.
 
 ### Talathon und Nas'pha'dai
 - ✅ Talathon ist der Planet.
@@ -68,21 +82,23 @@ bestätigt · ❓ offen.
   Frau mit eisblauen Augen ohne Pupillen und schwarzem Haar, die von vier Speeren durchbohrt war. Sie
   „erwachte" und sprang durch Mak'gorax' Portal. *„Niemand konnte den Drachen töten, nicht sobald er erwacht
   war"* *(Prolog)*.
+- ✅ Der Drache ist **Alyria**, die Herrscherin über das Feuer. Sie **schläft** auf ihrem Thron im Herzen der Hölle.
+  💡 Der Schlaf ist die Folge der Zersplitterung.
 - ✅ **Es gibt nur einen Drachen.** Alles andere sind **Splitter** von ihm. Der Drache versucht immer wieder,
   sich zusammenzusetzen, und man versucht, das zu verhindern.
 - ✅ **Myrkur will die Splitter**, um sich die Macht des Drachen anzueignen. Er ist der „Herr", dessen
   Ankunft die Myrks Illya verkünden *(Kap. 3)*.
 - ✅ **Drachenmütter:** Menschen, die einen Splitter in sich tragen, sind eine Art Halbdrache. **Illya** ist
   eine Drachenmutter: „Der Drache im Inneren" knurrt *(Kap. 12)*, sie hat einen **Dracul-Modus** *(Kap. 23)*.
-  Im Epilog bekommt **Yskaria** „das Ei von Illya" und wird zu **Alyria** (💡 damit eine weitere Drachenmutter?).
+  Im Epilog nimmt **Yskaria** „das Ei von Illya" an (siehe Epilog, Abschnitt 6).
 - 💡 Folgerungen zur Bestätigung:
   - Die Drachenfrau vom Ìsnef ist ein besonders großer oder erwachter Splitter.
   - Lorins Pakt-Aufträge für Mak'gorax („nur noch ein letzter Drache") waren Jagden auf Splitterträger
     (siehe unten: Mak'gorax ist abtrünnig).
 - ✅ **Mak'gorax ist ein Abtrünniger:** Er hat rebelliert, während der Drache zersplittert war, und fürchtet
-  dessen Rückkehr. 💡 Er hat die Splitter also nicht für den Drachen gejagt, sondern um dessen Rückkehr zu
+  dessen Rückkehr. Er ist damit kein Einzelfall (siehe „Dämonen"). 💡 Er hat die Splitter also nicht für den Drachen gejagt, sondern um dessen Rückkehr zu
   verhindern bzw. die Macht selbst zu nehmen. Darum seine Angst und seine Wut, als die Drachenfrau erwachte und
-  in sein Portal sprang — vermutlich ist er daran gestorben *(Prolog)*. ❓ Gibt es weitere abtrünnige Dämonen?
+  in sein Portal sprang — vermutlich ist er daran gestorben *(Prolog)*.
   - Ascharams Titel „Drachentöter" heißt in Wahrheit „Splittersammler für Myrkur".
   - Die Seitenwahl wird damit konkret: *Finsternis* = Splitter an Myrkur ausliefern bzw. als Avatar für ihn
     tragen, *Chaos* = dem Drachen helfen, sich zusammenzusetzen.
@@ -105,8 +121,10 @@ bestätigt · ❓ offen.
   verboten bzw. reglementiert (es gibt „Stille-Zauber").
 - 📖 Das **verbotene Zeitalter**: Aus dieser Zeit stammen Kreaturen, die Lorin angreifen, wenn er in die Tiefe
   „taucht".
-- ✅ **Die Dämonen dienen dem Drachen** und wollen ihm die Splitter überbringen. Sie gehören damit zur
-  Fraktion des Drachen.
+- ✅ **Für Dämonen zählt nur Macht.** Sie gehören zur Fraktion des Drachen, aber die meisten halten seinen Schlaf für Schwäche und
+  planen seinen **Sturz**. Treu sind nur wenige.
+- ✅ **Der Thron des Drachen** steht in einem Palast im Herzen der Hölle. Seine **Wächter** sind die mächtigsten aller Dämonen, dazu
+  kommt eine **Ehrengarde**. Nur eine gewaltige Dämonenarmee könnte sie überwinden.
 - ✅ **Surt** ist ein Dämon und Illyas Vater. Er lebte in Thorg i dalkum und starb im Süden (siehe Abschnitt 4).
 
 ### Orte zwischen den Reichen
@@ -150,7 +168,7 @@ und gefürchtet.
 | **Egon Lund** | Sohn des Klingenmeisters Lyndon. Als er Lorin angriff, verlor er durch ihn Arme und Beine fast ganz, ein Bein ist taub. Lebt nur noch für die Rache. Ascharam verspricht ihm Genesung und Macht → „Streiter der Menschen". | Kap. 7, 10, 18, 22 |
 | **Etrusial** | ✅ **Lorins Neffe, von ihm aufgezogen, der „schwarze Schwertkämpfer"** (siehe unten). 📖 Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
 | **Lorin Rin** | Antiheld, siehe Abschnitt 6. | Prolog, Kap. 15, 21, 22 |
-| **Yskaria** | Hohepriesterin oder Priesterin des Lichts. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, bekommt Illyas Ei und wird zu **Alyria**. | Prolog, Epilog |
+| **Yskaria** | Hohepriesterin oder Priesterin des Lichts. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, nimmt Illyas Ei an und wird später zum **Schwert des Drachen** (Abschnitt 6). | Prolog, Epilog |
 | **Lyndon** (†) | Der „größte Schwertkämpfer / Klingenmeister der Welt". Lorin hat ihn im göttlichen Richtkampf enthauptet. | Prolog |
 | **Aldwin** | Aus der Kindheitsgruppe. Ihn zu erwähnen ist „so klug wie Egon zu nennen". ❓ | Kap. 15 |
 | Kaiser, Senat, Gesandter | Der Kopf des Gesandten kommt in einer Truhe aus dem Norden zurück → Krieg. | Kap. 21 |
@@ -336,6 +354,13 @@ Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅,
   Harkims Splitter flüstert jetzt in ihm. Lorin warnt ihn unter vier Augen.
 - 💡 Spielmechanik: Feuermagier im Nahkampf, Fläche und Brand, *Agamoths Flamme*.
 
+### Epilog — Yskaria und das Schwert des Drachen ✅
+- ✅ **Lorin** wird im Reich der Träume von Noron **neu zusammengesetzt**. Er ist nicht mehr an das Geschehene gebunden, trägt aber **Narben** davon
+  und hat sein ganzes Wissen. Noron und er ordnen ein, was in den drei Feldzügen geschah.
+- ✅ **Yskaria** nimmt das Ei an und sieht in einer Vision, wohin sie es tragen muss: in die tiefsten Tiefen der Hölle, zum Thron des Drachen.
+- ✅ Sie wird **nicht** zum Drachen, sondern zum **Schwert des Drachen**, der mächtigsten Waffe des Feuers — was **Etrusial** für Myrkur ist.
+  Das ersetzt die Romannotiz „mutiert zu Alyria". ⚠️ Im Spiel nur angedeutet, nicht ausgesprochen (💡).
+
 ---
 
 ## 7. Zeitleiste (Band 1)
@@ -390,10 +415,10 @@ Schwarzwasser. Ist der Beiname vertauscht?
 1. ✅ ~~Illya und der Drache~~ — Drachenmutter mit Dämonenvater, trägt einen Splitter. Es gibt nur einen
    Drachen, Myrkur (der „Herr") jagt die Splitter. Vater: Surt, das weiß sie. ✅ Das ganze Dorf ist halbdämonisch.
    Noch offen: Ist der Splitter angeboren? Wer stahl das Relikt?
-2. Ist der Drache als Fraktion spielbar (DLC-Feldzug?) oder nur Gegner und Machtquelle der Verderbnis-Seite?
+2. ✅ Der Drache ist in diesem Spiel nicht spielbar, nur Gegner und Machtquelle der Verderbnis-Seite. Noch offen:
    Wie zeigt sich eine Drachen-Gegnerfraktion, wenn alles nur Splitter sind (Splitterträger, erwachte Splitter)?
 3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?
-4. ✅ ~~Dämonen~~ dienen dem Drachen (Mak'gorax ist abtrünnig). ✅ Harkim ist ein von Myrkur korrumpierter
+4. ✅ ~~Dämonen~~ folgen nur der Macht, die meisten wollen den Drachen stürzen. ✅ Harkim ist ein von Myrkur korrumpierter
    Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?
    ✅ Harkim gewann seinen Splitter im Ritus der Alar. Noch offen: Will Myrkur ihn über Harkim ernten?
 5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?

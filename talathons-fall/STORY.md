@@ -8,7 +8,7 @@ Dialoge sind `.tres` in `data/dialogs/` (Sprecher-Key, Text-Key, Porträt). Die 
 
 ## Struktur ✅
 - **Grundspiel = Roman Band 1** („Sonnenfinsternis"). Jede Fraktion spielt ihren Erzählstrang.
-  **Band 2–7 kommen später als DLC** (neue Feldzüge oder Akte).
+  ✅ **Kein DLC.** Teil 2 wird ein eigenes Spiel (Aufbaustrategie in der Vorzeit).
 - Je Feldzug 3 Akte (Akt 1: 9 Karten, Akt 2: 8, Akt 3: 7). **Demo = Zirael Akt 1.**
 - **Seitenwahl am Ende von Akt 2: Finsternis gegen Chaos.**
   - *Veredelung* = sich den „Göttern" (Myrkur) als **Avatar** unterwerfen. Das ist Knechtschaft, macht aber
@@ -181,8 +181,24 @@ Chaos-Enden zusammen. Hinweise darauf, dass Lorin Lilianas Vater ist, stehen in 
 
 ---
 
-## Epilog (fraktionsübergreifend) 💡
-Yskaria trifft Lorin im Reich der Träume. Teaser auf Band 2 und Alyria (DLC).
+## Epilog (fraktionsübergreifend) ✅
+Läuft einmal, sobald alle drei Feldzüge mit einer Seite beendet sind, danach die Credits. Szene `epilogue`, Texte `CS_EPILOGUE_*` 💡.
+Hintergrund: `LORE.md` §2 (drei Mächte, Noron) und §6 (Epilog).
+
+| Teil | Beat |
+|---|---|
+| 1 *Zusammengesetzt* | Noron, die Stimme, setzt Lorin im Reich der Träume neu zusammen |
+| 2 *Narben* | Beide ordnen das Geschehene ein: je Feldzug ein Bild, passend zur gewählten Seite (3 × 2 Varianten) |
+| 3 *Die Laterne* | Yskaria begegnet Lorin und nimmt das Ei an |
+| 4 *Der Weg hinab* | Vision vom Thron des Drachen, vorbei an Dämonen, die ihn stürzen wollen. Sie bricht auf |
+
+⚠️ Nicht aussprechen: Murum, und dass Yskaria das Schwert des Drachen wird. Es fallen die Namen Noron und Alyria.
+
+**Texte, die nicht mehr zur Dämonen-Lore passen** (noch nicht geändert, Vorschläge 💡):
+| Key | Jetzt | Vorschlag |
+|---|---|---|
+| `UNIT_DRC_IMP_DESC` | „Ein niederer Dämon im Dienst des Drachen. …" | „Ein niederer Dämon. Er dient dem, der gerade am stärksten ist. …" |
+| `UNIT_DRC_DEMON_LORD_DESC` | „Ein Fürst der Dämonen, die dem Drachen die Splitter bringen. …" | „Ein Fürst der Dämonen. Er sammelt Splitter, angeblich für den Drachen. …" |
 
 ## Hub-Dialoge (Basis)
 | Stadt | Dialog | Keys |

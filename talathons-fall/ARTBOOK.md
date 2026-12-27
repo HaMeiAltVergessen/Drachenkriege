@@ -549,16 +549,44 @@ survivors at the railing looking ahead. [CUTSCENE] [STIL]
 💡 Alle übrigen Bild-IDs der 31 Karten stehen in `tools/campaign_story_aza.gd` (je Karte Intro `_1` und Outro `_2`). Das Lager in
 Kazuun und Ardavans Tod nur andeuten, keine ausgemalte Grausamkeit.
 
-### 2.4 Epilog — Reich der Träume 📖 Epilog
-1. Begegnung.
+### 2.4 Epilog — Reich der Träume 📖 Epilog ✅
+Bild-IDs in Klammern (Struktur in `tools/campaign_story.gd`). Noron ist nur eine Stimme und wird nie gezeigt.
+1. Zusammengesetzt (`cs_epilogue_1`).
+```
+Fragments of a giant gaunt man drifting together in a starless void above floating fog islands, threads of black
+shadow and golden fire stitching [LORIN] back into one body, his eyes just opening. [CUTSCENE] [STIL]
+```
+2. Narben (`cs_epilogue_zir_n/_c`, `cs_epilogue_gol_n/_c`, `cs_epilogue_aza_n/_c`): dieselbe Einstellung, nur die Narbe wechselt.
+```
+[LORIN] sitting on the edge of a fog island, looking down at a scar on his body: [NARBE]. [CUTSCENE] [STIL]
+```
+| ID | [NARBE] |
+|---|---|
+| `zir_n` | golden seals burned into his chest, cold and faintly glowing |
+| `zir_c` | broken black seals on his arms, ember light in the cracks |
+| `gol_n` | a hollow, frost-rimmed wound over his ribs where power was torn out |
+| `gol_c` | a wet black tide mark around his legs that never dries |
+| `aza_n` | his right hand stained dark to the wrist |
+| `aza_c` | his right hand closed around nothing, warm light between the fingers |
+3. Die Begegnung (`cs_epilogue_3`).
 ```
 A dreamscape of floating fog islands under a starless sky, [YSKARIA] with her lantern meeting [LORIN] who sits on
 the edge of the void, her light and his ember eyes the only colors. [CUTSCENE] [STIL]
 ```
-2. Das Ei.
+4. Das Ei (`cs_epilogue_4`).
 ```
 Close-up of a young priestess's hands holding a dark egg with glowing cracks of dragon fire, her lantern lying
 forgotten beside her, the light of the egg on her face. [CUTSCENE] [STIL]
+```
+5. Der Weg hinab (`cs_epilogue_5`).
+```
+A colossal empty-looking throne of black glass in the burning heart of hell, seen from far above, armies of demons
+camped around a sealed palace, silent armored guards at its gates, no dragon visible. [CUTSCENE] [STIL]
+```
+6. Aufbruch (`cs_epilogue_6`).
+```
+[YSKARIA] seen from behind walking down an endless dark stairway, no lantern, only the glow of the egg held against
+her chest. [CUTSCENE] [STIL]
 ```
 
 ### 2.5 Allgemeine Seitenwahl-Bilder (fraktionsübergreifend) 💡

@@ -8,13 +8,12 @@ werden vor der Umsetzung einzeln geplant, bevor Code entsteht.
 Korrektur der Texte, Assets, Playtest-Feedback, Konten/Hosting, Business) · 🤝 gemeinsam (Design/Balance-Feinschliff).
 **Kennzeichnung** (wie in `LORE.md`/`STORY.md`): ✅ entschieden · 💡 Vorschlag von Claude · ❓ offen.
 
-> **Stand 2026-12-26.** Phase A (M0–M6) ist mit Platzhaltern fertig: Match, Türme/Kasernen, Helden, Ausrüstung,
-> Loot, Editor, Basis, Meta-Loop, Windows-/Android-Demo-Build, 9 Headless-Test-Suiten. Inhaltlich gibt es aber
-> nur **Zirael Akt 1 mit 3 von 9 Karten**, 6 Helden, 6 Myrkur-Gegner und 2 Dialoge. Die Lore ist seitdem stark
-> gewachsen (`LORE.md`, `STORY.md`, `FACTIONS.md`, `ARTBOOK.md`).
+> **Stand 2026-12-27.** Phase A (M0–M6) und alle drei Feldzüge (M7–M11) sind mit Platzhalter-Grafik fertig: 94 Karten, DE und EN,
+> beide Enden je Feldzug. In Arbeit ist M12.
 >
 > **Aktuelles Ziel (Phase B): Alle drei Feldzüge (Zirael, Gol'dagath, Azar) sind komplett durchspielbar, mit Platzhalter-Grafik.**
-> Endgame (Ritual, Schwellenwelt), echte Assets und Monetarisierung/Store-Release kommen danach (Phase C).
+> Danach: **M12** Politur und Testversion → Playtest → **M13** Endgame → **M14** Assets → **M15** Monetarisierung und Release.
+> ✅ Das Spiel bleibt bewusst klein. Es ist das **Fundament** für die nachfolgenden Spiele, es gibt **kein DLC**.
 
 **Schwesterprojekt:** `E:\Fork\Eldmyrdur\eldmyrdur` — **gleiches Universum** (Myrkur ist dieselbe Macht).
 Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur").
@@ -54,7 +53,7 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Leben | 3 pro Map, als Modifier offen gehalten |
 | Assets | **Flux-Standbilder** + Nachbearbeitung; Bewegung zuerst per Tween (Bob/Lunge/Flash), Spritesheets optional |
 | Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
-| Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads (Phase C) |
+| Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads (M15) |
 | PvP | Für v1 **gestrichen**, später asynchron gegen gespeicherte Layouts |
 | Ordner | Eldmyrdur-Spiegel: `scripts/{autoload,resources,match,meta,ui,input}`, `scenes/<name>/`, `data/<typ>/*.tres`, `assets/`, `localization/`, `tests/`, `addons/talathon_editor/`; snake_case-Dateien, PascalCase-Klassen |
 | Auflösung | 1280×720 Landscape, Stretch `canvas_items`/`expand` (16:9–20:9), Iso-Kachel **128×64** |
@@ -69,12 +68,12 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Blocken | **Stau hinter Helden**: an einem lebenden Helden kommt niemand vorbei; Truppen/Beschwörungen lassen Überzählige vorbei (`holds_line`), Flieger ignorieren Blocken |
 | Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zirael-Material: **Ziraels Zorn** |
 | Sicherheitsventil | Idle-Gold als Grundeinnahme + langsame Gratis-Regeneration in der Basis + **Mindest-Held** (Starter kehrt nie unter X % HP zurück) |
-| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (Phase C) |
+| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (M13) |
 | Idle | Gold + Heilung ticken offline, Soft-Cap **8 h** |
 | Demo-Grenze | **Zirael Akt 1** (Flag im Save) |
 | Feldzug-Reihenfolge | ✅ **Nacheinander**: Gol'dagath öffnet mit Ziraels Seitenwahl (Akt 2 fertig), Azar mit der von Gol'dagath. Danach frei wechselbar |
-| Wirtschaft je Feldzug | ✅ **Komplett getrennt** (Gold, Material, Helden, Ausrüstung, Truppen-Stufen). Nach allen drei Feldzügen (Phase C) werden Gold + Ausrüstung geteilt |
-| Schwierigkeit | ✅ Leicht/Normal jederzeit umschaltbar. **Schwer nur beim neuen Spiel, danach dauerhaft gesperrt** (Warnhinweis). Feldzug auf Schwer geschafft → später **„Schicksalsschlacht"** (extrem schwer, Phase C) |
+| Wirtschaft je Feldzug | ✅ **Komplett getrennt** (Gold, Material, Helden, Ausrüstung, Truppen-Stufen). Nach allen drei Feldzügen (M13) werden Gold + Ausrüstung geteilt |
+| Schwierigkeit | ✅ Leicht/Normal jederzeit umschaltbar. **Schwer nur beim neuen Spiel, danach dauerhaft gesperrt** (Warnhinweis). Feldzug auf Schwer geschafft → später **„Schicksalsschlacht"** (extrem schwer, M13) |
 | Wertung | ✅ **Sterne 1–3 nach Restleben** (3 = kein Leben verloren) |
 | Wiederholen | ✅ Geschaffte Karten bringen **50 % Gold/Material** und normale Loot-Chance; Energie, Heldenstufe und Story-Helden nur beim ersten Sieg |
 | Siegbedingungen | ✅ Datenfeld je Karte: alle Wellen (Standard), **X Sekunden überleben**, **Boss besiegen** |
@@ -87,13 +86,18 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Gegner-Roster | ✅ Je Gegnerfraktion **5 Basis-Einheiten (eine je Zielklasse) + 2–3 Elite ab Akt 2/3 + Bosse**; Helden der Spielfraktionen treten als **benannte Bosse** auf |
 | Gegner-Wissen | ✅ **Info beim Antippen + Bestiarium** in der Basis, erst nachdem ein Gegnertyp einmal besiegt wurde; gilt für alle Feldzüge gemeinsam |
 | Layouts | ✅ **Handentworfen als Daten** (je Story-Beat), Akt 3 nutzt **dieselben 7 Layouts** für beide Varianten |
-| Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Band 2+ als DLC.** Details: `LORE.md` |
+| Story-Quelle | Roman **„Die Drachenkriege: Sonnenfinsternis"** (Band 1 von 7) = Grundspiel; je Fraktion ein Erzählstrang (Zirael: Thorgrimm/Egon/Liliana/Lorin · Norden: Illya · Süden: Ardavan vs. Harkim). **Kein DLC**, Teil 2 wird ein eigenes Spiel. Details: `LORE.md` |
 | Welt & Mächte | **Talathon = der Planet.** **Myrkur** = Herrscher der „Götter", Finsternis, die als Licht erscheint (Myrks aus dem Schwarzen Wasser gehören dazu). **Der Drache** = Chaos + Feuer, eigene Fraktion |
 | Andere Seite | ✅ Nach dem Finale der gewählten Seite öffnet sich **auch die andere Akt-3-Variante** im selben Spielstand |
 | Helden, die gehen | ✅ Zirael: Egon geht bei Chaos, Liliana und Etrusial bei Finsternis. Umgesetzt je Karte (`WaveSet.absent_heroes`), Ausrüstung kommt ins Inventar zurück |
 | Testen | ✅ **Entwickler-Schalter** in den Einstellungen, nur in Debug-Builds (Vollversion, Karte abschließen) |
 | Seitenwahl-Rahmung | **Finsternis vs. Chaos**: Veredelung = Avatar/Sklave der „Götter", Verderbnis = Bund mit dem Drachen. Gilt für alle Feldzüge |
 | Mythen | Zirael: Lorin Rin · Norden: Illya · Süden: Ardavan |
+| Spielstände | ✅ **3 Plätze** (Spielstand v7), sicher geschrieben mit `.bak`. Der Kaufstatus liegt getrennt im Profil (`Unlock`) |
+| Epilog | ✅ Einmal nach allen drei Feldzügen (je eine Seite), Narben je nach gewählten Seiten, danach Credits. Schaltet die **Chronik** frei (gesehene Szenen erneut ansehen) |
+| Testversionen | ✅ Demo **und** Vollversion, je Windows und Android |
+| Schwellenwelt | ✅ Endlosmodus (M13) an der **Spalte bei Thorg i dalkum**, einem Riss direkt zu Myrkur |
+| Credits | ✅ Texte: Sebastian und Claude gemeinsam |
 | Schreibweise | Wie im Roman: **Zirael**, **Gol'dagath**, Azar (IDs `zir_`, `gol_`, `aza_`; bestehende IDs wie `zireal` bleiben) |
 
 **Architektur-Konsequenzen:** Ein Level = `MapLayout` (fraktionsneutral, geteilt, Tileset-Referenz) + `WaveSet`
@@ -188,33 +192,44 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 
 ## ✨ M12 — Feature-komplett & Politur
 *Ziel: Das Spiel ist mit Platzhalter-Grafik „fertig" und an Tester:innen gebbar.*
-- [ ] 🤖 Balance-Durchlauf aller 72+ Karten über den Sim-Bericht, Ökonomie-Kurve je Feldzug.
-- [ ] 🤖 **Audio-Platzhalter**: Musik je Szene/Akt/Boss, SFX für Treffer, Tod, Setzen, Fähigkeiten, UI (lizenzfrei, Liste in `MUSIC.md`).
-- [ ] 🤖 Epilog (fraktionsübergreifend, Yskaria/Lorin), Credits, Abschluss-Freischaltungen.
-- [ ] 🤖 EN-Lokalisierung aller Entwürfe, Loc-Test grün.
-- [ ] 🤖 Save-Migration über alle Phase-B-Formatänderungen getestet (alter Demo-Spielstand lädt).
-- [ ] 🤖 Einstellungen vervollständigen (Lautstärken, Auto-Fähigkeiten, Tempo-Standard, Hinweise an/aus).
-- [ ] 🤖 Performance-Budget in `CLAUDE.md` eintragen; Windows- und Android-Builds aktualisieren.
-- [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen (`scenes/perf_test`, aus M1/M3 offen).
-- [ ] 🧑 Playtest auf PC und Handy, Feedback zu Spielgefühl und Ökonomie (aus M2/M6 offen); Demo an Tester:innen geben.
-- *Done:* Alle drei Feldzüge sind vom Anfang bis zu beiden Enden spielbar, alle Tests sind grün, die Builds laufen auf PC und dem Testgerät.
+- [ ] 🤖 **12.1 Doku**: neuer Zuschnitt M12–M15, neue Lore (drei Mächte, Noron, Dämonen, Schwert des Drachen).
+- [ ] 🤖 **12.2 Spielstände**: 3 Plätze, sicheres Schreiben mit `.bak`, Kaufstatus im Profil (`Unlock`), Spielstand v7.
+- [ ] 🤖 **12.3 Ablauf und Handy**: Zurück-Taste, Pause im Hintergrund, Outro auch bei „Nochmal", Tempo-Standard, Schadenszahlen, Version im Menü.
+- [ ] 🤖 **12.4 Epilog, Credits, Chronik.**
+- [ ] 🤖 **12.5 Ton**: alle 11 Stücke aus Eldmyrdur verteilt, SFX im Kampf, Wunschliste für neue Musik in `MUSIC.md`.
+- [ ] 🤖 **12.6 Bilder-Anschluss**: Bilder werden über Dateiname und Ordner erkannt, Liste der fehlenden.
+- [ ] 🤖 **12.7 Balance und Ökonomie**: Bot auf Leicht, Normal und Schwer, Ökonomie-Bericht je Akt.
+- [ ] 🤖 **12.8 Leistung und Builds**: fester Messlauf, Demo und Vollversion für Windows und Android, `docs/PLAYTEST.md`.
+- [x] 🤖 EN-Lokalisierung aller Entwürfe (schon in M9–M11 mitgeschrieben), Loc-Test grün.
+- [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen (Hauptmenü → Leistungstest).
+- [ ] 🧑 Playtest auf PC und Handy nach `docs/PLAYTEST.md`, Texte korrigieren; Demo an Tester:innen geben.
+- *Done:* Alle drei Feldzüge samt Epilog sind spielbar, alle Tests sind grün, die Builds laufen auf PC und dem Testgerät.
 
 ---
 
-## 🌌 Phase C — Danach (bewusst nicht im aktuellen Ziel)
-- **Echte Assets:** Asset-Pipeline festzurren (Flux-Standbild je Einheit, Freistellen, Ablagepfade, Referenz-Einheit als Stiltest — aus M1 offen), dann Rosters, Tilesets und Cutscenes nach `ASSETS.md`/`ARTBOOK.md`. Dank `UnitVisual` und Texturfeldern nur Verdrahtung, kein Umbau.
-- **Ritual & Endgame:** Verschmelzung Champion → Legende → Mythos; Schwellenwelt (Endlosmodus gegen Myrkur, Skalierung, Score); Verteidigungs-Layout serialisierbar (Vorbereitung auf asynchrones PvP).
-- **Monetarisierung & Release:** Unlock-Kauf (Google Play Billing) + Rewarded Ads hinter einer Schnittstelle (PC läuft ohne), Release-Keystore, Store-Konten, Store-Assets, Datenschutzerklärung; Key Art, Poster, Social Media nach `ARTBOOK.md` §3–4. ⚠️ Plugins früh mit Compatibility-Renderer prüfen.
-- **DLC:** Romanbände 2–7, ggf. spielbarer Drache, Alyria.
+## 🌌 M13 — Ritual & Endgame
+*Nach dem Playtest, weil es auf Balance und Ökonomie aufbaut. Vorher eigene Fragenrunde.*
+- **Ritual:** Verschmelzung Champion → Legende → Mythos.
+- **Schwellenwelt** ✅ an der Spalte bei Thorg i dalkum, einem Riss direkt zu Myrkur: endlose Horden, Skalierung, Score.
+- **Schicksalsschlacht** (nach einem Feldzug auf Schwer) · **Gold und Ausrüstung geteilt** nach allen drei Feldzügen.
+- ❓ Verteidigungs-Layout serialisierbar (Vorbereitung auf asynchrones PvP): 💡 streichen, das Spiel soll klein bleiben.
+
+## 🎨 M14 — Echte Assets
+Asset-Pipeline festzurren (Flux-Standbild je Einheit, Freistellen, Referenz-Einheit als Stiltest — aus M1 offen), dann Rosters, Tilesets,
+Cutscenes nach `ASSETS.md`/`ARTBOOK.md` und neue Musik nach `MUSIC.md`. Der Anschluss steht seit M12: Datei ablegen genügt.
+
+## 🚀 M15 — Monetarisierung & Release
+Unlock-Kauf (Google Play Billing) + Rewarded Ads hinter einer Schnittstelle (`Unlock`; PC läuft ohne), Release-Keystore, Store-Konten, Store-Assets,
+Datenschutzerklärung; Key Art, Poster, Social Media nach `ARTBOOK.md` §3–4. ⚠️ Plugins früh mit Compatibility-Renderer prüfen.
 
 ## ❓ Offene Entscheidungen
 - 🤝 Konkrete Zahlen: Startguthaben, Regeneration, Kosten je Tier, Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten, Justierung über den Balance-Bericht und Playtests. *(M8–M12)*
-- 🤝 Ritual-Details und Rewarded-Ads-Belohnungen *(Phase C)*.
+- 🤝 Ritual-Details und Rewarded-Ads-Belohnungen *(M13/M15)*.
 - Lore-Fragen (Uktrasul, Airis, Aussehen für Bilder …): `LORE.md` §9.
 
 ## 🔄 Querschnitt-Tracks (laufen parallel)
 - **Lore & Story** 🧑 entscheidet offene Fragen in `LORE.md` §9; 🤖 überträgt sie in `STORY.md`/`FACTIONS.md` und die Text-Entwürfe.
-- **Texte** 🤖 schreibt Entwürfe direkt in `localization/text.csv` (DE, EN folgt in M12); 🧑 korrigiert. Ungeprüfte Entwürfe bleiben in `STORY.md` als 💡 markiert.
+- **Texte** 🤖 schreibt Entwürfe direkt in `localization/text.csv` (DE und EN); 🧑 korrigiert. Ungeprüfte Entwürfe bleiben in `STORY.md` als 💡 markiert.
 - **Assets** 🧑 darf jederzeit Bilder liefern (`ASSETS.md`, `ARTBOOK.md`); 🤖 verdrahtet sie. Kein Blocker für Phase B.
 - **Performance** 🤖 hält das Einheiten-Budget im Blick (Bosse + Beschwörungen + Horden), 🧑 misst auf dem Testgerät.
 - **Balancing** 🤝 bei jedem neuen Inhalt, gestützt auf den Sim-Bericht.
@@ -226,7 +241,7 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 3. **Mobile-Budget.** Blocking + Kasernen + Horden + Boss-Beschwörungen erzeugen viele gleichzeitige Einheiten. Die Messung auf dem Testgerät fehlt noch — spätestens vor M12 nachholen.
 4. **Attrition-Sackgasse.** Persistente HP + dünne Heldenbank + knappe Währung können Spieler feststecken lassen. Sicherheitsventil steht; der Balance-Bericht prüft, ob jeder Akt mit dem Starter-Roster schaffbar bleibt.
 5. **Lore-Lücken.** Blockieren nicht: Claude schreibt 💡-Entwürfe, die IDs bleiben, Texte werden später ersetzt.
-6. **Asset-Konsistenz (Phase C).** Tween-first-Darstellung, Referenzbilder + Seeds je Fraktion, `SpriteFrames` nur, wo es sich lohnt.
+6. **Asset-Konsistenz (M14).** Tween-first-Darstellung, Referenzbilder + Seeds je Fraktion, `SpriteFrames` nur, wo es sich lohnt.
 
 ## 🙋 Wo ich (Claude) deinen Input brauche
 | Wann | Was | Form |

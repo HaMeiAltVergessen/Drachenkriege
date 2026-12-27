@@ -114,9 +114,9 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 **Die Alar** (`hrk_alar_blade/_judge/_monk`): fast Mini-Bosse ohne Boss-Leiste. Der Wellen-Generator zieht sie nie selbst, die Karten
 setzen sie einzeln (`guards` in `campaign_aza.gd`).
 
-✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**. ✅ **Die Dämonen dienen dem Drachen** und bringen ihm
-die Splitter (u. a. Mak'gorax, Surt). ✅ `myr_imp`/`myr_demon_lord` heißen jetzt `drc_imp`/`drc_demon_lord`.
-❓ Drache nur Gegner, oder als DLC spielbar? ✅ Helden der Spielfraktionen treten als **benannte Bosse** auf (eigene Einheiten, teamneutral).
+✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**. ✅ **Dämonen folgen nur der Macht**: Sie zählen zum Drachen,
+aber die meisten wollen ihn stürzen (`LORE.md` §2). ✅ `myr_imp`/`myr_demon_lord` heißen jetzt `drc_imp`/`drc_demon_lord`.
+✅ Der Drache ist nur Gegner, nicht spielbar. ✅ Helden der Spielfraktionen treten als **benannte Bosse** auf (eigene Einheiten, teamneutral).
 
 ### Weitere Feinde je Feldzug 💡
 | Feldzug | Feind |
