@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_3vsna"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_ikoj1"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_gefdu"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_bv63c"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_jekcf"]
+
+[sub_resource type="Resource" id="Resource_clmei"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_RITUAL_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_jb6jj"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_qx6hk"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RITUAL_INTRO_3"
+portrait = ExtResource("3_gefdu")
+
+[sub_resource type="Resource" id="Resource_drrj5"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_tw4nf"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RITUAL_INTRO_5"
+portrait = ExtResource("3_gefdu")
+
+[sub_resource type="Resource" id="Resource_ykb6c"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_spm5s"]
+script = ExtResource("4_bv63c")
+id = "ritual_intro_1"
+lines = Array[ExtResource("2_ikoj1")]([SubResource("Resource_clmei"), SubResource("Resource_jb6jj"), SubResource("Resource_qx6hk"), SubResource("Resource_drrj5"), SubResource("Resource_tw4nf"), SubResource("Resource_ykb6c")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_5vgcg"]
+script = ExtResource("1_3vsna")
+image_id = "cs_ritual_1"
+color = Color(0.22, 0.21, 0.2, 1)
+title_key = "UI_RITUAL"
+dialog = SubResource("Resource_spm5s")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_dhnfw"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_7"
+
+[sub_resource type="Resource" id="Resource_aucvn"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RITUAL_INTRO_8"
+portrait = ExtResource("3_gefdu")
+
+[sub_resource type="Resource" id="Resource_mghdm"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_9"
+
+[sub_resource type="Resource" id="Resource_wao0k"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_RITUAL_INTRO_10"
+
+[sub_resource type="Resource" id="Resource_2ed6s"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RITUAL_INTRO_11"
+portrait = ExtResource("3_gefdu")
+
+[sub_resource type="Resource" id="Resource_g6oan"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_12"
+
+[sub_resource type="Resource" id="Resource_ijkbu"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RITUAL_INTRO_13"
+portrait = ExtResource("3_gefdu")
+
+[sub_resource type="Resource" id="Resource_q4p2d"]
+script = ExtResource("2_ikoj1")
+speaker_name_key = "HERO_ST_OHMEAR_NAME"
+text_key = "CS_RITUAL_INTRO_14"
+
+[sub_resource type="Resource" id="Resource_6xg23"]
+script = ExtResource("4_bv63c")
+id = "ritual_intro_2"
+lines = Array[ExtResource("2_ikoj1")]([SubResource("Resource_dhnfw"), SubResource("Resource_aucvn"), SubResource("Resource_mghdm"), SubResource("Resource_wao0k"), SubResource("Resource_2ed6s"), SubResource("Resource_g6oan"), SubResource("Resource_ijkbu"), SubResource("Resource_q4p2d")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_3gnyf"]
+script = ExtResource("1_3vsna")
+image_id = "cs_ritual_2"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = ""
+dialog = SubResource("Resource_6xg23")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[resource]
+script = ExtResource("5_jekcf")
+id = "ritual_intro"
+panels = Array[ExtResource("1_3vsna")]([SubResource("Resource_5vgcg"), SubResource("Resource_3gnyf")])
+music_key = "ritual"

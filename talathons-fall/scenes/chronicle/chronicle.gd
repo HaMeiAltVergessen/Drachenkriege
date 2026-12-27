@@ -3,6 +3,7 @@
 extends Control
 
 const EPILOGUE_TAB := "epilogue"
+const RIFT_TAB := "rift"
 
 ## Kept while a scene plays, so the player returns to the same list.
 static var _tab := ""
@@ -32,6 +33,9 @@ func _ready() -> void:
 	if GameState.has_seen(SceneRouter.EPILOGUE_ID):
 		_add_tab(EPILOGUE_TAB, tr("UI_EPILOGUE"))
 		ids.append(EPILOGUE_TAB)
+	if GameState.has_seen(ContentDB.rift.intro.id):
+		_add_tab(RIFT_TAB, tr("MAP_RIFT_NAME"))
+		ids.append(RIFT_TAB)
 	if _tab not in ids:
 		_tab = GameState.faction_id if GameState.faction_id in ids else ("" if ids.is_empty() else ids[0])
 	_show_tab(_tab)
@@ -51,6 +55,14 @@ static func sections(f: FactionData) -> Array:
 		if a.outro != null:
 			scenes.append({ "scene": a.outro, "title": "UI_CHRONICLE_ACT_OUTRO", "map": "" })
 		out.append({ "act": a, "scenes": scenes })
+	return out
+
+
+static func rift_scenes() -> Array:
+	var out := [{ "scene": ContentDB.rift.intro, "title": "UI_CHRONICLE_ACT_INTRO", "wave": 0 }]
+	for n in [10, 20, 30]:
+		out.append({ "scene": CutsceneData.from_dialog(ContentDB.dialogs["rift_wave_%d" % n]), "title": "", "wave": n })
+	out.append({ "scene": load(SceneRouter.RITUAL_INTRO_PATH), "title": "UI_RITUAL", "wave": 0 })
 	return out
 
 
@@ -82,6 +94,11 @@ func _show_tab(id: String) -> void:
 		var credits := UITheme.button(tr("UI_CREDITS"), 18)
 		credits.pressed.connect(func(): SceneRouter.goto("credits"))
 		_list.add_child(credits)
+		return
+	if id == RIFT_TAB:
+		for e in rift_scenes():
+			if GameState.has_seen(e["scene"].id):
+				_entry(tr(e["title"]) if e["wave"] == 0 else tr("UI_WAVE_ENDLESS") % e["wave"], e["scene"])
 		return
 	var f := ContentDB.get_faction(id)
 	if f == null:

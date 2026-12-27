@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_nr3tq"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="2_kn7l0"]
+
+[sub_resource type="Resource" id="Resource_iv74i"]
+script = ExtResource("1_nr3tq")
+speaker_name_key = "SPEAKER_LORD"
+text_key = "DIALOG_RIFT_WAVE_20_1"
+
+[sub_resource type="Resource" id="Resource_7x1mv"]
+script = ExtResource("1_nr3tq")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "DIALOG_RIFT_WAVE_20_2"
+
+[sub_resource type="Resource" id="Resource_bsuqn"]
+script = ExtResource("1_nr3tq")
+speaker_name_key = "SPEAKER_LORD"
+text_key = "DIALOG_RIFT_WAVE_20_3"
+
+[resource]
+script = ExtResource("2_kn7l0")
+id = "rift_wave_20"
+lines = Array[ExtResource("1_nr3tq")]([SubResource("Resource_iv74i"), SubResource("Resource_7x1mv"), SubResource("Resource_bsuqn")])
+requires_cleared = ""

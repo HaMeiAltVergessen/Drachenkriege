@@ -18,10 +18,13 @@ const SCENES := {
 	"side_choice": "res://scenes/side_choice/side_choice.tscn",
 	"credits": "res://scenes/credits/credits.tscn",
 	"chronicle": "res://scenes/chronicle/chronicle.tscn",
+	"rift": "res://scenes/rift/rift.tscn",
+	"ritual": "res://scenes/ritual/ritual.tscn",
 	"perf_test": "res://scenes/perf_test/perf_test.tscn",
 }
 
 const EPILOGUE_ID := "epilogue"
+const RITUAL_INTRO_PATH := "res://data/cutscenes/ritual_intro.tres"
 const EPILOGUE_PATH := "res://data/cutscenes/epilogue.tres"
 
 const FADE_TIME := 0.22
@@ -39,6 +42,8 @@ const _SCENE_MUSIC := {
 	"bestiary": "base",
 	"side_choice": "base",
 	"chronicle": "story",
+	"rift": "story",
+	"ritual": "ritual",
 }
 
 # Fade overlay lives on the autoload so it survives change_scene_to_file.

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="1_wgbnf"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="2_5dw0i"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="3_12371"]
+
+[sub_resource type="Resource" id="Resource_pfcr7"]
+script = ExtResource("1_wgbnf")
+speaker_name_key = "SPEAKER_LORD"
+text_key = "DIALOG_RIFT_WAVE_10_1"
+
+[sub_resource type="Resource" id="Resource_uqt2c"]
+script = ExtResource("1_wgbnf")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "DIALOG_RIFT_WAVE_10_2"
+portrait = ExtResource("2_5dw0i")
+
+[sub_resource type="Resource" id="Resource_h0no4"]
+script = ExtResource("1_wgbnf")
+speaker_name_key = "SPEAKER_LORD"
+text_key = "DIALOG_RIFT_WAVE_10_3"
+
+[resource]
+script = ExtResource("3_12371")
+id = "rift_wave_10"
+lines = Array[ExtResource("1_wgbnf")]([SubResource("Resource_pfcr7"), SubResource("Resource_uqt2c"), SubResource("Resource_h0no4")])
+requires_cleared = ""

@@ -12,6 +12,8 @@ func _initialize() -> void:
 	_section("Gegner und Truppen (512 × 512, freigestellt)", "units", ArtLookup.ENEMIES)
 	_section("Türme (ca. 128 px breit, Fußpunkt unten mittig)", "towers", ArtLookup.BUILDINGS)
 	_section("Kasernen (ca. 128 px breit, Fußpunkt unten mittig)", "barracks", ArtLookup.BUILDINGS)
+	_lines.append("\n## Sprecher ohne Einheit (512 × 512, freigestellt)\n\n| | Datei | Name |\n|---|---|---|")
+	_row(ArtLookup.speaker("HERO_ST_OHMEAR_NAME") != null, "assets/units/heroes/st_ohmear_portrait.png", "St. Ohmear")
 	_cutscenes()
 	var head := "# Bilderliste\n\nErzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **%d von %d**.\nPfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`, Prompts in `ARTBOOK.md`.\n" % [_have, _all]
 	var f := FileAccess.open("res://docs/ART_LIST.md", FileAccess.WRITE)

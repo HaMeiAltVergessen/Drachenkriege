@@ -98,6 +98,17 @@ func _load_dir(sub: String) -> Dictionary:
 # ---------------------------------------------------------------------------
 # Lookups
 # ---------------------------------------------------------------------------
+## Whose towers and barracks a map offers: its campaign, on the endless map all of them.
+func factions_of(ws: WaveSet) -> Array[FactionData]:
+	if ws.endless:
+		return playable_factions()
+	var f := get_faction(ws.faction_id)
+	var out: Array[FactionData] = []
+	if f != null:
+		out.append(f)
+	return out
+
+
 func get_roster(id: String) -> EnemyRoster:
 	return rosters.get(id, null)
 

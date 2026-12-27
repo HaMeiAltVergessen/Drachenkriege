@@ -114,6 +114,10 @@ var _blessing_rng := RandomNumberGenerator.new()
 ## Enums.BlessingEffect -> value; empty in every campaign match.
 var _mods: Dictionary = {}
 var _ability_count := 0
+## Offers that came while another one was still open.
+var _offers_due := 0
+## Wave of the enemy that broke through last: it never counts as cleared.
+var _lost_wave := -1
 var _shield_timer := 0.0
 var _endless_waves: Array[WaveData] = []
 var _endless_seed := 0
@@ -218,7 +222,7 @@ func waves_cleared() -> int:
 	for u in units:
 		if u.alive and u.side == Enums.Side.ENEMY:
 			n = mini(n, u.wave)
-	return n
+	return mini(n, _lost_wave) if _lost_wave >= 0 else n
 
 
 # ---------------------------------------------------------------------------
@@ -840,6 +844,8 @@ func _move(e: SimUnit, dt: float) -> void:
 		leaks += 1
 		# A boss breaking through ends the match at once.
 		lives = 0 if e.is_boss() else maxi(0, lives - e.leak_damage)
+		if lives <= 0:
+			_lost_wave = e.wave if _lost_wave < 0 else mini(_lost_wave, e.wave)
 		lives_changed.emit(lives)
 		_remove(e, "leaked")
 		return
@@ -1358,7 +1364,7 @@ func _is_own(x: Object) -> bool:
 
 # The last boss of a wave fell: draw three blessings, both powers among them if possible.
 func _offer_blessing(from_wave: int) -> void:
-	if phase == Phase.ENDED or not blessing_options.is_empty():
+	if phase == Phase.ENDED:
 		return
 	for b in alive_bosses():
 		if b.wave == from_wave:
@@ -1366,6 +1372,13 @@ func _offer_blessing(from_wave: int) -> void:
 	for s in _spawn_queue:
 		if s["wave"] == from_wave and (s["unit"] as UnitData).is_boss:
 			return
+	if blessing_options.is_empty():
+		_draw_blessings()
+	else:
+		_offers_due += 1
+
+
+func _draw_blessings() -> void:
 	var open: Array[BlessingData] = []
 	for b in _blessing_pool:
 		if blessing_level(b.id) < b.max_level():
@@ -1391,6 +1404,9 @@ func choose_blessing(b: BlessingData) -> bool:
 		return false
 	blessing_options = [] as Array[BlessingData]
 	add_blessing(b)
+	if _offers_due > 0:
+		_offers_due -= 1
+		_draw_blessings()
 	return true
 
 

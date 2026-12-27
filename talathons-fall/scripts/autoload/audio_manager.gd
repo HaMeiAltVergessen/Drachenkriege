@@ -20,6 +20,7 @@ const MUSIC := {
 	"base_goldagath": "res://audio/music/music_atmo02.mp3",
 	"base_azar": "res://audio/music/music_atmo03.mp3",
 	"story": "res://audio/music/music_atmo04.mp3",
+	"ritual": "res://audio/music/music_atmo05.mp3",
 	"epilogue": "res://audio/music/music_atmo05.mp3",
 	"battle": "res://audio/music/music_battle01.mp3",
 	"battle_goldagath": "res://audio/music/music_battle02.mp3",

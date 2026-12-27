@@ -66,6 +66,9 @@ func _initialize() -> void:
 		_save(b, "res://data/blessings/%s.tres" % b.id)
 	for id in MYTH_ABILITIES:
 		_myth_ability(id, MYTH_ABILITIES[id])
+	for id in CampaignStoryEndgame.DIALOGS:
+		_save(CampaignStory.build_dialog(id), "res://data/dialogs/%s.tres" % id)
+	_save(CampaignStory.build_cutscene("ritual_intro", "ritual"), "res://data/cutscenes/ritual_intro.tres")
 	_rift()
 	print("GEN_ENDGAME_DONE created=%d patched=%d" % [created, patched])
 	quit()
@@ -109,6 +112,7 @@ func _rift() -> void:
 	ws.endless = true
 	for id in MEMORIES:
 		ws.endless_bosses.append(load(UNITS % id))
+	ws.intro = _save(CampaignStory.build_cutscene("rift_intro"), "res://data/cutscenes/rift_intro.tres")
 	ws.start_resource = 24
 	ws.prep_time = 45.0
 	ws.reward_gold = 0

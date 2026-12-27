@@ -34,6 +34,7 @@ var _sel_title: Label
 var _sel_info: Label
 var _sel_buttons: VBoxContainer
 var _pause_menu: Control
+var _pause_blessings: Label
 var _end_overlay: Control
 ## Leaves the finished match (button and back key).
 var _leave := Callable()
@@ -68,7 +69,14 @@ func _ready() -> void:
 	sim.enemy_attack_mult = ContentDB.economy.attack_mult(GameState.difficulty)
 	sim.potions = mini(GameState.match_potions, GameState.potion_count())
 	sim.potion_heal_ratio = ContentDB.economy.potion_heal_ratio
-	sim.allowed_buildings = GameState.loadout_buildings.duplicate()
+	sim.allowed_buildings.assign(GameState.loadout_of(ws)["loadout_buildings"])
+	if ws.endless:
+		sim.enemy_hp_mult = 1.0   # the rift is the same for everyone
+		sim.enemy_attack_mult = 1.0
+		sim.setup_endless(ContentDB.get_roster(ws.enemy_faction_id), ContentDB.blessings.values(), randi())
+		sim.blessing_offered.connect(_on_blessing_offered)
+		sim.favour_won.connect(_on_favour)
+		GameState.start_rift()
 	for bid in ContentDB.barracks:
 		sim.troop_mults[bid] = GameState.troop_mult(bid)
 	world = MatchWorld.new()
@@ -186,12 +194,12 @@ func _hero_entries() -> Array:
 			abilities.append(g.ability)
 		out.append({ "id": g.id, "data": g, "stats": Progression.hero_stats(g, ws.guest_level, Enums.TransformState.NONE, {}),
 			"abilities": abilities, "guest": true })
-	for id in GameState.team_ids:
+	for id in GameState.loadout_of(ws)["team_ids"]:
 		var h := ContentDB.get_hero(id)
 		if h == null or out.size() >= limit or ws.guest_heroes.has(h) or id in ws.absent_heroes:
 			continue
 		out.append({ "id": id, "data": h, "stats": GameState.hero_stats(id),
-			"hp": GameState.hero_current_hp(id), "abilities": GameState.hero_abilities(id) })
+			"hp": GameState.hero_max_hp(id) if ws.endless else GameState.hero_current_hp(id), "abilities": GameState.hero_abilities(id) })
 	return out
 
 
@@ -223,7 +231,7 @@ func _process(delta: float) -> void:
 		_place_hint_arrow()
 	if not paused and not ended and not (tut != null and tut.wants_pause()):
 		var remaining := delta * speed
-		while remaining > 0.0001:
+		while remaining > 0.0001 and not paused:   # a story or a blessing stops the clock at once
 			var dt := minf(STEP, remaining)
 			sim.step(dt)
 			remaining -= dt
@@ -399,14 +407,10 @@ func _build_hud() -> void:
 	scroll.add_child(cards)
 	for id in sim.heroes:
 		var h: HeroData = sim.heroes[id]["data"]
-		cards.add_child(_make_card(id, tr(h.name_key), PlaceholderArt.token_of(h), h.deploy_cost, { "kind": "hero", "id": id, "data": h }, true))
+		cards.add_child(_make_card(id, tr(h.name_key), PlaceholderArt.token_of(h), sim.hero_cost(id), { "kind": "hero", "id": id, "data": h }, true))
 	cards.add_child(VSeparator.new())
-	var f := ContentDB.get_faction(ws.faction_id)
-	if f != null:
-		var buildings: Array = []
-		buildings.append_array(f.towers)
-		buildings.append_array(f.barracks)
-		for b in buildings:
+	for f in ContentDB.factions_of(ws):
+		for b in f.towers + f.barracks:
 			if not sim.allowed_buildings.is_empty() and b.id not in sim.allowed_buildings:
 				continue
 			var art := ArtLookup.building(b)
@@ -557,6 +561,9 @@ func _update_hud() -> void:
 		_next_btn.disabled = false
 	elif ws.victory == Enums.Victory.SURVIVE:
 		_wave_label.text = tr("UI_SURVIVE_LEFT") % int(ceil(sim.survive_left))
+	elif ws.endless:
+		var picks: int = sim.blessing_picks[0] + sim.blessing_picks[1]
+		_wave_label.text = tr("UI_WAVE_ENDLESS") % (sim.wave_index + 1) + ("" if picks == 0 else "   " + tr("UI_BLESSING_COUNT") % picks)
 	else:
 		_wave_label.text = tr("UI_WAVE") % [mini(sim.wave_index + 1, total), total]
 	if sim.phase != MatchSim.Phase.PREP:
@@ -594,6 +601,9 @@ func _update_hud() -> void:
 			b.visible = not (ws.secret_arrival and (slot["away"] or tr(slot["data"].name_key) in _arrival))
 			c["info"].text = status
 			b.disabled = status != "" or ended
+			if c["cost"] != sim.hero_cost(id):   # Galdur makes heroes cheaper
+				c["cost"] = sim.hero_cost(id)
+				b.text = str(c["cost"])
 			b.modulate = Color(1, 1, 1) if sim.resource_int() >= c["cost"] else Color(0.6, 0.6, 0.6)
 		else:
 			b.disabled = ended
@@ -736,12 +746,16 @@ func _flash_lives() -> void:
 
 
 func _on_wave_started(i: int) -> void:
-	var wave: WaveData = ws.waves[i]
+	var wave := sim.wave(i)
 	var text := tr("UI_WAVE_INCOMING") % (i + 1)
 	if wave.announce_key != "":
 		text += "\n" + tr(wave.announce_key)
 	_toast_text(text, 2.5)
 	AudioManager.play_sfx("taunt")
+	if ws.endless:
+		if GameState.bank_rift(sim.waves_cleared()):
+			SaveManager.save_game()
+		_on_story_event(ContentDB.dialogs.get("rift_wave_%d" % (i + 1)))
 
 
 func _add_boss_bar(u: SimUnit) -> void:
@@ -771,7 +785,7 @@ func _size_boss_bars() -> void:
 
 # Bosses of act 3 have their own track.
 func _play_music(key: String) -> void:
-	AudioManager.play_music("finale" if key == "boss" and ws.act == 3 else key, ws.faction_id)
+	AudioManager.play_music("finale" if key == "boss" and ws.act == 3 else key, GameState.RIFT if ws.endless else ws.faction_id)
 
 
 func _on_boss_spawned(u: SimUnit) -> void:
@@ -808,6 +822,8 @@ func _on_boss_ability(_u: SimUnit, ab: BossAbility) -> void:
 func _on_story_event(d: DialogData) -> void:
 	if d == null or (GameState.has_seen(d.id) and not quicktest):
 		return
+	if ws.endless and not d.id.begins_with("rift_"):
+		return   # remembered bosses do not tell their old story again
 	_story_queue.append(d)
 	if not _story_playing:
 		_play_next_story()
@@ -820,6 +836,11 @@ func _announce_arrival() -> void:
 
 
 func _play_next_story() -> void:
+	if _story_queue.is_empty() and not ended and not sim.blessing_options.is_empty():
+		_story_playing = true
+		paused = true
+		_show_blessings()
+		return
 	if _story_queue.is_empty() or ended:
 		_story_playing = false
 		paused = _pause_menu.visible
@@ -837,6 +858,83 @@ func _play_next_story() -> void:
 	box.play(d)
 
 
+# ---------------------------------------------------------------------------
+# Blessings (endless map): the match waits for the choice
+# ---------------------------------------------------------------------------
+const POWER_COLORS := [Color(1.0, 0.55, 0.3), Color(0.55, 0.75, 1.0)]
+
+
+func _on_blessing_offered(_options: Array[BlessingData]) -> void:
+	if GameState.bank_rift(sim.waves_cleared()):
+		SaveManager.save_game()
+	_play_music(ws.music_key)
+	if not _story_playing:
+		_play_next_story()
+
+
+static func power_key(power: int) -> String:
+	return "UI_POWER_" + str(Enums.BlessingPower.keys()[power])
+
+
+func _show_blessings() -> void:
+	AudioManager.play_sfx("level_up")
+	_set_card({})
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast.modulate.a = 0.0
+	var width := minf(290.0, get_viewport().get_visible_rect().size.x / 3.0 - 24.0)
+	var shade := UITheme.background(Color(0, 0, 0, 0.6))
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	_dialog_root.add_child(shade)
+	var center := CenterContainer.new()
+	UITheme.fill(center)
+	shade.add_child(center)
+	var vb := UITheme.vbox(14)
+	center.add_child(vb)
+	vb.add_child(UITheme.label(tr("UI_BLESSING_CHOOSE"), 30, UITheme.ACCENT))
+	vb.add_child(UITheme.label("%s %d   ·   %s %d" % [tr(power_key(0)), sim.blessing_picks[0], tr(power_key(1)), sim.blessing_picks[1]], 18, UITheme.MUTED))
+	var row := UITheme.hbox(16)
+	vb.add_child(row)
+	for b in sim.blessing_options:
+		row.add_child(_blessing_card(b, shade, width))
+	var hint := UITheme.label(tr("UI_BLESSING_HINT"), 16, UITheme.MUTED, true)
+	hint.custom_minimum_size = Vector2(width * 2.7, 0)
+	vb.add_child(hint)
+
+
+func _blessing_card(b: BlessingData, shade: Control, width: float) -> Control:
+	var col: Color = POWER_COLORS[b.power]
+	var level := sim.blessing_level(b.id) + 1
+	var card := UITheme.panel(UITheme.PANEL, col, 2)
+	card.custom_minimum_size = Vector2(width, 250)
+	var m := UITheme.margin(10)
+	card.add_child(m)
+	var vb := UITheme.vbox(8)
+	m.add_child(vb)
+	vb.add_child(UITheme.label(tr(power_key(b.power)), 18, col))
+	vb.add_child(UITheme.label(tr(b.name_key), 22, UITheme.TEXT, true))
+	vb.add_child(UITheme.label("★".repeat(level) + "☆".repeat(b.max_level() - level), 20, col))
+	var text := UITheme.label(blessing_text(b, level), 17, UITheme.TEXT, true)
+	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(text)
+	var take := UITheme.button(tr("UI_BLESSING_TAKE"), 20, "ui_confirm")
+	take.pressed.connect(func():
+		shade.queue_free()
+		sim.choose_blessing(b)
+		_play_next_story())
+	vb.add_child(take)
+	return card
+
+
+func blessing_text(b: BlessingData, level: int) -> String:
+	return (tr(b.desc_key) % int(round(b.value(level) * 100.0))).replace(" %", "\u00a0%")
+
+
+func _on_favour(power: int) -> void:
+	AudioManager.play_sfx("victory")
+	_toast_text(tr("UI_ALLIANCE_WON") if power < 0 else tr("UI_FAVOUR_" + str(Enums.BlessingPower.keys()[power])), 5.0)
+
+
 func _toggle_speed() -> void:
 	_set_speed(2.0 if speed == 1.0 else 1.0)
 
@@ -851,6 +949,8 @@ func _toggle_pause() -> void:
 		return
 	paused = not paused
 	_pause_menu.visible = paused
+	if ws.endless:
+		_pause_blessings.text = "\n".join(PackedStringArray(_blessing_lines()))
 
 
 # Back key: opens or closes the pause menu; after the match it leads on like the button.
@@ -866,6 +966,12 @@ func on_back() -> bool:
 func on_app_paused() -> void:
 	if not paused:
 		_toggle_pause()
+
+
+func _blessing_lines() -> Array:
+	return sim.blessings.keys().map(func(id):
+		var b: BlessingData = ContentDB.blessings[id]
+		return "%s %s: %s" % [tr(b.name_key), "★".repeat(sim.blessing_level(id)), blessing_text(b, sim.blessing_level(id))])
 
 
 func _on_settings_changed() -> void:
@@ -904,6 +1010,8 @@ func _build_pause_menu() -> Control:
 		shade.visible = false
 		sim._end(false))
 	box.add_child(give_up)
+	_pause_blessings = UITheme.label("", 15, UITheme.MUTED)
+	box.add_child(_pause_blessings)
 	return shade
 
 
@@ -915,6 +1023,12 @@ func _on_ended(victory: bool) -> void:
 	_set_card({})
 	_select(null)
 	AudioManager.stop_music()
+	if ws.endless:
+		var run := GameState.finish_rift(sim.result())
+		SaveManager.save_game()
+		AudioManager.play_sfx("victory" if run["record"] else "defeat")
+		_show_rift_end(run)
+		return
 	AudioManager.play_sfx("victory" if victory else "defeat")
 	var rewards := {}
 	if not quicktest:
@@ -992,6 +1106,45 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 	_end_overlay.visible = true
 	_end_overlay.modulate.a = 0.0
 	_end_overlay.create_tween().tween_property(_end_overlay, "modulate:a", 1.0, 0.3)
+
+
+# The endless map knows no defeat, only a depth.
+func _show_rift_end(run: Dictionary) -> void:
+	_end_overlay.add_child(UITheme.background(Color(0, 0, 0, 0.6)))
+	var center := CenterContainer.new()
+	UITheme.fill(center)
+	_end_overlay.add_child(center)
+	var panel := UITheme.panel(UITheme.PANEL, UITheme.ACCENT, 2)
+	panel.custom_minimum_size = Vector2(620, 0)
+	center.add_child(panel)
+	var m := UITheme.margin(18)
+	panel.add_child(m)
+	var vb := UITheme.vbox(8)
+	m.add_child(vb)
+	vb.add_child(UITheme.title(tr("UI_RIFT_DEPTH") % int(run["waves"])))
+	vb.add_child(UITheme.label(tr("UI_RIFT_RECORD") if run["record"] else tr("UI_RIFT_BEST") % int(GameState.rift["best"]), 20, UITheme.GOOD if run["record"] else UITheme.MUTED))
+	vb.add_child(UITheme.label("+%d %s   +%d %s" % [run["crystals"], tr("CURRENCY_VOID_CRYSTAL"), run["gold"], tr("CURRENCY_GOLD")], 24, UITheme.ACCENT))
+	if not run["items"].is_empty():
+		var count := {}
+		for i in run["items"]:
+			var item := tr(GameState.item_template(i).name_key)
+			count[item] = int(count.get(item, 0)) + 1
+		var names := PackedStringArray(count.keys().map(func(n): return n if count[n] == 1 else "%d× %s" % [count[n], n]))
+		vb.add_child(UITheme.label(tr("UI_LOOT") % ", ".join(names), 16, UITheme.TEXT, true))
+	if not sim.blessings.is_empty():
+		var got := PackedStringArray(sim.blessings.keys().map(func(id): return "%s %s" % [tr(ContentDB.blessings[id].name_key), "★".repeat(sim.blessing_level(id))]))
+		vb.add_child(UITheme.label(", ".join(got), 16, UITheme.MUTED, true))
+	if sim.alliance:
+		vb.add_child(UITheme.label(tr("UI_ALLIANCE"), 20, UITheme.GOOD))
+	var row := UITheme.hbox(12)
+	vb.add_child(row)
+	_leave = func(): SceneRouter.goto("rift")
+	for e in [["UI_TO_RIFT", _leave], ["UI_RETRY", func(): SceneRouter.goto_loadout(ws)]]:
+		var b := UITheme.button(tr(e[0]), 22, "ui_confirm")
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(e[1])
+		row.add_child(b)
+	_end_overlay.visible = true
 
 
 # Touch events that land on HUD panels must not also act on the map below.

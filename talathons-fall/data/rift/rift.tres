@@ -1,51 +1,53 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=23 format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_2g5cy"]
-[ext_resource type="Resource" path="res://data/units/zir_boss_egon.tres" id="2_wq1w3"]
-[ext_resource type="Resource" path="res://data/units/zir_boss_thorgrimm.tres" id="3_40178"]
-[ext_resource type="Resource" path="res://data/units/gol_boss_grom.tres" id="4_0h22w"]
-[ext_resource type="Resource" path="res://data/units/gol_boss_iskor.tres" id="5_fb6bv"]
-[ext_resource type="Resource" path="res://data/units/gol_boss_blutsonne.tres" id="6_pwb88"]
-[ext_resource type="Resource" path="res://data/units/drc_demon_lord.tres" id="7_pvv0i"]
-[ext_resource type="Resource" path="res://data/units/drc_makgorax.tres" id="8_lqlma"]
-[ext_resource type="Resource" path="res://data/units/drc_surt.tres" id="9_wbunt"]
-[ext_resource type="Resource" path="res://data/units/drc_leviathan.tres" id="10_ksiyp"]
-[ext_resource type="Resource" path="res://data/units/drc_boss_azagor.tres" id="11_obbf7"]
-[ext_resource type="Resource" path="res://data/units/hrk_boss_bone_lord.tres" id="12_kfb62"]
-[ext_resource type="Resource" path="res://data/units/hrk_boss_kevthar.tres" id="13_h5ebt"]
-[ext_resource type="Resource" path="res://data/units/hrk_boss_prince.tres" id="14_tcajx"]
-[ext_resource type="Resource" path="res://data/units/hrk_harkim.tres" id="15_8lk14"]
-[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="16_jqyl3"]
-[ext_resource type="Resource" path="res://data/maps/layout_s_01.tres" id="17_3lokn"]
-[ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="18_8c688"]
-[ext_resource type="TileSet" path="res://assets/tiles/fog_iso_tileset.tres" id="19_f5d2w"]
-[ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="20_j12ux"]
-[ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="21_jce1m"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_wq1w3"]
+[ext_resource type="Resource" path="res://data/units/zir_boss_egon.tres" id="2_40178"]
+[ext_resource type="Resource" path="res://data/units/zir_boss_thorgrimm.tres" id="3_0h22w"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_grom.tres" id="4_fb6bv"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_iskor.tres" id="5_pwb88"]
+[ext_resource type="Resource" path="res://data/units/gol_boss_blutsonne.tres" id="6_pvv0i"]
+[ext_resource type="Resource" path="res://data/units/drc_demon_lord.tres" id="7_lqlma"]
+[ext_resource type="Resource" path="res://data/units/drc_makgorax.tres" id="8_wbunt"]
+[ext_resource type="Resource" path="res://data/units/drc_surt.tres" id="9_ksiyp"]
+[ext_resource type="Resource" path="res://data/units/drc_leviathan.tres" id="10_obbf7"]
+[ext_resource type="Resource" path="res://data/units/drc_boss_azagor.tres" id="11_kfb62"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_bone_lord.tres" id="12_h5ebt"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_kevthar.tres" id="13_tcajx"]
+[ext_resource type="Resource" path="res://data/units/hrk_boss_prince.tres" id="14_8lk14"]
+[ext_resource type="Resource" path="res://data/units/hrk_harkim.tres" id="15_jqyl3"]
+[ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="16_3lokn"]
+[ext_resource type="Resource" path="res://data/cutscenes/rift_intro.tres" id="17_8c688"]
+[ext_resource type="Resource" path="res://data/maps/layout_s_01.tres" id="18_f5d2w"]
+[ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="19_j12ux"]
+[ext_resource type="TileSet" path="res://assets/tiles/fog_iso_tileset.tres" id="20_jce1m"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_step.gd" id="21_os0o2"]
+[ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="22_g5bj8"]
 
 [resource]
-script = ExtResource("18_8c688")
+script = ExtResource("19_j12ux")
 id = "rift"
 name_key = "MAP_RIFT_NAME"
 faction_id = ""
 enemy_faction_id = "myrkur"
 act = 3
-layout = ExtResource("17_3lokn")
-waves = Array[ExtResource("21_jce1m")]([])
+layout = ExtResource("18_f5d2w")
+waves = Array[ExtResource("22_g5bj8")]([])
 hero_limit_override = -1
 is_boss = false
 victory = 0
 survive_seconds = 180.0
 endless = true
-endless_bosses = Array[ExtResource("1_2g5cy")]([ExtResource("2_wq1w3"), ExtResource("3_40178"), ExtResource("4_0h22w"), ExtResource("5_fb6bv"), ExtResource("6_pwb88"), ExtResource("7_pvv0i"), ExtResource("8_lqlma"), ExtResource("9_wbunt"), ExtResource("10_ksiyp"), ExtResource("11_obbf7"), ExtResource("12_kfb62"), ExtResource("13_h5ebt"), ExtResource("14_tcajx"), ExtResource("15_8lk14")])
+endless_bosses = Array[ExtResource("1_wq1w3")]([ExtResource("2_40178"), ExtResource("3_0h22w"), ExtResource("4_fb6bv"), ExtResource("5_pwb88"), ExtResource("6_pvv0i"), ExtResource("7_lqlma"), ExtResource("8_wbunt"), ExtResource("9_ksiyp"), ExtResource("10_obbf7"), ExtResource("11_kfb62"), ExtResource("12_h5ebt"), ExtResource("13_tcajx"), ExtResource("14_8lk14"), ExtResource("15_jqyl3")])
 music_key = "battle"
+intro = ExtResource("17_8c688")
 subtitle_key = "MAP_RIFT_SUB"
 station_pos = Vector2(0, 0)
-tutorial = Array[ExtResource("20_j12ux")]([])
-guest_heroes = Array[ExtResource("16_jqyl3")]([])
+tutorial = Array[ExtResource("21_os0o2")]([])
+guest_heroes = Array[ExtResource("16_3lokn")]([])
 absent_heroes = Array[String]([])
 guest_level = 5
 secret_arrival = false
-tileset = ExtResource("19_f5d2w")
+tileset = ExtResource("20_jce1m")
 start_resource = 24
 resource_regen = 1.0
 resource_cap = 99

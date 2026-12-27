@@ -1,6 +1,6 @@
 # Bilderliste
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **0 von 349**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **0 von 354**.
 Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`, Prompts in `ARTBOOK.md`.
 
 ## Helden (512 × 512, freigestellt)
@@ -135,6 +135,12 @@ Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`, Prompts i
 | – | `assets/buildings/gol_barracks_cliff.png` | Lager der Eisbeißer |
 | – | `assets/buildings/zir_barracks_footman.png` | Kaserne: Fußsoldaten |
 | – | `assets/buildings/zir_barracks_spear.png` | Kaserne: Speerträger |
+
+## Sprecher ohne Einheit (512 × 512, freigestellt)
+
+| | Datei | Name |
+|---|---|---|
+| – | `assets/units/heroes/st_ohmear_portrait.png` | St. Ohmear |
 
 ## Zwischensequenzen (16:9, mindestens 1280 × 720)
 
@@ -299,6 +305,10 @@ Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`, Prompts i
 | – | `assets/cutscenes/cs_gol_a3c_egg.png` | gol_act3_corrupt_outro |
 | – | `assets/cutscenes/cs_gol_a3_dark.png` | gol_act3_noble_intro |
 | – | `assets/cutscenes/cs_gol_a3n_end.png` | gol_act3_noble_outro |
+| – | `assets/cutscenes/cs_rift_1.png` | rift_intro |
+| – | `assets/cutscenes/cs_rift_2.png` | rift_intro |
+| – | `assets/cutscenes/cs_ritual_1.png` | ritual_intro |
+| – | `assets/cutscenes/cs_ritual_2.png` | ritual_intro |
 | – | `assets/cutscenes/cs_zir_a1_01_1.png` | zir_a1_01_intro |
 | – | `assets/cutscenes/cs_zir_a1_01_2.png` | zir_a1_01_outro |
 | – | `assets/cutscenes/cs_zir_a1_02_1.png` | zir_a1_02_intro |

@@ -135,6 +135,9 @@ static func _tables(id: String) -> Dictionary:
 	if id.begins_with("aza_"):
 		return { "speakers": CampaignStoryAza.SPEAKERS, "cutscenes": CampaignStoryAza.CUTSCENES,
 			"dialogs": CampaignStoryAza.DIALOGS, "hub": CampaignStoryAza.HUB }
+	if id.begins_with("rift_") or id.begins_with("ritual_"):
+		return { "speakers": CampaignStoryEndgame.SPEAKERS, "cutscenes": CampaignStoryEndgame.CUTSCENES,
+			"dialogs": CampaignStoryEndgame.DIALOGS, "hub": CampaignStoryEndgame.HUB }
 	return { "speakers": SPEAKERS, "cutscenes": CUTSCENES, "dialogs": DIALOGS, "hub": HUB }
 
 

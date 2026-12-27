@@ -27,7 +27,6 @@ func _ready() -> void:
 
 	var vb := UITheme.screen(self, 10)
 	var head := UITheme.header(tr(_faction.name_key), "main_menu")
-	head.add_child(CurrencyBar.new())
 	if GameState.unlocked_factions.size() > 1:
 		var sw := UITheme.button(tr("UI_SWITCH_CAMPAIGN"), 20)
 		sw.pressed.connect(_campaign_picker)
@@ -39,6 +38,7 @@ func _ready() -> void:
 	settings.pressed.connect(func(): SceneRouter.goto("settings"))
 	head.add_child(settings)
 	vb.add_child(head)
+	vb.add_child(CurrencyBar.new())
 
 	var body := UITheme.hbox(16)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -60,7 +60,15 @@ func _ready() -> void:
 	body.add_child(side)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	side.add_child(scroll)
+	var column := UITheme.vbox(10)
+	side.add_child(column)
+	if GameState.is_endgame_open():
+		var rift := UITheme.button(tr("MAP_RIFT_NAME"), 24, "ui_confirm")
+		rift.add_theme_color_override("font_color", Color(0.72, 0.62, 1.0))
+		rift.pressed.connect(func(): SceneRouter.goto("rift"))
+		column.add_child(rift)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(scroll)
 	_service_box = UITheme.vbox(10)
 	_service_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_service_box)

@@ -19,33 +19,38 @@ func _ready() -> void:
 	if ws == null:
 		SceneRouter.goto("campaign")
 		return
-	for id in GameState.team_ids:
-		if GameState.is_owned(id) and not GameState.is_fallen(id) and _team.size() < _limit() and _blocked_key(id) == "":
+	var last := GameState.loadout_of(ws)
+	for id in last["team_ids"]:
+		if GameState.is_owned(id) and (ws.endless or not GameState.is_fallen(id)) and _team.size() < _limit() and _blocked_key(id) == "":
 			_team.append(id)
-	var f := ContentDB.get_faction(ws.faction_id)
-	for id in GameState.loadout_buildings:
+	for id in last["loadout_buildings"]:
 		if ContentDB.get_building(id) != null and _buildings.size() < MAX_BUILDINGS:
 			_buildings.append(id)
 
 	var vb := UITheme.screen(self, 12)
-	vb.add_child(UITheme.header(tr("UI_LOADOUT") + " — " + tr(ws.name_key), "campaign"))
+	vb.add_child(UITheme.header(tr("UI_LOADOUT") + " — " + tr(ws.name_key), "rift" if ws.endless else "campaign"))
 	_count = UITheme.label("", 20)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	vb.add_child(_count)
+	var scroll := ScrollContainer.new()   # the endless map offers heroes and buildings of all campaigns
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(scroll)
+	var lists := UITheme.vbox(12)
+	lists.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(lists)
 	_hero_box = HFlowContainer.new()
 	_hero_box.add_theme_constant_override("h_separation", 10)
 	_hero_box.add_theme_constant_override("v_separation", 10)
-	vb.add_child(_hero_box)
+	lists.add_child(_hero_box)
 	var bl := UITheme.label(tr("UI_LOADOUT_BUILDINGS") % MAX_BUILDINGS, 20)
 	bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	vb.add_child(bl)
+	lists.add_child(bl)
 	_building_box = HFlowContainer.new()
 	_building_box.add_theme_constant_override("h_separation", 10)
-	vb.add_child(_building_box)
+	_building_box.add_theme_constant_override("v_separation", 10)
+	lists.add_child(_building_box)
 	vb.add_child(_potion_row())
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vb.add_child(spacer)
 	var row := UITheme.hbox(12)
 	vb.add_child(row)
 	var heroes := UITheme.button(tr("UI_SERVICE_HEROES"), 22)
@@ -58,11 +63,8 @@ func _ready() -> void:
 
 	for h in GameState.get_owned(ws.faction_id):
 		_hero_box.add_child(_hero_card(h))
-	if f != null:
-		var all: Array = []
-		all.append_array(f.towers)
-		all.append_array(f.barracks)
-		for b in all:
+	for f in ContentDB.factions_of(ws):
+		for b in f.towers + f.barracks:
 			_building_box.add_child(_building_card(b))
 	_refresh()
 
@@ -89,17 +91,18 @@ func _hero_card(h: HeroData) -> Button:
 	b.icon = PlaceholderArt.token_of(h)
 	UITheme.style_toggle(b, 72)
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	var hp := GameState.hero_current_hp(h.id)
 	var mx := GameState.hero_max_hp(h.id)
+	var hp := mx if ws.endless else GameState.hero_current_hp(h.id)   # nobody brings wounds into the rift
 	b.text = "%s\n%s · %s %d\n%s %d%%" % [tr(h.name_key), tr(Enums.class_name_key(h.hero_class)), tr("UI_LEVEL"),
 		GameState.hero_level(h.id), tr("UI_STAT_HP"), int(100.0 * hp / maxf(1.0, mx))]
 	b.add_theme_font_size_override("font_size", 15)
 	b.button_pressed = h.id in _team
+	b.add_theme_color_override("font_color", Enums.tier_color(GameState.hero_tier(h.id)).lightened(0.4))
 	var blocked := _blocked_key(h.id)
 	if blocked != "":
 		b.disabled = true
 		b.text += "\n" + tr(blocked)
-	elif GameState.is_fallen(h.id):
+	elif GameState.is_fallen(h.id) and not ws.endless:
 		b.disabled = true
 		b.tooltip_text = tr("UI_FALLEN_HINT")
 		b.text += "\n" + tr("UI_FALLEN")
@@ -107,6 +110,7 @@ func _hero_card(h: HeroData) -> Button:
 	b.toggled.connect(func(on):
 		AudioManager.play_sfx("ui_click")
 		if on and h.id not in _team:
+			_drop_same_person(h.id)
 			if _team.size() >= _limit():
 				b.set_pressed_no_signal(false)
 				return
@@ -115,6 +119,15 @@ func _hero_card(h: HeroData) -> Button:
 			_team.erase(h.id)
 		_refresh())
 	return b
+
+
+# Etrusial and Liliana exist in two campaigns, but only once in a team.
+func _drop_same_person(id: String) -> void:
+	for b in _hero_box.get_children():
+		var other: String = b.get_meta("hero")
+		if other != id and other in _team and GameState.person_id(other) == GameState.person_id(id):
+			_team.erase(other)
+			b.set_pressed_no_signal(false)
 
 
 func _building_card(data: Resource) -> Button:
@@ -173,7 +186,6 @@ func _potion_row() -> Control:
 
 func _on_start() -> void:
 	GameState.match_potions = _potions
-	GameState.set_team(_team, ws.hero_limit())
-	GameState.loadout_buildings = _buildings.duplicate()
+	GameState.set_loadout(ws, _team, _buildings)
 	SaveManager.save_game()
 	SceneRouter.goto_match(ws)

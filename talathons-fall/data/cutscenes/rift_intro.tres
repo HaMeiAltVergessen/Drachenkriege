@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_q84ly"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_8c2j7"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_rs2of"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_ajxbs"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="5_skkft"]
+
+[sub_resource type="Resource" id="Resource_84hhl"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_RIFT_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_afw2s"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RIFT_INTRO_2"
+portrait = ExtResource("3_rs2of")
+
+[sub_resource type="Resource" id="Resource_1uk8b"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_RIFT_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_fgy1e"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RIFT_INTRO_4"
+portrait = ExtResource("3_rs2of")
+
+[sub_resource type="Resource" id="Resource_t01m7"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_RIFT_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_l68se"]
+script = ExtResource("4_ajxbs")
+id = "rift_intro_1"
+lines = Array[ExtResource("2_8c2j7")]([SubResource("Resource_84hhl"), SubResource("Resource_afw2s"), SubResource("Resource_1uk8b"), SubResource("Resource_fgy1e"), SubResource("Resource_t01m7")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ccxj4"]
+script = ExtResource("1_q84ly")
+image_id = "cs_rift_1"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = "MAP_RIFT_NAME"
+dialog = SubResource("Resource_l68se")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_ddi6y"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_RIFT_INTRO_6"
+
+[sub_resource type="Resource" id="Resource_sxlw1"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RIFT_INTRO_7"
+portrait = ExtResource("3_rs2of")
+
+[sub_resource type="Resource" id="Resource_c1w7q"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_RIFT_INTRO_8"
+
+[sub_resource type="Resource" id="Resource_nc4yo"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_RIFT_INTRO_9"
+portrait = ExtResource("3_rs2of")
+
+[sub_resource type="Resource" id="Resource_wojxu"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_RIFT_INTRO_10"
+
+[sub_resource type="Resource" id="Resource_2frib"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_RIFT_INTRO_11"
+
+[sub_resource type="Resource" id="Resource_4lopy"]
+script = ExtResource("2_8c2j7")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_RIFT_INTRO_12"
+
+[sub_resource type="Resource" id="Resource_karhy"]
+script = ExtResource("4_ajxbs")
+id = "rift_intro_2"
+lines = Array[ExtResource("2_8c2j7")]([SubResource("Resource_ddi6y"), SubResource("Resource_sxlw1"), SubResource("Resource_c1w7q"), SubResource("Resource_nc4yo"), SubResource("Resource_wojxu"), SubResource("Resource_2frib"), SubResource("Resource_4lopy")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_arcbp"]
+script = ExtResource("1_q84ly")
+image_id = "cs_rift_2"
+color = Color(0.3, 0.32, 0.31, 1)
+title_key = ""
+dialog = SubResource("Resource_karhy")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[resource]
+script = ExtResource("5_skkft")
+id = "rift_intro"
+panels = Array[ExtResource("1_q84ly")]([SubResource("Resource_ccxj4"), SubResource("Resource_arcbp")])
+music_key = ""

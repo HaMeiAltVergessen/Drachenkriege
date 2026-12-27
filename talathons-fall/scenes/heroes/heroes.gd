@@ -51,7 +51,7 @@ func _rebuild() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text = "%s\n%s %d%%" % [tr(h.name_key), tr("UI_STAT_HP"), int(100.0 * GameState.hero_current_hp(h.id) / maxf(1.0, GameState.hero_max_hp(h.id)))]
 		b.add_theme_font_size_override("font_size", 16)
-		b.add_theme_color_override("font_color", Enums.tier_color(h.tier).lightened(0.3))
+		b.add_theme_color_override("font_color", Enums.tier_color(GameState.hero_tier(h.id)).lightened(0.3))
 		b.pressed.connect(func():
 			_hero_id = h.id
 			_slot = -1
@@ -79,8 +79,8 @@ func _build_detail() -> void:
 	var info := UITheme.vbox(4)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(info)
-	info.add_child(_left(UITheme.label(tr(h.name_key), 28, Enums.tier_color(h.tier).lightened(0.3))))
-	info.add_child(_left(UITheme.label("%s · %s · %s %d / %d · %s" % [tr(Enums.tier_name_key(h.tier)), tr(Enums.class_name_key(h.hero_class)),
+	info.add_child(_left(UITheme.label(tr(h.name_key), 28, Enums.tier_color(GameState.hero_tier(h.id)).lightened(0.3))))
+	info.add_child(_left(UITheme.label("%s · %s · %s %d / %d · %s" % [tr(Enums.tier_name_key(GameState.hero_tier(h.id))), tr(Enums.class_name_key(h.hero_class)),
 		tr("UI_LEVEL"), GameState.hero_level(h.id), Progression.MAX_LEVEL, tr(Enums.transform_state_key(GameState.get_transform(h.id)))], 18, UITheme.MUTED)))
 	info.add_child(_left(UITheme.label(tr("UI_PLACEMENT_PATH") if h.placement == Enums.Placement.PATH else tr("UI_PLACEMENT_EDGE"), 16, UITheme.MUTED)))
 	if GameState.is_away(h.id):
@@ -194,7 +194,7 @@ func _stats_grid(h: HeroData) -> Control:
 		var neu := GameState.item_rolls(_preview_inst)
 		for k in bonus:
 			bonus[k] = int(bonus[k]) - int(old.get(k, 0)) + int(neu.get(k, 0))
-		pre = Progression.hero_stats(h, GameState.hero_level(h.id), GameState.get_transform(h.id), bonus)
+		pre = Progression.hero_stats(h, GameState.hero_level(h.id), GameState.get_transform(h.id), bonus, GameState.ascension_of(h.id))
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 18)

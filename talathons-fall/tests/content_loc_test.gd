@@ -58,6 +58,16 @@ func _run() -> void:
 		for d in ContentDB.dialogs.values():
 			_check_dialog(d)
 		_check_cutscene(SceneRouter.epilogue())
+		_check_cutscene(load(SceneRouter.RITUAL_INTRO_PATH))
+		_check_cutscene(ContentDB.rift.intro)
+		_check(ContentDB.rift.name_key, "rift")
+		for b in ContentDB.blessings.values():
+			_check(b.name_key, "blessing")
+			_check(b.desc_key, "blessing")
+		for p in Enums.BlessingPower.keys():
+			_check("UI_POWER_" + p, "power")
+			_check("UI_FAVOUR_" + p, "favour")
+		_check("UI_TO_RIFT", "rift")
 		for b in load("res://scenes/credits/credits.gd").BLOCKS:
 			for k in b:
 				_check(k, "credits")
