@@ -9,13 +9,15 @@ const BOSS_EVERY := 5
 const BIG_BOSS_EVERY := 10
 const TWIN_FROM := 20
 ## Growth per wave.
-const HP_GROWTH := 1.06
-const ATTACK_GROWTH := 1.045
+const HP_GROWTH := 1.05
+const ATTACK_GROWTH := 1.035
 const START_BUDGET := 9.0
 const BUDGET_STEP := 1.1
 const MAX_BUDGET := 38.0
 ## Boss HP before growth; every boss is brought close to it, whatever campaign it is from.
-const BOSS_HP := 5200.0
+const BOSS_HP := 4600.0
+## Each of two bosses that come together.
+const TWIN_HP := 0.65
 ## From this wave (1-based) elites of act 2 / act 3 join.
 const ELITES := { 2: 6, 3: 14 }
 const NEXT_DELAY := 20.0
@@ -34,8 +36,14 @@ static func attack_mult(i: int) -> float:
 
 
 ## Extra HP factor of a unit on top of the growth (evens out the bosses).
-static func boss_factor(u: UnitData) -> float:
-	return BOSS_HP / maxf(1.0, float(u.max_hp)) if u.is_boss else 1.0
+static func boss_factor(u: UnitData, i: int) -> float:
+	if not u.is_boss:
+		return 1.0
+	return BOSS_HP / maxf(1.0, float(u.max_hp)) * (TWIN_HP if is_twin_wave(i) else 1.0)
+
+
+static func is_twin_wave(i: int) -> bool:
+	return i + 1 >= TWIN_FROM and (i + 1) % BIG_BOSS_EVERY == 0
 
 
 ## Wave i (0-based). The last path of the layout is the flyers' route.
@@ -87,7 +95,7 @@ static func _bosses(roster: EnemyRoster, memories: Array[UnitData], seed: int, i
 	else:
 		var all := _shuffled(own + memories, hash([seed, "bosses"]))
 		out.append(all[(n * 2) % all.size()])
-		if i + 1 >= TWIN_FROM and (i + 1) % BIG_BOSS_EVERY == 0:
+		if is_twin_wave(i):
 			out.append(all[(n * 2 + 1) % all.size()])
 	return out
 

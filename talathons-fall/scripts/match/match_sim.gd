@@ -317,7 +317,7 @@ func spawn_enemy(data: UnitData, path_index := 0, from_wave := -1) -> SimUnit:
 	u.attack *= enemy_attack_mult * ws.enemy_strength
 	u.wave = from_wave if from_wave >= 0 else maxi(0, wave_index)
 	if ws.endless:
-		u.max_hp *= EndlessGen.hp_mult(u.wave) * EndlessGen.boss_factor(data)
+		u.max_hp *= EndlessGen.hp_mult(u.wave) * EndlessGen.boss_factor(data, u.wave)
 		u.hp = u.max_hp
 		u.attack *= EndlessGen.attack_mult(u.wave)
 	u.path = layout.paths[clampi(path_index, 0, layout.paths.size() - 1)]
