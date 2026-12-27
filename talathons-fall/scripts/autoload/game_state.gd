@@ -530,6 +530,20 @@ func _act_complete(a: ActData) -> bool:
 	return is_cleared(a.maps[a.maps.size() - 1].id)
 
 
+## Every playable campaign is finished on its chosen side: time for the epilogue.
+func all_campaigns_done() -> bool:
+	for f in ContentDB.playable_factions():
+		var side := chosen_side(f.id)
+		if side == Enums.ActVariant.NONE or not _act_complete(f.act(3, side)):
+			return false
+	return true
+
+
+## Panels may depend on the side chosen in a campaign (the scars in the epilogue).
+func panel_applies(p: CutscenePanel) -> bool:
+	return p.if_faction == "" or chosen_side(p.if_faction) == p.if_side
+
+
 # After the act-2 finale the player must pick the act-3 side once.
 func needs_side_choice(fid := "") -> bool:
 	var f := ContentDB.get_faction(fid if fid != "" else faction_id)

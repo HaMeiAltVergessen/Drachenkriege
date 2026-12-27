@@ -13,7 +13,7 @@ const SPEAKERS := {
 	"A": ["UNIT_MYR_ASCHARAM_NAME", ""], "D": ["UNIT_DRC_DRAGON_WOMAN_NAME", ""],
 	"F": ["UNIT_GOL_BOSS_FEUERKOPF_NAME", ""], "M": ["UNIT_GOL_BOSS_GROM_NAME", ""],
 	"S": ["SPEAKER_SOLDIER", ""], "B": ["SPEAKER_BEGGAR", ""], "N": ["SPEAKER_NORTHMAN", ""],
-	"V": ["SPEAKER_VOICE", ""], "O": ["HERO_GOL_ARNORA_NAME", "gol_arnora"], "W": ["UNIT_MYR_MYRK_NAME", ""],
+	"V": ["SPEAKER_VOICE", ""], "X": ["SPEAKER_NORON", ""], "Y": ["HERO_ZIR_MENDER_NAME", "zir_mender"], "O": ["HERO_GOL_ARNORA_NAME", "gol_arnora"], "W": ["UNIT_MYR_MYRK_NAME", ""],
 }
 ## Placeholder colour of a panel until its picture exists.
 const COLORS := {
@@ -24,7 +24,17 @@ const COLORS := {
 }
 
 ## Cutscene id -> panels [picture id, colour, title key, speakers line by line]
+## and, for panels that depend on a finished campaign, [..., faction id, Enums.ActVariant]
 const CUTSCENES := {
+	"epilogue": [["cs_epilogue_1", "dark", "UI_EPILOGUE", "EVLVLXLXL"], ["cs_epilogue_2", "fog", "", "ELX"],
+		["cs_epilogue_zir_n", "light", "FACTION_ZIREAL_NAME", "LXL", "zireal", Enums.ActVariant.NOBLE],
+		["cs_epilogue_zir_c", "fire", "FACTION_ZIREAL_NAME", "LXL", "zireal", Enums.ActVariant.CORRUPT],
+		["cs_epilogue_gol_n", "ice", "FACTION_GOLDAGATH_NAME", "LXL", "goldagath", Enums.ActVariant.NOBLE],
+		["cs_epilogue_gol_c", "sea", "FACTION_GOLDAGATH_NAME", "LXL", "goldagath", Enums.ActVariant.CORRUPT],
+		["cs_epilogue_aza_n", "light", "FACTION_AZAR_NAME", "LXL", "azar", Enums.ActVariant.NOBLE],
+		["cs_epilogue_aza_c", "fire", "FACTION_AZAR_NAME", "LXL", "azar", Enums.ActVariant.CORRUPT],
+		["cs_epilogue_2", "fog", "", "LXL"], ["cs_epilogue_3", "fog", "", "EYLYLYL"], ["cs_epilogue_4", "fire", "", "ELYLYE"],
+		["cs_epilogue_5", "fire", "", "EXYXYX"], ["cs_epilogue_6", "dark", "", "LYLYELXE"]],
 	"zir_p_00_outro": [["cs_zir_p_00_5", "fog", "", "ELE"]],
 	"zir_a1_01_intro": [["cs_zir_a1_01_1", "forest", "MAP_ZIR_A1_01_NAME", "EGTILT"]],
 	"zir_a1_01_outro": [["cs_zir_a1_01_2", "forest", "", "ELI"]],
@@ -168,5 +178,8 @@ static func build_cutscene(id: String, music := "") -> CutsceneData:
 		p.title_key = spec[2]
 		p.dialog = _dialog("%s_%d" % [id, c.panels.size() + 1], spec[3], "CS_" + id.to_upper(), line)
 		line += (spec[3] as String).length()
+		if spec.size() > 4:
+			p.if_faction = spec[4]
+			p.if_side = spec[5]
 		c.panels.append(p)
 	return c

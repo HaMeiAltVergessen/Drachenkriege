@@ -8,6 +8,7 @@ const ZOOM_TIME := 14.0
 
 var _queue: Array[CutsceneData] = []
 var _scene: CutsceneData
+var _panels: Array[CutscenePanel] = []   # those that apply to this savegame
 var _panel_index := 0
 
 var _pic_holder: Control
@@ -60,6 +61,7 @@ func _next_scene() -> bool:
 	if _queue.is_empty():
 		return false
 	_scene = _queue.pop_front()
+	_panels = _scene.panels.filter(GameState.panel_applies)
 	_panel_index = -1
 	if _scene.music_key != "":
 		AudioManager.play_music(_scene.music_key)
@@ -69,10 +71,10 @@ func _next_scene() -> bool:
 
 func _next_panel() -> void:
 	_panel_index += 1
-	if _panel_index >= _scene.panels.size():
+	if _panel_index >= _panels.size():
 		_finish_scene()
 		return
-	_show_panel(_scene.panels[_panel_index])
+	_show_panel(_panels[_panel_index])
 
 
 func _show_panel(p: CutscenePanel) -> void:
@@ -128,6 +130,11 @@ func _finish_scene() -> void:
 	SaveManager.save_game()
 	if not _next_scene():
 		_done()
+
+
+func on_back() -> bool:
+	_skip_scene()   # the chronicle keeps it
+	return true
 
 
 func _skip_scene() -> void:

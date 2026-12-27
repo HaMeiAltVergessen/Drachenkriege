@@ -12,5 +12,8 @@ extends Resource
 @export var title_key: String = ""
 ## Lines over this picture (may be empty: the picture alone, tap to continue).
 @export var dialog: DialogData
+## Only shown when this campaign was finished on if_side ("" = always). See GameState.panel_applies.
+@export var if_faction: String = ""
+@export var if_side: Enums.ActVariant = Enums.ActVariant.NONE
 ## Slow Ken-Burns zoom while the panel is shown.
 @export var zoom: bool = true

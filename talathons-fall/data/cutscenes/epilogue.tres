@@ -1,0 +1,558 @@
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=93 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_hkjjx"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_mnrqu"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/auriel_face.png" id="3_bgleg"]
+[ext_resource type="Script" path="res://scripts/resources/dialog_data.gd" id="4_bn72d"]
+[ext_resource type="Texture2D" path="res://assets/units/heroes/mira_face.png" id="5_oep67"]
+[ext_resource type="Script" path="res://scripts/resources/cutscene_data.gd" id="6_cphkn"]
+
+[sub_resource type="Resource" id="Resource_a6itk"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_1"
+
+[sub_resource type="Resource" id="Resource_wda67"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_VOICE"
+text_key = "CS_EPILOGUE_2"
+
+[sub_resource type="Resource" id="Resource_li4bm"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_3"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_janid"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_VOICE"
+text_key = "CS_EPILOGUE_4"
+
+[sub_resource type="Resource" id="Resource_cw4i5"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_5"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_h8u1t"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_6"
+
+[sub_resource type="Resource" id="Resource_kg65n"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_7"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_lupu1"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_8"
+
+[sub_resource type="Resource" id="Resource_lr0bd"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_9"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_bwg88"]
+script = ExtResource("4_bn72d")
+id = "epilogue_1"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_a6itk"), SubResource("Resource_wda67"), SubResource("Resource_li4bm"), SubResource("Resource_janid"), SubResource("Resource_cw4i5"), SubResource("Resource_h8u1t"), SubResource("Resource_kg65n"), SubResource("Resource_lupu1"), SubResource("Resource_lr0bd")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_cxbd3"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_1"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = "UI_EPILOGUE"
+dialog = SubResource("Resource_bwg88")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_ypm1u"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_10"
+
+[sub_resource type="Resource" id="Resource_ab3iy"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_11"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_auewp"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_12"
+
+[sub_resource type="Resource" id="Resource_yn4xt"]
+script = ExtResource("4_bn72d")
+id = "epilogue_2"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_ypm1u"), SubResource("Resource_ab3iy"), SubResource("Resource_auewp")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_j7lem"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_2"
+color = Color(0.3, 0.32, 0.31, 1)
+title_key = ""
+dialog = SubResource("Resource_yn4xt")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_wgdhb"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_13"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_tksqk"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_14"
+
+[sub_resource type="Resource" id="Resource_k4vbi"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_15"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_au6vc"]
+script = ExtResource("4_bn72d")
+id = "epilogue_3"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_wgdhb"), SubResource("Resource_tksqk"), SubResource("Resource_k4vbi")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_jbidu"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_zir_n"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = "FACTION_ZIREAL_NAME"
+dialog = SubResource("Resource_au6vc")
+if_faction = "zireal"
+if_side = 1
+zoom = true
+
+[sub_resource type="Resource" id="Resource_aovy0"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_16"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_r456w"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_17"
+
+[sub_resource type="Resource" id="Resource_cssgo"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_18"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_b0sec"]
+script = ExtResource("4_bn72d")
+id = "epilogue_4"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_aovy0"), SubResource("Resource_r456w"), SubResource("Resource_cssgo")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_r62vb"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_zir_c"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = "FACTION_ZIREAL_NAME"
+dialog = SubResource("Resource_b0sec")
+if_faction = "zireal"
+if_side = 2
+zoom = true
+
+[sub_resource type="Resource" id="Resource_s8lgi"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_19"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_aq4dc"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_20"
+
+[sub_resource type="Resource" id="Resource_4odod"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_21"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_q0q8y"]
+script = ExtResource("4_bn72d")
+id = "epilogue_5"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_s8lgi"), SubResource("Resource_aq4dc"), SubResource("Resource_4odod")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_dwjju"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_gol_n"
+color = Color(0.16, 0.24, 0.32, 1)
+title_key = "FACTION_GOLDAGATH_NAME"
+dialog = SubResource("Resource_q0q8y")
+if_faction = "goldagath"
+if_side = 1
+zoom = true
+
+[sub_resource type="Resource" id="Resource_n6npy"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_22"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_bpc6a"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_23"
+
+[sub_resource type="Resource" id="Resource_mhqhx"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_24"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_uavx6"]
+script = ExtResource("4_bn72d")
+id = "epilogue_6"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_n6npy"), SubResource("Resource_bpc6a"), SubResource("Resource_mhqhx")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_dw01f"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_gol_c"
+color = Color(0.07, 0.17, 0.24, 1)
+title_key = "FACTION_GOLDAGATH_NAME"
+dialog = SubResource("Resource_uavx6")
+if_faction = "goldagath"
+if_side = 2
+zoom = true
+
+[sub_resource type="Resource" id="Resource_wflvf"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_25"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_yilkf"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_26"
+
+[sub_resource type="Resource" id="Resource_or7js"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_27"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_urrjx"]
+script = ExtResource("4_bn72d")
+id = "epilogue_7"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_wflvf"), SubResource("Resource_yilkf"), SubResource("Resource_or7js")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_c2lc4"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_aza_n"
+color = Color(0.36, 0.32, 0.2, 1)
+title_key = "FACTION_AZAR_NAME"
+dialog = SubResource("Resource_urrjx")
+if_faction = "azar"
+if_side = 1
+zoom = true
+
+[sub_resource type="Resource" id="Resource_ea2m1"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_28"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_ohpja"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_29"
+
+[sub_resource type="Resource" id="Resource_0nuet"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_30"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_20646"]
+script = ExtResource("4_bn72d")
+id = "epilogue_8"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_ea2m1"), SubResource("Resource_ohpja"), SubResource("Resource_0nuet")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ax186"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_aza_c"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = "FACTION_AZAR_NAME"
+dialog = SubResource("Resource_20646")
+if_faction = "azar"
+if_side = 2
+zoom = true
+
+[sub_resource type="Resource" id="Resource_g42ie"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_31"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_84w0l"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_32"
+
+[sub_resource type="Resource" id="Resource_exqn0"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_33"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_h7alg"]
+script = ExtResource("4_bn72d")
+id = "epilogue_9"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_g42ie"), SubResource("Resource_84w0l"), SubResource("Resource_exqn0")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_hf0b8"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_2"
+color = Color(0.3, 0.32, 0.31, 1)
+title_key = ""
+dialog = SubResource("Resource_h7alg")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_4dcvb"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_34"
+
+[sub_resource type="Resource" id="Resource_hgqjr"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_35"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_kfyou"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_36"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_xx53p"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_37"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_702q3"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_38"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_q5y45"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_39"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_6wwk3"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_40"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_dfcqu"]
+script = ExtResource("4_bn72d")
+id = "epilogue_10"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_4dcvb"), SubResource("Resource_hgqjr"), SubResource("Resource_kfyou"), SubResource("Resource_xx53p"), SubResource("Resource_702q3"), SubResource("Resource_q5y45"), SubResource("Resource_6wwk3")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_ukp7t"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_3"
+color = Color(0.3, 0.32, 0.31, 1)
+title_key = ""
+dialog = SubResource("Resource_dfcqu")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_g7631"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_41"
+
+[sub_resource type="Resource" id="Resource_fxkbf"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_42"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_yt4on"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_43"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_fm5xv"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_44"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_tvhtx"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_45"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_prkuu"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_46"
+
+[sub_resource type="Resource" id="Resource_w6785"]
+script = ExtResource("4_bn72d")
+id = "epilogue_11"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_g7631"), SubResource("Resource_fxkbf"), SubResource("Resource_yt4on"), SubResource("Resource_fm5xv"), SubResource("Resource_tvhtx"), SubResource("Resource_prkuu")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_lm47x"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_4"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_w6785")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_u1dsb"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_47"
+
+[sub_resource type="Resource" id="Resource_5tvpq"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_48"
+
+[sub_resource type="Resource" id="Resource_xlcgb"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_49"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_udowa"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_50"
+
+[sub_resource type="Resource" id="Resource_oevp7"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_51"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_ee2s6"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_52"
+
+[sub_resource type="Resource" id="Resource_dl3wd"]
+script = ExtResource("4_bn72d")
+id = "epilogue_12"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_u1dsb"), SubResource("Resource_5tvpq"), SubResource("Resource_xlcgb"), SubResource("Resource_udowa"), SubResource("Resource_oevp7"), SubResource("Resource_ee2s6")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_y01tm"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_5"
+color = Color(0.3, 0.12, 0.08, 1)
+title_key = ""
+dialog = SubResource("Resource_dl3wd")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[sub_resource type="Resource" id="Resource_aoe4y"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_53"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_p1xo6"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_54"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_k5sxd"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_55"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_qjlv0"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MENDER_NAME"
+text_key = "CS_EPILOGUE_56"
+portrait = ExtResource("5_oep67")
+
+[sub_resource type="Resource" id="Resource_3t4c6"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_57"
+
+[sub_resource type="Resource" id="Resource_r7poj"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_EPILOGUE_58"
+portrait = ExtResource("3_bgleg")
+
+[sub_resource type="Resource" id="Resource_dks77"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NORON"
+text_key = "CS_EPILOGUE_59"
+
+[sub_resource type="Resource" id="Resource_0v6iu"]
+script = ExtResource("2_mnrqu")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_EPILOGUE_60"
+
+[sub_resource type="Resource" id="Resource_fehwf"]
+script = ExtResource("4_bn72d")
+id = "epilogue_13"
+lines = Array[ExtResource("2_mnrqu")]([SubResource("Resource_aoe4y"), SubResource("Resource_p1xo6"), SubResource("Resource_k5sxd"), SubResource("Resource_qjlv0"), SubResource("Resource_3t4c6"), SubResource("Resource_r7poj"), SubResource("Resource_dks77"), SubResource("Resource_0v6iu")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_77o1o"]
+script = ExtResource("1_hkjjx")
+image_id = "cs_epilogue_6"
+color = Color(0.07, 0.06, 0.1, 1)
+title_key = ""
+dialog = SubResource("Resource_fehwf")
+if_faction = ""
+if_side = 0
+zoom = true
+
+[resource]
+script = ExtResource("6_cphkn")
+id = "epilogue"
+panels = Array[ExtResource("1_hkjjx")]([SubResource("Resource_cxbd3"), SubResource("Resource_j7lem"), SubResource("Resource_jbidu"), SubResource("Resource_r62vb"), SubResource("Resource_dwjju"), SubResource("Resource_dw01f"), SubResource("Resource_c2lc4"), SubResource("Resource_ax186"), SubResource("Resource_hf0b8"), SubResource("Resource_ukp7t"), SubResource("Resource_lm47x"), SubResource("Resource_y01tm"), SubResource("Resource_77o1o")])
+music_key = "epilogue"

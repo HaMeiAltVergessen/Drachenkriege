@@ -57,6 +57,12 @@ func _run() -> void:
 				_check(c.name_key, "city %s" % c.id)
 		for d in ContentDB.dialogs.values():
 			_check_dialog(d)
+		_check_cutscene(SceneRouter.epilogue())
+		for b in load("res://scenes/credits/credits.gd").BLOCKS:
+			for k in b:
+				_check(k, "credits")
+		for k in ["UI_CHRONICLE_ACT_INTRO", "UI_CHRONICLE_ACT_OUTRO", "UI_CHRONICLE_BEFORE", "UI_CHRONICLE_AFTER"]:
+			_check(k, "chronicle")
 		for d in Enums.Difficulty.values():
 			_check(Enums.difficulty_name_key(d), "difficulty")
 		for t in Enums.HeroTier.values():

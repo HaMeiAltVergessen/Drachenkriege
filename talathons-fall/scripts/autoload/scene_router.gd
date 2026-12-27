@@ -16,8 +16,13 @@ const SCENES := {
 	"dialog": "res://scenes/dialog/dialog.tscn",
 	"cutscene": "res://scenes/cutscene/cutscene.tscn",
 	"side_choice": "res://scenes/side_choice/side_choice.tscn",
+	"credits": "res://scenes/credits/credits.tscn",
+	"chronicle": "res://scenes/chronicle/chronicle.tscn",
 	"perf_test": "res://scenes/perf_test/perf_test.tscn",
 }
+
+const EPILOGUE_ID := "epilogue"
+const EPILOGUE_PATH := "res://data/cutscenes/epilogue.tres"
 
 const FADE_TIME := 0.22
 
@@ -136,7 +141,25 @@ func goto_after_match(ws: WaveSet, rewards: Dictionary, then_key := "base") -> v
 		var a := GameState.act_of(ws)
 		if a != null and a.outro != null and not a.maps.is_empty() and a.maps[a.maps.size() - 1] == ws:
 			list.append(a.outro)
+	if epilogue_due():
+		list.append(epilogue())
+		then_key = "credits"
 	play_cutscenes(list, then_key)
+
+
+## Once, when all campaigns are finished (also asked by the base, for older savegames).
+func epilogue_due() -> bool:
+	return GameState.all_campaigns_done() and not GameState.has_seen(EPILOGUE_ID)
+
+
+func epilogue() -> CutsceneData:
+	return load(EPILOGUE_PATH)
+
+
+func replay_cutscene(c: CutsceneData, then_key: String) -> void:
+	GameState.pending_cutscenes = [c] as Array[CutsceneData]
+	GameState.after_cutscene = then_key
+	goto("cutscene")
 
 
 ## Plays every not-yet-seen cutscene of the list, then switches to then_key.

@@ -98,6 +98,7 @@ func _initialize() -> void:
 	_patch_faction("zireal", ZIR_ACTS, ZIR_HUB, maps, prologue)
 	_patch_faction("goldagath", CampaignGol.ACTS, CampaignGol.HUB, maps)
 	_patch_faction("azar", CampaignAza.ACTS, CampaignAza.HUB, maps)
+	_save(CampaignStory.build_cutscene("epilogue", "epilogue"), CUTSCENES % "epilogue")
 	_unlock("zireal", "goldagath")
 	_unlock("goldagath", "azar")
 	_gen_tilesets()

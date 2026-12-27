@@ -16,6 +16,9 @@ func _ready() -> void:
 	if GameState.needs_side_choice():
 		SceneRouter.goto.call_deferred("side_choice")
 		return
+	if SceneRouter.epilogue_due():
+		SceneRouter.play_cutscenes.call_deferred([SceneRouter.epilogue()] as Array[CutsceneData], "credits")
+		return
 	var report := GameState.apply_elapsed(int(Time.get_unix_time_from_system()))
 	if int(report["gold"]) > 0:
 		GameState.last_idle_report = report
