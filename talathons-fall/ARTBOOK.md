@@ -589,7 +589,18 @@ camped around a sealed palace, silent armored guards at its gates, no dragon vis
 her chest. [CUTSCENE] [STIL]
 ```
 
-### 2.5 Allgemeine Seitenwahl-Bilder (fraktionsübergreifend) 💡
+### 2.5 Schwellenwelt und Zitadelle (M13) 💡
+Struktur in `tools/campaign_story_endgame.gd`. Der Herr hinter der Tür wird nie gezeigt.
+| ID | Prompt |
+|---|---|
+| `cs_rift_1` | `A freestanding open doorway of black stone at the bottom of a colossal ice chasm, beyond it nothing but starless void, black water seeping over the threshold. [CUTSCENE] [STIL]` |
+| `cs_rift_2` | `Silhouettes of warriors from three different lands stepping out of thick fog onto black ground, faint golden and pale blue sigils glowing under their feet. [CUTSCENE] [STIL]` |
+| `cs_ritual_1` | `A vast ruined citadel frozen in the middle of collapsing, broken towers and floating rubble beside a snowy plateau, one tiny robed old man sweeping its steps. [CUTSCENE] [STIL]` |
+| `cs_ritual_2` | `An old gaunt priest in dark worn vestments, wise calm eyes, standing in a stone circle of violet crystals, his shadow on the wall behind him bent in a different pose. [CUTSCENE] [STIL]` |
+
+**St. Ohmear** (Porträt `assets/units/heroes/st_ohmear_portrait.png`): `Portrait of an ancient gaunt priest, dark heavy vestments with worn silver thread, deep calm knowing eyes, pale skin like wax, a faint violet black aura. [STIL]`
+
+### 2.6 Allgemeine Seitenwahl-Bilder (fraktionsübergreifend) 💡
 | ID | Prompt |
 |---|---|
 | `cs_veredelung` | `A warrior kneeling as cold white-gold light pours into him from a black sun above, runes burning into his armor, his eyes turning empty white, his shadow becoming a chain. [CUTSCENE] [STIL]` |

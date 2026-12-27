@@ -1,4 +1,4 @@
-# Playtest — Version 0.12
+# Playtest — Version 0.13
 
 ## Welche Datei?
 | Datei | Für wen |
@@ -40,6 +40,15 @@ Bitte dazu notieren: Gerät, Schwierigkeit, Karte (Name reicht), Versionsnummer 
 - [ ] Epilog und Credits
 - [ ] Schwierigkeit: Karten notieren, die zu leicht, zu schwer oder zu lang sind
 
+**Endgame** (neu in 0.13, nur Vollversion)
+Abkürzung: neues Spiel auf einem **freien Platz**, dann Einstellungen → [Entwickler] Endgame → „Alle Feldzüge gewinnen". Das gibt alle Helden,
+Gold und 1000 Leerenkristalle und lässt sich auf diesem Spielstand nicht zurücknehmen.
+- [ ] Schwellenwelt: Wie tief kommst du ohne Ritual? Der Bot schafft Welle 19 bis 30, voll aufgestiegen 35 bis 54. Ein Lauf bis Welle 30 dauert etwa 16 Minuten bei 1×.
+- [ ] Sind die Segen spannende Entscheidungen? Ist einer immer oder nie richtig?
+- [ ] Ritual: Fühlen sich 180 und 480 Kristalle „extrem teuer", aber erreichbar an? Ein Lauf bis Welle 30 bringt 62.
+- [ ] Die 17 neuen Fähigkeiten: Passt jede zur Figur?
+- [ ] Texte: Auftakt, Wellen 10/20/30, St. Ohmear.
+
 **Worauf der Bot hinweist** (`bash tests/balance_report.sh`)
 - Azar Akt 2 kostet auf Normal mehr Heilung (2301 Gold), als die Karten einbringen (1859). Kommst du mit Basis-Gold und Tränken hin?
 - `gol_a2_03` ist auf Normal die knappste Karte: 1 Stern, Falken fliegen durch.
@@ -54,4 +63,5 @@ Direkt in `localization/text.csv` oder als Notiz. Die **Chronik** im Hauptmenü 
 | Gol'dagath | `CS_GOL_*`, `DIALOG_GOL_*` |
 | Azar, dazu die Namen „Madina …" und *Sahir* | `CS_AZA_*`, `DIALOG_AZA_*`, `CITY_AZA_*` |
 | Epilog | `CS_EPILOGUE_1` bis `_60` |
+| Schwellenwelt, Zitadelle, Segen, neue Fähigkeiten | `CS_RIFT_*`, `CS_RITUAL_*`, `DIALOG_RIFT_*`, `BLESSING_*`, `UI_RIFT_*`, `UI_RITUAL_*` |
 | Gegner: Namen und Beschreibungen | `UNIT_*_NAME`, `UNIT_*_DESC` |

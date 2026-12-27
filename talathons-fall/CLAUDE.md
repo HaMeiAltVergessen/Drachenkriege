@@ -18,7 +18,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) (Wellen: `scripts/match/wave_gen.gd`), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `gen_endgame.gd` + `campaign_story_endgame.gd` (Schwellenwelt, Segen, Mythos-Fähigkeiten), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
@@ -41,6 +41,11 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Ein Boss in der Warteschlange beschwört erst neu, wenn seine Diener weg sind (sonst Patt).
 - `MatchSim.dispose()` beim Verlassen des Matches aufrufen (bricht Referenzzyklen).
 - Wirtschaft je Feldzug: `GameState` hält die Felder des aktiven Feldzugs, die übrigen liegen in `wallets` (`switch_faction`).
+- Nach dem Epilog legt `GameState.merge_wallets()` alles einmalig zusammen (`shared_economy`). Team und Gebäude bleiben je Feldzug in `teams`, die Schwellenwelt hat dort den Eintrag `rift` (immer über `loadout_of` / `set_loadout`).
+- Schwellenwelt: `ContentDB.rift` (`data/rift/`, bewusst nicht in `wavesets`), `WaveSet.endless`. Wellen kommen einzeln aus `EndlessGen` (gleicher Seed = gleiche Wellen), im Match immer `sim.wave(i)` statt `ws.waves[i]`. Belohnung laufend über `GameState.bank_rift`, LP bleiben unberührt.
+- Segen: `BlessingData` in `data/blessings/`, Wirkung über `MatchSim.mod(effect)`. Ohne Segen liefert `mod` 0, Feldzugkarten ändern sich also nicht.
+- Ritual: `GameState.ascension` je **Person** (`person_id`, Etrusial und Liliana gibt es doppelt). Angezeigter Rang immer `GameState.hero_tier(id)`, nie `HeroData.tier` (gilt nur für Heilkosten).
+- Laufzeit-Code nie in `tools/`: Der Ordner fehlt im Export.
 - Bosse, Siegbedingungen, Gast-Helden und Tutorial-Schritte sind Daten (`BossPhase`/`BossAbility`, `WaveSet.victory`, `WaveSet.guest_heroes`, `TutorialStep` + `TutorialRunner`).
 - Gegner: Eigenschaften als `UnitTrait` an `UnitData.traits` (Ausführung in `MatchSim._tick_traits` / `_on_enemy_death`), Aufstellungen als `EnemyRoster` in `data/rosters/` (Basis je Rolle, Elite ab `min_act`, Bosse). `WaveGen` nimmt ein Roster direkt.
 - Gegner-Wissen: `GameState.known_enemies` (feldzugübergreifend) schaltet Gegner-Info im Match und das Bestiarium (`scenes/bestiary/`) frei.
@@ -65,6 +70,7 @@ REPORT=bericht.txt bash tests/run_tests.sh   # zusätzlich Balance-Bericht speic
 "E:/Godot/Godot_v4.4-stable_win64_console.exe" --headless --path . res://tests/match_test.tscn
 ```
 Suiten: `match_test` (Kampfregeln), `meta_test` (Ökonomie/Progression), `save_test`, `content_loc_test`, `campaign_test` (Layouts, Wellen-Generator, Kampagnen-Verdrahtung), `content_sim_test` (Probelauf jeder Karte + Roster-Probe = Balance-Bericht),
+`endgame_test` (geteilte Wirtschaft, Endloswellen, Segen, Ritual), `rift_sim_test` (Bot in der Schwellenwelt, `-- --team=0 --steps=0,1,2 --seeds=3`),
 `story_test` (Epilog, Chronik, Musik- und Bild-Suche), `validator_test` (Editor-Validierung), `scene_harness` (jede Szene instanziiert), `loc_test.gd` (Script-Modus).
 Balance auf drei Schwierigkeiten mit Ökonomie je Akt: `OUT=<ordner> bash tests/balance_report.sh [easy] [normal] [hard]` (etwa 80 s).
 Tester-Builds: Presets `Windows Demo`, `Windows Vollversion`, `Android Demo`, `Android Vollversion` (`--export-debug "<Preset>" <Pfad>`), Merkmale `demo_version` / `full_version`.

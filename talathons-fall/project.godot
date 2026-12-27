@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Talathons Fall"
-config/version="0.12.0"
+config/version="0.13.0"
 config/quit_on_go_back=false
 config/use_custom_user_dir.demo_version=true
 config/custom_user_dir_name.demo_version="Talathons Fall Demo"

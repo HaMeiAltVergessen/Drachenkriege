@@ -214,12 +214,12 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 *Ziel: ein Grund, nach dem Epilog weiterzuspielen. Epilog → Schwellenwelt → Leerenkristalle → Ritual → stärkere Helden → tiefer hinab.
 Die Balance der Feldzüge bleibt unangetastet.*
 - [x] 🤖 **13.1 Aufräumen und Doku**: Name in den Credits, Dämonen-Texte, neue Lore (Zitadelle, St. Ohmear).
-- [ ] 🤖 **13.2 Geteilte Wirtschaft**: nach dem Epilog ein gemeinsamer Bestand, Spielstand v8, Entwickler-Knopf „Endgame öffnen".
-- [ ] 🤖 **13.3 Schwellenwelt**: endlose Karte an der Spalte, gemischte Teams, Boss alle 5 Wellen, Leerenkristalle, Bestmarke.
-- [ ] 🤖 **13.4 Segen** von Eldur und Galdur nach jedem Boss, Gunst ab 3, altes Bündnis bei 3 + 3.
-- [ ] 🤖 **13.5 Ritual**: Champion → Legende → Mythos, 17 neue Fähigkeiten.
-- [ ] 🤖 **13.6 Oberfläche und Geschichte**: Schwellenwelt, Zitadelle, Auftakt, Myrkurs Stimme, erstes Ritual.
-- [ ] 🤖 **13.7 Balance, Tests, Builds** (Version 0.13).
+- [x] 🤖 **13.2 Geteilte Wirtschaft**: nach dem Epilog ein gemeinsamer Bestand, Spielstand v8, Entwickler-Knopf „Endgame öffnen".
+- [x] 🤖 **13.3 Schwellenwelt**: endlose Karte an der Spalte, gemischte Teams, Boss alle 5 Wellen, Leerenkristalle, Bestmarke.
+- [x] 🤖 **13.4 Segen** von Eldur und Galdur nach jedem Boss, Gunst ab 3, altes Bündnis bei 3 + 3.
+- [x] 🤖 **13.5 Ritual**: Champion → Legende → Mythos, 17 neue Fähigkeiten.
+- [x] 🤖 **13.6 Oberfläche und Geschichte**: Schwellenwelt, Zitadelle, Auftakt, Myrkurs Stimme, erstes Ritual.
+- [x] 🤖 **13.7 Balance, Tests, Builds** (Version 0.13).
 - [ ] 🧑 Anspielen (Einstellungen → [Entwickler] → „Endgame öffnen"), Texte korrigieren.
 
 ## 🎨 M14 — Echte Assets

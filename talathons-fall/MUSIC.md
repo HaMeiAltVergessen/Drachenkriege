@@ -13,6 +13,8 @@ Die Platzhalter-Zuordnung steht in `scripts/autoload/audio_manager.gd` (`MUSIC`)
 | `base` · `base_goldagath` · `base_azar` | Basis, Feldzugkarte, Aufstellung, Helden, Bestiarium | `music_atmo01` · `02` · `03` |
 | `story` | Zwischensequenzen, Chronik | `music_atmo04` |
 | `epilogue` | Epilog | `music_atmo05` |
+| `ritual` | Zitadelle, erstes Ritual | `music_atmo05` |
+| `battle_rift` · `finale_rift` | Schwellenwelt (fehlt noch, es laufen `battle` und `finale`) | – |
 | `battle` · `battle_goldagath` · `battle_azar` | normale Karten | `music_battle01` · `02` · `03` |
 | `boss` | Bosse in Akt 1 und 2 | `music_elite01` |
 | `finale` | Bosse in Akt 3 | `music_boss01` |
@@ -35,6 +37,8 @@ Sauber loopbar, 2–4 Minuten, am besten OGG. Reihenfolge = Wichtigkeit.
 | `base_azar` | Nacht am Hafen, ruhig, sehnsüchtig |
 | `story` | Leise, viel Platz für Text |
 | `epilogue` | Schwebend, Traum. Das Hauptmotiv auf einem einzelnen Instrument, am Ende ein Herzschlag |
+| `battle_rift` | Endlos und hypnotisch, tiefer Puls, wird mit der Zeit enger. Muss 20 Minuten lang nicht nerven |
+| `ritual` | Orgel oder Männerchor in einer Ruine, feierlich und falsch zugleich |
 
 ## SFX
 Per Kurzname aus `audio/sfx/<name>.ogg`, fehlende Dateien bleiben stumm. Häufige Klänge haben einen Mindestabstand (`_MIN_GAP`).

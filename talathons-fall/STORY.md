@@ -196,6 +196,17 @@ Hintergrund: `LORE.md` §2 (drei Mächte, Noron) und §6 (Epilog).
 
 ✅ Die Beschreibungen von Imp und Dämonenfürst sind an die Dämonen-Lore angepasst (M13).
 
+## Schwellenwelt und Ritual (M13) 💡
+Alle Texte sind Entwürfe. Struktur: `tools/campaign_story_endgame.gd`.
+
+| Szene | Inhalt | Keys |
+|---|---|---|
+| Auftakt | Vor der Tür am Grund der Spalte laufen die Zeitströme zusammen. Darum kämpfen Helden aller Enden gemeinsam, auch tote. Eldur und Galdur segnen sie | `CS_RIFT_INTRO_1` bis `_12` |
+| Wellen 10 / 20 / 30 | Myrkurs Stimme, je einmal | `DIALOG_RIFT_WAVE_*` |
+| Erstes Ritual | St. Ohmear in Galdurs Zitadelle. „Ich darf nicht gehen." | `CS_RITUAL_INTRO_1` bis `_14` |
+
+💡 Die Bosse anderer Feldzüge sind Erinnerungen der Spalte („er vergisst nichts"). ⚠️ Murum wird nicht genannt.
+
 ## Hub-Dialoge (Basis)
 | Stadt | Dialog | Keys |
 |---|---|---|
