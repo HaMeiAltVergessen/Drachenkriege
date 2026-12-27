@@ -9,7 +9,7 @@ Korrektur der Texte, Assets, Playtest-Feedback, Konten/Hosting, Business) · �
 **Kennzeichnung** (wie in `LORE.md`/`STORY.md`): ✅ entschieden · 💡 Vorschlag von Claude · ❓ offen.
 
 > **Stand 2026-12-27.** Phase A (M0–M6) und alle drei Feldzüge (M7–M11) sind mit Platzhalter-Grafik fertig: 94 Karten, DE und EN,
-> beide Enden je Feldzug. In Arbeit ist M12.
+> beide Enden je Feldzug. M12 ist fertig, in Arbeit ist M13.
 >
 > **Aktuelles Ziel (Phase B): Alle drei Feldzüge (Zirael, Gol'dagath, Azar) sind komplett durchspielbar, mit Platzhalter-Grafik.**
 > Danach: **M12** Politur und Testversion → Playtest → **M13** Endgame → **M14** Assets → **M15** Monetarisierung und Release.
@@ -54,7 +54,7 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Assets | **Flux-Standbilder** + Nachbearbeitung; Bewegung zuerst per Tween (Bob/Lunge/Flash), Spritesheets optional |
 | Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
 | Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads (M15) |
-| PvP | Für v1 **gestrichen**, später asynchron gegen gespeicherte Layouts |
+| PvP | ✅ **Gestrichen**, auch die Vorbereitung (serialisierbares Layout). Das Spiel bleibt klein |
 | Ordner | Eldmyrdur-Spiegel: `scripts/{autoload,resources,match,meta,ui,input}`, `scenes/<name>/`, `data/<typ>/*.tres`, `assets/`, `localization/`, `tests/`, `addons/talathon_editor/`; snake_case-Dateien, PascalCase-Klassen |
 | Auflösung | 1280×720 Landscape, Stretch `canvas_items`/`expand` (16:9–20:9), Iso-Kachel **128×64** |
 | Match-Ressource | **Zeit-Regeneration + Kill-Bonus** (Startguthaben, Rate, Obergrenze und Kopfgeld als Datenfelder) |
@@ -68,12 +68,12 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Blocken | **Stau hinter Helden**: an einem lebenden Helden kommt niemand vorbei; Truppen/Beschwörungen lassen Überzählige vorbei (`holds_line`), Flieger ignorieren Blocken |
 | Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zirael-Material: **Ziraels Zorn** |
 | Sicherheitsventil | Idle-Gold als Grundeinnahme + langsame Gratis-Regeneration in der Basis + **Mindest-Held** (Starter kehrt nie unter X % HP zurück) |
-| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; Ritual später (M13) |
+| Anwerben | Champions kaufbar, Legenden über die Story, **Mythen nur als Story-Finale je Fraktion**; das Ritual (M13) hebt Champions und Legenden im Rang |
 | Idle | Gold + Heilung ticken offline, Soft-Cap **8 h** |
 | Demo-Grenze | **Zirael Akt 1** (Flag im Save) |
 | Feldzug-Reihenfolge | ✅ **Nacheinander**: Gol'dagath öffnet mit Ziraels Seitenwahl (Akt 2 fertig), Azar mit der von Gol'dagath. Danach frei wechselbar |
-| Wirtschaft je Feldzug | ✅ **Komplett getrennt** (Gold, Material, Helden, Ausrüstung, Truppen-Stufen). Nach allen drei Feldzügen (M13) werden Gold + Ausrüstung geteilt |
-| Schwierigkeit | ✅ Leicht/Normal jederzeit umschaltbar. **Schwer nur beim neuen Spiel, danach dauerhaft gesperrt** (Warnhinweis). Feldzug auf Schwer geschafft → später **„Schicksalsschlacht"** (extrem schwer, M13) |
+| Wirtschaft je Feldzug | ✅ **Komplett getrennt** (Gold, Material, Helden, Ausrüstung, Truppen-Stufen). Nach dem Epilog wird alles zu einem gemeinsamen Bestand (M13), Teams bleiben je Feldzug |
+| Schwierigkeit | ✅ Leicht/Normal jederzeit umschaltbar. **Schwer nur beim neuen Spiel, danach dauerhaft gesperrt** (Warnhinweis). Feldzug auf Schwer geschafft → später **„Schicksalsschlacht"** (vierte Schwierigkeit, nach M14) |
 | Wertung | ✅ **Sterne 1–3 nach Restleben** (3 = kein Leben verloren) |
 | Wiederholen | ✅ Geschaffte Karten bringen **50 % Gold/Material** und normale Loot-Chance; Energie, Heldenstufe und Story-Helden nur beim ersten Sieg |
 | Siegbedingungen | ✅ Datenfeld je Karte: alle Wellen (Standard), **X Sekunden überleben**, **Boss besiegen** |
@@ -96,7 +96,9 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Spielstände | ✅ **3 Plätze** (Spielstand v7), sicher geschrieben mit `.bak`. Der Kaufstatus liegt getrennt im Profil (`Unlock`) |
 | Epilog | ✅ Einmal nach allen drei Feldzügen (je eine Seite), Narben je nach gewählten Seiten, danach Credits. Schaltet die **Chronik** frei (gesehene Szenen erneut ansehen) |
 | Testversionen | ✅ Demo **und** Vollversion, je Windows und Android |
-| Schwellenwelt | ✅ Endlosmodus (M13) an der **Spalte bei Thorg i dalkum**, einem Riss direkt zu Myrkur |
+| Schwellenwelt | ✅ Endlosmodus an der **Spalte bei Thorg i dalkum**, offen nach dem Epilog. Helden aller Fraktionen gemischt, volle LP, kein Schaden bleibt, feste Schwierigkeit, Bestmarke nur lokal |
+| Segen | ✅ Nach jedem Boss (alle 5 Wellen) einer aus drei, von **Eldur** oder **Galdur**. Ab 3 derselben Macht *Gunst*, bei 3 + 3 das *alte Bündnis* |
+| Ritual | ✅ **Aufstieg** Champion → Legende → Mythos in Galdurs Zitadelle, geführt von St. Ohmear. Kostet **Leerenkristalle**, Gold und Material. Werte, stärkere Fähigkeit, beim Mythos eine neue eigene. Lorin, Illya und Ardavan sind schon die Spitze. Doppelfiguren (Etrusial, Liliana) steigen gemeinsam auf |
 | Credits | ✅ Texte: Sebastian und Claude gemeinsam |
 | Schreibweise | Wie im Roman: **Zirael**, **Gol'dagath**, Azar (IDs `zir_`, `gol_`, `aza_`; bestehende IDs wie `zireal` bleiben) |
 
@@ -208,16 +210,24 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 
 ---
 
-## 🌌 M13 — Ritual & Endgame
-*Nach dem Playtest, weil es auf Balance und Ökonomie aufbaut. Vorher eigene Fragenrunde.*
-- **Ritual:** Verschmelzung Champion → Legende → Mythos.
-- **Schwellenwelt** ✅ an der Spalte bei Thorg i dalkum, einem Riss direkt zu Myrkur: endlose Horden, Skalierung, Score.
-- **Schicksalsschlacht** (nach einem Feldzug auf Schwer) · **Gold und Ausrüstung geteilt** nach allen drei Feldzügen.
-- ❓ Verteidigungs-Layout serialisierbar (Vorbereitung auf asynchrones PvP): 💡 streichen, das Spiel soll klein bleiben.
+## 🌌 M13 — Schwellenwelt, Ritual und geteilte Wirtschaft
+*Ziel: ein Grund, nach dem Epilog weiterzuspielen. Epilog → Schwellenwelt → Leerenkristalle → Ritual → stärkere Helden → tiefer hinab.
+Die Balance der Feldzüge bleibt unangetastet.*
+- [x] 🤖 **13.1 Aufräumen und Doku**: Name in den Credits, Dämonen-Texte, neue Lore (Zitadelle, St. Ohmear).
+- [ ] 🤖 **13.2 Geteilte Wirtschaft**: nach dem Epilog ein gemeinsamer Bestand, Spielstand v8, Entwickler-Knopf „Endgame öffnen".
+- [ ] 🤖 **13.3 Schwellenwelt**: endlose Karte an der Spalte, gemischte Teams, Boss alle 5 Wellen, Leerenkristalle, Bestmarke.
+- [ ] 🤖 **13.4 Segen** von Eldur und Galdur nach jedem Boss, Gunst ab 3, altes Bündnis bei 3 + 3.
+- [ ] 🤖 **13.5 Ritual**: Champion → Legende → Mythos, 17 neue Fähigkeiten.
+- [ ] 🤖 **13.6 Oberfläche und Geschichte**: Schwellenwelt, Zitadelle, Auftakt, Myrkurs Stimme, erstes Ritual.
+- [ ] 🤖 **13.7 Balance, Tests, Builds** (Version 0.13).
+- [ ] 🧑 Anspielen (Einstellungen → [Entwickler] → „Endgame öffnen"), Texte korrigieren.
 
 ## 🎨 M14 — Echte Assets
 Asset-Pipeline festzurren (Flux-Standbild je Einheit, Freistellen, Referenz-Einheit als Stiltest — aus M1 offen), dann Rosters, Tilesets,
 Cutscenes nach `ASSETS.md`/`ARTBOOK.md` und neue Musik nach `MUSIC.md`. Der Anschluss steht seit M12: Datei ablegen genügt.
+
+**Danach, vor dem Release: Schicksalsschlacht** ✅ — vierte, extrem schwere Schwierigkeit für jeden Feldzug, der auf Schwer geschafft ist.
+Vorher eine kurze Fragenrunde. Sie rechnet mit aufgestiegenen Helden (M13).
 
 ## 🚀 M15 — Monetarisierung & Release
 Unlock-Kauf (Google Play Billing) + Rewarded Ads hinter einer Schnittstelle (`Unlock`; PC läuft ohne), Release-Keystore, Store-Konten, Store-Assets,
@@ -225,7 +235,7 @@ Datenschutzerklärung; Key Art, Poster, Social Media nach `ARTBOOK.md` §3–4. 
 
 ## ❓ Offene Entscheidungen
 - 🤝 Konkrete Zahlen: Startguthaben, Regeneration, Kosten je Tier, Cooldowns, Preise, Idle-Rate — Platzhalterwerte stehen in den `.tres`-Daten, Justierung über den Balance-Bericht und Playtests. *(M8–M12)*
-- 🤝 Ritual-Details und Rewarded-Ads-Belohnungen *(M13/M15)*.
+- 🤝 Rewarded-Ads-Belohnungen *(M15)*.
 - Lore-Fragen (Uktrasul, Airis, Aussehen für Bilder …): `LORE.md` §9.
 
 ## 🔄 Querschnitt-Tracks (laufen parallel)

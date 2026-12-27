@@ -55,5 +55,3 @@ Direkt in `localization/text.csv` oder als Notiz. Die **Chronik** im Hauptmenü 
 | Azar, dazu die Namen „Madina …" und *Sahir* | `CS_AZA_*`, `DIALOG_AZA_*`, `CITY_AZA_*` |
 | Epilog | `CS_EPILOGUE_1` bis `_60` |
 | Gegner: Namen und Beschreibungen | `UNIT_*_NAME`, `UNIT_*_DESC` |
-| Zwei Dämonen-Beschreibungen passen nicht mehr zur neuen Lore | Vorschläge in `STORY.md`, Abschnitt Epilog |
-| Dein Name in den Credits | `[PH Name]` in `UI_CREDITS_STORY_BY`, `_TEXTS_BY`, `_DESIGN_BY` |

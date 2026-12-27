@@ -194,11 +194,7 @@ Hintergrund: `LORE.md` §2 (drei Mächte, Noron) und §6 (Epilog).
 
 ⚠️ Nicht aussprechen: Murum, und dass Yskaria das Schwert des Drachen wird. Es fallen die Namen Noron und Alyria.
 
-**Texte, die nicht mehr zur Dämonen-Lore passen** (noch nicht geändert, Vorschläge 💡):
-| Key | Jetzt | Vorschlag |
-|---|---|---|
-| `UNIT_DRC_IMP_DESC` | „Ein niederer Dämon im Dienst des Drachen. …" | „Ein niederer Dämon. Er dient dem, der gerade am stärksten ist. …" |
-| `UNIT_DRC_DEMON_LORD_DESC` | „Ein Fürst der Dämonen, die dem Drachen die Splitter bringen. …" | „Ein Fürst der Dämonen. Er sammelt Splitter, angeblich für den Drachen. …" |
+✅ Die Beschreibungen von Imp und Dämonenfürst sind an die Dämonen-Lore angepasst (M13).
 
 ## Hub-Dialoge (Basis)
 | Stadt | Dialog | Keys |

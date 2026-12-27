@@ -35,7 +35,7 @@ bestätigt · ❓ offen.
 - ✅ Feuer und Magie haben sich einst **gegen Myrkur verbündet**. Das ist lange her. Alle verfolgen eigene Ziele, doch der
   gemeinsame Feind eint sie.
 - ✅ Alyria und Murum sind kosmische Wesen und erscheinen in diesem Spiel **nie körperlich**. Murum ist zudem **versiegelt** und kaum
-  erreichbar. ⚠️ Das Spiel nennt Murum nicht (💡).
+  erreichbar. ⚠️ Das Spiel nennt Murum nie beim Namen (✅), wohl aber **Galdur** und dass er versiegelt ist (M13).
 - ✅ **Noron** ist ein Kind Myrkurs **und** Eldurs und steht zwischen den Stühlen. Er ist die **Stimme**, die in Lorin spricht („Ich bin,
   was ich will, und mein Wille, das bin ich."), und **Lorin ist sein Avatar**. Im Epilog beschwört er ihn im Reich der Träume neu.
 
@@ -219,6 +219,16 @@ Norden". Viele spüren keine Kälte und keinen Schmerz.
 - **Vargo** ist ein Sohn des einen Drachen, kein Splitterträger. Illya und er mochten sich nicht.
 - **Plateau der Geister:** Hier leben die mächtigsten Schamanen des Nordens und bilden aus. **Thora** 💡 kommt von dort.
 - ✅ **Zwei Fronten:** Während Zirael von Süden kommt, beginnt aus dem höchsten Norden Myrkurs Invasion.
+
+### Galdurs zerfallende Zitadelle ✅ (M13)
+- Sie steht **neben dem Plateau der Geister** und zerfällt, seit ihr Herr **versiegelt** ist. Das darf das Spiel sagen.
+  ⚠️ Der Name **Murum** fällt nie. Wer ihn versiegelt hat und warum, bleibt offen.
+- **St. Ohmear** ✅: ein alter Priester, mystisch und weise, mit finsterer Aura. Er hütet die Zitadelle und führt das **Ritual**, durch
+  das Helden aufsteigen (Eldur gibt das Feuer, Galdur die Form). 💡 Er ist dieselbe Figur wie in „Murum: Forbidden Dreams": der
+  Untote, den sein Herr nicht sterben lässt. Hier nur als Andeutung („Ich darf nicht gehen").
+- **Die Schwellenwelt** ✅: der Grund der Spalte, ein Riss direkt zu Myrkur. Wer dort kämpft, wird von **Eldur und Galdur** gesegnet, weil
+  Feuer und Magie sich schon einmal gegen Myrkur verbündet haben.
+- **Leerenkristalle** ✅: was in der Schwellenwelt zurückbleibt. Das Ritual verzehrt sie.
 
 ### Clans des Nordens des Nordens 📖
 | Clan | Häuptling (heute) | Merkmal |
