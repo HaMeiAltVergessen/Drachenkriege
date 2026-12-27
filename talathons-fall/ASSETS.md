@@ -16,13 +16,20 @@ gezeigt. Iso-Kacheln werden prozedural erzeugt (`assets/tiles/placeholder_iso.pn
   (Boden, Pfad, Pfad-Feld, Rand-Feld, Bau-Slot, Blockiert) → als `TileSet` am `MapLayout.tileset`.
 - Gebäude: Standbild mit Fußpunkt unten mittig, ca. 128 px breit → `TowerData.texture` / `BarracksData.texture`.
 
-## Ablage
-| Was | Pfad | Feld |
+## Ablage: Datei hinlegen genügt ✅
+Das Spiel sucht Bilder über Ordner und Dateinamen (`ArtLookup`). PNG, WebP oder JPG in den Ordner legen, Godot einmal öffnen, fertig.
+Eine Datei geht immer vor den Platzhalter. **Was noch fehlt, steht in `docs/ART_LIST.md`**; neu erzeugen mit
+`--headless --script res://tools/art_report.gd`.
+
+| Was | Pfad | Zusätze |
 |---|---|---|
-| Helden-Token/Porträt | `assets/units/heroes/<id>.png` | `HeroData.token`, `.portrait` |
-| Gegner/Truppen | `assets/units/enemies/`, `assets/units/troops/` | `UnitData.token` |
-| Gebäude | `assets/buildings/<id>.png` | `TowerData.texture`, `BarracksData.texture` |
-| Tilesets | `assets/tiles/<fraktion>_iso.png` + `.tres` | `MapLayout.tileset` |
+| Held | `assets/units/heroes/<id>.png` | `<id>_portrait.png` für Dialoge und Heldenansicht (sonst das Hauptbild) |
+| Gegner, Truppe | `assets/units/enemies/<id>.png` oder `assets/units/troops/<id>.png` | `<id>_form.png` für die Boss-Verwandlung, `<id>_portrait.png` für Dialoge |
+| Turm, Kaserne | `assets/buildings/<id>.png` | `<id>_2.png`, `<id>_3.png` für die Ausbaustufen |
+| Zwischensequenz | `assets/cutscenes/<bild-id>.png` | Bild-IDs aus `ARTBOOK.md` §2 |
+| Tileset | `assets/tiles/<fraktion>_iso.png` | gleiche Reihenfolge wie der Platzhalter, Datei überschreiben |
+
+Boss-Varianten auf anderen Karten zeigen das Bild der Einheit, mit der sie sich die Texte teilen.
 
 ## Story-Bilder (Cutscenes, Poster, Social Media)
 Stehen in **`ARTBOOK.md`**: Art-Bibel (Stil „dunkle Ölmalerei", Lichtregel, Paletten, Figurenblätter),
@@ -36,12 +43,5 @@ Myrkur:  [wie Eldmyrdur], Violett/Schwarz, ...
 Allgemein: isometric 3/4 view, full body, centered, transparent background, painterly, ...
 ```
 
-## Benötigte Bilder (Demo)
-| ID | Art | Status |
-|---|---|---|
-| zir_warden, zir_archer, zir_mender, zir_bladesinger, zir_liliana, zir_etrusial, zir_myth | Held | Platzhalter (Eldmyrdur) |
-| zir_footman, zir_spearman | Truppe | Platzhalter |
-| drc_imp, myr_hexer, myr_gargoyle, myr_wraith, myr_colossus, drc_demon_lord | Gegner | Platzhalter |
-| zir_ballista, zir_sun_spire, 2 Kasernen-Skins | Gebäude | fehlt (Block-Grafik) |
-| Zireal-Tileset | Kacheln | fehlt (prozedural) |
-| Referenzeinheit Iso-Stiltest | Held | 🧑 offen (M1) |
+## Benötigte Bilder
+Vollständige Liste: `docs/ART_LIST.md`. 🧑 Noch offen aus M1: eine Referenzeinheit als Iso-Stiltest.

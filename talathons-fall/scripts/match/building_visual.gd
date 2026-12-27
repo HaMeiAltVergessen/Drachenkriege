@@ -21,7 +21,8 @@ func setup(data: Resource, tower: bool) -> void:
 	is_tower = tower
 	color = data.color
 	height = 64.0 if tower else 40.0
-	_texture = data.texture
+	var art := ArtLookup.building(data)
+	_texture = art if art != null else data.texture
 	queue_redraw()
 
 

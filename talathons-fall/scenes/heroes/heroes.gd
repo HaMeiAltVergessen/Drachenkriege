@@ -70,7 +70,7 @@ func _build_detail() -> void:
 	var top := UITheme.hbox(16)
 	_detail.add_child(top)
 	var portrait := TextureRect.new()
-	portrait.texture = h.portrait if h.portrait != null else PlaceholderArt.token_of(h)
+	portrait.texture = PlaceholderArt.portrait_of(h)
 	portrait.custom_minimum_size = Vector2(128, 128)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

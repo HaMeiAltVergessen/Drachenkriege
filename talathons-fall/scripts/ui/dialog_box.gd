@@ -89,8 +89,9 @@ func _show_line() -> void:
 	var line := _dialog.lines[_index]
 	_speaker.text = tr(line.speaker_name_key)
 	_text.text = tr(line.text_key)
-	_portrait.texture = line.portrait
-	_portrait.visible = line.portrait != null
+	var art := ArtLookup.speaker(line.speaker_name_key)
+	_portrait.texture = art if art != null else line.portrait
+	_portrait.visible = _portrait.texture != null
 
 
 func _advance() -> void:

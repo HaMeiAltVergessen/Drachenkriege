@@ -26,18 +26,19 @@ const EPILOGUE_PATH := "res://data/cutscenes/epilogue.tres"
 
 const FADE_TIME := 0.22
 
-# Background music per scene. "match" picks its own track per WaveSet,
-# "dialog" keeps whatever is playing.
+# Background music per scene (AudioManager key, with the campaign's own track where it has
+# one). "match" and "cutscene" pick their own; settings and dialogs keep what is playing.
 const _SCENE_MUSIC := {
 	"boot": "main_theme",
 	"main_menu": "main_theme",
-	"base": "main_theme",
-	"campaign": "main_theme",
-	"loadout": "main_theme",
-	"heroes": "main_theme",
-	"bestiary": "main_theme",
-	"settings": "main_theme",
-	"side_choice": "main_theme",
+	"credits": "main_theme",
+	"base": "base",
+	"campaign": "base",
+	"loadout": "base",
+	"heroes": "base",
+	"bestiary": "base",
+	"side_choice": "base",
+	"chronicle": "story",
 }
 
 # Fade overlay lives on the autoload so it survives change_scene_to_file.
@@ -71,7 +72,7 @@ func goto(key: String) -> void:
 		previous_key = current_key
 	current_key = key
 	AudioManager.play_sfx("scene_transition")
-	AudioManager.play_music(_SCENE_MUSIC.get(key, ""))
+	AudioManager.play_music(_SCENE_MUSIC.get(key, ""), GameState.faction_id)
 	_change(SCENES[key])
 
 

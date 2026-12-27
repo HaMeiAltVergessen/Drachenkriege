@@ -1,6 +1,6 @@
 # Procedural placeholder tokens for units and heroes without art: a disc in the
 # faction colour with a white class glyph. Generated at runtime and cached, so a
-# new roster is readable at once; real art in .token replaces it without code.
+# new roster is readable at once; a file found by ArtLookup or .token replaces it.
 class_name PlaceholderArt
 
 enum Glyph { SWORD, BOW, WING, DAGGER, SIEGE, CROWN, CROSS }
@@ -9,13 +9,23 @@ const SIZE := 96
 static var _cache := {}
 
 
-## The data's own token, else a generated one (HeroData or UnitData).
+## The file named after the id, else the data's own token, else a generated one (HeroData or UnitData).
 static func token_of(data: Resource) -> Texture2D:
 	if data == null:
 		return null
+	var art := ArtLookup.unit(data)
+	if art != null:
+		return art
 	if data.get("token") != null:
 		return data.token
 	return token(_faction_color(str(data.get("faction_id"))), glyph_of(data))
+
+
+static func portrait_of(data: HeroData) -> Texture2D:
+	var art := ArtLookup.portrait(data)
+	if art != null:
+		return art
+	return data.portrait if data.portrait != null else token_of(data)
 
 
 static func glyph_of(data: Resource) -> int:

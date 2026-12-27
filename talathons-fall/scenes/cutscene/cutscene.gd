@@ -63,8 +63,7 @@ func _next_scene() -> bool:
 	_scene = _queue.pop_front()
 	_panels = _scene.panels.filter(GameState.panel_applies)
 	_panel_index = -1
-	if _scene.music_key != "":
-		AudioManager.play_music(_scene.music_key)
+	AudioManager.play_music(_scene.music_key if _scene.music_key != "" else "story", GameState.faction_id)
 	_next_panel()
 	return true
 
@@ -103,9 +102,12 @@ func _show_panel(p: CutscenePanel) -> void:
 
 # The final art, or a placeholder: panel colour with a vignette and the image id.
 func _picture(p: CutscenePanel) -> Control:
-	if p.texture != null:
+	var art := ArtLookup.cutscene(p.image_id)
+	if art == null:
+		art = p.texture
+	if art != null:
 		var tr_ := TextureRect.new()
-		tr_.texture = p.texture
+		tr_.texture = art
 		tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		UITheme.fill(tr_)

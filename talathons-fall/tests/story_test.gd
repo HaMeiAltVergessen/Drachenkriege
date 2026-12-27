@@ -11,6 +11,8 @@ func _run() -> void:
 		_combination(combo)
 	_both_sides()
 	await _chronicle()
+	_music()
+	_art()
 
 
 func _finish(fid: String, side: int) -> void:
@@ -70,3 +72,35 @@ func _buttons() -> int:
 	var n: int = c._list.get_children().filter(func(x): return x is Button).size()
 	c.free()
 	return n
+
+
+func _music() -> void:
+	for key in AudioManager.MUSIC:
+		expect(ResourceLoader.exists(AudioManager.MUSIC[key]), "music file of %s" % key)
+	expect_eq(AudioManager.music_path("battle", "azar"), AudioManager.MUSIC["battle_azar"], "a campaign's own track wins")
+	expect_eq(AudioManager.music_path("battle", "zireal"), AudioManager.MUSIC["battle"], "else the general one")
+	expect_eq(AudioManager.music_path("nonsense", "azar"), "", "unknown keys stay silent")
+	for key in SceneRouter._SCENE_MUSIC.values():
+		expect(AudioManager.music_path(key) != "", "scene music %s" % key)
+	for ws in ContentDB.wavesets.values():
+		expect(AudioManager.music_path(ws.music_key, ws.faction_id) != "", "music of %s" % ws.id)
+
+
+# No real art yet: the lookup must hand over to the token in the data, then to the drawn one.
+func _art() -> void:
+	expect_eq(ArtLookup.id_of_key("UNIT_DRC_SURT_NAME"), "drc_surt", "id from the name key")
+	expect_eq(ArtLookup.id_of_key("SPEAKER_VOICE"), "", "speakers without a unit have no picture")
+	expect(ArtLookup.find("res://assets/units/heroes/gareth_face") != null, "finds a file by name")
+	expect(ArtLookup.find("res://assets/units/heroes/nobody") == null, "missing files are null")
+	var warden := ContentDB.get_hero("zir_warden")
+	if ArtLookup.unit(warden) == null:
+		expect_eq(PlaceholderArt.token_of(warden), warden.token, "falls back to the token in the data")
+	# A picture in the cache stands in for a dropped file.
+	var pic := PlaceholderTexture2D.new()
+	ArtLookup._cache[ArtLookup.HEROES + "zir_warden"] = pic
+	expect_eq(PlaceholderArt.token_of(warden), pic, "a file beats the token in the data")
+	expect_eq(ArtLookup.speaker("HERO_ZIR_WARDEN_NAME"), pic, "dialogs show it as well")
+	var tower: TowerData = ContentDB.towers.values()[0]
+	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_2"] = pic
+	expect_eq(ArtLookup.building(tower, 3), pic, "a level without a picture shows the one below")
+	ArtLookup._cache.clear()

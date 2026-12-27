@@ -107,7 +107,8 @@ func _on_boss_phase(u: SimUnit, _index: int, ph: BossPhase) -> void:
 	var v: UnitVisual = unit_visuals.get(u)
 	if not is_instance_valid(v) or (ph.form_token == null and ph.form_scale <= 0.0):
 		return
-	v.set_form(ph.form_token, ph.form_scale if ph.form_scale > 0.0 else v.size_mult)
+	var art := ArtLookup.unit(u.data, "_form")
+	v.set_form(art if art != null else ph.form_token, ph.form_scale if ph.form_scale > 0.0 else v.size_mult)
 
 
 func _on_overload(u: SimUnit, _started: bool) -> void:
@@ -163,7 +164,9 @@ func _on_unit_removed(u: SimUnit, reason: String) -> void:
 	if is_instance_valid(v):
 		v.die(reason)
 	if reason == "died" and u.side == Enums.Side.ENEMY:
-		AudioManager.play_sfx("enemy_death", 0.1)
+		AudioManager.play_sfx("enemy_death", 0.1, -4.0)
+	elif reason == "retreated":
+		AudioManager.play_sfx("equip")
 
 
 func _on_attacked(attacker: Object, target: Object, amount: float, is_heal: bool) -> void:
@@ -178,6 +181,8 @@ func _on_attacked(attacker: Object, target: Object, amount: float, is_heal: bool
 			tv.flash()
 	elif tv is BuildingVisual and not is_heal:
 		tv.flash()
+	if tv != null and not is_heal:
+		AudioManager.play_sfx("hit", 0.15, -10.0)
 	if popups and tv != null and amount >= 1.0:
 		var col := Color(0.5, 1.0, 0.55) if is_heal else (Color(1.0, 0.45, 0.4) if target is SimUnit and target.is_player() else Color(1, 1, 1))
 		FX.popup(entities, tv.global_position + Vector2(randf_range(-10, 10), -70), ("+" if is_heal else "") + str(int(round(amount))), col)
@@ -197,7 +202,8 @@ func _on_building_added(b: SimBuilding) -> void:
 func _on_building_upgraded(b: SimBuilding) -> void:
 	var bv: BuildingVisual = building_visuals.get(b)
 	if is_instance_valid(bv):
-		bv.set_level(b.level, b.max_level(), b.level_texture())
+		var art := ArtLookup.building(b.data, b.level)
+		bv.set_level(b.level, b.max_level(), art if art != null else b.level_texture())
 	AudioManager.play_sfx("level_up")
 
 
@@ -214,7 +220,17 @@ func _on_ability_used(_source: Object, ab: AbilityData, at: Vector2) -> void:
 	fx.color = _ability_color(ab.kind)
 	fx.position = map.grid.to_world(at)
 	add_child(fx)
-	AudioManager.play_sfx("heal" if ab.kind == Enums.AbilityKind.HEAL else ("summon" if ab.kind == Enums.AbilityKind.SUMMON else "attack"))
+	AudioManager.play_sfx(_ability_sfx(ab), 0.05)
+
+
+func _ability_sfx(ab: AbilityData) -> String:
+	match ab.kind:
+		Enums.AbilityKind.HEAL: return "heal"
+		Enums.AbilityKind.BUFF_ATTACK: return "shield"
+		Enums.AbilityKind.STUN: return "debuff"
+		Enums.AbilityKind.SUMMON: return "summon"
+		Enums.AbilityKind.FORM, Enums.AbilityKind.DIVE: return "transform"
+	return "dot" if ab.burn_power > 0.0 else "attack"
 
 
 func _ability_color(kind: int) -> Color:

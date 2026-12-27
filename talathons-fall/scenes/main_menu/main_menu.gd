@@ -22,22 +22,33 @@ func _ready() -> void:
 	var new_game := UITheme.button(tr("UI_NEW_GAME"), 26, "ui_confirm")
 	new_game.pressed.connect(_on_new_game)
 	col.add_child(new_game)
+	# two columns: the list must fit at 150 % UI scale as well
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	col.add_child(grid)
 	var slots := UITheme.button(tr("UI_SLOTS"), 22)
 	slots.pressed.connect(_slot_picker)
-	col.add_child(slots)
+	slots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(slots)
 	if GameState.faction_id != "":
 		var chronicle := UITheme.button(tr("UI_CHRONICLE"), 22)
 		chronicle.pressed.connect(func(): SceneRouter.goto("chronicle"))
-		col.add_child(chronicle)
+		chronicle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(chronicle)
 	var settings := UITheme.button(tr("UI_SETTINGS"), 22)
 	settings.pressed.connect(func(): SceneRouter.goto("settings"))
-	col.add_child(settings)
-	var credits := UITheme.button(tr("UI_CREDITS"), 18)
+	settings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(settings)
+	var credits := UITheme.button(tr("UI_CREDITS"), 22)
 	credits.pressed.connect(func(): SceneRouter.goto("credits"))
-	col.add_child(credits)
+	credits.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(credits)
 	var perf := UITheme.button(tr("UI_PERF_TEST"), 18)
 	perf.pressed.connect(func(): SceneRouter.goto("perf_test"))
-	col.add_child(perf)
+	perf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(perf)
 
 	var version := UITheme.label(_version_text(), 14, UITheme.MUTED)
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)

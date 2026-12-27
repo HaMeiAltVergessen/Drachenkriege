@@ -6,7 +6,7 @@ extends Resource
 
 @export var id: String = ""
 @export var panels: Array[CutscenePanel] = []
-## AudioManager music key; "" keeps the current track.
+## AudioManager music key; "" = the general story track.
 @export var music_key: String = ""
 
 

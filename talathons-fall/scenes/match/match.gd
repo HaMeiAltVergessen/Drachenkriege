@@ -96,7 +96,7 @@ func _ready() -> void:
 	InputRouter.tapped.connect(_on_tap)
 	InputRouter.long_pressed.connect(_on_long_press)
 	Settings.changed.connect(_on_settings_changed)
-	AudioManager.play_music(ws.music_key)
+	_play_music(ws.music_key)
 	if not ws.tutorial.is_empty() and Settings.show_hints:
 		_start_tutorial()   # always at 1x
 	else:
@@ -409,7 +409,10 @@ func _build_hud() -> void:
 		for b in buildings:
 			if not sim.allowed_buildings.is_empty() and b.id not in sim.allowed_buildings:
 				continue
-			var tex: Texture2D = b.texture if b.texture != null else (PlaceholderArt.token_of(b.unit) if b is BarracksData and b.unit != null else _swatch(b.color))
+			var art := ArtLookup.building(b)
+			if art == null:
+				art = b.texture
+			var tex: Texture2D = art if art != null else (PlaceholderArt.token_of(b.unit) if b is BarracksData and b.unit != null else _swatch(b.color))
 			cards.add_child(_make_card(b.id, tr(b.name_key), tex, b.cost, { "kind": "building", "id": b.id, "data": b }, false))
 
 	# Selection panel (right)
@@ -728,7 +731,7 @@ func _toast_text(text: String, secs := 1.8) -> void:
 
 
 func _flash_lives() -> void:
-	AudioManager.play_sfx("hit")
+	AudioManager.play_sfx("debuff")
 	FX.punch(_lives_label, 1.35)
 
 
@@ -738,6 +741,7 @@ func _on_wave_started(i: int) -> void:
 	if wave.announce_key != "":
 		text += "\n" + tr(wave.announce_key)
 	_toast_text(text, 2.5)
+	AudioManager.play_sfx("taunt")
 
 
 func _add_boss_bar(u: SimUnit) -> void:
@@ -765,9 +769,15 @@ func _size_boss_bars() -> void:
 		_bosses[u]["name"].add_theme_font_size_override("font_size", 20 if n <= 2 else 16)
 
 
+# Bosses of act 3 have their own track.
+func _play_music(key: String) -> void:
+	AudioManager.play_music("finale" if key == "boss" and ws.act == 3 else key, ws.faction_id)
+
+
 func _on_boss_spawned(u: SimUnit) -> void:
 	_add_boss_bar(u)
-	AudioManager.play_music("boss")
+	_play_music("boss")
+	AudioManager.play_sfx("summon_rare")
 	_toast_text(tr("UI_BOSS_INCOMING") % tr(u.data.name_key), 3.0)
 
 
@@ -904,6 +914,7 @@ func _on_ended(victory: bool) -> void:
 	ended = true
 	_set_card({})
 	_select(null)
+	AudioManager.stop_music()
 	AudioManager.play_sfx("victory" if victory else "defeat")
 	var rewards := {}
 	if not quicktest:
@@ -945,6 +956,8 @@ func _show_end(victory: bool, rewards: Dictionary) -> void:
 			vb.add_child(UITheme.label(tr("UI_NEW_HERO") % tr(ContentDB.get_hero(rewards["new_hero"]).name_key), 22, UITheme.ACCENT))
 		if rewards.get("level_up", false):
 			vb.add_child(UITheme.label(tr("UI_STORY_LEVEL_UP") % GameState.story_level(ws.faction_id), 20, UITheme.GOOD))
+		if not rewards.get("items", []).is_empty():
+			AudioManager.play_sfx("loot")
 		for inst in rewards.get("items", []):
 			var tpl := GameState.item_template(inst)
 			if tpl != null:
