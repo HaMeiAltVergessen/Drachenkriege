@@ -24,6 +24,8 @@ func _ready() -> void:
 
 
 func is_full() -> bool:
+	if OS.has_feature(DEMO_FEATURE):
+		return false   # tester demo: always ends after act 1 (M15 adds the purchase)
 	return _full or OS.has_feature(FULL_FEATURE)
 
 

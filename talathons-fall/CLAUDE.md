@@ -7,18 +7,18 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 ## Ordner
 | Pfad | Inhalt |
 |---|---|
-| `scripts/autoload/` | `ContentDB`, `GameState`, `SaveManager`, `SceneRouter`, `Settings`, `AudioManager` |
+| `scripts/autoload/` | `ContentDB`, `GameState`, `SaveManager` (3 Plätze), `Unlock` (Profil: Kaufstatus, letzter Platz), `SceneRouter`, `Settings`, `AudioManager` |
 | `scripts/input/` | `InputRouter` (Autoload): Tap / Long-Press / Pan / Pinch aus Touch **und** Maus |
 | `scripts/resources/` | Resource-Klassen (`HeroData`, `UnitData`, `TowerData`, `BarracksData`, `MapLayout`, `WaveSet`, …) |
 | `scripts/match/` | `MatchSim` (headless Kampfregeln), `Targeting`, `SimUnit`, `SimBuilding`, `IsoGrid`, Darstellung (`UnitVisual`, …) |
 | `scripts/meta/` | reine Meta-Mathematik (`Progression`, `Idle`) |
-| `scripts/ui/` | `UITheme`, `FX`, `DialogBox`, `PlaceholderArt` (prozedurale Token für Einheiten ohne Bild) |
+| `scripts/ui/` | `UITheme`, `FX`, `DialogBox`, `PlaceholderArt` (prozedurale Token für Einheiten ohne Bild), `ArtLookup` (Bilder per Dateiname), `SettingsPanel` (Menü und Pause) |
 | `scenes/<name>/` | je Szene `<name>.tscn` + `<name>.gd`; UI wird im Code gebaut (`UITheme`) |
 | `data/<typ>/` | **Content als `.tres`** — wird von `ContentDB` per Ordner-Scan geladen, nie im Code gebaut |
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) und `wave_gen.gd` (deterministische Wellen), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
@@ -34,6 +34,11 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Einheiten-Darstellung über `UnitVisual`: Standbild + Tweens, automatisch `SpriteFrames`, sobald hinterlegt.
 - Eingaben nur über `InputRouter`-Signale, keine verstreuten `Input.*`-Abfragen.
 - Save ist versioniertes JSON (`SaveManager.VERSION`); jede Formatänderung bekommt einen Schritt in `_migrate()`.
+- Dateien in `user://` nur über `SafeFile` schreiben (temporär → `.bak` → umbenennen). Kaufstatus nie im Spielstand, immer `Unlock.is_full()` fragen.
+- Zurück-Taste und App im Hintergrund laufen zentral über `SceneRouter`: Szenen setzen `back_key` oder haben `on_back()` / `on_app_paused()`. Fenster über `UITheme.overlay()` schließt die Zurück-Taste zuerst.
+- Epilog: eine Szene, `CutscenePanel.if_faction` / `if_side` filtert die Bilder nach gewählter Seite. Die Chronik zeigt nur, was in `seen_dialogs` steht.
+- Bilder und Musik: Datei mit dem richtigen Namen ablegen genügt (`ASSETS.md`, `MUSIC.md`), Datei geht vor Platzhalter. Musik-Key + Fraktion geht vor dem allgemeinen Key.
+- Ein Boss in der Warteschlange beschwört erst neu, wenn seine Diener weg sind (sonst Patt).
 - `MatchSim.dispose()` beim Verlassen des Matches aufrufen (bricht Referenzzyklen).
 - Wirtschaft je Feldzug: `GameState` hält die Felder des aktiven Feldzugs, die übrigen liegen in `wallets` (`switch_faction`).
 - Bosse, Siegbedingungen, Gast-Helden und Tutorial-Schritte sind Daten (`BossPhase`/`BossAbility`, `WaveSet.victory`, `WaveSet.guest_heroes`, `TutorialStep` + `TutorialRunner`).
@@ -60,7 +65,9 @@ REPORT=bericht.txt bash tests/run_tests.sh   # zusätzlich Balance-Bericht speic
 "E:/Godot/Godot_v4.4-stable_win64_console.exe" --headless --path . res://tests/match_test.tscn
 ```
 Suiten: `match_test` (Kampfregeln), `meta_test` (Ökonomie/Progression), `save_test`, `content_loc_test`, `campaign_test` (Layouts, Wellen-Generator, Kampagnen-Verdrahtung), `content_sim_test` (Probelauf jeder Karte + Roster-Probe = Balance-Bericht),
-`validator_test` (Editor-Validierung), `scene_harness` (jede Szene instanziiert), `loc_test.gd` (Script-Modus).
+`story_test` (Epilog, Chronik, Musik- und Bild-Suche), `validator_test` (Editor-Validierung), `scene_harness` (jede Szene instanziiert), `loc_test.gd` (Script-Modus).
+Balance auf drei Schwierigkeiten mit Ökonomie je Akt: `OUT=<ordner> bash tests/balance_report.sh [easy] [normal] [hard]` (etwa 80 s).
+Tester-Builds: Presets `Windows Demo`, `Windows Vollversion`, `Android Demo`, `Android Vollversion` (`--export-debug "<Preset>" <Pfad>`), Merkmale `demo_version` / `full_version`.
 Jede neue Mechanik bekommt einen Headless-Test. Tests schreiben nie in den echten Spielstand.
 
 Nach neuen/umbenannten Assets einmal `--headless --import` laufen lassen. Platzhalter-Content neu erzeugen:
@@ -71,5 +78,5 @@ Gegner erzeugen: `--headless --script res://tools/gen_enemies.gd` (überschreibt
 Bei leerem Projekt: `gen_campaign` (Helden) → `gen_enemies` (Bosse) → `gen_campaign` (Karten mit diesen Bossen). Neue Szene: Eintrag in `campaign_story.gd` + Texte `CS_<ID>_<n>`.
 
 ## Performance-Budget
-Noch nicht gemessen (🧑 misst auf dem alten Android-Testgerät mit `scenes/perf_test`). Bis dahin: Zielwert
+PC (RTX 4050, 27.12.2026): 120 Gegner mit 60 FPS, langsamste 5 % 57 FPS, Regeln 2,7 ms. Handy noch offen (🧑 Hauptmenü → Performance-Test → Messlauf). Bis dahin: Zielwert
 ≤ 120 gleichzeitige Einheiten bei 60 FPS auf PC; das Handy-Ergebnis hier eintragen.
