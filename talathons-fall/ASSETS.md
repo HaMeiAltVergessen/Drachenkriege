@@ -34,7 +34,7 @@ Echte Animationen bleiben möglich: `SpriteFrames` mit `idle`, `walk`, `attack` 
 
 ## Ablage: Datei hinlegen genügt ✅
 Das Spiel sucht Bilder über Ordner und Dateinamen (`ArtLookup`). PNG, WebP oder JPG in den Ordner legen, Godot einmal öffnen, fertig.
-Eine Datei geht immer vor den Platzhalter. **Was noch fehlt, steht in `docs/ART_LIST.md`**; neu erzeugen mit
+Eine Datei geht immer vor den Platzhalter. **Was noch fehlt, steht nach Relevanz sortiert in `docs/ART_LIST.md`** (oben Nano Banana, unten Blender); neu erzeugen mit
 `--headless --script res://tools/art_report.gd`.
 
 | Was | Pfad | Zusätze |
