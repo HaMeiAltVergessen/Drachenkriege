@@ -22,7 +22,7 @@ Bitte dazu notieren: Gerät, Schwierigkeit, Karte (Name reicht), Versionsnummer 
 
 ## Checkliste für Sebastian
 **Handy**
-- [ ] Hauptmenü → Performance-Test → **Messlauf**. Nach 35 Sekunden steht eine Tabelle da: abfotografieren oder einfügen (liegt in der Zwischenablage).
+- [ ] Hauptmenü → Performance-Test → **Messlauf**. Nach 45 Sekunden steht eine Tabelle da: abfotografieren oder einfügen (liegt in der Zwischenablage). Wichtig sind die Zeit je Bild (Ziel bei 120 Gegnern: unter 16,7 ms) und „MB Bilder“.
 - [ ] Zurück-Taste: im Match Pause, in Menüs eine Ebene zurück, im Hauptmenü Rückfrage.
 - [ ] Mitten im Match auf den Startbildschirm und zurück: Das Match ist pausiert.
 - [ ] Sind Knöpfe und Texte groß genug? Sonst Einstellungen → Oberflächengröße.

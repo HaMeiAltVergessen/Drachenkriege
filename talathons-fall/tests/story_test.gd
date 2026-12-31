@@ -16,6 +16,7 @@ func _run() -> void:
 	_borrowed_art()
 	_standing()
 	_maps()
+	_forget()
 
 
 func _finish(fid: String, side: int) -> void:
@@ -367,3 +368,15 @@ func _check_looks(pic: Texture2D, other: Texture2D) -> void:
 	var seen := [world._look_of(imp), world._look_of(imp), world._look_of(imp), world._look_of(imp)]
 	expect_eq(seen, [pic, other, other, pic], "units on the field take turns")
 	world.free()
+
+
+# Pictures are let go of when a scene full of them is left; what is missing stays known.
+func _forget() -> void:
+	ArtLookup._cache.clear()
+	ArtLookup.find("res://assets/units/heroes/nobody")
+	MatchWorld._preload_unit(ContentDB.get_unit("drc_dragon_woman"), {})
+	expect(ArtLookup._cache.get(ArtLookup.ENEMIES + "drc_dragon_woman_form") != null, "a boss brings her other shape along")
+	var ref: WeakRef = weakref(ArtLookup._cache[ArtLookup.ENEMIES + "drc_dragon_woman_form"])
+	ArtLookup.forget()
+	expect(ref.get_ref() == null, "the memory is free again")
+	expect(ArtLookup._cache.has("res://assets/units/heroes/nobody"), "missing files are not searched again")

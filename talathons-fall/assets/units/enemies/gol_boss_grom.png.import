@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/gol_boss_grom.png-3c8d8c07889edbb67cb8797ec8f
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

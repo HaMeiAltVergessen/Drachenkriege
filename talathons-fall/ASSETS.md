@@ -28,6 +28,10 @@ Rohbilder nach `art_source/raw/`, Zeile in `tools/import_art.gd` eintragen (Quel
 --headless --import
 --headless --script res://tools/art_report.gd                          # docs/ART_LIST.md neu
 ```
+
+**Kompression:** Neue Bilder werden als WebP mit Qualität 0,9 importiert (Voreinstellung in `project.godot`). Das spart etwa drei Viertel der Dateigröße, vergrößert ist kein
+Unterschied zu sehen. Die Originale im Ordner bleiben verlustfrei. Bildspeicher im Spiel spart das nicht: Ein Bild mit 512 × 512 belegt dort immer 1,4 MB. Deshalb nichts größer anlegen als nötig.
+
 Geschnitten wird oben, weil Nano Banana gern erfundene Signaturen an den unteren Rand malt.
 
 **Karten** (`MAPS` in `import_art.gd`) landen als `assets/ui/map_<fraktion>` in der Basis. Eine Feldzugkarte je Akt nimmt `ActData.map_texture`, sonst

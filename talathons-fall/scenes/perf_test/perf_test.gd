@@ -1,11 +1,15 @@
 # Performance measurement (M1/M3): streams N enemies over the longest layout,
 # optionally with a defended line (heroes, barracks, towers) so blocking and
 # combat cost is included. Shows FPS, unit count and sim time per frame.
-# "Measure" runs fixed stages with a defended line and shows a table to photograph or
-# copy; "-- --measure" on the command line does the same, prints it and quits.
+# "Measure" runs fixed stages with a defended line, without the screen's frame limit, and shows
+# a table to photograph or copy; "-- --measure" on the command line does the same, prints it
+# and quits. The last stage mixes real figures and sets everybody on fire (many numbers).
 extends Node2D
 
-const STAGES := [30, 60, 90, 120]
+const STAGES := [30, 60, 90, 120, 120]
+## Stage with mixed figures and fire.
+const MIXED_STAGE := 4
+const MIXED := ["myr_myrk", "gol_clan_warrior", "gol_spear_thrower", "gol_berserker", "gol_hall_guard", "gol_ice_spirit"]
 const WARMUP := 2.5
 const MEASURE := 6.0
 const RESULT_PATH := "user://perf_result.txt"
@@ -14,6 +18,7 @@ const LAYOUT := "layout_a1_03"
 
 var _sim: MatchSim
 var _world: MatchWorld
+var _clock := SimClock.new()
 var _target := 60
 var _label: Label
 var _sim_ms := 0.0
@@ -24,6 +29,9 @@ var _stage_time := 0.0
 var _frames: PackedFloat32Array = []
 var _sims: PackedFloat32Array = []
 var _rows: PackedStringArray = []
+var _draws := 0
+var _mixed := 0
+var _vsync := DisplayServer.VSYNC_ENABLED
 var _result: Label
 
 
@@ -112,6 +120,8 @@ func _restart() -> void:
 
 
 func _start_measure() -> void:
+	_vsync = DisplayServer.window_get_vsync_mode()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	_defended = true
 	_rows = ["%s · %s · %s · v%s" % [OS.get_name(), OS.get_model_name(), RenderingServer.get_video_adapter_name(),
 		ProjectSettings.get_setting("application/config/version", "")]]
@@ -122,6 +132,7 @@ func _start_measure() -> void:
 func _begin_stage() -> void:
 	_target = STAGES[_stage]
 	_stage_time = 0.0
+	_draws = 0
 	_frames.clear()
 	_sims.clear()
 	_restart()
@@ -135,7 +146,9 @@ func _measure_frame(delta: float, sim_ms: float) -> void:
 	if _stage_time < WARMUP:
 		return
 	_frames.append(delta)
-	_sims.append(sim_ms)
+	_draws = maxi(_draws, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	if sim_ms >= 0.0:   # cost of a rule step, not of the many frames without one
+		_sims.append(sim_ms)
 	if _stage_time < WARMUP + MEASURE:
 		return
 	_frames.sort()
@@ -149,12 +162,15 @@ func _measure_frame(delta: float, sim_ms: float) -> void:
 	var sim := 0.0
 	for s in _sims:
 		sim += s
-	_rows.append(tr("UI_PERF_ROW") % [_target, _frames.size() / sum, slow_n / slow, sim / _sims.size()])
+	var name_ := str(_target) + ("+" if _stage == MIXED_STAGE else "")
+	_rows.append(tr("UI_PERF_ROW") % [name_, 1000.0 * sum / _frames.size(), 1000.0 * slow / slow_n, sim / maxi(1, _sims.size()), _draws,
+		int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0), int(Performance.get_monitor(Performance.OBJECT_COUNT))])
 	_stage += 1
 	if _stage < STAGES.size():
 		_begin_stage()
 		return
 	_stage = -1
+	DisplayServer.window_set_vsync_mode(_vsync)
 	_result.text = "\n".join(_rows)
 	var file := FileAccess.open(RESULT_PATH, FileAccess.WRITE)
 	if file != null:
@@ -171,20 +187,39 @@ func _process(delta: float) -> void:
 	# keep the enemy count at the target: spawn a few per frame along both ends
 	var spawn := mini(_target - enemies, 4)
 	for i in maxi(0, spawn):
-		var u := _sim.spawn_enemy(_enemy)
+		var u := _sim.spawn_enemy(_next_enemy())
 		if u != null:
 			u.progress = randf() * 3.0
 			u.pos = MatchSim.path_point(u.path, u.progress)
+			if _stage == MIXED_STAGE:
+				u.max_hp *= 20.0
+				u.hp = u.max_hp
+				u.burn_dps = 5.0
+				u.burn_left = 60.0
 	var t0 := Time.get_ticks_usec()
-	_sim.step(delta)
+	_clock.add(delta)
+	var stepped := false
+	while _clock.take():
+		_sim.step(SimClock.STEP)
+		stepped = true
+	_world.alpha = _clock.alpha()
 	var sim_ms := (Time.get_ticks_usec() - t0) / 1000.0
 	_sim_ms = lerpf(_sim_ms, sim_ms, 0.1)
 	if _stage >= 0:
-		_measure_frame(delta, sim_ms)
+		_measure_frame(delta, sim_ms if stepped else -1.0)
 	_label.text = "FPS %d   %s %d/%d   sim %.2f ms   %s" % [Engine.get_frames_per_second(), tr("UI_UNITS"),
 		_sim.units.size(), _target, _sim_ms, OS.get_name()]
 
 
+func _next_enemy() -> UnitData:
+	if _stage != MIXED_STAGE:
+		return _enemy
+	_mixed += 1
+	return ContentDB.get_unit(MIXED[_mixed % MIXED.size()])
+
+
 func _exit_tree() -> void:
+	if _stage >= 0:
+		DisplayServer.window_set_vsync_mode(_vsync)
 	if _sim != null:
 		_sim.dispose()

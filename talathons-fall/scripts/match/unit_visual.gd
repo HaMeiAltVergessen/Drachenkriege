@@ -18,6 +18,14 @@ const FIGURE_SIZE := 128.0
 const FOOT := 96.0 / 512.0
 const FIGURE_HEIGHT := 96.0
 
+## White shapes for everything flat around a unit, coloured when drawn. One picture for all of
+## them keeps a unit at two draw calls. Cells of 128 px: disc, ring with fill, thin ring, plain.
+const MARKS := preload("res://assets/ui/unit_marks.svg")
+const MARK_RADIUS := 58.0
+const DISC := 0
+const RING := 1
+const THIN_RING := 2
+
 static var _material: ShaderMaterial
 
 var ring_color := Color.WHITE
@@ -41,6 +49,7 @@ func setup(texture: Texture2D, frames: SpriteFrames, ring: Color, mult := 1.0, s
 	ring_color = ring
 	size_mult = mult
 	_standing = standing and texture != null and frames == null
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_body = Node2D.new()
 	_body.position = _rest()
 	add_child(_body)
@@ -70,7 +79,7 @@ func _rest() -> Vector2:
 # Mask and pivot of the picture. Figures turn and scale around their feet.
 func _place_sprite() -> void:
 	_sprite.material = null if _standing else _token_material()
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if _standing else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if _standing else CanvasItem.TEXTURE_FILTER_LINEAR
 	var tex := _sprite.texture
 	_sprite.offset = Vector2(0, tex.get_width() * FOOT - tex.get_height() * 0.5) if _standing else Vector2.ZERO
 
@@ -206,7 +215,7 @@ func _draw() -> void:
 	var r := TOKEN_SIZE * 0.5 * size_mult
 	# ground shadow (iso ellipse)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, r * 0.8, Color(0, 0, 0, 0.35))
+	_mark(DISC, Vector2.ZERO, r * 0.8, Color(0, 0, 0, 0.35))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if _standing:
 		_draw_standing()
@@ -214,7 +223,7 @@ func _draw() -> void:
 	var center := Vector2(0, -LIFT * size_mult)
 	if selected:
 		draw_arc(center, r + 7.0, 0.0, TAU, 48, Color(1, 1, 1, 0.9), 3.0)
-	draw_arc(center, r + 1.5, 0.0, TAU, 48, ring_color, 4.0)
+	_mark(THIN_RING, center, r + 1.5, ring_color)
 	if charge >= 0.0:
 		draw_arc(center, r + 5.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(charge, 0.0, 1.0), 32, Color(0.55, 0.85, 1.0), 3.0)
 	_draw_hp(center.y - r - 12.0)
@@ -224,8 +233,7 @@ func _draw() -> void:
 func _draw_standing() -> void:
 	var r := 30.0 * size_mult
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, r, Color(ring_color, 0.16))
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(ring_color, 0.9), 4.0)
+	_mark(RING, Vector2.ZERO, r, ring_color)
 	if selected:
 		draw_arc(Vector2.ZERO, r + 8.0, 0.0, TAU, 48, Color(1, 1, 1, 0.9), 4.0)
 	if charge >= 0.0:
@@ -237,6 +245,15 @@ func _draw_standing() -> void:
 func _draw_hp(top: float) -> void:
 	if show_hp and hp_ratio < 0.999:
 		var w := 56.0 * size_mult
-		draw_rect(Rect2(-w * 0.5 - 1, top - 1, w + 2, 8), Color(0, 0, 0, 0.7))
+		_bar(Rect2(-w * 0.5 - 1, top - 1, w + 2, 8), Color(0, 0, 0, 0.7))
 		var col := Color(0.35, 0.85, 0.35) if hp_ratio > 0.5 else (Color(0.95, 0.8, 0.25) if hp_ratio > 0.25 else Color(0.95, 0.3, 0.25))
-		draw_rect(Rect2(-w * 0.5, top, w * hp_ratio, 6), col)
+		_bar(Rect2(-w * 0.5, top, w * hp_ratio, 6), col)
+
+
+func _mark(cell: int, center: Vector2, radius: float, color: Color) -> void:
+	var half := radius * 64.0 / MARK_RADIUS
+	draw_texture_rect_region(MARKS, Rect2(center - Vector2(half, half), Vector2(half, half) * 2.0), Rect2(cell * 128.0, 0, 128, 128), color)
+
+
+func _bar(rect: Rect2, color: Color) -> void:
+	draw_texture_rect_region(MARKS, rect, Rect2(432, 48, 32, 32), color)

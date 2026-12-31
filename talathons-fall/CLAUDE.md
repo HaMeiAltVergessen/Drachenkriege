@@ -10,7 +10,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 | `scripts/autoload/` | `ContentDB`, `GameState`, `SaveManager` (3 Plätze), `Unlock` (Profil: Kaufstatus, letzter Platz), `SceneRouter`, `Settings`, `AudioManager` (Musik, Umgebung, Effekte) |
 | `scripts/input/` | `InputRouter` (Autoload): Tap / Long-Press / Pan / Pinch aus Touch **und** Maus |
 | `scripts/resources/` | Resource-Klassen (`HeroData`, `UnitData`, `TowerData`, `BarracksData`, `MapLayout`, `WaveSet`, …) |
-| `scripts/match/` | `MatchSim` (headless Kampfregeln), `Targeting`, `SimUnit`, `SimBuilding`, `IsoGrid`, Darstellung (`UnitVisual`, …) |
+| `scripts/match/` | `MatchSim` (headless Kampfregeln), `Targeting`, `SimUnit`, `SimBuilding`, `IsoGrid`, `SimClock` (fester Takt), Darstellung (`UnitVisual`, `NumberLayer`, …) |
 | `scripts/meta/` | reine Meta-Mathematik (`Progression`, `Idle`), `Score` (welches Stück und welcher Klang wann läuft, Ersatzketten) |
 | `scripts/ui/` | `UITheme`, `FX`, `DialogBox`, `PlaceholderArt` (prozedurale Token für Einheiten ohne Bild), `ArtLookup` (Bilder per Dateiname), `SettingsPanel` (Menü und Pause) |
 | `scenes/<name>/` | je Szene `<name>.tscn` + `<name>.gd`; UI wird im Code gebaut (`UITheme`) |
@@ -93,5 +93,11 @@ Gegner erzeugen: `--headless --script res://tools/gen_enemies.gd` (überschreibt
 Bei leerem Projekt: `gen_campaign` (Helden) → `gen_enemies` (Bosse) → `gen_campaign` (Karten mit diesen Bossen). Neue Szene: Eintrag in `campaign_story.gd` + Texte `CS_<ID>_<n>`.
 
 ## Performance-Budget
-PC (RTX 4050, 27.12.2026): 120 Gegner mit 60 FPS, langsamste 5 % 57 FPS, Regeln 2,7 ms. Handy noch offen (🧑 Hauptmenü → Performance-Test → Messlauf). Bis dahin: Zielwert
+PC (RTX 4050, 31.12.2026, Messlauf ohne Bildschirmgrenze): 120 Gegner rund 2 ms je Bild (vorher 5,7), 120 gemischte mit Brand und Zahlen 2,1 bis 2,3 ms (vorher 9,3);
+ein Regelschritt 1,4 bzw. 1,8 ms (vorher 1,8 bzw. 2,6), 321 Zeichenaufrufe (vorher 582 bzw. rund 1150). Handy noch offen (🧑 Hauptmenü → Performance-Test → Messlauf). Bis dahin: Zielwert
 ≤ 120 gleichzeitige Einheiten bei 60 FPS auf PC; das Handy-Ergebnis hier eintragen.
+- Regeln laufen nur in festen Schritten von 1/30 s (`SimClock`), nie mit dem Bildtakt; `MatchWorld` zeichnet dazwischen über `SimUnit.prev_pos` und `alpha`.
+- `alive_enemies()` / `alive_defenders()` geben geteilte Listen zurück: nur lesen. Wer `alive` oder `side` ändert, geht über `_remove` / `_add_unit`.
+- Zahlen über Einheiten nur über `NumberLayer`, Ringe und Balken aus `unit_marks.svg` (ein Bild = wenige Zeichenaufrufe), keine `Label` je Treffer.
+- Neue Quellen für Einheiten (Beschwörung, Verwandlung …) in `MatchWorld.preload_art` ergänzen, sonst lädt das Bild mitten im Kampf.
+- `ArtLookup.forget()` gibt Bilder beim Wechsel in und aus bilderreichen Szenen frei (`SceneRouter._PICTURE_SCENES`).

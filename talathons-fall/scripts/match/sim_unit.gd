@@ -40,6 +40,8 @@ var standing := 0.0
 
 ## Grid-space position (float); `cell` is the home tile for defenders.
 var pos := Vector2.ZERO
+## Where it stood one rule step ago (MatchWorld draws the way in between).
+var prev_pos := Vector2.ZERO
 var cell := Vector2i.ZERO
 var path: MapPath
 var progress := 0.0
@@ -56,8 +58,6 @@ var leak_damage := 1
 var bounty := 0
 ## Barracks this troop belongs to.
 var home: SimBuilding = null
-## Last thing this unit attacked (for visuals).
-var last_target: Object = null
 
 # --- Bosses ---
 ## Index into UnitData.boss_phases (-1 = no boss skills).

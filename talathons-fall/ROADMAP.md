@@ -205,6 +205,8 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
   Ergebnis: Leicht und Normal 94 von 94, Schwer 62 von 94 (Bot spielt mit akt-typischer Ausrüstung, ohne Truppenausbau und Tränke). Heilung kostet 0,08 statt 0,1 Gold je HP. Dünn bleibt Azar Akt 2, Material ist reichlich da.
 - [x] 🤖 **12.8 Leistung und Builds**: fester Messlauf, Demo und Vollversion für Windows und Android, `docs/PLAYTEST.md`.
 - [x] 🤖 EN-Lokalisierung aller Entwürfe (schon in M9–M11 mitgeschrieben), Loc-Test grün.
+- [x] 🤖 **12.9 Leistungspause (31.12.2026)**: Regeln im festen Takt, schnellere Warteschlange, Zahlen und Ringe gebündelt, Bilder vor dem Kampf geladen und danach freigegeben, Speicherleck gefallener Einheiten behoben, Bilddateien um drei Viertel kleiner. Messwerte in `CLAUDE.md`.
+  - 💡 Später: 32-Bit-Teil der Android-Datei weglassen (rund 27 MB), wenn das Testhandy 64 Bit hat · Demo ohne Inhalte der Vollversion (vor der öffentlichen Demo) · Bilder im Grafikspeicher komprimieren, nur falls das Handy knapp wird · Musikformat festlegen, bevor viele Suno-Stücke kommen · Release-Builds und `rcedit` (M15).
 - [ ] 🧑 Performance auf dem **alten Android-Testgerät** messen (Hauptmenü → Leistungstest).
 - [ ] 🧑 Playtest auf PC und Handy nach `docs/PLAYTEST.md`, Texte korrigieren; Demo an Tester:innen geben.
 - *Done:* Alle drei Feldzüge samt Epilog sind spielbar, alle Tests sind grün, die Builds laufen auf PC und dem Testgerät.

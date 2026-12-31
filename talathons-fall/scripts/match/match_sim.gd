@@ -99,6 +99,11 @@ var troop_mults: Dictionary = {}
 
 var _spawn_queue: Array = []   # [{ "t": float, "unit": UnitData, "path": int }]
 var _uid := 0
+# Living units per side, rebuilt after somebody came or went. Always a new array: whoever is
+# walking through the old one is not disturbed.
+var _enemies: Array[SimUnit] = []
+var _defenders: Array[SimUnit] = []
+var _lists_stale := true
 
 # --- Endless map (the rift) ---
 ## Blessing id -> level.
@@ -168,6 +173,8 @@ func step(dt: float) -> void:
 	if phase == Phase.ENDED or dt <= 0.0:
 		return
 	time += dt
+	for u in units:
+		u.prev_pos = u.pos
 	resource = minf(float(ws.resource_cap), resource + ws.resource_regen * (1.0 + mod(Enums.BlessingEffect.REGEN)) * dt)
 	if phase == Phase.RUNNING:
 		survive_left = maxf(0.0, survive_left - dt)
@@ -185,20 +192,31 @@ func resource_int() -> int:
 	return int(floor(resource))
 
 
+## Read only (shared).
 func alive_enemies() -> Array[SimUnit]:
-	var out: Array[SimUnit] = []
-	for u in units:
-		if u.alive and u.side == Enums.Side.ENEMY:
-			out.append(u)
-	return out
+	if _lists_stale:
+		_rebuild_lists()
+	return _enemies
 
 
+## Read only (shared).
 func alive_defenders() -> Array[SimUnit]:
-	var out: Array[SimUnit] = []
+	if _lists_stale:
+		_rebuild_lists()
+	return _defenders
+
+
+func _rebuild_lists() -> void:
+	_enemies = [] as Array[SimUnit]
+	_defenders = [] as Array[SimUnit]
 	for u in units:
-		if u.alive and u.is_player():
-			out.append(u)
-	return out
+		if not u.alive:
+			continue
+		if u.side == Enums.Side.ENEMY:
+			_enemies.append(u)
+		else:
+			_defenders.append(u)
+	_lists_stale = false
 
 
 ## Endless maps always have one more.
@@ -687,7 +705,6 @@ func _tick_buildings(dt: float) -> void:
 			if target == null:
 				continue
 			b.cooldown = b.attack_interval() / (1.0 + 0.5 * mod(Enums.BlessingEffect.TOWERS))
-			b.last_target = target
 			_hit(b, target, b.attack())
 			if t.splash_radius > 0.0:
 				for e in enemies:
@@ -768,7 +785,6 @@ func _tick_units(dt: float) -> void:
 				continue
 		if target != null and e.cooldown <= 0.0:
 			e.cooldown = e.attack_interval
-			e.last_target = target
 			_hit(e, target, e.effective_attack())
 
 	for u in defenders:
@@ -778,13 +794,11 @@ func _tick_units(dt: float) -> void:
 			var ally := Targeting.heal_target(u, alive_defenders())
 			if ally != null:
 				u.cooldown = u.attack_interval
-				u.last_target = ally
 				_heal(u, ally, u.effective_attack())
 			continue
 		var t := Targeting.defender_target(u, alive_enemies(), rules)
 		if t != null:
 			u.cooldown = u.attack_interval
-			u.last_target = t
 			var form := u.form
 			var dealt := _hit(u, t, u.effective_attack())
 			var splash: float = u.data.splash_radius if u.kind == SimUnit.Kind.HERO else 0.0
@@ -817,6 +831,10 @@ func _assign_blocks() -> void:
 			enemies.append(e)
 	if blockers.is_empty():
 		return
+	var line := {}   # see _line_ahead
+	for f in alive_enemies():
+		if f.blocked_by != null or f.queued_at != null:
+			_join_line(line, f)
 	# front-most first: it takes a freed slot, and queues chain backwards in one pass
 	enemies.sort_custom(func(a: SimUnit, b: SimUnit): return a.progress > b.progress)
 	for e in enemies:
@@ -831,30 +849,44 @@ func _assign_blocks() -> void:
 				e.queued_at = null
 				e.blocked_by = b
 				b.blocking.append(e)
+				_join_line(line, e)
 				break
 			if b.holds_line and holder == null:
 				holder = b
 		if e.blocked_by != null or e.queued_at != null:
 			continue
 		if holder == null:
-			holder = _line_ahead(e)
+			holder = _line_ahead(line, e)
 		e.queued_at = holder
+		if holder != null:
+			_join_line(line, e)
+
+
+# Held and waiting enemies by path and stretch of QUEUE_GAP, so that nobody has to search all units.
+func _join_line(line: Dictionary, f: SimUnit) -> void:
+	var stretches: Dictionary = line.get_or_add(f.path, {})
+	stretches.get_or_add(int(floor(f.progress / QUEUE_GAP)), []).append(f)
 
 
 # The line-holder whose queue `e` runs into: a held or waiting enemy just ahead on the same path.
-func _line_ahead(e: SimUnit) -> SimUnit:
-	if e.path == null:
+# Of several the one that came first counts.
+func _line_ahead(line: Dictionary, e: SimUnit) -> SimUnit:
+	if e.path == null or not line.has(e.path):
 		return null
-	for f in units:
-		if f == e or not f.alive or f.side != Enums.Side.ENEMY or f.path != e.path:
-			continue
-		var gap := f.progress - e.progress
-		if gap < 0.0 or gap >= QUEUE_GAP:
-			continue
-		var holder: SimUnit = f.queued_at if f.queued_at != null else f.blocked_by
-		if holder != null and holder.holds_line and not holder.can_take(e):
-			return holder
-	return null
+	var stretches: Dictionary = line[e.path]
+	var at := int(floor(e.progress / QUEUE_GAP))
+	var first: SimUnit = null
+	var found: SimUnit = null
+	for i in [at, at + 1]:
+		for f: SimUnit in stretches.get(i, []):
+			var gap := f.progress - e.progress
+			if f == e or gap < 0.0 or gap >= QUEUE_GAP or (first != null and f.uid > first.uid):
+				continue
+			var holder: SimUnit = f.queued_at if f.queued_at != null else f.blocked_by
+			if holder != null and holder.holds_line and not holder.can_take(e):
+				first = f
+				found = holder
+	return found
 
 
 func _move(e: SimUnit, dt: float) -> void:
@@ -987,6 +1019,7 @@ func _remove(u: SimUnit, reason: String) -> void:
 	if not u.alive:
 		return
 	u.alive = false
+	_lists_stale = true
 	for e in u.blocking:
 		if e.blocked_by == u:
 			e.blocked_by = null
@@ -1097,13 +1130,14 @@ func dispose() -> void:
 		u.blocked_by = null
 		u.queued_at = null
 		u.home = null
-		u.last_target = null
 	for b in buildings:
 		b.squad.clear()
-		b.last_target = null
 	for id in heroes:
 		heroes[id]["unit"] = null
 	units.clear()
+	_lists_stale = true
+	_enemies = [] as Array[SimUnit]
+	_defenders = [] as Array[SimUnit]
 	buildings.clear()
 	_spawn_queue.clear()
 
@@ -1553,5 +1587,7 @@ func _make_unit(data: UnitData, kind: int, side: int, mult: float) -> SimUnit:
 func _add_unit(u: SimUnit) -> void:
 	_uid += 1
 	u.uid = _uid
+	u.prev_pos = u.pos
 	units.append(u)
+	_lists_stale = true
 	unit_spawned.emit(u)

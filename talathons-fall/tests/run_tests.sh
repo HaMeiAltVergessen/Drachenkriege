@@ -39,8 +39,9 @@ fail=0
 for name in "${names[@]}"; do
 	log="$out/$name.log"
 	ok=$(grep -oE '[A-Z_]+_OK' "$log" | tail -1)
-	# A script that does not compile never reports OK, whatever its exit code.
-	if [ "$(cat "$out/$name.code")" != 0 ] || [ -z "$ok" ]; then
+	# A script that does not compile never reports OK, whatever its exit code; one that breaks off
+	# in the middle of a check still does, so script errors count as well.
+	if [ "$(cat "$out/$name.code")" != 0 ] || [ -z "$ok" ] || grep -q "SCRIPT ERROR" "$log"; then
 		echo "FAIL $name (exit $(cat "$out/$name.code"))"
 		grep -E "CHECK FAILED|MISSING|SCRIPT ERROR|Parse Error|_FAILED" -A1 "$log" | awk '!seen[$0]++' | head -30; fail=1
 	else

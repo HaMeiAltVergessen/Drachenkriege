@@ -30,6 +30,13 @@ const VARIANTS := ["_b", "_c", "_d"]
 static var _cache := {}   # path without extension -> Texture2D or null
 
 
+## Lets go of all pictures (what is missing stays known). Whatever is on screen keeps its own.
+static func forget() -> void:
+	for base in _cache.keys():
+		if _cache[base] != null:
+			_cache.erase(base)
+
+
 static func find(base: String) -> Texture2D:
 	if not _cache.has(base):
 		_cache[base] = null

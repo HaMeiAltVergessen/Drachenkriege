@@ -2,13 +2,13 @@
 # from InputRouter: tap = select/deploy, long-press = retreat hero.
 extends Node2D
 
-const STEP := 1.0 / 30.0
 const QUICKTEST_CFG := "user://quicktest.cfg"
 
 var ws: WaveSet
 var sim: MatchSim
 var world: MatchWorld
 var speed := 1.0
+var clock := SimClock.new()
 var paused := false
 var ended := false
 var quicktest := false
@@ -79,6 +79,10 @@ func _ready() -> void:
 		GameState.start_rift()
 	for bid in ContentDB.barracks:
 		sim.troop_mults[bid] = GameState.troop_mult(bid)
+	var buildings := []
+	for f in ContentDB.factions_of(ws):
+		buildings.append_array((f.towers + f.barracks).filter(func(b): return sim.allowed_buildings.is_empty() or b.id in sim.allowed_buildings))
+	MatchWorld.preload_art(sim, buildings)
 	world = MatchWorld.new()
 	add_child(world)
 	world.start(sim)
@@ -233,11 +237,10 @@ func _process(delta: float) -> void:
 		tut.update(sim)
 		_place_hint_arrow()
 	if not paused and not ended and not (tut != null and tut.wants_pause()):
-		var remaining := delta * speed
-		while remaining > 0.0001 and not paused:   # a story or a blessing stops the clock at once
-			var dt := minf(STEP, remaining)
-			sim.step(dt)
-			remaining -= dt
+		clock.add(delta, speed)
+		while not paused and clock.take():   # a story or a blessing stops the clock at once
+			sim.step(SimClock.STEP)
+		world.alpha = clock.alpha()
 	_update_hud()
 
 
@@ -326,10 +329,11 @@ func _demolish(b: SimBuilding, btn: Button) -> void:
 	if not btn.has_meta("armed"):
 		btn.set_meta("armed", true)
 		btn.text = tr("UI_DEMOLISH_SURE")
-		get_tree().create_timer(3.0).timeout.connect(func():
-			if is_instance_valid(btn):
-				btn.remove_meta("armed")
-				_update_selection_panel())
+		var tw := btn.create_tween()   # ends with the button
+		tw.tween_interval(3.0)
+		tw.tween_callback(func():
+			btn.remove_meta("armed")
+			_update_selection_panel())
 		return
 	if not b.alive or sim.phase == MatchSim.Phase.ENDED:
 		return

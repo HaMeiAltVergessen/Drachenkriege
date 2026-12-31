@@ -8,6 +8,7 @@ signal finished
 
 var _dialog: DialogData
 var _index := 0
+var _done := false
 
 var _portrait: TextureRect
 var _speaker: Label
@@ -79,6 +80,7 @@ func _ready() -> void:
 func play(dialog: DialogData) -> void:
 	_dialog = dialog
 	_index = 0
+	_done = false
 	if is_node_ready():
 		_show_line()
 
@@ -95,6 +97,8 @@ func _show_line() -> void:
 
 
 func _advance() -> void:
+	if _done:
+		return
 	AudioManager.play_sfx("dialog_advance")
 	_index += 1
 	if _index >= _dialog.lines.size():
@@ -109,4 +113,7 @@ func _on_panel_input(event: InputEvent) -> void:
 
 
 func _finish() -> void:
+	if _done:   # two taps in one frame must not skip the next dialog
+		return
+	_done = true
 	finished.emit()

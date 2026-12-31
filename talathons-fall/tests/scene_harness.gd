@@ -30,6 +30,7 @@ func _run() -> void:
 		await _try_scene(SceneRouter.SCENES[key], key)
 	await _back_key()
 	await _endgame()
+	await _leads_on()
 
 
 # Overlays close one by one, then the header's target is next.
@@ -137,3 +138,19 @@ func _endgame() -> void:
 	expect_eq(c._list.get_children().filter(func(x): return not x.is_queued_for_deletion()).size(), 2, "the chronicle lists what was seen")
 	c.queue_free()
 	await get_tree().process_frame
+
+
+# A scene that leads on right away (nothing to show) asks while the fade still runs.
+func _leads_on() -> void:
+	get_tree().current_scene = null   # the router must not free this test
+	GameState.pending_cutscenes = [] as Array[CutsceneData]
+	GameState.after_cutscene = "credits"
+	SceneRouter.goto("cutscene")
+	for i in 200:
+		await get_tree().create_timer(0.02).timeout
+		if SceneRouter.current_key == "credits" and not SceneRouter._transitioning:
+			break
+	expect_eq(SceneRouter.current_key, "credits", "the request during the fade is not lost")
+	expect(get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("credits"), "and the scene is there")
+	if get_tree().current_scene != null:
+		get_tree().current_scene.queue_free()

@@ -49,6 +49,8 @@ enabled=PackedStringArray("res://addons/talathon_editor/plugin.cfg")
 [importer_defaults]
 
 texture={
+"compress/lossy_quality": 0.9,
+"compress/mode": 1,
 "mipmaps/generate": true
 }
 

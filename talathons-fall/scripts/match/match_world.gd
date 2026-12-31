@@ -11,8 +11,13 @@ const RING_BOSS := Color(0.75, 0.20, 0.85)
 var sim: MatchSim
 var map: MapView
 var entities: Node2D
+var numbers: NumberLayer
 var camera: MatchCamera
 var popups := true
+## 0..1 between the last two rule steps (SimClock.alpha).
+var alpha := 1.0
+## Longer ways within one step are leaps (grid units): the figure appears there at once.
+const LEAP_DIST := 0.4
 var unit_visuals: Dictionary = {}       # SimUnit -> UnitVisual
 var _looks_shown := {}   # unit id -> how many have appeared, for units with several pictures
 var building_visuals: Dictionary = {}   # SimBuilding -> BuildingVisual
@@ -28,6 +33,49 @@ static func skin_for(ws: WaveSet) -> TileSet:
 	return f.tileset if f != null else null
 
 
+# Loads every picture this match may show, so that nothing has to be read from disk mid-fight.
+# ArtLookup keeps them until the match is left.
+static func preload_art(p_sim: MatchSim, buildings: Array) -> void:
+	var done := {}
+	var ws := p_sim.ws
+	for w in ws.waves:
+		for g in w.groups:
+			_preload_unit(g.unit, done)
+	if ws.endless:
+		var roster := ContentDB.get_roster(ws.enemy_faction_id)
+		for u in (roster.all_units() if roster != null else []) + ws.endless_bosses:
+			_preload_unit(u, done)
+	_preload_unit(ws.spirit_melee, done)
+	_preload_unit(ws.spirit_ranged, done)
+	for id in p_sim.heroes:
+		PlaceholderArt.token_of(p_sim.heroes[id]["data"])
+		for ab in p_sim.heroes[id]["abilities"]:
+			_preload_unit(ab.summon_unit, done)
+	for b in buildings:
+		for level in range(1, b.upgrades.size() + 2):
+			ArtLookup.building(b, level)
+		if b is BarracksData:
+			_preload_unit(b.unit, done)
+		elif b.ability != null:
+			_preload_unit(b.ability.summon_unit, done)
+
+
+# A unit and everything it may turn into, call or leave behind.
+static func _preload_unit(u: UnitData, done: Dictionary) -> void:
+	if u == null or done.has(u):
+		return
+	done[u] = true
+	PlaceholderArt.token_of(u)
+	ArtLookup.variants(u)
+	for t in u.traits:
+		_preload_unit(t.spawn, done)
+	for ph in u.boss_phases:
+		if ph.form_token != null or ph.form_scale > 0.0:
+			ArtLookup.unit(u, "_form")
+		for ab in ph.abilities:
+			_preload_unit(ab.summon_unit, done)
+
+
 func start(p_sim: MatchSim) -> void:
 	sim = p_sim
 	map = MapView.new()
@@ -36,6 +84,8 @@ func start(p_sim: MatchSim) -> void:
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
 	add_child(entities)
+	numbers = NumberLayer.new()
+	add_child(numbers)
 	camera = MatchCamera.new()
 	add_child(camera)
 	camera.make_current()
@@ -59,7 +109,8 @@ func _process(_delta: float) -> void:
 		var v: UnitVisual = unit_visuals[u]
 		if not is_instance_valid(v):
 			continue
-		var target := map.grid.to_world(u.pos)
+		var at: Vector2 = u.pos if u.prev_pos.distance_squared_to(u.pos) > LEAP_DIST * LEAP_DIST else u.prev_pos.lerp(u.pos, alpha)
+		var target := map.grid.to_world(at)
 		var dx := target.x - v.position.x
 		v.moving = v.position.distance_squared_to(target) > 0.01
 		if v.moving:
@@ -132,7 +183,7 @@ func _on_trait(u: SimUnit, t: UnitTrait) -> void:
 			AudioManager.play_sfx("berserk")
 			v.flash(Color(2.0, 0.4, 0.3))
 			if popups:
-				FX.popup(entities, v.global_position + Vector2(0, -90), tr("UI_TRAIT_BERSERK"), Color(1.0, 0.4, 0.3))
+				numbers.add(v.position + Vector2(-16, -69), tr("UI_TRAIT_BERSERK"), Color(1.0, 0.4, 0.3))
 		Enums.TraitKind.HEAL_AURA, Enums.TraitKind.RAISE_DEAD:
 			if t.kind == Enums.TraitKind.RAISE_DEAD:
 				AudioManager.play_sfx("raise_dead")
@@ -209,7 +260,7 @@ func _on_attacked(attacker: Object, target: Object, amount: float, is_heal: bool
 		AudioManager.play_sfx(Score.hit(attacker), 0.15, -10.0)
 	if popups and tv != null and amount >= 1.0:
 		var col := Color(0.5, 1.0, 0.55) if is_heal else (Color(1.0, 0.45, 0.4) if target is SimUnit and target.is_player() else Color(1, 1, 1))
-		FX.popup(entities, tv.global_position + Vector2(randf_range(-10, 10), -70), ("+" if is_heal else "") + str(int(round(amount))), col)
+		numbers.add(tv.position + Vector2(randf_range(-26, -6), -49), ("+" if is_heal else "") + str(int(round(amount))), col)
 
 
 func _on_building_added(b: SimBuilding) -> void:

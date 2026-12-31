@@ -52,6 +52,10 @@ func _run() -> void:
 	_test_fire_spirits()
 	_test_player_fire()
 	_test_guests_arrive()
+	_test_fallen_are_freed()
+	_test_clock()
+	_test_line_ahead()
+	_test_unit_lists()
 	for s in _sims:
 		s.dispose()
 
@@ -1413,3 +1417,95 @@ func _test_guests_arrive() -> void:
 	s.call_next_wave()
 	expect_eq(came, ["l"], "he arrives with his wave")
 	expect(s.deploy_hero("l", Vector2i(8, 2)) != null, "and can be deployed at once, even without resource")
+
+
+# Two opponents that both fall must not keep each other in memory.
+func _test_fallen_are_freed() -> void:
+	var s := _open_match([_hero("a", Enums.Placement.PATH)])
+	var hero: SimUnit = s.deploy_hero("a", Vector2i(5, 2))
+	var foe := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100000))
+	foe.progress = 5.0
+	foe.pos = MatchSim.path_point(foe.path, 5.0)
+	for i in 100:
+		s.step(DT)
+	expect(foe.hp < foe.max_hp and hero.hp < hero.max_hp, "both have struck")
+	var refs := [weakref(hero), weakref(foe)]
+	s._kill(foe)
+	s._kill(hero)
+	s.step(DT)
+	hero = null
+	foe = null
+	expect(refs[0].get_ref() == null and refs[1].get_ref() == null, "the fallen are freed")
+
+
+func _test_clock() -> void:
+	for fps in [30, 60, 144]:
+		var c := SimClock.new()
+		var steps := 0
+		for i in fps * 10:
+			c.add(1.0 / fps)
+			while c.take():
+				steps += 1
+		expect(absi(steps - 300) <= 1, "30 steps a second at %d FPS (got %d in 10 s)" % [fps, steps])
+	var fast := SimClock.new()
+	var n := 0
+	fast.add(5.0, 2.0)
+	while fast.take():
+		n += 1
+	expect_eq(n, 6, "a hitch of five seconds costs six steps at 2x, not 300")
+	fast.add(0.01)
+	expect(absf(fast.alpha() - 0.3) < 0.01, "alpha is the share of the next step")
+
+
+# The quick search must find exactly what a look at every unit finds.
+func _test_line_ahead() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var hits := 0
+	for run in 40:
+		var ws := _ws()
+		ws.layout.deploy_path_cells.append(Vector2i(4, 2))
+		var s := _open_match([_hero("a", Enums.Placement.PATH), _hero("b", Enums.Placement.PATH)], ws)
+		var heroes := [s.deploy_hero("a", Vector2i(4, 2)), s.deploy_hero("b", Vector2i(5, 2))]
+		for h in heroes:
+			h.holds_line = true
+			h.block_capacity = 1
+			var held := s.spawn_enemy(_unit(Enums.TargetClass.MELEE))
+			held.progress = float(h.cell.x)
+			held.blocked_by = h
+			h.blocking.append(held)
+		for i in 20:
+			var e := s.spawn_enemy(_unit(Enums.TargetClass.MELEE))
+			e.progress = snappedf(rng.randf_range(2.0, 6.0), 0.125)
+			if rng.randf() < 0.4:
+				e.queued_at = heroes[rng.randi() % 2]
+		var line := {}
+		for f in s.alive_enemies():
+			if f.blocked_by != null or f.queued_at != null:
+				s._join_line(line, f)
+		for e in s.alive_enemies():
+			var want: SimUnit = null
+			for f in s.units:
+				var gap := f.progress - e.progress
+				if f == e or f.side != Enums.Side.ENEMY or f.path != e.path or gap < 0.0 or gap >= MatchSim.QUEUE_GAP:
+					continue
+				var holder := f.queued_at if f.queued_at != null else f.blocked_by
+				if holder != null and holder.holds_line and not holder.can_take(e):
+					want = holder
+					break
+			hits += int(want != null)
+			if s._line_ahead(line, e) != want:
+				expect(false, "same line-holder as the full search (run %d)" % run)
+				return
+	expect(hits > 100, "the comparison met enough queues (%d)" % hits)
+
+
+func _test_unit_lists() -> void:
+	var s := _open_match([])
+	var a := s.spawn_enemy(_unit(Enums.TargetClass.MELEE))
+	var before := s.alive_enemies()
+	s.spawn_enemy(_unit(Enums.TargetClass.MELEE))
+	expect_eq(before.size(), 1, "a list somebody is walking through stays as it was")
+	expect_eq(s.alive_enemies().size(), 2, "the next one knows the newcomer")
+	s._remove(a, "died")
+	expect_eq(s.alive_enemies().size(), 1, "and who is gone")

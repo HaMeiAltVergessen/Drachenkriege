@@ -21,7 +21,6 @@ var burn_tick := 0.0
 var cooldown := 0.0
 ## Ability charge 0..1.
 var charge := 0.0
-var last_target: Object = null
 
 # Barracks
 var rally := Vector2i.ZERO

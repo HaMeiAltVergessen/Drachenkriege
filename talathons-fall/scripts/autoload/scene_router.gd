@@ -27,6 +27,10 @@ const EPILOGUE_ID := "epilogue"
 const RITUAL_INTRO_PATH := "res://data/cutscenes/ritual_intro.tres"
 const EPILOGUE_PATH := "res://data/cutscenes/epilogue.tres"
 
+# Scenes that show many or large pictures: these are freed before and after. The menus in
+# between keep theirs, otherwise every way back to the base would load all faces again.
+const _PICTURE_SCENES := ["match", "cutscene", "bestiary", "chronicle"]
+
 const FADE_TIME := 0.22
 
 # Background music per scene (AudioManager key, with the campaign's own track where it has
@@ -49,6 +53,8 @@ const _SCENE_MUSIC := {
 # Fade overlay lives on the autoload so it survives change_scene_to_file.
 var _fade_rect: ColorRect
 var _transitioning := false
+## A scene that leads on right away asks while the fade still runs: done afterwards.
+var _waiting := ""
 var current_key := "boot"
 var previous_key := ""
 ## Where the back key leads; set by UITheme.header, "" = nowhere.
@@ -72,13 +78,14 @@ func goto(key: String) -> void:
 		push_error("Unknown scene key: %s" % key)
 		return
 	if _transitioning:
+		_waiting = key
 		return
 	if key != current_key:
 		previous_key = current_key
 	current_key = key
 	AudioManager.play_sfx("scene_transition")
 	_play_scene_audio(key)
-	_change(SCENES[key])
+	_change(SCENES[key], key in _PICTURE_SCENES or previous_key in _PICTURE_SCENES)
 
 
 # "base" stands for the track of the current campaign; the rift is heard from afar.
@@ -194,16 +201,23 @@ func play_cutscenes(list: Array[CutsceneData], then_key: String) -> void:
 	goto("cutscene")
 
 
-func _change(path: String) -> void:
+func _change(path: String, forget_pictures := false) -> void:
 	_transitioning = true
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	await _fade(1.0)
 	back_key = ""
+	_waiting = ""   # from here on only the new scene may ask
+	if forget_pictures:
+		ArtLookup.forget()
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
 	await _fade(0.0)
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_transitioning = false
+	if _waiting != "":
+		var next := _waiting
+		_waiting = ""
+		goto(next)
 
 
 func _fade(target_alpha: float) -> void:
