@@ -84,7 +84,9 @@ Vorlagen zum Hochladen liegen in `docs/motifs/` (erzeugt von `tools/gen_motifs.g
 
 **Wo sie wiederkehren:** Lorin in `main_theme`, `boss_lorin`, `epilogue`, `end_zireal_chaos`, `song_credits`. Illya in `song_goldagath` und ihren beiden Enden. Ardavan in seinen beiden Enden.
 
-## 5. Drei erfundene Sprachen 💡
+## 5. Drei erfundene Sprachen ✅
+✅ Die vier fertigen Lieder bleiben in diesen Sprachen. 26 weitere Stücke haben deutsche Texte in `LYRICS.md`, die Sebastian in seine eigenen Fantasiesprachen umwandelt.
+
 Fantasie mit vertrautem Klang, keine echten Sprachen. Geschrieben wie gesprochen, damit Suno sie trifft. Namen und Rufe aus dem Roman bleiben, wie sie sind.
 
 | Sprache | Klang | Wörter |
@@ -110,6 +112,8 @@ Die Texte stehen auch im Spiel (Chronik → Musik). Wer hier eine Zeile ändert,
 Ein Mann summt allein im Dunkeln. Auf halber Strecke fällt ein einziger Ton um einen Halbton, und aus dem Summen wird die schwarze Sonne: tiefes Horn, Streicher, Männerchor. Am Ende ist nur noch das Summen da.
 
 **Rahmen:** 66 BPM · d-Moll · 2:45 · Motiv `lorin_zu_schwarzer_sonne`
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `main_theme`
 
 ```text
 Dark folk cinematic main theme, D minor, 66 BPM. Opens with a single weary low male voice humming a simple unresolved melody, very close, almost no reverb, faint wind. After one minute the same melody darkens: one note drops by a semitone, a deep sustained drone rises, low brass and bowed cellos take the tune very slowly, a distant wordless male choir swells like an eclipse. Heavy frame drum strokes far apart. Tragic, vast, ancient, not heroic. Ends by collapsing back to the lone humming voice. Raw organic instruments, tape warmth, dark oil painting mood, lots of silence.
@@ -143,6 +147,8 @@ Das Lied der Söldner gewinnt noch. Trommel und Drehleier vorn, das Blech der Ma
 
 **Rahmen:** 104 BPM · d-Moll · 2:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_zireal_1`
+
 ```text
 Instrumental dark medieval battle folk, D minor, 104 BPM, steady march. Buzzing hurdy-gurdy drone and riff in front, big rope-tensioned field drums, stomping boots, scraped fiddle, rough shawm. Muted low brass and one church bell stay in the background like a threat from above. Landsknecht mercenaries, mud, stubborn pride, rough humour. Gritty live ensemble, close and dry, steady energy suited for long battles, loopable, no long intro, no fade out.
 ```
@@ -157,6 +163,8 @@ Derselbe Marsch, aber das Blech übernimmt. Die Drehleier kämpft um ihren Platz
 
 **Rahmen:** 104 BPM · d-Moll · 2:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_zireal_2`
+
 ```text
 Instrumental dark battle march, D minor, 104 BPM. A folk band and a military brass section fight for the same tune: hurdy-gurdy, fiddle and field drums begin it, then cold heavy trombones, horns and church bells roll over them, stiff and too perfect. The hurdy-gurdy keeps breaking through, weaker each time. Snow, exhausted soldiers, a war nobody understands. Gritty folk below, imposing brass above, tense, unresolved, loopable, no fade out.
 ```
@@ -170,6 +178,8 @@ Instrumental dark battle march, D minor, 104 BPM. A folk band and a military bra
 Zweikampf. Klingen als Rhythmus, die Glocken schlagen jetzt im Takt.
 
 **Rahmen:** 126 BPM · d-Moll · 2:15 · Schleife
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_zireal`
 
 ```text
 Instrumental boss duel, dark medieval folk with orchestra, D minor, 126 BPM, driving 6/8. Ringing blade-like metal percussion, furious hurdy-gurdy ostinato, pounding field drums, stabbing low brass, church bells striking in rhythm, tremolo strings. One proud champion against exhausted friends. Aggressive, dangerous, clear pulse, short breaks of near silence before each new attack. Starts at full force immediately, loopable, no fade out.
@@ -266,6 +276,8 @@ Der monatliche Ansturm. Für die Leute an der Spalte ist das Arbeit, mit Rufen u
 
 **Rahmen:** 112 BPM · a-Moll · 2:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_goldagath_1`
+
 ```text
 Raw Nordic battle folk, A minor, 112 BPM. Huge skin drums played by many hands, growling throat singing used as a rhythm instrument, tagelharpa riff, short horn blasts, wordless shouts of a clan working together. Dry icy air, big gaps between the hits, no strings section. People who do this every month and laugh about it: fierce, physical, never pompous. Steady energy for long battles, loopable, starts right away, no fade out.
 ```
@@ -280,6 +292,8 @@ Zwei Fronten: Unter den Trommeln läuft der Marsch der Südländer mit, in einem
 
 **Rahmen:** 112 BPM · a-Moll · 2:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_goldagath_2`
+
 ```text
 Raw Nordic battle folk under pressure, A minor, 112 BPM. Large skin drums, throat singing and tagelharpa hold one rhythm while a foreign southern march of field drums and a thin hurdy-gurdy pushes against it from the side, slightly out of phase. A very deep sub drone creeps in from below and swallows single drum hits. Fighting on two fronts, tired, defiant, colder and heavier than before. No heroic melody, loopable, no fade out.
 ```
@@ -293,6 +307,8 @@ Raw Nordic battle folk under pressure, A minor, 112 BPM. Large skin drums, throa
 Thûr Dråck, der Zweikampf im Kreis. Der Clan steht drum herum und schlägt den Takt auf die Schilde.
 
 **Rahmen:** 120 BPM · a-Moll · 2:15 · Schleife
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_goldagath`
 
 ```text
 Nordic ritual duel music, A minor, 120 BPM. A ring of warriors beats axes on wooden shields, deep skin drums, menacing low throat singing, tagelharpa scraping in short aggressive strokes, a cracked war horn. Breath and stomps as percussion. Two people in a circle, one will not leave it. Tension rises in waves, then drops to shield beats alone before it hits again. Immediate start, loopable, no fade out.
@@ -389,6 +405,8 @@ Der Wall bricht. Heiße, schnelle Trommeln der Lebenden gegen den starren Schrit
 
 **Rahmen:** 116 BPM · e-phrygisch-dominant · 2:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_azar_1`
+
 ```text
 Instrumental desert battle music, E phrygian dominant, 116 BPM. Hot fast hand drums, darbuka and big frame drums, biting oud riff, shrill double-reed horn calls, clapping. Underneath a second rhythm: dull, stiff, perfectly even footsteps that never speed up, with a breathless low choir tone. The living play wildly, the dead simply walk. Heat, sand, burning walls, desperate courage. Strong pulse, loopable, starts immediately, no fade out.
 ```
@@ -403,6 +421,8 @@ Fremde Küste. Die Toten gehen über den Meeresgrund. Die Hitze fehlt, Wasser un
 
 **Rahmen:** 108 BPM · e-phrygisch · 2:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_azar_2`
+
 ```text
 Instrumental dark battle music, E phrygian, 108 BPM. Oud and frame drums from the desert sound lost in a cold sea fog: wet reverb, slow swells of low strings, creaking ship wood, muted bells. The even march of the dead has become louder and the hand drums have to play around it. A ney flute cries out in short phrases. Refugees on a foreign shore, few against many. Tense, driving, sorrowful, loopable, no fade out.
 ```
@@ -416,6 +436,8 @@ Instrumental dark battle music, E phrygian, 108 BPM. Oud and frame drums from th
 Die Alar kommen zu zwölft und lächeln. Schnell, elegant, mörderisch.
 
 **Rahmen:** 138 BPM · e-phrygisch-dominant · 2:15 · Schleife
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_azar`
 
 ```text
 Instrumental boss fight, desert ritual music, E phrygian dominant, 138 BPM, whirling 6/8. Razor-fast frame drums and darbuka, stabbing oud and qanun figures, blazing double-reed horns, metallic scrapes like curved swords, a breathless wordless male choir on one single note. Twelve riders in red silk, graceful and murderous. Sudden stops, then an even faster return. Starts at full speed, loopable, no fade out.
@@ -498,6 +520,8 @@ Geliehenes Licht. Alles ist sauber, alles ist im Takt, niemand singt. Nur Marsch
 
 **Rahmen:** 100 BPM · fis-Moll · 2:45 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_dark`
+
 ```text
 Instrumental cold ceremonial battle music, F sharp minor, 100 BPM, absolutely even march. Thousands of identical footsteps as percussion, glass harmonica, high pure wordless choir that never breathes and has no reverb, tubular bells, low brass in perfect unison. Beautiful, clean and wrong: an army with empty eyes under a cold golden light. No folk instruments, no human imperfection, no emotion. Slowly tightening, hypnotic, loopable, no fade out.
 ```
@@ -511,6 +535,8 @@ Instrumental cold ceremonial battle music, F sharp minor, 100 BPM, absolutely ev
 Glut. Instrumente aller drei Länder spielen zum ersten Mal zusammen, unordentlich und lebendig, darunter ein Drachenherz.
 
 **Rahmen:** 124 BPM · d-Moll · 2:45 · Schleife
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_chaos`
 
 ```text
 Instrumental wild ritual battle folk, D minor, 124 BPM. Hurdy-gurdy, tagelharpa and oud play together for the first time, untidy and burning, over massive heartbeat drums, growling low cellos and ember-like crackling percussion. Wordless shouts from different peoples. Bows scrape, skins nearly tear, the tempo pushes forward. Freedom that may burn the world down: ecstatic, dangerous, alive. Loopable, starts immediately, no fade out.
@@ -530,6 +556,8 @@ Instrumental wild ritual battle folk, D minor, 124 BPM. Hurdy-gurdy, tagelharpa 
 
 **Rahmen:** 118 BPM · d-Moll · 2:45 · Motiv `lorin_zu_schwarzer_sonne`
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_lorin`
+
 ```text
 Tragic boss battle, dark folk orchestra, D minor, 118 BPM. A weary male voice hums a simple tune for only a few seconds, then the same melody explodes as a roaring wordless male choir over heartbeat drums, blazing low strings, distorted hurdy-gurdy and heavy brass. In the middle everything drops away and the lone humming returns, off beat, almost laughing, before the fire comes back larger. Fighting a friend who could have won long ago. Enormous, sorrowful, frightening, loopable, no fade out.
 ```
@@ -543,6 +571,8 @@ Tragic boss battle, dark folk orchestra, D minor, 118 BPM. A weary male voice hu
 Erst ein Gottesdienst, dann bricht die Maske: Derselbe Choral, nur ist jetzt zu hören, was die ganze Zeit darunter war.
 
 **Rahmen:** 108 BPM · fis-Moll · 2:45
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_ascharam`
 
 ```text
 Boss battle in two faces, F sharp minor, 108 BPM. First half: majestic sacred hymn, radiant high wordless choir without breath, glass harmonica, bells, shining organ, too pure to trust. Then the mask cracks: the choir detunes, an immense sub-bass drone swallows the bells, the hymn continues backwards and black, wet scraping sounds, brutal slow drums. A god who was only ever a servant. Awe turning into horror, no folk instruments. Loopable, no fade out.
@@ -558,6 +588,8 @@ Ein Gebet, das zum Befehl wird. Ein alternder Junge auf einem Seidenkissen, und 
 
 **Rahmen:** 112 BPM · e-phrygisch-dominant · 2:45
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_harkim`
+
 ```text
 Boss battle, dark desert ritual, E phrygian dominant, 112 BPM. A gentle, almost childlike wordless male voice sings a short phrase, and thousands of dead voices repeat it in flat unison without breath. Each repetition is louder and closer. Huge frame drums, stiff marching pulse, oud figures that turn to scraping metal, deep glowing strings, low growl of a dragon shard beating like a second heart. Seductive, then merciless. Loopable, no fade out.
 ```
@@ -571,6 +603,8 @@ Boss battle, dark desert ritual, E phrygian dominant, 112 BPM. A gentle, almost 
 Eine Frau im Wasser, dann etwas sehr Großes. Kein Bösewicht, sondern jemand, der noch einmal sterben soll.
 
 **Rahmen:** 96 BPM · c-Moll · 2:45
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_leviathan`
 
 ```text
 Boss battle at sea, dark orchestral folk, C minor, 96 BPM, heavy swaying 6/8. A lonely wordless female voice over dark water, then the deep wakes: whale-like groans, colossal slow drums like waves against a cliff, glowing low strings, bass horns, ember crackle under water. The female voice stays above the storm, sorrowful, never evil. Vast scale, tidal rise and fall, majestic and tragic. Loopable, no fade out.
@@ -632,6 +666,8 @@ Jemand geht. Kein Schluchzen, sondern das Lied von jemandem, der danach das Lage
 
 **Rahmen:** 50 BPM · a-Moll · 2:45 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `farewell`
+
 ```text
 Instrumental dark folk elegy, A minor, 50 BPM. One solo fiddle with gut strings, raw and trembling, over a very low drone, later joined by a second fiddle that cannot quite follow. Sparse frame drum like slow footsteps in snow. Restrained grief, dignity, cold morning after a loss. Long silences, no choir, no swelling orchestra, no resolution at the end of the phrases. Loopable, quiet enough for dialogue, no fade out.
 ```
@@ -692,6 +728,8 @@ Die Glocken läuten drei Tage lang. Lorin fragt nach Befehlen.
 
 **Rahmen:** 63 BPM · fis-Moll · 2:15
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `end_zireal_dark`
+
 ```text
 Instrumental hollow victory, F sharp minor, 63 BPM. Great church bells ring in celebration, bright brass and a pure breathless choir hold a perfect festive chord that never moves. Under it a lone weary hurdy-gurdy tries to start an old drinking song and stops after a few notes, again and again, until it gives up. The bells go on without anyone. Grand, empty, devastating. Slow ending on one bell and a deep drone.
 ```
@@ -705,6 +743,8 @@ Instrumental hollow victory, F sharp minor, 63 BPM. Great church bells ring in c
 Am Ufer brennt ein Feuer. Hat jemand was zu essen? Vielleicht brennt morgen die Welt.
 
 **Rahmen:** 72 BPM · d-dorisch · 2:30 · Motiv `lorin_summen`
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `end_zireal_chaos`
 
 ```text
 Instrumental warm weary homecoming folk, D dorian, 72 BPM. Lute and hurdy-gurdy find their old crooked tavern tune again, tired hands, a hand drum on a knee, someone hums along with a low male voice. Far out on the water glows a deep, slow dragon heartbeat, friendly for now. Survivors around a fire by a fjord, too hungry to be solemn. Relief, humour, an uneasy horizon. Ends quietly with the humming alone.
@@ -720,6 +760,8 @@ Das oberste Feuer ist aus. Es gibt nichts mehr zu zählen.
 
 **Rahmen:** 44 BPM · a-Moll · 2:15 · Motiv `illya`
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `end_goldagath_dark`
+
 ```text
 Instrumental frozen elegy, A minor, 44 BPM. A bone flute plays a proud hall song far too slowly, note by note, as if nobody remembers the words. No fire, no drums, only wind in an empty ice hall and a deep black drone that rises until it covers the flute. For a moment a tagelharpa answers, then breaks off. Absolute loneliness of a queen who no longer feels cold. Ends in the drone and silence.
 ```
@@ -733,6 +775,8 @@ Instrumental frozen elegy, A minor, 44 BPM. A bone flute plays a proud hall song
 Sie geht ins Schwarze Wasser, ohne sich umzudrehen, und das Wasser beginnt zu dampfen.
 
 **Rahmen:** 80 BPM · a-Moll · 2:30 · Motiv `illya`
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `end_goldagath_chaos`
 
 ```text
 Instrumental Nordic descent, A minor, 80 BPM. Begins with one frame drum and footsteps, a proud tagelharpa theme rises with each step, throat singing and big drums join like a clan standing at the shore, glowing low strings beneath the water. At the peak everything sinks at once below the surface: muffled, warm, heartbeat only. Then a small lonely fiddle over embers. Defiant, heroic without triumph, open ending.
@@ -748,6 +792,8 @@ Der König ohne Herz lächelt. Zum Frühstück gibt es keine Witze mehr.
 
 **Rahmen:** 56 BPM · e-Moll · 2:15 · Motiv `ardavan`
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `end_azar_dark`
+
 ```text
 Instrumental desolate royal music, E minor, 56 BPM. A charming oud melody is played perfectly and without any feeling, over the even footsteps of the dead and a breathless golden choir. Where the tune used to smile there is now a missing note, a small hole in every phrase. Cold bells, no heat, no drum with human hands. Polite, empty, heartbreaking. The melody ends exactly in time, mid-sentence.
 ```
@@ -761,6 +807,8 @@ Instrumental desolate royal music, E minor, 56 BPM. A charming oud melody is pla
 Die Toten setzen sich hin und schließen die Augen. Am Morgen backt jemand Brot. Und in ihm flüstert etwas.
 
 **Rahmen:** 66 BPM · e-phrygisch, nach E-Dur öffnend · 2:30 · Motiv `ardavan`
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `end_azar_chaos`
 
 ```text
 Instrumental dawn after a long night, E, 66 BPM. A breath of ney flute, then oud and frame drum begin gently, as if a city wakes up; soft hand claps, small bells, warm low strings. For the first time the stiff pulse of the dead is gone and the music can breathe. Joy with wet eyes. Near the end a deep ember-like whisper answers the oud with its own melody, friendly and wrong. Ends open on that answer.
@@ -864,6 +912,8 @@ Hinab ohne Ende. Ein Puls, der nicht schneller wird und trotzdem näher kommt.
 
 **Rahmen:** 92 BPM · d, ohne Tongeschlecht · 3:30 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `battle_rift`
+
 ```text
 Instrumental hypnotic dark ritual battle music, D, 92 BPM. One deep steady pulse that never changes, layered frame drums that shift slowly against each other, low drone, distant fragments of hurdy-gurdy, tagelharpa and oud like echoes of older battles, breath and water. Very repetitive, trance-like, dark but not tiring, no big melody and no loud peaks, so it can play for twenty minutes. A descent without a floor. Seamless loop, no intro, no fade out.
 ```
@@ -878,6 +928,8 @@ Er vergisst nichts. Alte Feinde kommen zurück, und sie klingen fast wie damals.
 
 **Rahmen:** 112 BPM · d-Moll · 2:15 · Schleife
 
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `boss_rift`
+
 ```text
 Instrumental boss battle from a drowned memory, D minor, 112 BPM. War drums, brass and folk strings heard as if through black water, half reversed, then breaking the surface with full force. An enormous sub drone, a breathless choir, scraping ice, a rhythm that limps on purpose. Old enemies returning slightly wrong. Oppressive, powerful, relentless, short waves of clarity and drowning. Starts at full force, loopable, no fade out.
 ```
@@ -891,6 +943,8 @@ Instrumental boss battle from a drowned memory, D minor, 112 BPM. War drums, bra
 St. Ohmear fegt. Die Orgel ist verstimmt, seit ihr Herr versiegelt ist, und er spielt trotzdem jeden Tag.
 
 **Rahmen:** 46 BPM · g-Moll · 3:00 · Schleife
+
+**Gesungene Fassung:** `LYRICS.md`, Abschnitt `ritual`
 
 ```text
 Instrumental sacred music in a ruin, G minor, 46 BPM. An ancient pipe organ, wheezing and slightly out of tune, plays a solemn slow chorale with missing notes, a few very low monk-like voices hum without words, dust and stone falling far away, faint magical shimmer. An old wise priest with a dark aura who may not leave. Reverent, patient, uncanny, deep cathedral reverb with an open roof. Loopable, no drums, no fade out.

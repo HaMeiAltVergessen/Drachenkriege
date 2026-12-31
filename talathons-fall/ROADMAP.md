@@ -227,6 +227,9 @@ Die Balance der Feldzüge bleibt unangetastet.*
 - [x] 🤖 `MUSIC.md`: 40 Stücke mit Suno-Prompts, Klangregel, Motive, vier Lieder in erfundenen Sprachen. `SOUND.md`: 53 Effekte, 8 Umgebungen, Laute für 20 Figuren.
 - [x] 🤖 Anschluss: Musik je Feldzug, Akt, Seite, Szene und Boss, Wechsel mitten in Szenen, Umgebungen, Verhalten im Kampf, Treffer und Tode nach Art.
 - [x] 🤖 Musikraum in der Chronik, `docs/AUDIO_LIST.md`.
+- [x] 🤖 `LYRICS.md`: deutsche Texte und Gesangs-Prompts für 26 Stücke. Die vier fertigen Lieder bleiben.
+- [ ] 🧑 Texte laut lesen, korrigieren und in die Fantasiesprachen umwandeln.
+- [ ] 🤖 Umgewandelte Texte in die Chronik bringen (`text.csv`, `Score.SONGS`), 🔒-Stücke ohne Übersetzung.
 - [ ] 🧑 Welle 1 in Suno (20 Stücke), Reihenfolge in `MUSIC.md`. Läuft neben dem Playtest.
 - [ ] 🧑 Welle 2 (20 Stücke), Effekte und Stimmen nach `SOUND.md`.
 
