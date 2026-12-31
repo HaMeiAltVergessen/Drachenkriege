@@ -48,7 +48,8 @@ Blender-Figur gebracht. Ohne `--game` landet es nur zum Vergleich in `art_source
 --headless --script res://tools/import_figure.gd -- figuren/yskaria.png heroes/zir_mender [--game]
 ```
 
-Gemeinsame Bausteine je Volk: `lib/zirael.py` (Gebäude), `lib/soldier.py` (Heer), `lib/servant.py` (Diener des Lichts), `lib/demon.py` (Dämonen), `lib/slime.py` (Myrkur).
+Gemeinsame Bausteine je Volk: `lib/zirael.py` (Gebäude), `lib/soldier.py` (Heer), `lib/servant.py` (Diener des Lichts), `lib/demon.py` (Dämonen), `lib/slime.py` (Myrkur),
+`lib/clan.py` (Clans des Nordens: `build` zieht einen Krieger komplett an, dazu Äxte, Rund- und Setzschild, Fell). Mehrere Körper in einem Bild: Muster `figures/gol_ram_crew.py`.
 
 ## Maße
 | Was | Datei | Regel |

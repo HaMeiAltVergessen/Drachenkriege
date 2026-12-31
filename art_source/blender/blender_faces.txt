@@ -1,5 +1,13 @@
 units/enemies/drc_demon_lord
 units/enemies/drc_imp
+units/enemies/drc_leviathan
+units/enemies/gol_berserker
+units/enemies/gol_clan_warrior
+units/enemies/gol_cliff_jumper
+units/enemies/gol_hall_guard
+units/enemies/gol_ice_spirit
+units/enemies/gol_ram_crew
+units/enemies/gol_spear_thrower
 units/enemies/myr_colossus
 units/enemies/myr_gargoyle
 units/enemies/myr_hexer

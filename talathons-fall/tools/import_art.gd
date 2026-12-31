@@ -37,6 +37,13 @@ const PORTRAITS := {
 	"enemies/gol_boss_blutsonne_portrait": ["blutsonne.jpeg", 0.11, 0.0, 0.78],
 	"enemies/hrk_harkim_portrait": ["harkim.jpeg", 0.17, 0.05, 0.62],
 	"enemies/drc_makgorax_portrait": ["makgorax.jpeg", 0.355, 0.035, 0.275],
+	"heroes/zir_archer_portrait": ["kessa.jpeg", 0.20, 0.05, 0.62],
+	"heroes/gol_thora_portrait": ["thora.jpeg", 0.20, 0.05, 0.64],
+	"heroes/st_ohmear_portrait": ["st ohmear.jpeg", 0.22, 0.07, 0.56],
+	"enemies/drc_dragon_woman_portrait": ["frau vom insef.jpeg", 0.18, 0.05, 0.64],
+	"enemies/gol_boss_feuerkopf_portrait": ["feuerkopf.jpeg", 0.20, 0.05, 0.64],
+	"enemies/gol_boss_regin_portrait": ["regin skorrison.jpeg", 0.18, 0.05, 0.64],
+	"enemies/hrk_boss_prince_portrait": ["der prince.jpeg", 0.26, 0.04, 0.66],
 }
 
 ## Target below assets/ -> [raw picture, left edge, top edge, width] in pixels, always 16:9.

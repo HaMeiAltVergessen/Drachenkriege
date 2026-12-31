@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **84 von 346**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **113 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -21,7 +21,7 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | ✅ | `assets/units/heroes/zir_liliana_portrait.png` | Liliana | 36 |
 | ✅ | `assets/units/heroes/zir_etrusial_portrait.png` | Etrusial | 25 |
 | ✅ | `assets/units/heroes/zir_mender_portrait.png` | Yskaria | 9 |
-| – | `assets/units/heroes/zir_archer_portrait.png` | Kessa | 0 |
+| ✅ | `assets/units/heroes/zir_archer_portrait.png` | Kessa | 0 |
 
 ### Zirael Akt 2 und 3 (4)
 
@@ -29,8 +29,8 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 |---|---|---|---|
 | ✅ | `assets/units/heroes/gol_arnora_portrait.png` | Arnora | 16 |
 | ✅ | `assets/units/enemies/myr_ascharam_portrait.png` | Ascharam | 13 |
-| – | `assets/units/enemies/drc_dragon_woman_portrait.png` | Die Frau vom Ìsnef | 5 |
-| – | `assets/units/enemies/gol_boss_feuerkopf_portrait.png` | Feuerkopf | 2 |
+| ✅ | `assets/units/enemies/drc_dragon_woman_portrait.png` | Die Frau vom Ìsnef | 5 |
+| ✅ | `assets/units/enemies/gol_boss_feuerkopf_portrait.png` | Feuerkopf | 2 |
 
 ### Gol'dagath (8)
 
@@ -41,9 +41,9 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | ✅ | `assets/units/heroes/gol_reithur_portrait.png` | Reithur ej gor | 30 |
 | ✅ | `assets/units/heroes/gol_iskor_portrait.png` | Iskor Hvitur dautha | 24 |
 | ✅ | `assets/units/heroes/gol_fala_portrait.png` | Fala | 20 |
-| – | `assets/units/heroes/gol_thora_portrait.png` | Thora | 8 |
+| ✅ | `assets/units/heroes/gol_thora_portrait.png` | Thora | 8 |
 | ✅ | `assets/units/enemies/gol_boss_blutsonne_portrait.png` | Blutsonne | 6 |
-| – | `assets/units/enemies/gol_boss_regin_portrait.png` | Regin Skorrisson | 2 |
+| ✅ | `assets/units/enemies/gol_boss_regin_portrait.png` | Regin Skorrisson | 2 |
 
 ### Azar (9)
 
@@ -56,14 +56,14 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | ✅ | `assets/units/heroes/aza_kevthar_portrait.png` | Kevthar | 15 |
 | ✅ | `assets/units/heroes/aza_nadarin_portrait.png` | Nadarin | 14 |
 | ✅ | `assets/units/enemies/hrk_harkim_portrait.png` | Harkim | 11 |
-| – | `assets/units/enemies/hrk_boss_prince_portrait.png` | Der Prinz von Azar | 9 |
+| ✅ | `assets/units/enemies/hrk_boss_prince_portrait.png` | Der Prinz von Azar | 9 |
 | – | `assets/units/enemies/hrk_boss_sahir_portrait.png` | Sahir | 4 |
 
 ### Epilog und Schwellenwelt (1)
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/st_ohmear_portrait.png` | St. Ohmear | 7 |
+| ✅ | `assets/units/heroes/st_ohmear_portrait.png` | St. Ohmear | 7 |
 
 ## Schlüsselbilder der Zwischensequenzen (102 Stück, 16:9, mindestens 1280 × 720)
 
@@ -245,7 +245,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | ✅ | `assets/units/heroes/zir_bladesinger.png` | Egon Lund | 36 |
 | ✅ | `assets/units/heroes/zir_etrusial.png` | Etrusial | 25 |
 | ✅ | `assets/units/heroes/zir_mender.png` | Yskaria | 9 |
-| – | `assets/units/heroes/zir_archer.png` | Kessa | 0 |
+| ✅ | `assets/units/heroes/zir_archer.png` | Kessa | 0 |
 
 ### Gegner und Truppen (9 Modelle) (18)
 
@@ -288,26 +288,26 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Karten |
 |---|---|---|---|
-| – | `assets/units/enemies/gol_cliff_jumper.png` | Klippenspringer | 20 |
-| – | `assets/units/enemies/gol_cliff_jumper_portrait.png` | Klippenspringer | Gesicht |
-| – | `assets/units/enemies/gol_clan_warrior.png` | Clankrieger | 18 |
-| – | `assets/units/enemies/gol_clan_warrior_portrait.png` | Clankrieger | Gesicht |
-| – | `assets/units/enemies/gol_ice_spirit.png` | Eisgeist | 18 |
-| – | `assets/units/enemies/gol_ice_spirit_portrait.png` | Eisgeist | Gesicht |
-| – | `assets/units/enemies/gol_spear_thrower.png` | Speerwerfer | 18 |
-| – | `assets/units/enemies/gol_spear_thrower_portrait.png` | Speerwerfer | Gesicht |
+| ✅ | `assets/units/enemies/gol_cliff_jumper.png` | Klippenspringer | 20 |
+| ✅ | `assets/units/enemies/gol_cliff_jumper_portrait.png` | Klippenspringer | Gesicht |
+| ✅ | `assets/units/enemies/gol_clan_warrior.png` | Clankrieger | 18 |
+| ✅ | `assets/units/enemies/gol_clan_warrior_portrait.png` | Clankrieger | Gesicht |
+| ✅ | `assets/units/enemies/gol_ice_spirit.png` | Eisgeist | 18 |
+| ✅ | `assets/units/enemies/gol_ice_spirit_portrait.png` | Eisgeist | Gesicht |
+| ✅ | `assets/units/enemies/gol_spear_thrower.png` | Speerwerfer | 18 |
+| ✅ | `assets/units/enemies/gol_spear_thrower_portrait.png` | Speerwerfer | Gesicht |
 | ✅ | `assets/units/enemies/myr_myrk.png` | Myrk | 18 |
 | ✅ | `assets/units/enemies/myr_myrk_portrait.png` | Myrk | Gesicht |
-| – | `assets/units/enemies/gol_hall_guard.png` | Hallenwächter | 15 |
-| – | `assets/units/enemies/gol_hall_guard_portrait.png` | Hallenwächter | Gesicht |
-| – | `assets/units/enemies/gol_ram_crew.png` | Rammtrupp | 15 |
-| – | `assets/units/enemies/gol_ram_crew_portrait.png` | Rammtrupp | Gesicht |
+| ✅ | `assets/units/enemies/gol_hall_guard.png` | Hallenwächter | 15 |
+| ✅ | `assets/units/enemies/gol_hall_guard_portrait.png` | Hallenwächter | Gesicht |
+| ✅ | `assets/units/enemies/gol_ram_crew.png` | Rammtrupp | 15 |
+| ✅ | `assets/units/enemies/gol_ram_crew_portrait.png` | Rammtrupp | Gesicht |
 | – | `assets/units/enemies/myr_light_priest.png` | Lichtpriester | 15 |
 | – | `assets/units/enemies/myr_light_priest_portrait.png` | Lichtpriester | Gesicht |
 | – | `assets/units/enemies/myr_myrk_brood.png` | Myrk-Brut | 15 |
 | – | `assets/units/enemies/myr_myrk_brood_portrait.png` | Myrk-Brut | Gesicht |
-| – | `assets/units/enemies/gol_berserker.png` | Berserker | 13 |
-| – | `assets/units/enemies/gol_berserker_portrait.png` | Berserker | Gesicht |
+| ✅ | `assets/units/enemies/gol_berserker.png` | Berserker | 13 |
+| ✅ | `assets/units/enemies/gol_berserker_portrait.png` | Berserker | Gesicht |
 | – | `assets/units/enemies/myr_deep_myrk.png` | Tiefen-Myrk | 12 |
 | – | `assets/units/enemies/myr_deep_myrk_portrait.png` | Tiefen-Myrk | Gesicht |
 | – | `assets/units/enemies/drc_whelp.png` | Drachenkind | 11 |
@@ -338,17 +338,17 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/drc_hellhound_portrait.png` | Höllenhund | Gesicht |
 | – | `assets/units/enemies/zir_field_healer.png` | Feldheiler | 9 |
 | – | `assets/units/enemies/zir_field_healer_portrait.png` | Feldheiler | Gesicht |
-| – | `assets/units/enemies/drc_leviathan.png` | Leviathan | 3, Boss |
-| – | `assets/units/enemies/drc_leviathan_portrait.png` | Leviathan | Gesicht |
-| – | `assets/units/enemies/gol_boss_grom.png` | Grom | 3, Boss |
+| ✅ | `assets/units/enemies/drc_leviathan.png` | Leviathan | 3, Boss |
+| ✅ | `assets/units/enemies/drc_leviathan_portrait.png` | Leviathan | Gesicht |
+| ✅ | `assets/units/enemies/gol_boss_grom.png` | Grom | 3, Boss |
 | – | `assets/units/enemies/gol_boss_grom_portrait.png` | Grom | Gesicht |
 | ✅ | `assets/units/enemies/zir_boss_egon.png` | Egon Lund | 3, Boss |
 | – | `assets/units/enemies/zir_boss_egon_portrait.png` | Egon Lund | Gesicht |
 | ✅ | `assets/units/enemies/drc_boss_lorin.png` | Lorin Rin | 2, Boss |
 | – | `assets/units/enemies/drc_boss_lorin_portrait.png` | Lorin Rin | Gesicht |
-| – | `assets/units/enemies/drc_dragon_woman.png` | Die Frau vom Ìsnef | 1, Boss |
-| – | `assets/units/enemies/drc_dragon_woman_form.png` | Die Frau vom Ìsnef | Verwandlung |
-| – | `assets/units/enemies/gol_boss_feuerkopf.png` | Feuerkopf | 1, Boss |
+| ✅ | `assets/units/enemies/drc_dragon_woman.png` | Die Frau vom Ìsnef | 1, Boss |
+| ✅ | `assets/units/enemies/drc_dragon_woman_form.png` | Die Frau vom Ìsnef | Verwandlung |
+| ✅ | `assets/units/enemies/gol_boss_feuerkopf.png` | Feuerkopf | 1, Boss |
 | – | `assets/units/enemies/myr_ascharam.png` | Ascharam | 1, Boss |
 | – | `assets/units/enemies/myr_ascharam_form.png` | Ascharam | Verwandlung |
 | ✅ | `assets/units/enemies/myr_boss_etrusial.png` | Etrusial, die Waffe | 1, Boss |
@@ -378,7 +378,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
 | – | `assets/units/heroes/gol_illya.png` | Illya | 65 |
-| – | `assets/units/heroes/gol_grom.png` | Grom Schwarzwasser | 37 |
+| ✅ | `assets/units/heroes/gol_grom.png` | Grom Schwarzwasser | 37 |
 | – | `assets/units/heroes/gol_reithur.png` | Reithur ej gor | 30 |
 | – | `assets/units/heroes/gol_iskor.png` | Iskor Hvitur dautha | 24 |
 | – | `assets/units/heroes/gol_fala.png` | Fala | 20 |

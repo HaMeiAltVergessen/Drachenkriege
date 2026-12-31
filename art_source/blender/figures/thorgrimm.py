@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import ash
+import clan
 import corpse
 import gear
 import grasp
@@ -12,37 +13,10 @@ import person
 import surface
 import void
 import zirael
-from body import Strands
 from person import P
-from skin import unit
 
 FILES = {'units/heroes/zir_warden': 'held', 'units/enemies/zir_boss_thorgrimm': 'gegner'}
 PAINT = surface.brush(fine=('fell', 'kragen', 'brett', 'rand', 'niete'), quiet=('fell', 'kragen', 'fuge', 'niete'))
-
-
-def fur(k, name, joint, st, rows, arc, count, long, radius=0.015, seed=4):
-    """Fellbesatz: Buescheln, die von Ringen um ein Gelenk haengen; rows = (z, Radius x, Radius y)."""
-    rng = np.random.default_rng(seed)
-    roots = []
-    for z, rx, ry in rows:
-        for a in np.radians(np.linspace(arc[0], arc[1], count) + rng.normal(0, 3, count)):
-            roots.append((corpse.on(k, joint, (rx * math.cos(a), ry * math.sin(a), z + rng.normal(0, 0.008))), long * rng.uniform(0.7, 1.2), rng.random()))
-    return corpse.shreds(k, name, 'fell', roots, st, radius=radius, links=6, flat=0.75)
-
-
-def pelt(k, name, b, deep, long, gap=0.021, r=0.013, seed=6):
-    """Fellkragen auf der Haut der Schultern, bis `deep` unter den Halsansatz; liegt ueber dem Wams."""
-    rng = np.random.default_rng(seed)
-    x, y, z = b.v.T
-    neck = b.head_of('neck')[2]
-    root = b.roots((b.of['head'] < 0.2) & (z > neck - deep - 0.05 * np.cos(9 * y)) & (np.abs(y) < 0.25) & (z < neck + 0.05), gap)
-    n = b.n[b.near(root, 1)[0][:, 0]]
-    way = unit(n * 0.45 + [0, 0, -0.9] + np.stack([0 * n[:, 0], 0.7 * np.sign(root[:, 1]) * np.abs(n[:, 1]), 0 * n[:, 0]], 1) + rng.normal(0, 0.16, n.shape))
-    size = long * rng.uniform(0.7, 1.25, len(root))
-    t = np.linspace(0, 1, 6)[None, :, None]
-    p = root[:, None] + n[:, None] * (0.034 + 0.030 * np.sin(math.pi * t)) + way[:, None] * t * size[:, None, None]
-    w = np.repeat(b.weights(root), 6, 0)
-    return Strands(k, name, 'fell', lambda: b.deform(p.reshape(-1, 3), w).reshape(p.shape), r, flat=0.7, tip=0.2, taper=1.6)
 
 
 def build(k, variant):
@@ -90,12 +64,12 @@ def build(k, variant):
         front.line(k, 'borte', 'kante', np.stack([y * 0.16 * t, hips + 0.185 + 0.03 * t], 1), 0.008, tip=1.0)
     front.buckle(k, 'schnalle_r', 'kante', (-0.055, neck - 0.195), 45, wide=0.026, high=0.034)
     ash.drape(k, 'schurz', 'leder', ash.around(k, 'hips', 0.180, 0.205, 0.06, 0.0, arc=(-178, 178)), 0.34, st, rows=12, cols=40, rag=0.12, sway=0.02, tone=ash.folds(13, 0.0), out=0.02, seed=3)
-    fur(k, 'fellschurz', 'hips', st, [(0.065, 0.200, 0.225), (0.015, 0.205, 0.230)], (-180, 180), 120, 0.15, radius=0.009)
+    clan.fur(k, 'fellschurz', 'hips', st, [(0.065, 0.200, 0.225), (0.015, 0.205, 0.230)], (-180, 180), 120, 0.15, radius=0.009)
     k.ring('hips', 'leder', (0.005, 0, 0.095), 0.190, 0.028, line='guertel')
     k.box('hips', 'kante', (0.226, 0, 0.095), (0.016, 0.082, 0.078), bevel=0.006, line='schnalle')
     k.box('hips', 'leder', (0.232, 0, 0.095), (0.016, 0.048, 0.044), bevel=0.003, line='schnalle_i')
     # Fellkragen unter geschobenen Schulterplatten
-    gear.tint(pelt(k, 'kragen', b, 0.13, 0.10, gap=0.0125, r=0.0075), 8)
+    gear.tint(clan.pelt(k, 'kragen', b, 0.13, 0.10, gap=0.0125, r=0.0075), 8)
     for y in (-1, 1):  # Scheibenfibeln halten den Kragen
         k.ball('chest', 'stahl', (0.205, y * 0.150, 0.245), 0.050, scale=(0.35, 1, 1), line='fibel')
     for s, y in (('l', 1), ('r', -1)):
@@ -105,7 +79,7 @@ def build(k, variant):
                       line='geschiebe%d%s' % (i, s), trim='kante', trim_rows=(0,), trim_r=0.009)
         gear.rivets(k, 'arm_' + s, 'kante', -0.012, 0.124, 0.122, range(-150, 180, 40), 0.0085, (0, y * 0.018, 0), (y * -12, 0, 0))
         ash.plate(k, 'fore_' + s, 'stahl', [(-0.05, 0.076, 0.074), (-0.23, 0.057, 0.055)], line='schiene' + s, trim='kante', trim_r=0.008)
-        fur(k, 'fell_a' + s, 'fore_' + s, st, [(-0.012, 0.082, 0.080)], (-180, 180), 44, 0.055, radius=0.007, seed=ord(s))
+        clan.fur(k, 'fell_a' + s, 'fore_' + s, st, [(-0.012, 0.082, 0.080)], (-180, 180), 44, 0.055, radius=0.007, seed=ord(s))
     # Rundschild: Bretter, Eisenrand, Buckel
     k.joint('schild', 'root', (0, 0, 1))
     r = 0.43

@@ -8,11 +8,11 @@ werden vor der Umsetzung einzeln geplant, bevor Code entsteht.
 Korrektur der Texte, Assets, Playtest-Feedback, Konten/Hosting, Business) · 🤝 gemeinsam (Design/Balance-Feinschliff).
 **Kennzeichnung** (wie in `LORE.md`/`STORY.md`): ✅ entschieden · 💡 Vorschlag von Claude · ❓ offen.
 
-> **Stand 2026-12-27.** Phase A (M0–M6) und alle drei Feldzüge (M7–M11) sind mit Platzhalter-Grafik fertig: 94 Karten, DE und EN,
-> beide Enden je Feldzug. M12 ist fertig, in Arbeit ist M13.
+> **Stand 2026-12-31.** Phase A und B sind fertig: alle drei Feldzüge (94 Karten, DE und EN, beide Enden) und das Endgame (M13) sind durchspielbar.
+> In Arbeit ist **M14, echte Assets**. Die Demo (Prolog, Zirael Akt 1) hat alle Feldfiguren, Gebäude und Kacheln, ihr fehlen noch Schlüsselbilder.
+> Zirael Akt 2 hat seine Feldfiguren. 28 von 29 Porträts sind gemalt.
 >
-> **Aktuelles Ziel (Phase B): Alle drei Feldzüge (Zirael, Gol'dagath, Azar) sind komplett durchspielbar, mit Platzhalter-Grafik.**
-> Danach: **M12** Politur und Testversion → Playtest → **M13** Endgame → **M14** Assets → **M15** Monetarisierung und Release.
+> **Danach:** Playtest → Rest von M14 → Schicksalsschlacht → **M15** Monetarisierung und Release.
 > ✅ Das Spiel bleibt bewusst klein. Es ist das **Fundament** für die nachfolgenden Spiele, es gibt **kein DLC**.
 
 **Schwesterprojekt:** `E:\Fork\Eldmyrdur\eldmyrdur` — **gleiches Universum** (Myrkur ist dieselbe Macht).
@@ -243,12 +243,15 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
 - [x] 🤖 **14.1 Werkzeug:** `art_source/` (Blender-Modelle in Python, gemalter Stil, 30° Iso-Kamera, automatische Randprüfung).
 - [x] 🤖 **14.2 Anschluss:** stehende Figuren neben Medaillons, Gesichter auf Karten, größere Kachelblätter mit Spielarten, geliehene Szenenbilder.
 - [x] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. ✅ Stil an Thorgrimm abgenommen (31.12.2026), Figuren danach auf Yskarias Stand gehoben (14.5).
-- [x] 🧑 **14.4 Stiltest Nano Banana:** bestanden. 21 von 29 Porträts, 13 Ortsbilder und das Testcover sind im Spiel, Porträts wechseln je Szene.
-- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). ✅ Karte von Zirael in Basis und Akt 1, Etrusial als Held und Boss. 🧑 Als Nächstes Kessa (§1.8b) und `cs_zir_a1_05_3`. ✅ Feldfiguren Lorin (Held und drei Bossfassungen), Egon (Held und Boss), Liliana, Yskaria.
+- [x] 🧑 **14.4 Stiltest Nano Banana:** bestanden. 28 von 29 Porträts (es fehlt Sahir), 13 Ortsbilder und das Testcover sind im Spiel, Porträts wechseln je Szene.
+- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). ✅ Karte von Zirael in Basis und Akt 1, Etrusial als Held und Boss. 🧑 Als Nächstes die 13 Schlüsselbilder, zuerst `cs_zir_a1_05_3`. ✅ Feldfiguren Lorin (Held und drei Bossfassungen), Egon (Held und Boss), Liliana, Yskaria.
   - [x] 🤖 **Qualitätssprung der Feldfiguren:** Yskaria abgenommen, danach Lorin, Egon, Liliana, Thorgrimm, Etrusial, Myrk und Mak'gorax auf denselben Stand gebracht (`ASSETS.md`, „So entsteht eine Figur"). Hände greifen jetzt wirklich (`lib/grasp.py`). Mak'gorax und Myrk folgen den gemalten Bildern. ✅ Von Sebastian angenommen. 🧑 Offen bleibt der Übermal-Test (`ARTBOOK.md` §1.8d).
-  - [x] 🤖 **Rest der Demo aus Blender:** Sonnenturm und beide Kasernen (je 3 Stufen), Kacheln Reich der Nebel und Gol'dagath, neun Gegner und Truppen samt Gesichtern, Mak'gorax' Porträt aus dem Gemälde. Der Dämonenwichtel hat drei Gestalten (`ArtLookup.variants`). 🧑 Urteil offen. Aus Blender fehlt der Demo nur noch Kessa (wartet auf ihr Porträt).
+  - [x] 🤖 **Rest der Demo aus Blender:** Sonnenturm und beide Kasernen (je 3 Stufen), Kacheln Reich der Nebel und Gol'dagath, neun Gegner und Truppen samt Gesichtern, Mak'gorax' Porträt aus dem Gemälde. Der Dämonenwichtel hat drei Gestalten (`ArtLookup.variants`). ✅ Von Sebastian angenommen.
+  - [x] 🤖 **Kessa** nach ihrem Porträt. Damit sind alle Feldfiguren der Demo da. 🧑 Urteil offen.
   - 💡 Später: Atmen, flackernde Flammen und Runen, besserer Bodenschatten auf dem Feld (`UnitVisual`).
 - [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
+  - [x] 🤖 **Zirael Akt 2, der Norden:** sieben Clan-Gegner samt Gesichtern, Feuerkopf, Grom (Held und Boss), Frau vom Ìsnef und Leviathan. Porträts von Thora, Regin, dem Prinzen und St. Ohmear sind eingebaut. St. Ohmear ist jetzt offen untot (`LORE.md` §4). 🧑 Urteil offen.
+  - [ ] 🤖 Rest: Myrkur-Elite, Drachenbrut, Ziraels Heer als Gegner, Ascharam. Braucht nichts von Sebastian.
 - [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
 - [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.
 - [ ] 🤝 **14.9 Welle 5:** Karten von Gol'dagath und Azar im Stil der Zirael-Karte (🧑, danach 🤖 Orte für Akt 2 und 3), Gegenstände, Wappen, App-Symbol.

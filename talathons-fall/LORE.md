@@ -235,6 +235,10 @@ Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin 
 ### Die Drachenfrau vom Ìsnef — der Leviathan ✅
 - Die Frau mit den eisblauen Augen, die Lorin gerettet hat, erwartet Ziraels Heer an der Küste des Nordens. Sie verwandelt sich
   in ein gewaltiges Meeresungeheuer (**Leviathan**) und zieht sich ins Meer zurück. Seitdem fürchtet jeder die Überfahrt.
+- ✅ **Gestalt der Frau:** nasses schwarzes Haar, eisblaue Augen ohne Pupillen, graue Schuppen an Wange und Hals, Glut in der Kehle.
+- ✅ **Gestalt des Leviathans:** kosmischer Horror aus der Tiefsee, halb Drache, halb Schlange. Der Leib bricht in Bögen aus schwarzem Wasser,
+  sein Ende sieht niemand. Der Unterkiefer ist in vier Teile gespalten, zu viele Zähne, zu viele Augen (dasselbe Eisblau wie bei der Frau),
+  Fühler mit kalten Lichtern. In Kehle und Brust glüht derselbe Splitter.
 - Finsternis: Das Heer jagt sie, Ascharam will ihren Splitter. Chaos: Lorin gewinnt sie als Verbündete.
 
 ---
@@ -264,9 +268,10 @@ Norden". Viele spüren keine Kälte und keinen Schmerz.
 ### Galdurs zerfallende Zitadelle ✅ (M13)
 - Sie steht **neben dem Plateau der Geister** und zerfällt, seit ihr Herr **versiegelt** ist. Das darf das Spiel sagen.
   ⚠️ Der Name **Murum** fällt nie. Wer ihn versiegelt hat und warum, bleibt offen.
-- **St. Ohmear** ✅: ein alter Priester, mystisch und weise, mit finsterer Aura. Er hütet die Zitadelle und führt das **Ritual**, durch
+- **St. Ohmear** ✅: ein Priester, mystisch, weise und **sichtbar untot**: ein Schädel voller türkiser Runen, langer Bart, schwarze Kutte. Er hütet die Zitadelle und führt das **Ritual**, durch
   das Helden aufsteigen (Eldur gibt das Feuer, Galdur die Form). 💡 Er ist dieselbe Figur wie in „Murum: Forbidden Dreams": der
-  Untote, den sein Herr nicht sterben lässt. Hier nur als Andeutung („Ich darf nicht gehen").
+  Untote, den sein Herr nicht sterben lässt. Dass er tot ist, sieht jeder. Wer ihn hält und
+  warum, bleibt offen („Ich darf nicht gehen").
 - **Die Schwellenwelt** ✅: der Grund der Spalte, ein Riss direkt zu Myrkur. Wer dort kämpft, wird von **Eldur und Galdur** gesegnet, weil
   Feuer und Magie sich schon einmal gegen Myrkur verbündet haben.
 - **Leerenkristalle** ✅: was in der Schwellenwelt zurückbleibt. Das Ritual verzehrt sie.

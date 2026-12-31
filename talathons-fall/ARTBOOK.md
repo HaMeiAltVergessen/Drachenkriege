@@ -105,7 +105,15 @@ Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wö
 | `[REITHUR]` | ✅ Bild | an old fat scarred warrior with a broad stern face, dark hair combed back, a grey-black beard, bones and fur on his scale armor, round wooden shield |
 | `[ISKOR]` | ✅ Bild | a lean northern warrior with long white hair and one thin braid, a short well-kept white beard, ice-blue eyes, steel and fur, spear, bow and quiver |
 | `[MYRK]` | 📖 | a massive pitch-black slime creature forming crude arms, with one huge single eye hard and pale like cracked ice, black blood darker than the night |
-| `[DRACHENFRAU]` | 📖 | a woman lying on bloody ice, black hair, ice-blue eyes without pupils, pierced by four spears, still trying to fight |
+| `[DRACHENFRAU]` | ✅ Bild | a proud pale woman with long wet black hair, ice-blue glowing eyes without pupils, small grey diamond scales along cheek and neck, ember light glowing in her throat, old scars on her shoulder, a heavy soaked fur cloak closed with an iron ring (at the Ìsnef: lying on bloody ice, pierced by four spears, still trying to fight) |
+| `[LEVIATHAN]` | ✅ Vorgabe | a cosmic horror dragon serpent from the deep sea, its black-blue scaled body breaking out of black water in several coils, the end of it never visible, a long dragon skull with far too many teeth, the lower jaw split into four parts, dozens of small ice-blue eyes without pupils on skull and neck, feelers with cold blue lights like a deep-sea fish, torn fins, tentacles, ember light in its throat and a black dragon shard burning in its chest |
+| `[KESSA]` | ✅ Bild | a tough young woman with short messy black hair, scratches across nose and cheek, watchful brown eyes, patched and riveted dark leather with coarse stitches, a frayed faded purple scarf, a heavy crossbow with a steel bow |
+| `[FEUERKOPF]` | ✅ Bild | a huge northern lord with a wild flame-red mane, a red beard ending in one braid, pale blue eyes, a scarred furious grin, blackened riveted plate over chain mail, bear fur held by two round steel brooches, a massive square war hammer |
+| `[THORA]` | ✅ Bild | a northern shaman woman of about forty, ash-blond hair full of small bones and feathers, faded blue ritual paint, wolf fur and leather, a gnarled staff hung with charms |
+| `[REGIN]` | ✅ Bild | a cunning northern nobleman of about forty with sleek dark hair, a trimmed beard and a cold false smile, a fur-lined cloak with a silver clasp over polished mail |
+| `[PRINZ]` | ✅ Bild | a beautiful young southern prince in gold-embroidered red silk with a thin golden crown, greyish skin, dark violet veins around his eyes, an empty borrowed smile, behind him a shadow with horns that is not his |
+| `[OHMEAR]` | ✅ Bild | an undead priest, a bare skull covered in faintly glowing turquoise runes, a long thin white beard, a heavy black hooded robe, calm and patient like a caretaker |
+| `[CLANKRIEGER]` | ✅ Vorgabe | northern clan warriors in fur collars, dark leather and black steel, thick beards and braids, slate-blue cloth, axes and round shields painted blue |
 | `[ASCHARAM]` | ✅ Bild | a colossal figure in ornate white-gold plate armor, a tall spiked crown, his face lost in blinding cold white-gold light bursting from the eye slits, a spear in his hand, long pitch-black shadows |
 | `[MAKGORAX]` | ✅ Bild | an ancient demon of rust and obsidian, half man, half gigantic scorpion, a scarred bald human face, a fanged maw across his chest, one huge ember eye in his belly, bladed wings, many claws and a stinger tail |
 | `[YSKARIA]` | ✅ Bild | a young war priestess with long red braided hair, freckles and grey-blue eyes, a white cloak over plate and chain mail, two flamberges (great swords with wavy, flame-shaped blades and wavy crossguards) crossed on her back, she heals with a small golden flame with a red rim |
@@ -182,6 +190,12 @@ Rohbilder in `art_source/raw/`, den Zuschnitt fürs Spiel macht `tools/import_ar
 | Ardavan, Ibraham, Azagor, Shanyi, Kevthar | `ardavan`, `Ibrahim`, `schamane`, `shanyi`, `kevthar` (alle `.jpeg`) | `aza_…` |
 | Nadarin | `nadarin.jpeg` | `aza_nadarin` |
 | Ascharam | `Ascharam.jpeg` | `myr_ascharam` |
+| Kessa | `kessa.jpeg` | `zir_archer`. Vorlage der Blender-Figur |
+| Frau vom Ìsnef | `frau vom insef.jpeg` | `drc_dragon_woman`. Vorlage der Blender-Figur |
+| Feuerkopf, Regin | `feuerkopf.jpeg`, `regin skorrison.jpeg` | `gol_boss_feuerkopf`, `gol_boss_regin` |
+| Thora | `thora.jpeg` | `gol_thora` |
+| Der Prinz | `der prince.jpeg` | `hrk_boss_prince` |
+| St. Ohmear | `st ohmear.jpeg` | `st_ohmear` |
 | Harkim | `harkim.jpeg` (die schmale Fassung, `harkim2.jpeg` gilt nicht) | `hrk_harkim` |
 | Mak'gorax, Myrk | `makgorax.jpeg`, `MyrkTest.jpeg` | Vorlage für Szenen, `cs_zir_a1_05_1`; Mak'gorax' Porträt im Spiel ist ein Ausschnitt daraus |
 | Alar, Erweckte | `alar.jpeg`, `erweckte.jpeg` | Vorlage für die Blender-Figuren |
@@ -190,47 +204,19 @@ Rohbilder in `art_source/raw/`, den Zuschnitt fürs Spiel macht `tools/import_ar
 | Cover | `CoverTest.jpeg` | Hauptmenü |
 
 ### 1.8b Nächste Porträts: fertig zum Kopieren
-Jeweils in Nano Banana **`Lorin.jpeg` als Stilvorlage hochladen**. Seitenverhältnis 1:1. Zuerst Kessa, damit sind die Porträts der Demo komplett.
+✅ 28 von 29 Porträts sind da, es fehlt nur Sahir. In Nano Banana **`Lorin.jpeg` als Stilvorlage hochladen**, Seitenverhältnis 1:1.
 Fertiges Bild nach `art_source/raw/` legen, Claude schneidet es zu.
 
-**1. Kessa** (`zir_archer`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A tough young woman, a mercenary scout from the poor quarters, short dark hair, a crooked broken nose, watchful brown eyes, a worn leather jerkin with a faded purple scarf, a heavy crossbow resting on her shoulder. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**2. Frau vom Ìsnef** (`drc_dragon_woman`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A proud ageless woman with long black hair and ice-blue eyes without pupils, wet pale skin with faint dark scales along her neck, wrapped in a heavy dark cloak soaked with sea water, old spear scars at her shoulder, ember light glowing deep in her throat as if she were about to breathe fire. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**3. Feuerkopf** (`gol_boss_feuerkopf`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A huge northern lord with a wild flaming-red mane and beard, a flushed scarred face, a furious grin, blackened steel and bear fur, a massive war hammer over his shoulder, lit by a hall fire from below. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**4. Thora** (`gol_thora`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A northern shaman woman of about forty with ash-blond hair full of small bones and feathers, calm pale-grey eyes, faded blue ritual paint across her brow, layers of wolf fur and leather, a gnarled staff hung with charms, faint grey spirit shapes drifting like breath in the cold air behind her. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**5. Regin Skorrisson** (`gol_boss_regin`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A cunning northern nobleman of about forty with sleek dark hair, a trimmed beard and a cold false smile, a fine fur-lined cloak with a silver clasp over polished mail, one hand on a dagger. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**6. Der Prinz** (`hrk_boss_prince`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A beautiful young southern prince in gold-embroidered red silk and a thin golden crown, his skin greyish, dark violet veins around his eyes, an empty borrowed smile that does not belong to him, a shadow behind him that has a different shape. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**7. Sahir** (`hrk_boss_sahir`)
+**Sahir** (`hrk_boss_sahir`)
 ```
 Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A southern paladin of about fifty with a shaved head and a short black beard, a calm fanatical face, dark ornate armor under a deep red cloak, a curved sword held upright before him, blood running down the blade. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
-```
-**8. St. Ohmear** (`st_ohmear`)
-```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A very old northern priest, wise and unsettling, long thin white beard, deep-set dark eyes that have seen too much, a heavy black hooded robe with worn silver embroidery, bony hands resting on a tall black staff, an unnatural darkness gathering around his shoulders as if the shadows leaned towards him, one weak cold candle as the only light. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
 ```
 **Wunschbild: Etrusial, die Waffe** (`myr_boss_etrusial`, Finsternis Akt 3; ohne eigenes Bild gilt sein normales Gesicht), hier **`etrusial.jpeg` als Vorlage**
 ```
 Square 1:1 image. The same man as in the reference image, same painting style, same armor and hood. His weapon has taken him over: eyes filled completely with cold violet light, black veins spreading from them, the face empty and calm, violet lightning breaking out of every crack in the black armor, black smoke rising from his shoulders, the greatsword raised in front of him. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
 ```
 
-💡 Kessa, Thora, Feuerkopf, Regin, Sahir und St. Ohmear haben im Roman kein festes Aussehen, die Beschreibungen sind Vorschläge.
+Kessa, Thora, Feuerkopf, Regin und St. Ohmear haben im Roman kein festes Aussehen, hier gelten jetzt die Bilder. 💡 Sahirs Beschreibung ist ein Vorschlag.
 
 ### 1.8c Danach: Szenenbilder der Demo
 Prompt aus §2.0 nehmen, Platzhalter ersetzen und die Porträts als Referenz hochladen. An jeden Prompt anhängen: `No signature, no crosses.`
@@ -843,9 +829,9 @@ Struktur in `tools/campaign_story_endgame.gd`. Der Herr hinter der Tür wird nie
 | `cs_rift_1` | `A freestanding open doorway of black stone at the bottom of a colossal ice chasm, beyond it nothing but starless void, black water seeping over the threshold. [CUTSCENE] [STIL]` |
 | `cs_rift_2` | `Silhouettes of warriors from three different lands stepping out of thick fog onto black ground, faint golden and pale blue sigils glowing under their feet. [CUTSCENE] [STIL]` |
 | `cs_ritual_1` | `A vast ruined citadel frozen in the middle of collapsing, broken towers and floating rubble beside a snowy plateau, one tiny robed old man sweeping its steps. [CUTSCENE] [STIL]` |
-| `cs_ritual_2` | `An old gaunt priest in dark worn vestments, wise calm eyes, standing in a stone circle of violet crystals, his shadow on the wall behind him bent in a different pose. [CUTSCENE] [STIL]` |
+| `cs_ritual_2` | `[OHMEAR], standing in a stone circle of violet crystals, his shadow on the wall behind him bent in a different pose. [CUTSCENE] [STIL]` |
 
-**St. Ohmear** (Porträt `assets/units/heroes/st_ohmear_portrait.png`): `Portrait of an ancient gaunt priest, dark heavy vestments with worn silver thread, deep calm knowing eyes, pale skin like wax, a faint violet black aura. [STIL]`
+St. Ohmears Porträt ist gemalt (§1.8). Türkises Licht gehört nur ihm, keine andere Figur bekommt es.
 
 ### 2.6 Allgemeine Seitenwahl-Bilder (fraktionsübergreifend) 💡
 | ID | Prompt |
