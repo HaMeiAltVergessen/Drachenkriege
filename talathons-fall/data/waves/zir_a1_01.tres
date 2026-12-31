@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=26 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_i7f76"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_01.tres" id="1_k2ga2"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_yxvam"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1.tres" id="2_j1on1"]
 [ext_resource type="Resource" path="res://data/cutscenes/zir_a1_01_intro.tres" id="2_jl0op"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="4_jl0op"]
@@ -27,6 +28,7 @@ groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_sivfg")])
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_6nuu6"]
 script = ExtResource("6_1jj4m")
@@ -42,6 +44,7 @@ groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_6nuu6")])
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_8rcv8"]
 script = ExtResource("6_1jj4m")
@@ -65,6 +68,7 @@ groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_8rcv8"), SubResour
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_yqyqd"]
 script = ExtResource("6_1jj4m")
@@ -88,6 +92,7 @@ groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_yqyqd"), SubResour
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_2pki7"]
 script = ExtResource("6_1jj4m")
@@ -111,6 +116,7 @@ groups = Array[ExtResource("6_1jj4m")]([SubResource("Resource_2pki7"), SubResour
 next_delay = 0.0
 announce_key = "WAVE_FINAL"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [resource]
 script = ExtResource("4_jl0op")
@@ -125,20 +131,27 @@ hero_limit_override = -1
 is_boss = false
 victory = 0
 survive_seconds = 180.0
+endless = false
+endless_bosses = Array[ExtResource("1_yxvam")]([])
 music_key = "battle"
+ambience = ""
 intro = ExtResource("2_jl0op")
 outro = ExtResource("5_1jj4m")
 subtitle_key = "MAP_ZIR_A1_01_SUB"
-station_pos = Vector2(0, 0)
+station_pos = Vector2(0.292, 0.405)
 tutorial = Array[ExtResource("6_jl0op")]([])
 guest_heroes = Array[ExtResource("1_i7f76")]([])
 absent_heroes = Array[String]([])
 guest_level = 5
+secret_arrival = false
 start_resource = 10
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0
+enemy_strength = 1.0
 lives = 3
+spirit_time = 8.0
+spirit_growth = 0.5
 prep_time = 60.0
 retreat_refund_ratio = 0.35
 reward_gold = 60

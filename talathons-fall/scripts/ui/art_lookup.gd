@@ -10,6 +10,7 @@ const ENEMIES := "res://assets/units/enemies/"
 const TROOPS := "res://assets/units/troops/"
 const BUILDINGS := "res://assets/buildings/"
 const CUTSCENES := "res://assets/cutscenes/"
+const MAPS := "res://assets/ui/map_"
 
 ## Look of a DialogLine that shows no portrait at all (e.g. the children in the flashbacks).
 const NO_PORTRAIT := "none"
@@ -106,6 +107,11 @@ static func building(data: Resource, level := 1) -> Texture2D:
 		if t != null:
 			return t
 	return find(BUILDINGS + data.id)
+
+
+## Painted map of a faction or an act: assets/ui/map_<id>.
+static func map(id: String) -> Texture2D:
+	return find(MAPS + id)
 
 
 static func cutscene(image_id: String) -> Texture2D:

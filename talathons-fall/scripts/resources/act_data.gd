@@ -19,6 +19,6 @@ extends Resource
 @export var outro: CutsceneData
 
 @export_group("Campaign map")
-## Background of the act's campaign map; null = placeholder in map_color.
+## Painted campaign map; null = assets/ui/map_<act id>, else a placeholder in map_color.
 @export var map_texture: Texture2D
 @export var map_color: Color = Color(0.16, 0.14, 0.12)

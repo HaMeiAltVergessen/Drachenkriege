@@ -19,6 +19,7 @@ const PORTRAITS := {
 	"heroes/zir_bladesinger_portrait_maimed": ["Egon.jpeg", 0.10, 0.04, 0.86],
 	"heroes/zir_liliana_portrait": ["Liliana.jpeg", 0.12, 0.02, 0.74],
 	"heroes/zir_liliana_portrait_winter": ["Liliana_north.jpeg", 0.12, 0.02, 0.80],
+	"heroes/zir_etrusial_portrait": ["etrusial.jpeg", 0.20, 0.05, 0.60],
 	"heroes/zir_mender_portrait": ["yskaria.jpeg", 0.18, 0.04, 0.64],
 	"heroes/gol_arnora_portrait": ["arnora.jpeg", 0.18, 0.05, 0.62],
 	"heroes/gol_illya_portrait": ["Illya.jpeg", 0.14, 0.07, 0.64],
@@ -31,6 +32,7 @@ const PORTRAITS := {
 	"heroes/aza_azagor_portrait": ["schamane.jpeg", 0.14, 0.03, 0.74],
 	"heroes/aza_shanyi_portrait": ["shanyi.jpeg", 0.20, 0.05, 0.62],
 	"heroes/aza_kevthar_portrait": ["kevthar.jpeg", 0.18, 0.05, 0.62],
+	"heroes/aza_nadarin_portrait": ["nadarin.jpeg", 0.20, 0.04, 0.60],
 	"enemies/myr_ascharam_portrait": ["Ascharam.jpeg", 0.13, 0.0, 0.74],
 	"enemies/gol_boss_blutsonne_portrait": ["blutsonne.jpeg", 0.11, 0.0, 0.78],
 	"enemies/hrk_harkim_portrait": ["harkim.jpeg", 0.17, 0.05, 0.62],
@@ -55,6 +57,12 @@ const PANELS := {
 	"ui/main_menu": ["CoverTest.jpeg", 0, 130, 1664],
 }
 
+## Target below assets/ -> [raw picture, cut in pixels], size as in the raw picture. Map positions
+## (CityData.map_pos, WaveSet.station_pos) are parts of this cut: change it and they move.
+const MAPS := {
+	"ui/map_zireal": ["zirael/Zirael.jpg", Rect2i(200, 400, 1848, 1136)],
+}
+
 var _force := false
 var _only := ""
 
@@ -73,6 +81,9 @@ func _initialize() -> void:
 		var p: Array = PANELS[to]
 		n += int(_cut(p[0], to + ".webp", func(_w: int) -> Rect2i:
 			return Rect2i(p[1], p[2], p[3], p[3] * 9 / 16), PANEL))
+	for to in MAPS:
+		var m: Array = MAPS[to]
+		n += int(_cut(m[0], to + ".webp", func(_w: int) -> Rect2i: return m[1], m[1].size))
 	print("IMPORT_ART_DONE %d pictures written" % n)
 	quit()
 

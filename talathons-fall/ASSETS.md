@@ -4,7 +4,7 @@
 | Was | Womit | Wo |
 |---|---|---|
 | Einheiten auf dem Feld (101 Dateien, etwa 86 Modelle), Verwandlungen, Türme und Kasernen in 3 Stufen, Kacheln, Gesichter namenloser Einheiten, Gegenstände | 🤖 **Blender**, als Python-Modell | `../art_source/` |
-| Akt-Karten (Ausschnitte der Kontinentkarten), Wappen, App-Symbol, Wortmarke | 🤖 Skript und **Krita** | später |
+| Wappen, App-Symbol, Wortmarke | 🤖 Skript und **Krita** | später |
 | 29 Porträts benannter Figuren, 102 Schlüsselbilder, 3 Kontinentkarten, Key Art und Poster | 🧑 **Nano Banana** | Prompts in `ARTBOOK.md` |
 | Korrekturen: Hände, Augen, Säume, Posterschrift | 🧑 **Krita** | direkt in der Datei |
 
@@ -29,6 +29,10 @@ Rohbilder nach `art_source/raw/`, Zeile in `tools/import_art.gd` eintragen (Quel
 --headless --script res://tools/art_report.gd                          # docs/ART_LIST.md neu
 ```
 Geschnitten wird oben, weil Nano Banana gern erfundene Signaturen an den unteren Rand malt.
+
+**Karten** (`MAPS` in `import_art.gd`) landen als `assets/ui/map_<fraktion>` in der Basis. Eine Feldzugkarte je Akt nimmt `ActData.map_texture`, sonst
+`map_<akt-id>`. Orte stehen als Pixel des Rohbilds in `ZIR_PLACES` (`gen_campaign.gd`), der Generator schreibt daraus `map_pos` und `station_pos` als Anteil
+am Ausschnitt. `MapFrame` hält sie bei jedem Seitenverhältnis auf ihrem Platz. Eine neue Karte sollte 2048 Punkte breit und lesbar beschriftet sein.
 
 ## Maße
 | Was | Datei | Regel |

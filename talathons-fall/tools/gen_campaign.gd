@@ -23,7 +23,7 @@ const CUTSCENES := "res://data/cutscenes/%s.tres"
 const LORIN := ["zir_myth"]
 const ZIR_ACTS := [
 	{ "id": "zir_act1", "act": 1, "first": 3, "count": 9, "gold": Vector2i(70, 12), "start": 14,
-		"loot": "loot_act1", "roster": "", "color": Color(0.16, 0.14, 0.12), "maps": [
+		"loot": "loot_act1", "roster": "", "color": Color(0.16, 0.14, 0.12), "picture": "zireal", "maps": [
 		{ "id": "zir_a1_04", "layout": "layout_a1_04", "guests": ["zir_etrusial"], "guest_level": 1 },
 		{ "id": "zir_a1_05", "layout": "layout_a1_05", "difficulty": 0.65, "guests": ["zir_etrusial"], "guest_level": 1, "hero": "zir_etrusial" },
 		{ "id": "zir_a1_06", "layout": "layout_a1_06" },
@@ -68,6 +68,16 @@ const ZIR_ACTS := [
 		{ "id": "zir_a3c_07", "layout": "layout_a3_07", "strength": 1.6, "boss": "myr_ascharam", "energy": 2, "guest_level": 5, "hero": "zir_myth" },
 	] },
 ]
+## Places on the painted map of Zirael (pixels of art_source/raw/zirael/Zirael.jpg). The flashbacks lead
+## from the Westwald through the Falkengebirge, the present plays in and around Lassau.
+const ZIR_MAP_CUT := Rect2(200, 400, 1848, 1136)   # = MAPS in import_art.gd
+const ZIR_PLACES := {
+	"zir_a1_01": Vector2(740, 860), "zir_a1_02": Vector2(985, 895), "zir_a1_03": Vector2(930, 745),
+	"zir_a1_04": Vector2(1090, 690), "zir_a1_05": Vector2(1370, 720), "zir_a1_06": Vector2(1110, 895),
+	"zir_a1_07": Vector2(1350, 985), "zir_a1_08": Vector2(1510, 940), "zir_a1_09": Vector2(1240, 850),
+	"zir_citadel": Vector2(1235, 985), "zir_warcamp": Vector2(1400, 1150), "zir_armory": Vector2(470, 990),
+	"zir_war_table": Vector2(1450, 885),
+}
 ## City -> base conversations (texts and conditions: campaign_story.gd).
 const ZIR_HUB := {
 	"zir_citadel": ["zir_hub_warden_1", "zir_hub_lassau_2"], "zir_warcamp": ["zir_hub_camp_1", "zir_hub_camp_2"],
@@ -96,6 +106,7 @@ func _initialize() -> void:
 		maps[act["id"]] = _gen_act(act)
 	_fill_story(prologue)
 	_patch_faction("zireal", ZIR_ACTS, ZIR_HUB, maps, prologue)
+	_place_zirael()
 	_patch_faction("goldagath", CampaignGol.ACTS, CampaignGol.HUB, maps)
 	_patch_faction("azar", CampaignAza.ACTS, CampaignAza.HUB, maps)
 	_save(CampaignStory.build_cutscene("epilogue", "epilogue"), CUTSCENES % "epilogue")
@@ -613,6 +624,33 @@ func _patch_faction(fid: String, acts: Array, hub: Dictionary, new_maps: Diction
 				why.append(id)
 	if not why.is_empty():
 		_patch(z, ", ".join(PackedStringArray(why)))
+
+
+# Always written, the table is the only source of these positions.
+func _place_zirael() -> void:
+	var z: FactionData = load("res://data/factions/zireal.tres")
+	var moved := false
+	for ws in z.act(1).maps:
+		var p := _on_map(ws.id)
+		if not ws.station_pos.is_equal_approx(p):
+			ws.station_pos = p
+			_patch(ws, "station")
+	for c in z.cities:
+		if not c.map_pos.is_equal_approx(_on_map(c.id)):
+			c.map_pos = _on_map(c.id)
+			moved = true
+	for spec in ZIR_ACTS:
+		if spec.has("picture"):
+			var act: ActData = z.acts.filter(func(a): return a.id == spec["id"])[0]
+			if act.map_texture == null:
+				act.map_texture = ArtLookup.map(spec["picture"])
+				moved = moved or act.map_texture != null
+	if moved:
+		_patch(z, "places")
+
+
+func _on_map(id: String) -> Vector2:
+	return ((ZIR_PLACES[id] - ZIR_MAP_CUT.position) / ZIR_MAP_CUT.size).snapped(Vector2(0.001, 0.001))
 
 
 func _unlock(fid: String, next: String) -> void:

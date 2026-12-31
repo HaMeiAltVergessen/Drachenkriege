@@ -36,12 +36,15 @@ func _initialize() -> void:
 	_lines.append("\nVon oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ARTBOOK.md` §1.8b. Rohbilder nach `art_source/raw/`, Zuschnitt über `tools/import_art.gd`.")
 	_portraits()
 	_key_images()
-	_lines.append("\n## Zuletzt, noch ohne festen Dateinamen\n\n- 3 Kontinentkarten (Welle 5)\n- etwa 16 Bilder für Key Art und Poster (M15, `ARTBOOK.md` §3)")
+	_table("Kontinentkarten", FACTIONS.size(), "Vorbild")
+	for id in FACTIONS:
+		_row(_state(ArtLookup.MAPS + id), ArtLookup.MAPS + id, _de.get_message("FACTION_%s_NAME" % id.to_upper()), "`art_source/raw/zirael/Zirael.jpg`")
+	_lines.append("\n## Zuletzt, noch ohne festen Dateinamen\n\n- etwa 16 Bilder für Key Art und Poster (M15, `ARTBOOK.md` §3)")
 
 	_lines.append("\n# 2. Claude: Blender")
 	for stage in STAGES.size():
 		_blender(stage)
-	_lines.append("\n## Zuletzt, noch ohne Anschluss im Spiel\n\n- 16 Gegenstände, 12 Akt-Karten (brauchen erst die Kontinentkarten), Wappen, App-Symbol, Wortmarke (Welle 5)")
+	_lines.append("\n## Zuletzt, noch ohne Anschluss im Spiel\n\n- 16 Gegenstände, Wappen, App-Symbol, Wortmarke (Welle 5)")
 
 	var head := "# Bilderliste, nach Relevanz sortiert\n\nErzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **%d von %d**.\nReihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.\n\n✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt\n" % [_have, _all]
 	var f := FileAccess.open("res://docs/ART_LIST.md", FileAccess.WRITE)

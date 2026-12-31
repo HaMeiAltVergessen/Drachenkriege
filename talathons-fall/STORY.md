@@ -41,7 +41,7 @@ Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 💡 Kartennamen und Untertitel (`MAP_ZIR_A1_0x_NAME/_SUB`) sind eingetragen. Akt-1-Boss ist der 💡
 **Herold des Lichts** (Ascharams Stimme, Myrkurs helles Gesicht). Die Rückblenden-Karten zeigen Dämonen (`drc_`), die Gegenwart Myrkur.
 💡 Wechsel aus **Rückblenden** auf die Kinderabenteuer, in denen Lorin die Gruppe rettet (Kap. 15), und der
-**Gegenwart** in Lassau.
+**Gegenwart** in Lassau. ✅ Orte der Rückblenden auf der Karte: Westwald, Kollsburg, Fuß des Falkengebirges, zwei Stellen darin.
 
 | Karte | Beat `[PH]` | Beleg | Dialog / Keys |
 |---|---|---|---|
@@ -62,8 +62,8 @@ Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 
 | Karte | Beat 💡 | Gegner / Besonderes |
 |---|---|---|
-| `zir_a2_01` *Aufbruch* | Über die Pässe, Thorgrimm führt zum ersten Mal | Gol'dagath |
-| `zir_a2_02` *Reich der Nebel* | Das verbotene Land, Lorin kennt den Weg | Myrkur, ✅ Gast Lorin |
+| `zir_a2_01` *Aufbruch* | ✅ Durch das Falkengebirge nach Northham zu den Schiffen, Thorgrimm führt zum ersten Mal | Gol'dagath |
+| `zir_a2_02` *Reich der Nebel* | ✅ Landung am Nebelrand, das verbotene Land, Lorin kennt den Weg | Myrkur, ✅ Gast Lorin |
 | `zir_a2_03` *Slôd hima drauja* | Drei Pfade ins ewige Eis | Gol'dagath |
 | `zir_a2_04` *Der Grenzfluss* | Liliana folgt dem Heer | ✅ **Liliana** schließt sich an |
 | `zir_a2_05` *Die Heerstraße* | Der Nachschub muss durch | Überleben |

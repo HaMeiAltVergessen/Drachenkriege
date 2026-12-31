@@ -241,13 +241,13 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
 
 - [x] 🤖 **14.1 Werkzeug:** `art_source/` (Blender-Modelle in Python, gemalter Stil, 30° Iso-Kamera, automatische Randprüfung).
 - [x] 🤖 **14.2 Anschluss:** stehende Figuren neben Medaillons, Gesichter auf Karten, größere Kachelblätter mit Spielarten, geliehene Szenenbilder.
-- [ ] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. Thorgrimm am 31.12.2026 nach dem gemalten Porträt neu gebaut. 🧑 **Abnahme steht aus**, davor keine weiteren Figuren.
-- [x] 🧑 **14.4 Stiltest Nano Banana:** bestanden. 19 von 29 Porträts, 13 Ortsbilder und das Testcover sind im Spiel, Porträts wechseln je Szene.
-- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). 🧑 Als Nächstes Etrusial und Kessa, dann Nadarin neu (Frau), Prompts in `ARTBOOK.md` §1.8b.
+- [x] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. ✅ Stil an Thorgrimm abgenommen (31.12.2026).
+- [x] 🧑 **14.4 Stiltest Nano Banana:** bestanden. 21 von 29 Porträts, 13 Ortsbilder und das Testcover sind im Spiel, Porträts wechseln je Szene.
+- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). ✅ Karte von Zirael in Basis und Akt 1, Etrusial als Held und Boss. 🧑 Als Nächstes Kessa (§1.8b) und `cs_zir_a1_05_3`. 🤖 Als Nächstes Lorin, Egon, Liliana, Yskaria.
 - [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
 - [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
 - [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.
-- [ ] 🤝 **14.9 Welle 5:** Kontinent- und Akt-Karten, Gegenstände, Wappen, App-Symbol.
+- [ ] 🤝 **14.9 Welle 5:** Karten von Gol'dagath und Azar im Stil der Zirael-Karte (🧑, danach 🤖 Orte für Akt 2 und 3), Gegenstände, Wappen, App-Symbol.
 
 **Danach, vor dem Release: Schicksalsschlacht** ✅ — vierte, extrem schwere Schwierigkeit für jeden Feldzug, der auf Schwer geschafft ist.
 Vorher eine kurze Fragenrunde. Sie rechnet mit aufgestiegenen Helden (M13).

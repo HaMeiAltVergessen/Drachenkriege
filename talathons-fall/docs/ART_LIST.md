@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **42 von 343**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **47 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -19,7 +19,7 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | ✅ | `assets/units/heroes/zir_warden_portrait.png` | Thorgrimm | 74 |
 | ✅ | `assets/units/heroes/zir_bladesinger_portrait.png` | Egon Lund | 36 |
 | ✅ | `assets/units/heroes/zir_liliana_portrait.png` | Liliana | 36 |
-| – | `assets/units/heroes/zir_etrusial_portrait.png` | Etrusial | 25 |
+| ✅ | `assets/units/heroes/zir_etrusial_portrait.png` | Etrusial | 25 |
 | ✅ | `assets/units/heroes/zir_mender_portrait.png` | Yskaria | 9 |
 | – | `assets/units/heroes/zir_archer_portrait.png` | Kessa | 0 |
 
@@ -54,7 +54,7 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | ✅ | `assets/units/heroes/aza_azagor_portrait.png` | Azagor | 22 |
 | ✅ | `assets/units/heroes/aza_shanyi_portrait.png` | Shanyi | 18 |
 | ✅ | `assets/units/heroes/aza_kevthar_portrait.png` | Kevthar | 15 |
-| – | `assets/units/heroes/aza_nadarin_portrait.png` | Nadarin | 14 |
+| ✅ | `assets/units/heroes/aza_nadarin_portrait.png` | Nadarin | 14 |
 | ✅ | `assets/units/enemies/hrk_harkim_portrait.png` | Harkim | 11 |
 | – | `assets/units/enemies/hrk_boss_prince_portrait.png` | Der Prinz von Azar | 9 |
 | – | `assets/units/enemies/hrk_boss_sahir_portrait.png` | Sahir | 4 |
@@ -201,9 +201,16 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/cutscenes/cs_rift_1.png` |  | 0 |
 | – | `assets/cutscenes/cs_ritual_1.png` |  | 1 |
 
+### Kontinentkarten (3)
+
+| | Datei | Name | Vorbild |
+|---|---|---|---|
+| ✅ | `assets/ui/map_zireal.png` | Zirael | `art_source/raw/zirael/Zirael.jpg` |
+| – | `assets/ui/map_goldagath.png` | Gol'dagath | `art_source/raw/zirael/Zirael.jpg` |
+| – | `assets/ui/map_azar.png` | Azar | `art_source/raw/zirael/Zirael.jpg` |
+
 ## Zuletzt, noch ohne festen Dateinamen
 
-- 3 Kontinentkarten (Welle 5)
 - etwa 16 Bilder für Key Art und Poster (M15, `ARTBOOK.md` §3)
 
 # 2. Claude: Blender
@@ -236,7 +243,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/heroes/zir_myth.png` | Lorin Rin | 122 |
 | ✅ | `assets/units/heroes/zir_warden.png` | Thorgrimm | 74 |
 | – | `assets/units/heroes/zir_bladesinger.png` | Egon Lund | 36 |
-| – | `assets/units/heroes/zir_etrusial.png` | Etrusial | 25 |
+| ✅ | `assets/units/heroes/zir_etrusial.png` | Etrusial | 25 |
 | – | `assets/units/heroes/zir_mender.png` | Yskaria | 9 |
 | – | `assets/units/heroes/zir_archer.png` | Kessa | 0 |
 
@@ -344,7 +351,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/gol_boss_feuerkopf.png` | Feuerkopf | 1, Boss |
 | – | `assets/units/enemies/myr_ascharam.png` | Ascharam | 1, Boss |
 | – | `assets/units/enemies/myr_ascharam_form.png` | Ascharam | Verwandlung |
-| – | `assets/units/enemies/myr_boss_etrusial.png` | Etrusial, die Waffe | 1, Boss |
+| ✅ | `assets/units/enemies/myr_boss_etrusial.png` | Etrusial, die Waffe | 1, Boss |
 | – | `assets/units/enemies/myr_boss_etrusial_portrait.png` | Etrusial, die Waffe | Gesicht |
 
 ## Gol'dagath
@@ -497,4 +504,4 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 ## Zuletzt, noch ohne Anschluss im Spiel
 
-- 16 Gegenstände, 12 Akt-Karten (brauchen erst die Kontinentkarten), Wappen, App-Symbol, Wortmarke (Welle 5)
+- 16 Gegenstände, Wappen, App-Symbol, Wortmarke (Welle 5)

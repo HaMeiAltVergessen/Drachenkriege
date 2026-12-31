@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="WaveSet" load_steps=34 format=3]
+[gd_resource type="Resource" script_class="WaveSet" load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="1_81fli"]
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_ia5fa"]
 [ext_resource type="Resource" path="res://data/maps/layout_a1_02.tres" id="1_xppnl"]
 [ext_resource type="Resource" path="res://data/loot/loot_act1.tres" id="2_244x0"]
 [ext_resource type="Resource" path="res://data/cutscenes/zir_a1_02_intro.tres" id="2_cfkqm"]
@@ -37,6 +38,7 @@ groups = Array[ExtResource("5_cfkqm")]([SubResource("Resource_kmigp"), SubResour
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_gwgme"]
 script = ExtResource("5_cfkqm")
@@ -60,6 +62,7 @@ groups = Array[ExtResource("5_cfkqm")]([SubResource("Resource_gwgme"), SubResour
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_2lgqq"]
 script = ExtResource("5_cfkqm")
@@ -83,6 +86,7 @@ groups = Array[ExtResource("5_cfkqm")]([SubResource("Resource_2lgqq"), SubResour
 next_delay = 18.0
 announce_key = "WAVE_ASSASSINS"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_6npd2"]
 script = ExtResource("5_cfkqm")
@@ -106,6 +110,7 @@ groups = Array[ExtResource("5_cfkqm")]([SubResource("Resource_6npd2"), SubResour
 next_delay = 18.0
 announce_key = ""
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_3mps2"]
 script = ExtResource("5_cfkqm")
@@ -129,6 +134,7 @@ groups = Array[ExtResource("5_cfkqm")]([SubResource("Resource_3mps2"), SubResour
 next_delay = 20.0
 announce_key = "WAVE_SIEGE"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [sub_resource type="Resource" id="Resource_xo7ax"]
 script = ExtResource("5_cfkqm")
@@ -160,6 +166,7 @@ groups = Array[ExtResource("5_cfkqm")]([SubResource("Resource_xo7ax"), SubResour
 next_delay = 0.0
 announce_key = "WAVE_FINAL"
 guests_leave = false
+guests_arrive = Array[String]([])
 
 [resource]
 script = ExtResource("3_81fli")
@@ -174,20 +181,27 @@ hero_limit_override = -1
 is_boss = false
 victory = 0
 survive_seconds = 180.0
+endless = false
+endless_bosses = Array[ExtResource("1_ia5fa")]([])
 music_key = "battle"
+ambience = ""
 intro = ExtResource("2_cfkqm")
 outro = ExtResource("5_ia5fa")
 subtitle_key = "MAP_ZIR_A1_02_SUB"
-station_pos = Vector2(0, 0)
+station_pos = Vector2(0.425, 0.436)
 tutorial = Array[ExtResource("5_fetbj")]([])
 guest_heroes = Array[ExtResource("1_81fli")]([])
 absent_heroes = Array[String]([])
 guest_level = 5
+secret_arrival = false
 start_resource = 10
 resource_regen = 1.0
 resource_cap = 99
 kill_bonus_mult = 1.0
+enemy_strength = 1.0
 lives = 3
+spirit_time = 8.0
+spirit_growth = 0.5
 prep_time = 60.0
 retreat_refund_ratio = 0.35
 reward_gold = 80

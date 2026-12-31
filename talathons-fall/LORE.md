@@ -164,8 +164,13 @@ Quelle: Weltkarte `../nasphadai.jpeg` und Antworten von Sebastian. Sprachen: `LA
 - **Gol'dagath:** Man singt für Ruhm, Geister, Arbeit, Kampf und Tote. Die **Eldglodi** sind anders als alle übrigen und sprechen eine
   eigene Mischsprache aus Halbriesisch und Dämonisch.
 - **Karte:** Die schwarze Küste im Nordosten Gol'dagaths ist die Spalte, das verbrannte Land im Nordosten Azars ist Kazuun.
-- ✅ **Orte in Zirael** (auf der Karte unleserlich): im Osten **Lassau, Samron, Kollsburg, Wallness und Ostzidel**, im Süden **Hammerstadt**, im
-  Norden **Northham**. ❓ Die Karte schreibt „Gol Dargath“ und „Nasphan Phendain“, das Spiel Gol'dagath und Nas'pha'dai.
+- ✅ **Zirael** nach der Karte `../art_source/raw/zirael/Zirael.jpg`, sie gilt: **Lassau** in der Mitte in der **Ebene von Lassau**, westlich davon **Kollsburg**,
+  der **Westwald**, **Wallness** und ganz im Westen **Samron**. Im Norden **Northham** im **Falkengebirge**, im Nordwesten das Gebirge **Schädelknochen**,
+  im Osten **Ozidel**, vor der Südküste **Hammerkliff**. Nördlich liegt das Meer **Sumur Sjorinn**, südwestlich **Fjarlægðin**.
+- ✅ **Zwischen Zirael und Gol'dagath liegt Meer.** Das Heer zieht durch das Falkengebirge nach Northham, fährt mit der Flotte am Nebelrand entlang und landet
+  im Norden (`zir_a2_01` bis `zir_a2_03`). 💡 Eine Woche Fahrt.
+- ✅ **Die Kinderabenteuer** führen vom Westwald nach Osten: Wärelf im Westwald, Reiter bei Kollsburg, Tempel am Fuß des Falkengebirges, Abgrund und Tunnel darin.
+- ❓ Die Weltkarte schreibt „Gol Dargath“ und „Nasphan Phendain“, das Spiel Gol'dagath und Nas'pha'dai.
 
 ---
 
@@ -187,10 +192,11 @@ und gefürchtet.
 | Große Ascharam-Statue / großer Platz | Ascharam spricht zu Egon | Kap. 22 |
 | Villa der Lunds | Egons Krankenlager | Kap. 7, 14 |
 | Feldlager der Söldnerarmee | vor Lassau, ein Silber Handgeld pro Söldner | Kap. 15, 18 |
-| **Samron** ✅, Großer Palast | Stadt im Osten. Ballsaal, Orchester des Senators | Prolog |
-| **Kollsburg, Wallness, Ostzidel** ✅ | Städte im Osten, noch ohne Beschreibung | — |
-| **Hammerstadt** ✅ | im Süden, noch ohne Beschreibung | — |
-| **Northham** ✅ | im Norden, noch ohne Beschreibung | — |
+| **Samron** ✅, Großer Palast | Stadt ganz im Westen. Ballsaal, Orchester des Senators | Prolog |
+| **Kollsburg, Wallness** ✅ | Städte zu beiden Seiten des Westwalds, noch ohne Beschreibung | — |
+| **Ozidel** ✅ | im Osten auf der Landenge, noch ohne Beschreibung | — |
+| **Hammerkliff** ✅ | Festung vor der Südküste, noch ohne Beschreibung | — |
+| **Northham** ✅ | im Norden im Falkengebirge. Hafen der Flotte in Akt 2 | — |
 
 ### Figuren
 | Figur | Kurzprofil | Beleg |
@@ -198,7 +204,7 @@ und gefürchtet.
 | **Thorgrimm Asmund…** | POV. ✅ Aussehen: blond, geflochtene Zöpfe, Stahl über Fell, Rundschild. Das rote Runenschwert trägt er erst spät. Groß, stark, Schildkampf als „Königsdisziplin". Hasst Magie, zwängt sich in teure Anzüge, will Adliger werden. Lilianas Geliebter. Wird Hauptmann, Lorin wird sein Berater. Bei Gefahr redet er zu viel. | Kap. 2, 10, 15, 21 |
 | **Liliana** | Das „Wunderkind": Laut Prophezeiung wird sie als Magus alle Zweige meistern. Grüne Augen, schulterlange braune Haare. Einst ausgehungert und kränklich, heute die mächtigste Magierin ihrer Zeit. Verabscheut Gewalt. ✅ **Lorin ist ihr Vater.** Beide wissen es und verschweigen es allen. Von Thorgrimm trennt sie sich in jedem Fall (er kommt bei Chaos mit Arnora zusammen), zwischen ihr und Ardavan entwickelt sich etwas. Lorin kennt ihr Geheimnis („wie sie immer mächtiger wird und sich fürchtet"). | Prolog, Kap. 4, 14 |
 | **Egon Lund** | Sohn des Klingenmeisters Lyndon. Als er Lorin angriff, verlor er durch ihn Arme und Beine fast ganz, ein Bein ist taub. Lebt nur noch für die Rache. Ascharam verspricht ihm Genesung und Macht → „Streiter der Menschen". | Kap. 7, 10, 18, 22 |
-| **Etrusial** | ✅ **Lorins Neffe, von ihm aufgezogen, der „schwarze Schwertkämpfer"** (siehe unten). 📖 Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
+| **Etrusial** | ✅ **Lorins Neffe, von ihm aufgezogen, der „schwarze Schwertkämpfer"** (siehe unten). ✅ Aussehen: schwarze Locken unter einer zerrissenen Kapuze, violette Augen, zerbeulte schwarze Platten, violette Blitze um die Klinge. 📖 Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
 | **Lorin Rin** | Antiheld, siehe Abschnitt 6. | Prolog, Kap. 15, 21, 22 |
 | **Yskaria** | Hohepriesterin oder Priesterin des Lichts. ✅ Aussehen: Kriegspriesterin mit rotem Haar, Rüstung und zwei Schwertern. Das deutet still an, was sie später wird. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, nimmt Illyas Ei an und wird später zum **Schwert des Drachen** (Abschnitt 6). | Prolog, Epilog |
 | **Lyndon** (†) | Der „größte Schwertkämpfer / Klingenmeister der Welt". Lorin hat ihn im göttlichen Richtkampf enthauptet. | Prolog |
@@ -219,6 +225,7 @@ Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin 
 - 💡 Der „Meister", den Etrusial laut der Stimme finden wird, bevor er Lorin töten will *(Prolog)*, ist damit **Myrkur**.
   Seine Abwesenheit *(Kap. 14)* wäre das Rufen des Meisters.
 - ✅ Seine Mutter ist **Airis**: eine extrem mächtige Magierin, **kein Mensch**, für Lorin fast eine Schwester (daher „Neffe").
+- 🔒 Das Violett seiner Augen und seiner Klinge ist Myrkurs kaltes Violett. Auch Falas Augen sind matt-violett. Das Spiel zeigt es nur und erklärt es nie.
 - ✅ **Ardavan** kannte Airis und Vargo. Er erkennt Etrusial, schweigt und fürchtet ihn.
 - ❓ Wie passt „von Lorin aufgezogen" zur Kindheitsgruppe *(Kap. 15: „ihr vier")* und zu Lorins Jugend unter Söldnern bis 14
   mit anschließendem Pakt? 💡 Lorin ist einige Jahre älter und hat den Neffen selbst noch als Junge zu den anderen gebracht.

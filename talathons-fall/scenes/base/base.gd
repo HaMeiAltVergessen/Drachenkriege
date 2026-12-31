@@ -51,6 +51,10 @@ func _ready() -> void:
 	for c in _faction.cities:
 		var b := UITheme.button(tr(c.name_key), 20)
 		b.custom_minimum_size = Vector2(180, 48)
+		if ArtLookup.map(_faction.id) != null:   # covers the name painted below it
+			b.custom_minimum_size = Vector2(140, 44)
+			for s in ["normal", "hover", "pressed"]:
+				b.add_theme_stylebox_override(s, UITheme.stylebox(Color(0.10, 0.08, 0.08), UITheme.ACCENT, 1))
 		b.set_meta("map_pos", c.map_pos)
 		b.pressed.connect(_open_city.bind(c))
 		_map_area.add_child(b)

@@ -35,6 +35,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Spielgrafik kommt aus `../art_source` (Blender, `bash art_source/render.sh <name>`), nie von Hand ändern: Modell ändern und neu rendern. Maße in `ASSETS.md`.
 - Szenenbilder: `CutscenePanel.art_from` / `crop` / `tint` leihen ein Schlüsselbild, eigenes Bild geht vor. Tabelle `tools/campaign_art.gd`, geschrieben von `gen_art_links.gd` (nur leere Felder; nach neu erzeugtem Content erneut starten).
 - Gemalte Bilder: Rohdatei in `../art_source/raw/`, Zuschnitt nur über `tools/import_art.gd`. Andere Porträts je Szene: `DialogLine.look` (`LOOKS` in `campaign_art.gd`), Held als Boss: `ArtLookup.SAME_FACE`.
+- Karten: `assets/ui/map_<fraktion>`, Orte gelten im Bild (0..1, `MapFrame`) und stehen nur in `ZIR_PLACES` (`gen_campaign.gd`), nicht von Hand in den `.tres`.
 - Eingaben nur über `InputRouter`-Signale, keine verstreuten `Input.*`-Abfragen.
 - Save ist versioniertes JSON (`SaveManager.VERSION`); jede Formatänderung bekommt einen Schritt in `_migrate()`.
 - Dateien in `user://` nur über `SafeFile` schreiben (temporär → `.bak` → umbenennen). Kaufstatus nie im Spielstand, immer `Unlock.is_full()` fragen.

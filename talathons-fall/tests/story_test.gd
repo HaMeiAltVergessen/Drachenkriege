@@ -15,6 +15,7 @@ func _run() -> void:
 	_art()
 	_borrowed_art()
 	_standing()
+	_maps()
 
 
 func _finish(fid: String, side: int) -> void:
@@ -258,6 +259,48 @@ func _borrowed_art() -> void:
 	expect_eq(ArtLookup.panel(p), own, "a picture of its own wins")
 	expect_eq(ArtLookup.panel_tint(p), Color.WHITE, "and keeps its colours")
 	ArtLookup._cache.clear()
+
+
+# Painted maps: cities and stations stay on their place whatever the shape of the screen.
+func _maps() -> void:
+	for id in ["zir_etrusial", "aza_etrusial", "aza_nadarin"]:
+		var own := "aza_nadarin" if id == "aza_nadarin" else "zir_etrusial"
+		expect_eq(ArtLookup.portrait(ContentDB.get_hero(id)), ArtLookup.find(ArtLookup.HEROES + own + "_portrait"), "%s: painted portrait" % id)
+	var hero := ArtLookup.unit(ContentDB.get_hero("zir_etrusial"))
+	expect(hero != null and ArtLookup.unit(ContentDB.get_hero("aza_etrusial")) == hero, "Etrusial is the same figure in Azar")
+	var boss := ContentDB.get_unit("myr_boss_etrusial")
+	expect_eq(ArtLookup.portrait(boss), ArtLookup.find(ArtLookup.HEROES + "zir_etrusial_portrait"), "and has the same face as a boss")
+	expect(ArtLookup.unit(boss) != null and ArtLookup.unit(boss) != hero, "but a figure of his own")
+
+	var z := ContentDB.get_faction("zireal")
+	var picture := ArtLookup.map("zireal")
+	expect(picture != null and z.act(1).map_texture == picture, "Zirael has a painted map, act 1 as well")
+	var size := picture.get_size()
+	var cities: Array[Vector2] = []
+	for c in z.cities:
+		cities.append(c.map_pos)
+	var stations: Array[Vector2] = []
+	for ws in z.act(1).maps:
+		expect(ws.station_pos != Vector2.ZERO, "%s has a place" % ws.id)
+		stations.append(ws.station_pos)
+	for area in [Vector2(1240, 478), Vector2(1560, 478), Vector2(1240, 718)]:
+		var frame := MapFrame.rect(size, area, stations, Vector3(100, 40, 82))
+		expect(frame.grow(0.5).encloses(Rect2(Vector2.ZERO, area)), "the map fills %s" % area)
+		expect(absf(frame.size.aspect() - size.aspect()) < 0.001, "and is not stretched")
+		for i in stations.size():
+			var p := MapFrame.place(stations[i], frame)
+			expect(Rect2(95, 34, area.x - 190, area.y - 34 - 78).has_point(p), "station %d is visible in %s: %s" % [i + 1, area, p])
+			for j in i:
+				expect(p.distance_to(MapFrame.place(stations[j], frame)) > 90.0, "stations %d and %d do not touch in %s" % [j + 1, i + 1, area])
+	for area in [Vector2(686, 580), Vector2(950, 580)]:
+		var frame := MapFrame.rect(size, area, cities, Vector3(90, 40, 40), 0.0)
+		expect(frame.grow(0.5).encloses(Rect2(Vector2.ZERO, area)), "the base map fills %s" % area)
+		var signs: Array[Rect2] = []
+		for c in cities:
+			var r := Rect2(MapFrame.place(c, frame) - Vector2(73, 22), Vector2(146, 44))
+			expect(Rect2(Vector2.ZERO, area).encloses(r), "city sign inside %s: %s" % [area, r])
+			expect(not signs.any(func(o): return o.intersects(r)), "city signs do not overlap in %s" % area)
+			signs.append(r)
 
 
 # Real art stands on the ground, placeholders stay medallions.

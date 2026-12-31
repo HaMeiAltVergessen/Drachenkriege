@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="FactionData" load_steps=67 format=3]
+[gd_resource type="Resource" script_class="FactionData" load_steps=68 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/act_data.gd" id="1_h32fb"]
+[ext_resource type="Texture2D" path="res://assets/ui/map_zireal.webp" id="2_pvc5n"]
 [ext_resource type="Script" path="res://scripts/resources/wave_set.gd" id="2_y66nh"]
 [ext_resource type="Resource" path="res://data/waves/zir_a1_01.tres" id="3_g21d2"]
 [ext_resource type="Resource" path="res://data/waves/zir_a1_02.tres" id="4_knbgo"]
@@ -67,6 +68,7 @@ act_number = 1
 variant = 0
 maps = Array[ExtResource("2_y66nh")]([ExtResource("3_g21d2"), ExtResource("4_knbgo"), ExtResource("5_qbke5"), ExtResource("6_2tgk8"), ExtResource("7_kxiax"), ExtResource("8_r35jj"), ExtResource("9_mqa3x"), ExtResource("10_w55gf"), ExtResource("11_5h880")])
 demo_playable = true
+map_texture = ExtResource("2_pvc5n")
 map_color = Color(0.16, 0.14, 0.12, 1)
 
 [sub_resource type="Resource" id="Resource_uswh0"]
@@ -109,7 +111,7 @@ map_color = Color(0.22, 0.12, 0.1, 1)
 script = ExtResource("9_kxiax")
 id = "zir_citadel"
 name_key = "CITY_ZIR_CITADEL_NAME"
-map_pos = Vector2(0.3, 0.4)
+map_pos = Vector2(0.56, 0.515)
 services = Array[int]([0, 1])
 dialogs = Array[ExtResource("10_r35jj")]([ExtResource("11_mqa3x"), ExtResource("41_3mfel")])
 
@@ -117,7 +119,7 @@ dialogs = Array[ExtResource("10_r35jj")]([ExtResource("11_mqa3x"), ExtResource("
 script = ExtResource("9_kxiax")
 id = "zir_warcamp"
 name_key = "CITY_ZIR_WARCAMP_NAME"
-map_pos = Vector2(0.62, 0.3)
+map_pos = Vector2(0.649, 0.66)
 services = Array[int]([2])
 dialogs = Array[ExtResource("10_r35jj")]([ExtResource("42_06io8"), ExtResource("43_nkor3")])
 
@@ -125,7 +127,7 @@ dialogs = Array[ExtResource("10_r35jj")]([ExtResource("42_06io8"), ExtResource("
 script = ExtResource("9_kxiax")
 id = "zir_armory"
 name_key = "CITY_ZIR_ARMORY_NAME"
-map_pos = Vector2(0.45, 0.7)
+map_pos = Vector2(0.146, 0.519)
 services = Array[int]([3])
 dialogs = Array[ExtResource("10_r35jj")]([ExtResource("44_pqfxm"), ExtResource("45_uvyol")])
 
@@ -133,7 +135,7 @@ dialogs = Array[ExtResource("10_r35jj")]([ExtResource("44_pqfxm"), ExtResource("
 script = ExtResource("9_kxiax")
 id = "zir_war_table"
 name_key = "CITY_ZIR_WAR_TABLE_NAME"
-map_pos = Vector2(0.78, 0.62)
+map_pos = Vector2(0.676, 0.427)
 services = Array[int]([4])
 dialogs = Array[ExtResource("10_r35jj")]([ExtResource("46_l4ivl"), ExtResource("47_dtcu3")])
 
