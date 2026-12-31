@@ -189,7 +189,7 @@ func _on_unit_removed(u: SimUnit, reason: String) -> void:
 	elif reason == "died" and u.kind == SimUnit.Kind.HERO:
 		AudioManager.play_sfx("hero_fall")
 		AudioManager.play_sfx(Score.voice(GameState.person_id(u.hero_id), "hurt"))
-	elif reason == "retreated":
+	elif reason == "retreated" and u.kind == SimUnit.Kind.HERO:
 		AudioManager.play_sfx("hero_retreat")
 
 

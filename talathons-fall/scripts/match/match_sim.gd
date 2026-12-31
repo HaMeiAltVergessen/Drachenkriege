@@ -624,6 +624,27 @@ func upgrade(b: SimBuilding) -> bool:
 	return true
 
 
+# What tearing the building down returns: the retreat share of everything paid for it.
+func demolish_refund(b: SimBuilding) -> int:
+	var paid := building_cost(b.data)
+	for i in b.level - 1:
+		paid += int(b.data.upgrades[i].cost)
+	return int(floor(paid * ws.retreat_refund_ratio))
+
+
+# Tear an own building down: frees the slot at once, its troops leave with it (otherwise
+# building and tearing down again would pile up squads).
+func demolish(b: SimBuilding) -> int:
+	if b == null or not b.alive or phase == Phase.ENDED:
+		return 0
+	var refund := demolish_refund(b)
+	resource = minf(float(ws.resource_cap), resource + refund)
+	_destroy_building(b)
+	for u in b.squad.duplicate():
+		_remove(u, "retreated")
+	return refund
+
+
 func trigger_tower_ability(b: SimBuilding) -> bool:
 	if phase == Phase.ENDED or b == null or not b.alive or not b.ability_ready():
 		return false

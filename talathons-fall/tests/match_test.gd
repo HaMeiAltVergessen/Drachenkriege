@@ -27,6 +27,7 @@ func _run() -> void:
 	_test_troops_let_surplus_pass()
 	_test_tower_upgrade()
 	_test_barracks_upgrade()
+	_test_demolish()
 	_test_iso_grid()
 	_test_boss_leak_is_defeat()
 	_test_boss_phases()
@@ -528,6 +529,42 @@ func _test_barracks_upgrade() -> void:
 	_run_for(s, 1.1)
 	var fresh: SimUnit = b.squad[b.squad.size() - 1]
 	expect(fresh != t and fresh.max_hp == 300.0, "respawned troops use the upgraded level")
+
+
+func _test_demolish() -> void:
+	var s := _sim(_ws())
+	s.resource = 50.0
+	var cell := Vector2i(3, 1)
+	var bd := BarracksData.new()
+	bd.id = "b"
+	bd.unit = _unit(Enums.TargetClass.MELEE, 200, 20)
+	bd.squad_size = 2
+	bd.respawn_time = 1.0
+	bd.cost = 10
+	var lv := BarracksLevel.new()
+	lv.cost = 8
+	bd.upgrades.append(lv)
+	var b := s.build(bd, cell)
+	expect_eq(s.demolish_refund(b), 3, "35 % of 10 rounds down to 3")
+	expect(s.upgrade(b), "upgraded before demolishing")
+	var foe := s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 5000, 1, 1.0), 0)
+	_run_for(s, 6.0)
+	expect(foe.blocked_by != null and foe.blocked_by.home == b, "a troop holds the enemy")
+	var squad := b.squad.duplicate()
+	var before := s.resource
+	expect_eq(s.demolish(b), 6, "35 % of building and upgrade")
+	expect(is_equal_approx(s.resource, before + 6.0), "refund added to resource")
+	expect(squad.all(func(u): return not u.alive), "troops leave with their barracks")
+	expect(foe.blocked_by == null, "the held enemy walks on")
+	expect_eq(s.demolish(b), 0, "no second refund")
+	expect_eq(s.can_build(bd, cell), MatchSim.DeployError.OK, "slot is free at once")
+	var again := s.build(bd, cell)
+	expect(again != null and again.level == 1, "a new building starts at level 1")
+	_run_for(s, 2.0)
+	expect_eq(s.alive_defenders().size(), 2, "only the new squad is on the field")
+	s.demolish(again)
+	_run_for(s, 2.0)
+	expect(s.alive_defenders().is_empty() and s.buildings.is_empty(), "nothing respawns")
 
 
 # --- M7: bosses, victory conditions, story events, potions -------------------

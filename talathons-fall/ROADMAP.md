@@ -60,6 +60,7 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Match-Ressource | **Zeit-Regeneration + Kill-Bonus** (Startguthaben, Rate, Obergrenze und Kopfgeld als Datenfelder) |
 | Feldtypen | **Pfad-Felder** (Nahkampf, blocken dort) und **Rand-Felder** (Fernkampf/Support, blocken nie) + Bau-Slots für Türme/Kasernen. Erlaubter Feldtyp ist ein Datenfeld des Helden |
 | Rückzug | **35 % Rückerstattung**, Neusetzen zum vollen Preis, Redeploy-Cooldown je Held |
+| Abriss | Gebäude lassen sich jederzeit abreißen (Auswahlfenster, zweimal tippen): **35 % von Bau und Ausbau** zurück, Bauplatz sofort frei, Truppen der Kaserne ziehen mit ab |
 | Zielwahl (eigene) | Blockierte zuerst, dann der am weitesten vorgerückte Gegner; als Prioritäts-Datenfeld erweiterbar |
 | Zielregel-Matrix | 5 Gegnerklassen: Nahkampf, Fernkampf/Artillerie, Flieger, Attentäter, **Belagerer** (greift Gebäude an) |
 | Kasernen | **Eine Kaserne je Truppentyp**, Sammelpunkt **fix** am nächsten Pfad-Feld |

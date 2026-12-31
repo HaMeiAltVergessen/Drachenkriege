@@ -321,6 +321,22 @@ func _upgrade(b: SimBuilding) -> void:
 	_update_selection_panel()
 
 
+# Asks once more on the button itself: a slip of the finger must not cost a tower.
+func _demolish(b: SimBuilding, btn: Button) -> void:
+	if not btn.has_meta("armed"):
+		btn.set_meta("armed", true)
+		btn.text = tr("UI_DEMOLISH_SURE")
+		get_tree().create_timer(3.0).timeout.connect(func():
+			if is_instance_valid(btn):
+				btn.remove_meta("armed")
+				_update_selection_panel())
+		return
+	if not b.alive or sim.phase == MatchSim.Phase.ENDED:
+		return
+	_toast_text(tr("UI_DEMOLISHED") % sim.demolish(b))
+	_select(null)
+
+
 func _set_card(card: Dictionary) -> void:
 	if not card.is_empty() and not _card.is_empty() and card["id"] == _card["id"]:
 		card = {}   # tapping the same card again cancels
@@ -661,6 +677,10 @@ func _rebuild_selection_panel() -> void:
 		up.pressed.connect(func(): _upgrade(bl))
 		up.set_meta("upgrade", true)
 		_sel_buttons.add_child(up)
+		var down := UITheme.button("", 20)
+		down.pressed.connect(func(): _demolish(bl, down))
+		down.set_meta("demolish", true)
+		_sel_buttons.add_child(down)
 	_update_selection_panel()
 
 
@@ -708,6 +728,8 @@ func _update_selection_panel() -> void:
 				var err := sim.can_upgrade(bl)
 				b.disabled = err != MatchSim.DeployError.OK
 				b.text = tr("UI_MAX_LEVEL") if err == MatchSim.DeployError.MAX_LEVEL else tr("UI_UPGRADE") % sim.upgrade_cost(bl)
+			elif b.has_meta("demolish") and not b.has_meta("armed"):
+				b.text = tr("UI_DEMOLISH") % sim.demolish_refund(bl)
 
 
 # Enemy info is only readable once its type was defeated (ever, or in this match).
