@@ -90,6 +90,7 @@ script = ExtResource("1_jsvms")
 hp_threshold = 0.25
 abilities = Array[ExtResource("2_egbvs")]([SubResource("Resource_fdrwu"), SubResource("Resource_ucx3p")])
 announce_key = "BOSS_PHASE_SURT_2"
+form_scale = 2.0
 
 [sub_resource type="Resource" id="Resource_h5hyq"]
 script = ExtResource("5_rap1f")

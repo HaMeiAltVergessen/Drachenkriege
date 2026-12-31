@@ -14,7 +14,7 @@ Dialoge sind `.tres` in `data/dialogs/` (Sprecher-Key, Text-Key, Porträt). Die 
   - *Veredelung* = sich den „Göttern" (Myrkur) als **Avatar** unterwerfen. Das ist Knechtschaft, macht aber
     gemeinsam stark genug gegen den Drachen. Optik: starres Licht, leere Augen, Runen.
   - *Verderbnis* = Bund mit dem **Drachen** (Chaos, Feuer). Optik: Glut, Risse, Drachenfeuer.
-  - ✅ Hintergrund: Es gibt nur einen Drachen, alles andere sind Splitter. Myrkur jagt die Splitter, um sich
+  - ✅ Hintergrund: Es gibt nur einen Drachen und genau vier Splitter von ihm. Myrkur jagt die Splitter, um sich
     die Macht des Drachen anzueignen, der Drache will sich wieder zusammensetzen. 💡 Die Wahl lautet also:
     Splitter an Myrkur ausliefern (oder als sein Avatar tragen) oder dem Drachen zur Rückkehr verhelfen.
 - Akt-Bosse als Finale. Das Feldzug-Finale schenkt den Mythos (Lorin / Illya / Ardavan).
@@ -84,7 +84,7 @@ Thorgrimm. Die Tutorial-Hinweise haben bewusst keinen Sprecher.
 | 04 | *Tempel des Eises*: Boss Grom | *Der Streiter der Menschen*: ✅ Boss **Egon** |
 | 05 | *Die letzte Wache*: letzte Nacht mit Etrusial (überleben) | *Das Schwarze Wasser*: Etrusial gegen seinen Meister |
 | 06 | *Die Waffe erwacht*: ✅ Boss **Etrusial** | *Die Siegel brechen*: Armee des Lichts |
-| 07 | *Dann wird Geschichte geschrieben*: ✅ Boss **Lorin** → Mythos als veredelter Avatar | *Der Drachentöter*: ✅ Boss **Ascharam**, die Maske bricht → **Lorin (Mythos)** |
+| 07 | *Dann wird Geschichte geschrieben*: ✅ Boss **Lorin** → Mythos als veredelter Avatar | *Der Drachentöter*: ✅ Boss **Ascharam**, sein Helm zerspringt → **Lorin (Mythos)** |
 
 ---
 

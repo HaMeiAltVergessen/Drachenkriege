@@ -1,11 +1,11 @@
 """Rammtrupp: vier Krieger mit einem eisenbeschlagenen Baumstamm. Jeder Mann hat eigene Gelenke (Crew), alles andere teilen sie sich."""
-import copy
 import math
 
 import numpy as np
 
 import ash
 import clan
+import crew as crew_
 import grasp
 import person
 import surface
@@ -16,32 +16,6 @@ FILES = {'units/enemies/gol_ram_crew': 0}
 SETUP = dict(ppm=152.0)
 PORTRAIT = (0.75, -0.30, 1.45, 1.10)
 PAINT = surface.brush(fine=clan.FINE, quiet=clan.QUIET)
-
-
-class Names(dict):
-    """Linien eines Mannes: gleiche Namen, eigene Nummern."""
-
-    def __init__(self, all_, tag):
-        super().__init__()
-        self.all, self.tag = all_, tag
-
-    def setdefault(self, name, _=None):
-        return self.all.setdefault(name + self.tag, len(self.all) + 1)
-
-    def __len__(self):
-        return len(self.all)
-
-    def __getitem__(self, name):
-        return self.all[name + self.tag]
-
-
-def man(k, i, x, y, **kw):
-    """Eigene Gelenke unter einem versetzten Wurzelgelenk."""
-    m = copy.copy(k)
-    m.lines, m.mats = Names(k.lines, '#%d' % i), dict(k.mats)
-    k.joint('mann%d' % i, 'root', (x, y, 0))
-    m.joints = {'root': k.joints['mann%d' % i]}
-    return m, clan.build(m, **kw)
 
 
 def build(k, variant):
@@ -76,7 +50,8 @@ def build(k, variant):
         for z in (-1.0, -0.38, 0.28, 0.86):
             void.rod(k, 'holm%d' % y, 'stahl', (0.03, -y * 0.10, z), (0, 0, z), 0.018, line='halter')
     for i, (x, y, kw) in enumerate(crew):
-        m, h = man(k, i, x, y, collar=0.12, belt=0.022, **kw)
+        m = crew_.man(k, i, x, y)
+        h = clan.build(m, collar=0.12, belt=0.022, **kw)
         side = 1 if y < 0 else -1
         step = 0.24 if i in (0, 3) else -0.24
         h.pose(P(person.STAND, x=0.0, tilt=9, waist=2, chest=4, twist=side * 14, neck=-6, head=-8, turn=-side * 8, z=-0.12, fr=(-step, 0, 0), fl=(step, 0, 0)))

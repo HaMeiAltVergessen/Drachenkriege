@@ -23,6 +23,7 @@ Die erfundenen Sprachen der Welt: Laute, Grammatik, Wortschatz. Alle Lieder werd
 ## 2. Regeln für alle
 - Geschrieben wie gesprochen (deutsche Lesart). Ein Wort wird **immer gleich** geschrieben, damit Suno es gleich singt.
 - Namen und Rufe aus dem Roman bleiben: *Baraathan a'lendur, Thûr Dråck, Eldglodi, Kazuun*.
+- ✅ Namen von Sebastian, aus der Sprache des Drachen: *Ke Baché* (Halbdämonen), *Az Ar Gull* („vom Feuer Verschlungener“, Drachenjünger). Mehrzahl ebenso.
 - Keine echten Gebete, Gottesnamen oder religiösen Formeln. ⚠️ Die Wörter sind erfunden, aber an echte Sprachen angelehnt und nicht gegen alle Sprachen der Welt geprüft.
 - **Handelswörter** wandern über das Meer und klingen überall ähnlich: Silber (*argo, arg, argaa*), Wein (*vorel, vorl, voreluu*), Salz (*sarro, sarr, saraa*), Schiff (*kelo, kell, keluu*). Grog heißt überall Grog.
 

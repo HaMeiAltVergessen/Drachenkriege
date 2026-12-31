@@ -85,14 +85,20 @@ bestätigt · ❓ offen.
   💡 Der Schlaf ist die Folge der Zersplitterung.
 - ✅ **Es gibt nur einen Drachen.** Alles andere sind **Splitter** von ihm. Der Drache versucht immer wieder,
   sich zusammenzusetzen, und man versucht, das zu verhindern.
+- ✅ **Es gibt genau vier Splitter.** Jeder Mensch kann einen aufnehmen. Er wird dadurch zum Dämon und zum Anwärter auf den Drachen:
+  1. **Harkim**, gewonnen im Ritus der Alar.
+  2. **Die Drachenfrau vom Ìsnef** (der Leviathan). Im Finsternis-Ende nimmt Ascharam ihn an sich.
+  3. **Lorin** fand einen und band ihn an sich, verlor ihn aber vor Band 1 an den Drachen. Daher die Narbe über seinem Auge. Das Spiel darf es offen
+     sagen (die Szenen dazu folgen mit dem Gol'dagath-Durchgang).
+  4. **Illya** wurde nicht mit ihm geboren, sie bekommt ihn im Gol'dagath-Feldzug. Um diesen Splitter geht ihr Kampf mit Lorin.
+- ✅ **Drachenkinder** sind keine Splitter: Kinder des einen Drachen wie Vargo, Gestaltwandler, die zum Drachen werden oder jede Form annehmen können.
 - ✅ **Myrkur will die Splitter**, um sich die Macht des Drachen anzueignen. Er ist der „Herr", dessen
   Ankunft die Myrks Illya verkünden *(Kap. 3)*.
 - ✅ **Drachenmütter:** Menschen, die einen Splitter in sich tragen, sind eine Art Halbdrache. **Illya** ist
   eine Drachenmutter: „Der Drache im Inneren" knurrt *(Kap. 12)*, sie hat einen **Dracul-Modus** *(Kap. 23)*.
   Im Epilog nimmt **Yskaria** „das Ei von Illya" an (siehe Epilog, Abschnitt 6).
 - 💡 Folgerungen zur Bestätigung:
-  - Die Drachenfrau vom Ìsnef ist ein besonders großer oder erwachter Splitter.
-  - Lorins Pakt-Aufträge für Mak'gorax („nur noch ein letzter Drache") waren Jagden auf Splitterträger
+  - Lorins Pakt-Aufträge für Mak'gorax („nur noch ein letzter Drache") waren die Suche nach Splittern
     (siehe unten: Mak'gorax ist abtrünnig).
 - ✅ **Mak'gorax ist ein Abtrünniger:** Er hat rebelliert, während der Drache zersplittert war, und fürchtet
   dessen Rückkehr. Er ist damit kein Einzelfall (siehe „Dämonen"). 💡 Er hat die Splitter also nicht für den Drachen gejagt, sondern um dessen Rückkehr zu
@@ -113,7 +119,7 @@ bestätigt · ❓ offen.
 - 📖 **Uktrasul**: Dämonenmacht oder Ursprungsebene („Kind Uktrasuls"; „die Liebe wird aus Uktrasul
   geboren"). ❓ Ist Uktrasul ein Wesen, eine Ebene oder eine Urkraft?
 - 📖 **Pakt der fünften Ebene**, **Höllenpforte**, die „tiefsten Ebenen der Hölle", aus denen Lorin jahrelang
-  entkommen musste *(Kap. 15)*. Erwähnt werden auch **Drachenkinder**, die Lorin getötet hat.
+  entkommen musste *(Kap. 15)*. Erwähnt werden auch **Drachenkinder**, die Lorin getötet hat (siehe oben).
 - 📖 **Das Okular**: Magier aus Zirael „betreten" es und sehen dort die Ströme roher Magie. Erwähnt werden
   „alle Reiche des Okulars" *(Prolog)*.
 - 📖 **Magicka**: rohe magische Macht, die unter dem Reich der Nebel landeinwärts strömt. In Zirael ist Magie
@@ -124,9 +130,13 @@ bestätigt · ❓ offen.
   planen seinen **Sturz**. Treu sind nur wenige.
 - ✅ **Dämonen haben viele Formen.** Die meisten eint Horn und verbrannte Haut, das verbindende Element ist fast immer das **Feuer** (Glut in
   den Rissen). Es gibt gehörnte, tierhafte und solche, denen Rost und Obsidian in die Haut gewachsen sind, wie Mak'gorax.
+- ✅ **Ke Baché** heißen die Halbdämonen: elegant, gehörnt, geschuppt, viele mit den Beinen einer Echse und einem Schweif.
+- ✅ **Az Ar Gull**, „vom Feuer Verschlungene“, heißen die Drachenjünger: Menschen, die sich dem Feuer hingegeben haben. Sie suchen einen Splitter, keiner hat einen.
+- ✅ **Feuerbrut** ist lebender, brennender Stein magischer Natur, aus dem neues Feuerleben entspringt (Glutlinge). **Wyver** sind rote Feuerdrachen, keine Drachenkinder.
 - ✅ **Der Thron des Drachen** steht in einem Palast im Herzen der Hölle. Seine **Wächter** sind die mächtigsten aller Dämonen, dazu
   kommt eine **Ehrengarde**. Nur eine gewaltige Dämonenarmee könnte sie überwinden.
 - ✅ **Surt** ist ein Dämon und Illyas Vater. Er lebte in Thorg i dalkum und starb im Süden (siehe Abschnitt 4).
+  Gestalt: ein Bär von einem Mann, kahle verbrannte Haut mit Glutrissen, Hörner, Bart und Haar aus Feuer, nordisches Eisen, riesige Axt. Zuletzt verbrennt er ganz: nur Flamme in alter Rüstung.
 
 ### Orte zwischen den Reichen
 - 📖 **Reich der Nebel / das verfluchte Land**: seit Jahrhunderten tot, ewiger Nebel, Nässe, Kälte.
@@ -393,7 +403,8 @@ Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅,
 - ✅ **Finsternis:** Sie verbringt eine Nacht mit Lorin und raubt ihm dabei einen Teil seiner Macht. Ihre alten Gefährten wollen nicht
   wahrhaben, was aus ihr wird, und gehen erst kurz vor dem Ende. **Chaos:** Sie geht nach Falas Tod ins Schwarze Wasser (offenes Ende).
 - ✅ **Das Ei** stammt aus der Nacht mit Lorin. Es wird in beiden Enden nur angedeutet.
-- ❓ Ist der Splitter angeboren (durch Surt) oder später in sie gekommen?
+- ✅ Der Splitter ist **nicht angeboren**, sie bekommt ihn im Gol'dagath-Feldzug (Abschnitt 2). Was vorher in ihr knurrt, ist ihr Feuerblut 💡.
+- ❓ Woher kommt ihr Splitter, und was genau raubt sie Lorin in der Nacht (Finsternis)? Vor dem Gol'dagath-Durchgang klären.
 - 💡 Spielmechanik: Doppelklingen, Sprungangriff auf Gegner hinter der Blocklinie. Ultimativ: Dracul-Modus
   (kurzzeitig Drachenmacht, die zur Seitenwahl passt).
 
@@ -471,9 +482,9 @@ Schwarzwasser. Ist der Beiname vertauscht?
 ## 9. Offene Fragen
 1. ✅ ~~Illya und der Drache~~ — Drachenmutter mit Dämonenvater, trägt einen Splitter. Es gibt nur einen
    Drachen, Myrkur (der „Herr") jagt die Splitter. Vater: Surt, das weiß sie. ✅ Das ganze Dorf ist halbdämonisch.
-   Noch offen: Ist der Splitter angeboren? Wer stahl das Relikt?
-2. ✅ Der Drache ist in diesem Spiel nicht spielbar, nur Gegner und Machtquelle der Verderbnis-Seite. Noch offen:
-   Wie zeigt sich eine Drachen-Gegnerfraktion, wenn alles nur Splitter sind (Splitterträger, erwachte Splitter)?
+   ✅ Der Splitter ist nicht angeboren. Noch offen: Woher bekommt sie ihn? Wer stahl das Relikt?
+2. ✅ Der Drache ist in diesem Spiel nicht spielbar, nur Gegner und Machtquelle der Verderbnis-Seite. ✅ Seine Gegnerfraktion
+   besteht aus Dämonen, Halbdämonen (Ke Baché), Drachenjüngern (Az Ar Gull), Wyvern und Feuerbrut. Splitter gibt es nur vier.
 3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?
 4. ✅ ~~Dämonen~~ folgen nur der Macht, die meisten wollen den Drachen stürzen. ✅ Harkim ist ein von Myrkur korrumpierter
    Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?

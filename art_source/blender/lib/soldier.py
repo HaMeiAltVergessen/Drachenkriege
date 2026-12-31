@@ -32,10 +32,8 @@ def helmet(k, h, plume):
             ash.wulst(k, 'helm', 'purpur', [(0, 0, r * 1.20), (-0.06 * s, 0.008 * (i - 3), r * 1.42 + 0.02 * math.sin(a)), (-0.17 * s, 0.014 * (i - 3), r * 1.15), (-0.24 * s, 0.016 * (i - 3), r * (0.45 - 0.05 * (i % 3)))], 0.015, line='busch')
 
 
-def build(k, spear=False):
-    h = person.make(k, size=0.98 if spear else 1.0, skin='#bd8a68', shade='#5d3a2b', light='#e2b593')
-    b, st = h.body, h.state
-    s = b.size
+def mats(k):
+    """Stoffe und Metall aller Soldaten Ziraels."""
     surface.studio(k)
     surface.cloth(k, 'rock', '#cdbfa0', '#6a5b42', '#f3ead2', second='#54203f', soil=0.35, crease=0.22, worn=0.15)
     surface.cloth(k, 'purpur', '#54203f', '#1d0915', '#7f3b60', second='#c79a3e', soil=0.3)
@@ -49,6 +47,15 @@ def build(k, spear=False):
     surface.steel(k, 'gold', '#cfa24a', '#5f421a', '#ffe9a8', dents=0.2, scale=12)
     surface.wood(k, 'holz', '#7a5230', '#2a180b', '#b48656')
     k.soft('auge', '#4c3b2c', '#1c1510')
+
+
+def build(k, spear=False, stuff=True):
+    """stuff=False: Stoffe und Licht gibt es schon (Mannschaften)."""
+    h = person.make(k, size=0.98 if spear else 1.0, skin='#bd8a68', shade='#5d3a2b', light='#e2b593')
+    b, st = h.body, h.state
+    s = b.size
+    if stuff:
+        mats(k)
     neck, hips = b.head_of('neck')[2], b.head_of('hips')[2]
     grasp.fingers(b, 'griff', 'griff')
     person.face(k, h, iris='auge')
@@ -74,6 +81,13 @@ def build(k, spear=False):
         ash.plate(k, 'fore_' + side, 'stahl', [(-0.04, 0.078 * s, 0.076 * s), (-0.23 * s, 0.058 * s, 0.056 * s)], line='schiene' + side, trim='leder', trim_r=0.008)
         k.ball('shin_' + side, 'stahl', (0.052, 0, 0.025), 0.062 * s, scale=(0.7, 1, 1.05), line='knie' + side)
     return h
+
+
+def armband(k, side, z=-0.10, r=0.082):
+    """Purpurband am Oberarm: daran erkennt man auch die Landwehr."""
+    y = 1 if side == "l" else -1
+    ash.hood(k, "arm_" + side, "purpur", [(z - 0.040, r, r * 0.98), (z, r * 1.07, r * 1.05), (z + 0.040, r * 1.02, r)], line="armbinde" + side, folds=5, lumpy=0.05, seed=3)
+    ash.drape(k, "bindezipfel" + side, "purpur", ash.around(k, "arm_" + side, r * 1.05, r * 1.05, z, arc=(-150, -110) if side == "r" else (20, 60)), 0.15, dict(phase=0.0), rows=8, cols=8, rag=0.3, sway=0.03, seed=5)
 
 
 def grip(k, joint, at):

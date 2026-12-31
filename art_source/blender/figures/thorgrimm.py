@@ -15,12 +15,13 @@ import void
 import zirael
 from person import P
 
-FILES = {'units/heroes/zir_warden': 'held', 'units/enemies/zir_boss_thorgrimm': 'gegner'}
+FILES = {'units/heroes/zir_warden': 'held', 'units/enemies/zir_boss_thorgrimm': 'gegner', 'units/enemies/zir_boss_captain': 'hauptmann'}
 PAINT = surface.brush(fine=('fell', 'kragen', 'brett', 'rand', 'niete'), quiet=('fell', 'kragen', 'fuge', 'niete'))
 
 
 def build(k, variant):
     foe = variant == 'gegner'  # auf der Gegenseite: Ascharams kaltes Weissgold an Kanten und Schild
+    captain = variant == 'hauptmann'  # im Dienst Ziraels, ohne goettliches Licht
     h = person.make(k, size=1.04, skin='#cf9a78', shade='#6b3e2e', light='#f2c9a4')
     surface.studio(k)
     hero.skin(k, '#cf9a78', '#6b3e2e', '#f2c9a4', dead='#9c4a38')  # zweite Hautfarbe = Narben
@@ -31,7 +32,7 @@ def build(k, variant):
     surface.locks(k, 'fell', '#7f6f5c', '#2c211a', '#cbbca4')
     surface.locks(k, 'haar', '#a87f42', '#4a3216', '#ecca88')
     surface.steel(k, 'stahl', '#83868a', '#3a3230', '#e4e2da', amount=0.6)
-    surface.steel(k, 'kante', '#d8b866' if foe else '#9a9da0', '#6b5a30' if foe else '#3a3633', '#fff0c0' if foe else '#efece4', dents=0.2, scale=12)
+    surface.steel(k, 'kante', *(('#d8b866', '#6b5a30', '#fff0c0') if foe else ('#c79a46', '#573c18', '#ffe5a2') if captain else ('#9a9da0', '#3a3633', '#efece4')), dents=0.2, scale=12)
     surface.steel(k, 'klinge', '#b4b7ba', '#4b4643', '#ffffff', dents=0.1, amount=0.3)
     surface.wood(k, 'brett', '#80572f', '#2a180b', '#b98a56', grain=(0.07, 1, 1))
     k.soft('auge', '#5f8fc0', '#1d3550')
@@ -80,6 +81,12 @@ def build(k, variant):
         gear.rivets(k, 'arm_' + s, 'kante', -0.012, 0.124, 0.122, range(-150, 180, 40), 0.0085, (0, y * 0.018, 0), (y * -12, 0, 0))
         ash.plate(k, 'fore_' + s, 'stahl', [(-0.05, 0.076, 0.074), (-0.23, 0.057, 0.055)], line='schiene' + s, trim='kante', trim_r=0.008)
         clan.fur(k, 'fell_a' + s, 'fore_' + s, st, [(-0.012, 0.082, 0.080)], (-180, 180), 44, 0.055, radius=0.007, seed=ord(s))
+    if captain:  # Purpurumhang mit Goldsaum, Schaerpe, bemalter Schild
+        surface.cloth(k, 'purpur', '#5c2145', '#1f0a17', '#8a4068', second='#c79a3e', soil=0.2)
+        hem = lambda u, q: np.abs(q - 0.94) < 0.022
+        ash.drape(k, 'umhang', 'purpur', ash.around(k, 'chest', 0.190, 0.265, 0.25, -0.02, arc=(92, 268)), 1.18, st, rows=44, cols=70, rag=0.08, sway=0.08, tone=ash.folds(11, 0.98, hem), out=-0.22, seed=8)
+        ash.drape(k, 'schaerpe', 'purpur', ash.around(k, 'hips', 0.232, 0.250, 0.09, 0.0, arc=(-46, -8)), 0.60, st, rows=34, cols=24, rag=0.12, sway=0.05, tone=ash.folds(5, 0.98, hem), out=0.03, seed=9)
+        surface.wood(k, 'brett', '#6b2c50', '#240c1a', '#9a5278', grain=(0.07, 1, 1))
     # Rundschild: Bretter, Eisenrand, Buckel
     k.joint('schild', 'root', (0, 0, 1))
     r = 0.43
@@ -91,7 +98,7 @@ def build(k, variant):
     for i in range(12):
         a = 2 * math.pi * i / 12
         k.ball('schild', 'kante', (0.036, r * math.cos(a), r * math.sin(a)), 0.017, line='niete')
-    if foe:
+    if foe or captain:
         zirael.sun(k, 'schild', 'kante', 0.040, 0.24)
     else:
         k.ring('schild', 'stahl', (0.028, 0, 0), 0.135, 0.018, rot=(0, 90, 0), line='buckelring')

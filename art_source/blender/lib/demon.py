@@ -5,10 +5,12 @@ import bpy
 import numpy as np
 
 import ash
+import gear
 import grasp
 import person
 import surface
 import void
+from body import Strands
 from kit import srgb
 from skin import unit
 
@@ -45,8 +47,8 @@ def horn(k, joint, pts, r, mat='horn', rings=None):
             void.rod(k, joint, rings, tuple(p[j]), tuple(p[j] + (p[j + 1] - p[j]) * 0.45), w0 * 1.22, w0 * 1.22, line='hornring%d%d' % (j, pts[-1][1] > 0), verts=12)
 
 
-def mats(k):
-    ash.cinder(k, 'haut', '#4e2018', '#150705', light='#8c4a36', hot=2.2, rough=0.55, spec=0.35, bump=(14, 0.45))
+def mats(k, tones=('#4e2018', '#150705', '#8c4a36'), hot=2.2):
+    ash.cinder(k, 'haut', *tones[:2], light=tones[2], hot=hot, rough=0.55, spec=0.35, bump=(14, 0.45))
     k.soft('horn', '#3a302b', '#0f0a08', light='#857668', rough=0.45, spec=0.4, bump=(24, 0.35))
     k.soft('zahn', '#a89c88', '#3a2f28', light='#e6dcc8', rough=0.4, spec=0.4)
     k.soft('schlund', '#2a0a05', '#0a0302')
@@ -59,9 +61,9 @@ def mats(k):
     k.glow('glutkern', '#ffa62e', 1.5)
 
 
-def ember_hide(k, name, scale=6.0, hot=2.2):
-    """Dieselbe Haut fuer verschmolzene Leiber (body.Flesh): Risse als Knoten im Material, weil diese Netze keine gemalten Toene haben."""
-    mat = k.soft(name, '#4e2018', '#150705', light='#8c4a36', rough=0.55, spec=0.35, bump=(16, 0.6))
+def ember_hide(k, name, scale=6.0, hot=2.2, tones=('#4e2018', '#150705', '#8c4a36'), spread=0.0):
+    """Dieselbe Haut fuer verschmolzene Leiber (body.Flesh): Risse als Knoten im Material, weil diese Netze keine gemalten Toene haben. spread > 0 = mehr Risse."""
+    mat = k.soft(name, *tones[:2], light=tones[2], rough=0.55, spec=0.35, bump=(16, 0.6))
     nt = mat.node_tree
     n, l = nt.nodes, nt.links
     at, cell, spots, thin, gate, mul, ramp = (n.new('ShaderNode' + t) for t in ('TexCoord', 'TexVoronoi', 'TexNoise', 'MapRange', 'MapRange', 'Math', 'ValToRGB'))
@@ -69,7 +71,7 @@ def ember_hide(k, name, scale=6.0, hot=2.2):
     cell.inputs['Scale'].default_value, spots.inputs['Scale'].default_value = scale, 2.6
     for t in (cell, spots):
         l.new(at.outputs['Object'], t.inputs['Vector'])
-    for r, src, a, z in ((thin, cell.outputs['Distance'], 0.055, 0.0), (gate, spots.outputs[0], 0.46, 0.58)):
+    for r, src, a, z in ((thin, cell.outputs['Distance'], 0.055, 0.0), (gate, spots.outputs[0], 0.46 - spread, 0.58 - spread)):
         r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = a, z
         l.new(src, r.inputs['Value'])
     l.new(thin.outputs[0], mul.inputs[0])
@@ -161,3 +163,61 @@ def membrane(k, joint, mat, wrist, tips, bay=0.25, rag=0.12, seed=1, line='haut_
     sol.thickness = 0.008
     for p in me.polygons:
         p.use_smooth = True
+
+
+def curve(pts, n=60):
+    """Weicher Weg durch die Punkte (Catmull-Rom)."""
+    p = np.array(pts, float)
+    u = np.linspace(0, len(p) - 1, n)
+    i = np.minimum(u.astype(int), len(p) - 2)
+    t = (u - i)[:, None]
+    get = lambda j: np.where((j < 0)[:, None], 2 * p[0] - p[1], np.where((j >= len(p))[:, None], 2 * p[-1] - p[-2], p[np.clip(j, 0, len(p) - 1)]))
+    a, b, c, d = get(i - 1), get(i), get(i + 1), get(i + 2)
+    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3)
+
+
+def scaly(k, name, color, shade, light, scale):
+    """Nasse Schuppenhaut: dunkle Fugen zwischen den Zellen."""
+    mat = k.soft(name, color, shade, light=light, rough=0.22, spec=0.9, bump=(9, 0.35))
+    nt = mat.node_tree
+    n, l = nt.nodes, nt.links
+    b = n.get('Principled BSDF')
+    at, cell, edge, mix = (n.new('ShaderNode' + t) for t in ('TexCoord', 'TexVoronoi', 'MapRange', 'MixRGB'))
+    cell.feature = 'DISTANCE_TO_EDGE'
+    cell.inputs['Scale'].default_value = scale
+    edge.inputs['From Min'].default_value, edge.inputs['From Max'].default_value = 0.02, 0.12
+    l.new(at.outputs['Object'], cell.inputs['Vector'])
+    l.new(cell.outputs['Distance'], edge.inputs['Value'])
+    old = b.inputs['Base Color'].links[0].from_socket
+    mix.inputs[1].default_value = srgb(shade)
+    l.new(edge.outputs[0], mix.inputs[0])
+    l.new(old, mix.inputs[2])
+    l.new(mix.outputs[0], b.inputs['Base Color'])
+
+
+def tongues(k, name, mat, joint, roots, ways, long, r, seed=3, rise=0.55):
+    """Feuerzungen von Punkten eines Gelenks: erst entlang `ways`, dann nach oben."""
+    rng = np.random.default_rng(seed)
+    n, t = len(roots), np.linspace(0, 1, 9)
+    size, shift = long * rng.uniform(0.6, 1.25, n), rng.random(n) * 6.28
+
+    def points():
+        m = np.array(k.joints[joint].matrix_world)
+        p, w = roots @ m[:3, :3].T + m[:3, 3], unit(ways @ m[:3, :3].T)
+        q = p[:, None] + w[:, None] * (size[:, None] * t * (1 - 0.35 * t))[..., None]
+        q[..., 2] += rise * size[:, None] * t ** 1.8
+        q[..., 1] += 0.10 * size[:, None] * np.sin(5 * t + shift[:, None]) * t
+        q[..., 0] += 0.10 * size[:, None] * np.cos(4 * t + shift[:, None]) * t
+        return q
+    return Strands(k, name, mat, points, r * rng.uniform(0.7, 1.2, n), sides=8, tip=0.02, taper=1.2)
+
+
+def breath(k, joint, at, way, long, wide, light=4.0, seed=3):
+    """Feuerstoss aus dem Maul: drei Lagen Zungen in Richtung `way`."""
+    rng = np.random.default_rng(seed)
+    way = unit(np.array(way, float))
+    for lage, (color, watt, count, size) in enumerate((('#d63a16', 1.4, 16, 1.0), ('#ff9a2c', 1.7, 13, 0.80), ('#ffe49a', 2.0, 8, 0.52))):
+        k.glow('atem%d' % lage, color, watt)
+        off = rng.normal(0, 1, (count, 3)) * wide * 0.28 * size
+        tongues(k, 'flamme_a%d' % lage, 'atem%d' % lage, joint, np.array(at, float) + off, way + off / wide * 0.55, long * size, wide * 0.42 * size, seed=seed + lage, rise=0.22)
+    gear.glow_lamp(k, joint, tuple(np.array(at, float) + way * long * 0.5), '#ffa04a', light)

@@ -28,25 +28,7 @@ def build(k, level):
     k.joint('lauf', 'fuss', (0, 0, 0.48 * size))
     k.rot('lauf', -7)
     k.joints['lauf'].scale = (size,) * 3
-    k.box('lauf', 'holz', (0.06, 0, 0.0), (1.30, 0.13, 0.11), bevel=0.02, line='schiene')
-    k.box('lauf', 'eisen', (0.06, 0, 0.06), (1.26, 0.045, 0.02), bevel=0.004, line='rille')
-    k.box('lauf', 'holz', (0.46, 0, 0.03), (0.15, 0.58, 0.24), bevel=0.025, line='rahmen')
-    for y in (-1, 1):
-        k.cyl('lauf', 'seil', (0.46, y * 0.205, 0.04), 0.062, 0.31, verts=12, line='spanner%d' % y)
-        k.cyl('lauf', 'gold' if level > 1 else 'eisen', (0.46, y * 0.205, 0.20), 0.072, 0.04, line='kappe%d' % y)
-        for pair in range(2 if level == 3 else 1):
-            z = 0.05 + 0.11 * pair
-            arm = [(0.47, y * 0.22, z), (0.42, y * 0.46, z), (0.24, y * 0.68, z)]
-            ash.wulst(k, 'lauf', 'holz', arm, 0.036, line='arm%d%d' % (y, pair))
-            k.ball('lauf', 'eisen', arm[-1], 0.046, line='armkopf%d%d' % (y, pair))
-            void.rod(k, 'lauf', 'seil', arm[-1], (-0.32, 0, 0.09 + 0.05 * pair), 0.011, line='sehne%d%d' % (y, pair))
-    void.rod(k, 'lauf', 'holz', (-0.32, 0, 0.095), (0.80, 0, 0.095), 0.022, line='bolzen')
-    k.cyl('lauf', 'eisen', (0.90, 0, 0.095), 0.055, 0.20, rot=(0, 90, 0), r2=0.002, verts=6, line='bolzenspitze')
-    for r in (0, 120, 240):
-        a = math.radians(r)
-        k.box('lauf', 'purpur', (-0.24, 0.04 * math.sin(a), 0.095 + 0.04 * math.cos(a)), (0.16, 0.012, 0.07), rot=(r, 0, 0), bevel=0, line='feder%d' % r)
-    k.ring('lauf', 'eisen', (-0.50, -0.11, 0.0), 0.10, 0.014, rot=(90, 0, 0), line='kurbel')
-    k.ring('lauf', 'eisen', (-0.50, 0.11, 0.0), 0.10, 0.014, rot=(90, 0, 0), line='kurbel')
+    zirael.gun(k, level)
     if level > 1:  # Schutzwand mit Sonne vor dem Rahmen
         k.joint('wand', 'lauf', (0.57, 0, -0.03))
         for y in (-1, 1):

@@ -149,7 +149,7 @@ Entscheidungen siehe Design-Fundament (2026-12-26).*
 - [x] 🤖 **Trait-Baukasten** (`UnitTrait`, 8 Eigenschaften) in `MatchSim` mit Darstellung (Tarnung durchscheinend, Brand orange).
 - [x] 🤖 **`EnemyRoster`** als Daten (`data/rosters/`), Elite-Einheiten im Wellen-Generator ab `min_act` (Kosten × `threat`).
 - [x] 🤖 **Myrkur nach Band 1** umgedeutet (IDs bleiben): Myrk, Schleimwerfer, Diener des Lichts, Schemen, Großer Myrk; Elite Myrk-Brut, Lichtpriester, Tiefen-Myrk; Bosse Herold des Lichts, Myrk-Fürst.
-- [x] 🤖 **Drachen-Fraktion `drc_`**: `drc_imp`/`drc_demon_lord` umgezogen, dazu Glutspeier, Drachenkind, Splitterträger, Feuerbrut, Erwachter Splitter, Höllenhund; Bosse Mak'gorax, Surt.
+- [x] 🤖 **Drachen-Fraktion `drc_`**: `drc_imp`/`drc_demon_lord` umgezogen, dazu Glutspeier, Wyver, Az Ar Gull, Feuerbrut, Ke Baché, Höllenhund (Namen seit M14); Bosse Mak'gorax, Surt.
 - [x] 🤖 **Spielbare Fraktionen als Gegner**: Gol'dagath-Clans (Bosse Feuerkopf, Grom, Iskor) und Heer von Zireal (Landwehr statt Spieler-Fußsoldat; Bosse Thorgrimm, Egon, Lorin).
 - [x] 🤖 **Azar-Feinde**: Harkims Erweckte, Palastwache, Totenbeschwörer; Harkim als Boss mit Splitter-Phase.
 - [x] 🤖 **Gegner-Wissen**: Info beim Antippen, Bestiarium, Spielstand v3 (`known_enemies`).
@@ -253,7 +253,8 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
   - 💡 Später: Atmen, flackernde Flammen und Runen, besserer Bodenschatten auf dem Feld (`UnitVisual`).
 - [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
   - [x] 🤖 **Zirael Akt 2, der Norden:** sieben Clan-Gegner samt Gesichtern, Feuerkopf, Grom (Held und Boss), Frau vom Ìsnef und Leviathan. Porträts von Thora, Regin, dem Prinzen und St. Ohmear sind eingebaut. St. Ohmear ist jetzt offen untot (`LORE.md` §4). 🧑 Urteil offen.
-  - [ ] 🤖 Rest: Myrkur-Elite, Drachenbrut, Ziraels Heer als Gegner, Ascharam. Braucht nichts von Sebastian.
+  - [x] 🤖 **Rest von Zirael:** 26 Feldbilder samt Gesichtern, damit ist jeder Gegner des Zirael-Feldzugs auf dem Feld bebildert (Test `_field_art`). Ziraels Heer mit drei Landwehr-Gestalten und Hauptmann Thorgrimm, die Drachen-Fraktion samt Surt (letzte Phase: nur noch Flamme), Myrkur bis Ascharam (ohne Helm nach dem Bruch). 🧑 Urteil offen.
+  - [x] 🤝 **Lore dazu:** genau vier Splitter, neue Namen *Wyver*, *Az Ar Gull*, *Ke Baché* (`LORE.md` §2). Vor dem Gol'dagath-Durchgang klären: Woher kommt Illyas Splitter, was raubt sie Lorin?
 - [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
 - [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.
 - [ ] 🤝 **14.9 Welle 5:** Karten von Gol'dagath und Azar im Stil der Zirael-Karte (🧑, danach 🤖 Orte für Akt 2 und 3), Gegenstände, Wappen, App-Symbol.

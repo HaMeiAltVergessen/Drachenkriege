@@ -13,6 +13,7 @@ func _run() -> void:
 	await _chronicle()
 	_music()
 	_art()
+	_field_art()
 	_borrowed_art()
 	_standing()
 	_maps()
@@ -234,6 +235,29 @@ func _art() -> void:
 	expect_eq(ArtLookup.building_icon(tower).get_size(), Vector2(512, 512), "cards get a square of a tall building")
 	_check_looks(pic, face)
 	ArtLookup._cache.clear()
+
+
+# Everything that walks on a map of the Zireal campaign has a real picture, also what is called, left behind or turned into.
+func _field_art() -> void:
+	var f := ContentDB.get_faction("zireal")
+	var maps: Array = [f.prologue]
+	for a in f.acts:
+		maps.append_array(a.maps)
+	var met := {}
+	for ws: WaveSet in maps:
+		if ws == null:
+			continue
+		for w in ws.waves:
+			for g in w.groups:
+				MatchWorld._preload_unit(g.unit, met)
+	for id in ["drc_surt", "myr_boss_lordling", "zir_boss_captain", "drc_boss_lorin_friend"]:
+		MatchWorld._preload_unit(ContentDB.get_unit(id), met)
+	expect(met.size() > 25, "the walk finds the enemies (%d)" % met.size())
+	for u: UnitData in met:
+		expect(ArtLookup.unit(u) != null, "%s has a picture" % u.id)
+		for ph in u.boss_phases:
+			if ph.form_scale > 0.0:
+				expect(ArtLookup.unit(u, "_form") != null, "%s has a picture after turning" % u.id)
 
 
 # Pictures that borrow another one: the source exists and is a key image itself, an own file wins.

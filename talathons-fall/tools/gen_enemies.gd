@@ -240,11 +240,13 @@ func _gen_dragon() -> void:
 			_ph(1.0, [_ab(K.SUMMON, 15.0, 3.0, 1.0, { "unit": imp, "count": 4 }), _ab(K.LEAP, 16.0, 8.0, 1.5)]),
 			_ph(0.5, [_ab(K.ENRAGE, 18.0, 1.0, 0.6, { "duration": 8.0 }), _ab(K.SUMMON, 12.0, 4.0, 1.0, { "unit": shard, "count": 1 })], "BOSS_PHASE_MAKGORAX"),
 		] })
+	var burning := _ph(0.25, [_ab(K.ENRAGE, 15.0, 0.5, 0.8, { "duration": 10.0 }), _ab(K.LEAP, 12.0, 4.0, 2.0)], "BOSS_PHASE_SURT_2")
+	burning.form_scale = 2.0  # nothing but flame in the old armour
 	var surt := _u("drc_surt", "dragon", T.MELEE, [11000, 240, 50, 2.0, 0.35, 1.0], {
 		"bounty": 20, "scale": 1.8, "traits": [_t(TK.BURN, 20.0, { "duration": 4.0 })], "boss": [
 			_ph(1.0, [_ab(K.SLAM, 10.0, 4.0, 1.4, { "radius": 2.0 }), _ab(K.SUMMON, 16.0, 6.0, 1.0, { "unit": ember, "count": 5 })]),
 			_ph(0.6, [_ab(K.SHIELD, 20.0, 1.0, 0.25, { "duration": 6.0 }), _ab(K.SLAM, 9.0, 3.0, 1.6, { "radius": 2.2 })], "BOSS_PHASE_SURT_1"),
-			_ph(0.25, [_ab(K.ENRAGE, 15.0, 0.5, 0.8, { "duration": 10.0 }), _ab(K.LEAP, 12.0, 4.0, 2.0)], "BOSS_PHASE_SURT_2"),
+			burning,
 		] })
 	_roster("dragon", Color(0.85, 0.32, 0.12),
 		[imp, spitter, whelp, bearer, brood],

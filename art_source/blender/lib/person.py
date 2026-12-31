@@ -56,6 +56,28 @@ class Woman(Person):
         self.v[:, 0] *= 1 - 0.10 * w['chest'] - 0.14 * w['waist']
 
 
+class Giant(Person):
+    """Baer von einem Menschen: breite Schultern, dicker Leib, schwere Glieder."""
+    LIMBS = dict(arm=1.26, fore=1.24, thigh=1.28, shin=1.22)
+    WIDE = 0.055
+
+    def shape(self):
+        super().shape()
+        w, b = self.of, self.bone
+        for s, y in (('l', 1), ('r', -1)):
+            for j, thick in self.LIMBS.items():
+                a, e = b[BONE[j] + '_' + s][0], b[BONE[dict(arm='fore', fore='hand', thigh='shin', shin='foot')[j]] + '_' + s][0]
+                d = unit(e - a)
+                axis = a + ((self.v - a) @ d)[:, None] * d
+                self.v = self.v + (axis - self.v) * (1 - thick) * w[j + '_' + s][:, None]
+            self.v[:, 1] += y * self.WIDE * sum(w[j + s] for j in ('arm_', 'fore_', 'hand_'))
+            for n in b:
+                if n.endswith('_' + s) and n[:-2].split('_')[0] in ('upperarm', 'lowerarm', 'hand', 'grip', 'thumb', 'index', 'middle', 'ring', 'pinky'):
+                    b[n] = b[n] + [0, y * self.WIDE, 0]
+        self.v[:, 1] *= 1 + 0.18 * w['chest'] + 0.30 * w['waist'] + 0.12 * w['hips'] + 0.22 * w['neck']
+        self.v[:, 0] *= 1 + 0.13 * w['chest'] + 0.38 * w['waist'] + 0.12 * w['hips']
+
+
 def make(k, size=1.0, model='murum_body', skin='#a8745a', shade='#4a2820', light='#d8a886', kind=Person):
     """Licht, Haut und Koerper; -> Husk (h.body, h.state, h.pose)."""
     hero.light(k)

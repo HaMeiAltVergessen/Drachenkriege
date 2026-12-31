@@ -889,7 +889,7 @@ Community, wo es passt.
 | 2 | `p_teaser_auge` | Jeden Monat kriechen sie aus dem Schwarzen Wasser. Im Norden nennt man einen Monat deshalb nur: Ansturm. |
 | 3 | `p_teaser_siegel` | Ascharam selbst brannte ihm die Siegel ins Fleisch. Fünf Jahre Verbannung. Er hat sich nicht daran gehalten. |
 | 4 | `cs_zir_p_00_4` | Das erste Gebot der heiligen Schrift: Betritt niemals das Reich der Nebel. Hinter dem Nebel stehen fünf Türme. |
-| 5 | `p_teaser_drache` | Es gibt nur einen Drachen. Alles andere sind Splitter. Und jemand sammelt sie. |
+| 5 | `p_teaser_drache` | Es gibt nur einen Drachen. Er liegt in vier Splittern. Und jemand sammelt sie. |
 | 6 | `p_keyart` | **Enthüllung:** Talathons Fall. Ein Tower Defense aus der Welt der Drachenkriege. Das Licht lügt. |
 
 ### Phase 2 — Drei Reiche (Woche 3–4)

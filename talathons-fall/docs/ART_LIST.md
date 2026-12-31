@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **113 von 346**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **156 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -302,42 +302,42 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | ✅ | `assets/units/enemies/gol_hall_guard_portrait.png` | Hallenwächter | Gesicht |
 | ✅ | `assets/units/enemies/gol_ram_crew.png` | Rammtrupp | 15 |
 | ✅ | `assets/units/enemies/gol_ram_crew_portrait.png` | Rammtrupp | Gesicht |
-| – | `assets/units/enemies/myr_light_priest.png` | Lichtpriester | 15 |
-| – | `assets/units/enemies/myr_light_priest_portrait.png` | Lichtpriester | Gesicht |
-| – | `assets/units/enemies/myr_myrk_brood.png` | Myrk-Brut | 15 |
-| – | `assets/units/enemies/myr_myrk_brood_portrait.png` | Myrk-Brut | Gesicht |
+| ✅ | `assets/units/enemies/myr_light_priest.png` | Lichtpriester | 15 |
+| ✅ | `assets/units/enemies/myr_light_priest_portrait.png` | Lichtpriester | Gesicht |
+| ✅ | `assets/units/enemies/myr_myrk_brood.png` | Myrk-Brut | 15 |
+| ✅ | `assets/units/enemies/myr_myrk_brood_portrait.png` | Myrk-Brut | Gesicht |
 | ✅ | `assets/units/enemies/gol_berserker.png` | Berserker | 13 |
 | ✅ | `assets/units/enemies/gol_berserker_portrait.png` | Berserker | Gesicht |
-| – | `assets/units/enemies/myr_deep_myrk.png` | Tiefen-Myrk | 12 |
-| – | `assets/units/enemies/myr_deep_myrk_portrait.png` | Tiefen-Myrk | Gesicht |
-| – | `assets/units/enemies/drc_whelp.png` | Drachenkind | 11 |
-| – | `assets/units/enemies/drc_whelp_portrait.png` | Drachenkind | Gesicht |
-| – | `assets/units/enemies/zir_bladerunner.png` | Klingenläufer | 11 |
-| – | `assets/units/enemies/zir_bladerunner_portrait.png` | Klingenläufer | Gesicht |
-| – | `assets/units/enemies/zir_militia.png` | Landwehr | 11 |
-| – | `assets/units/enemies/zir_militia_portrait.png` | Landwehr | Gesicht |
-| – | `assets/units/enemies/drc_awakened_shard.png` | Erwachter Splitter | 10 |
-| – | `assets/units/enemies/drc_awakened_shard_portrait.png` | Erwachter Splitter | Gesicht |
-| – | `assets/units/enemies/drc_ember.png` | Glutling | 10 |
-| – | `assets/units/enemies/drc_ember_portrait.png` | Glutling | Gesicht |
-| – | `assets/units/enemies/drc_ember_spitter.png` | Glutspeier | 10 |
-| – | `assets/units/enemies/drc_ember_spitter_portrait.png` | Glutspeier | Gesicht |
-| – | `assets/units/enemies/drc_shard_bearer.png` | Splitterträger | 10 |
-| – | `assets/units/enemies/drc_shard_bearer_portrait.png` | Splitterträger | Gesicht |
-| – | `assets/units/enemies/zir_ballista.png` | Ballista | 10 |
-| – | `assets/units/enemies/zir_ballista_portrait.png` | Ballista | Gesicht |
-| – | `assets/units/enemies/zir_crossbow.png` | Armbrustschütze | 10 |
-| – | `assets/units/enemies/zir_crossbow_portrait.png` | Armbrustschütze | Gesicht |
-| – | `assets/units/enemies/zir_falcon.png` | Geweihter Falke | 10 |
-| – | `assets/units/enemies/zir_falcon_portrait.png` | Geweihter Falke | Gesicht |
-| – | `assets/units/enemies/zir_templar.png` | Templer | 10 |
-| – | `assets/units/enemies/zir_templar_portrait.png` | Templer | Gesicht |
-| – | `assets/units/enemies/drc_fire_brood.png` | Feuerbrut | 9 |
-| – | `assets/units/enemies/drc_fire_brood_portrait.png` | Feuerbrut | Gesicht |
-| – | `assets/units/enemies/drc_hellhound.png` | Höllenhund | 9 |
-| – | `assets/units/enemies/drc_hellhound_portrait.png` | Höllenhund | Gesicht |
-| – | `assets/units/enemies/zir_field_healer.png` | Feldheiler | 9 |
-| – | `assets/units/enemies/zir_field_healer_portrait.png` | Feldheiler | Gesicht |
+| ✅ | `assets/units/enemies/myr_deep_myrk.png` | Tiefen-Myrk | 12 |
+| ✅ | `assets/units/enemies/myr_deep_myrk_portrait.png` | Tiefen-Myrk | Gesicht |
+| ✅ | `assets/units/enemies/drc_whelp.png` | Wyver | 11 |
+| ✅ | `assets/units/enemies/drc_whelp_portrait.png` | Wyver | Gesicht |
+| ✅ | `assets/units/enemies/zir_bladerunner.png` | Klingenläufer | 11 |
+| ✅ | `assets/units/enemies/zir_bladerunner_portrait.png` | Klingenläufer | Gesicht |
+| ✅ | `assets/units/enemies/zir_militia.png` | Landwehr | 11 |
+| ✅ | `assets/units/enemies/zir_militia_portrait.png` | Landwehr | Gesicht |
+| ✅ | `assets/units/enemies/drc_awakened_shard.png` | Ke Baché | 10 |
+| ✅ | `assets/units/enemies/drc_awakened_shard_portrait.png` | Ke Baché | Gesicht |
+| ✅ | `assets/units/enemies/drc_ember.png` | Glutling | 10 |
+| ✅ | `assets/units/enemies/drc_ember_portrait.png` | Glutling | Gesicht |
+| ✅ | `assets/units/enemies/drc_ember_spitter.png` | Glutspeier | 10 |
+| ✅ | `assets/units/enemies/drc_ember_spitter_portrait.png` | Glutspeier | Gesicht |
+| ✅ | `assets/units/enemies/drc_shard_bearer.png` | Az Ar Gull | 10 |
+| ✅ | `assets/units/enemies/drc_shard_bearer_portrait.png` | Az Ar Gull | Gesicht |
+| ✅ | `assets/units/enemies/zir_ballista.png` | Ballista | 10 |
+| ✅ | `assets/units/enemies/zir_ballista_portrait.png` | Ballista | Gesicht |
+| ✅ | `assets/units/enemies/zir_crossbow.png` | Armbrustschütze | 10 |
+| ✅ | `assets/units/enemies/zir_crossbow_portrait.png` | Armbrustschütze | Gesicht |
+| ✅ | `assets/units/enemies/zir_falcon.png` | Geweihter Falke | 10 |
+| ✅ | `assets/units/enemies/zir_falcon_portrait.png` | Geweihter Falke | Gesicht |
+| ✅ | `assets/units/enemies/zir_templar.png` | Templer | 10 |
+| ✅ | `assets/units/enemies/zir_templar_portrait.png` | Templer | Gesicht |
+| ✅ | `assets/units/enemies/drc_fire_brood.png` | Feuerbrut | 9 |
+| ✅ | `assets/units/enemies/drc_fire_brood_portrait.png` | Feuerbrut | Gesicht |
+| ✅ | `assets/units/enemies/drc_hellhound.png` | Höllenhund | 9 |
+| ✅ | `assets/units/enemies/drc_hellhound_portrait.png` | Höllenhund | Gesicht |
+| ✅ | `assets/units/enemies/zir_field_healer.png` | Feldheiler | 9 |
+| ✅ | `assets/units/enemies/zir_field_healer_portrait.png` | Feldheiler | Gesicht |
 | ✅ | `assets/units/enemies/drc_leviathan.png` | Leviathan | 3, Boss |
 | ✅ | `assets/units/enemies/drc_leviathan_portrait.png` | Leviathan | Gesicht |
 | ✅ | `assets/units/enemies/gol_boss_grom.png` | Grom | 3, Boss |
@@ -349,8 +349,8 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | ✅ | `assets/units/enemies/drc_dragon_woman.png` | Die Frau vom Ìsnef | 1, Boss |
 | ✅ | `assets/units/enemies/drc_dragon_woman_form.png` | Die Frau vom Ìsnef | Verwandlung |
 | ✅ | `assets/units/enemies/gol_boss_feuerkopf.png` | Feuerkopf | 1, Boss |
-| – | `assets/units/enemies/myr_ascharam.png` | Ascharam | 1, Boss |
-| – | `assets/units/enemies/myr_ascharam_form.png` | Ascharam | Verwandlung |
+| ✅ | `assets/units/enemies/myr_ascharam.png` | Ascharam | 1, Boss |
+| ✅ | `assets/units/enemies/myr_ascharam_form.png` | Ascharam | Verwandlung |
 | ✅ | `assets/units/enemies/myr_boss_etrusial.png` | Etrusial, die Waffe | 1, Boss |
 | – | `assets/units/enemies/myr_boss_etrusial_portrait.png` | Etrusial, die Waffe | Gesicht |
 
@@ -401,9 +401,9 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/gol_boss_reithur_portrait.png` | Reithur ej gor | Gesicht |
 | – | `assets/units/enemies/myr_boss_fala.png` | Fala, der Ertrunkene | 1, Boss |
 | – | `assets/units/enemies/myr_boss_fala_portrait.png` | Fala, der Ertrunkene | Gesicht |
-| – | `assets/units/enemies/myr_boss_lordling.png` | Myrk-Fürstling | 1, Boss |
-| – | `assets/units/enemies/myr_boss_lordling_portrait.png` | Myrk-Fürstling | Gesicht |
-| – | `assets/units/enemies/zir_boss_captain.png` | Hauptmann Thorgrimm | 1, Boss |
+| ✅ | `assets/units/enemies/myr_boss_lordling.png` | Myrk-Fürstling | 1, Boss |
+| ✅ | `assets/units/enemies/myr_boss_lordling_portrait.png` | Myrk-Fürstling | Gesicht |
+| ✅ | `assets/units/enemies/zir_boss_captain.png` | Hauptmann Thorgrimm | 1, Boss |
 | – | `assets/units/enemies/zir_boss_captain_portrait.png` | Hauptmann Thorgrimm | Gesicht |
 | – | `assets/units/enemies/gol_clansman.png` | Wellenbrecher | Truppe |
 | – | `assets/units/enemies/gol_clansman_portrait.png` | Wellenbrecher | Gesicht |
@@ -493,12 +493,12 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 |---|---|---|---|
 | ✅ | `assets/units/enemies/drc_makgorax.png` | Mak'gorax | 1, Boss |
 | ✅ | `assets/units/enemies/drc_makgorax_portrait.png` | Mak'gorax | Gesicht |
-| – | `assets/units/enemies/drc_surt.png` | Surt | 1, Boss |
-| – | `assets/units/enemies/drc_surt_portrait.png` | Surt | Gesicht |
+| ✅ | `assets/units/enemies/drc_surt.png` | Surt | 1, Boss |
+| ✅ | `assets/units/enemies/drc_surt_portrait.png` | Surt | Gesicht |
 | ✅ | `assets/units/enemies/zir_boss_thorgrimm.png` | Thorgrimm | 1, Boss |
 | – | `assets/units/enemies/zir_boss_thorgrimm_portrait.png` | Thorgrimm | Gesicht |
-| – | `assets/units/enemies/myr_myrk_lord.png` | Myrk-Fürst | Truppe, Boss |
-| – | `assets/units/enemies/myr_myrk_lord_portrait.png` | Myrk-Fürst | Gesicht |
+| ✅ | `assets/units/enemies/myr_myrk_lord.png` | Myrk-Fürst | Truppe, Boss |
+| ✅ | `assets/units/enemies/myr_myrk_lord_portrait.png` | Myrk-Fürst | Gesicht |
 | ✅ | `assets/units/enemies/zir_boss_lorin.png` | Lorin Rin | Truppe, Boss |
 | – | `assets/units/enemies/zir_boss_lorin_portrait.png` | Lorin Rin | Gesicht |
 

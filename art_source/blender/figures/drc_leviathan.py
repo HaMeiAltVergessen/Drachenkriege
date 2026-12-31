@@ -11,10 +11,9 @@ import gear
 import surface
 import void
 from body import Flesh, Strands
-from demon import horn
+from demon import curve, horn, scaly
 from mathutils import Vector
 
-from kit import srgb
 from skin import unit
 
 FILES = {'units/enemies/drc_leviathan': 0, 'units/enemies/drc_dragon_woman_form': 0}
@@ -22,36 +21,6 @@ NO_FACE = ('units/enemies/drc_dragon_woman_form',)
 SETUP = dict(ppm=106.0)
 PORTRAIT = (0.45, 0.0, 2.38, 1.75)
 PAINT = surface.brush(glow=('auge', 'leucht', 'glut'), halo=0.60, fine=('zahn', 'flosse', 'fuehler', 'welle'), quiet=('zahn', 'welle'), deep=(0.035, 0.055, 0.085), ink=np.array([0.070, 0.105, 0.150], np.float32))
-
-
-def curve(pts, n=60):
-    """Weicher Weg durch die Punkte (Catmull-Rom)."""
-    p = np.array(pts, float)
-    u = np.linspace(0, len(p) - 1, n)
-    i = np.minimum(u.astype(int), len(p) - 2)
-    t = (u - i)[:, None]
-    get = lambda j: np.where((j < 0)[:, None], 2 * p[0] - p[1], np.where((j >= len(p))[:, None], 2 * p[-1] - p[-2], p[np.clip(j, 0, len(p) - 1)]))
-    a, b, c, d = get(i - 1), get(i), get(i + 1), get(i + 2)
-    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3)
-
-
-def scaly(k, name, color, shade, light, scale):
-    """Nasse Schuppenhaut: dunkle Fugen zwischen den Zellen."""
-    mat = k.soft(name, color, shade, light=light, rough=0.22, spec=0.9, bump=(9, 0.35))
-    nt = mat.node_tree
-    n, l = nt.nodes, nt.links
-    b = n.get('Principled BSDF')
-    at, cell, edge, mix = (n.new('ShaderNode' + t) for t in ('TexCoord', 'TexVoronoi', 'MapRange', 'MixRGB'))
-    cell.feature = 'DISTANCE_TO_EDGE'
-    cell.inputs['Scale'].default_value = scale
-    edge.inputs['From Min'].default_value, edge.inputs['From Max'].default_value = 0.02, 0.12
-    l.new(at.outputs['Object'], cell.inputs['Vector'])
-    l.new(cell.outputs['Distance'], edge.inputs['Value'])
-    old = b.inputs['Base Color'].links[0].from_socket
-    mix.inputs[1].default_value = srgb(shade)
-    l.new(edge.outputs[0], mix.inputs[0])
-    l.new(old, mix.inputs[2])
-    l.new(mix.outputs[0], b.inputs['Base Color'])
 
 
 def fin(k, name, way, up, high, seed, step=3):

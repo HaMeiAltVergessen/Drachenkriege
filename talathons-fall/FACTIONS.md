@@ -105,8 +105,8 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 
 | Roster | Nahkampf / Fernkampf / Flieger / Attentäter / Belagerer | Elite | Bosse |
 |---|---|---|---|
-| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Maske bricht), Myrk-Fürstling, **Fala** |
-| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Drachenkind, Splitterträger, Feuerbrut (Zerfall in Glutlinge) | Erwachter Splitter (Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Azagor, Lorin (`drc_boss_lorin`, Finsternis-Finale; `_robbed` und `_friend` im Gol'dagath-Feldzug) |
+| **Myrkur** `myr_` | Myrk, Schleimwerfer, Diener des Lichts, Schemen (getarnt), Großer Myrk (einäugig) | Myrk-Brut (Zerfall), Lichtpriester (Heilaura), Tiefen-Myrk (Regeneration, Akt 3) | Herold des Lichts, Myrk-Fürst, Etrusial, Ascharam (Helm zerspringt), Myrk-Fürstling, **Fala** |
+| **Der Drache** `drc_` | Dämonenwichtel, Glutspeier (Brand), Wyver (`drc_whelp`), Az Ar Gull (`drc_shard_bearer`), Feuerbrut (Zerfall in Glutlinge) | Ke Baché (`drc_awakened_shard`, Raserei), Höllenhund (Brand) | Dämonenfürst, Mak'gorax, Surt, Drachenfrau (wird zum Leviathan), Leviathan, Azagor, Lorin (`drc_boss_lorin`, Finsternis-Finale; `_robbed` und `_friend` im Gol'dagath-Feldzug) |
 | **Gol'dagath-Clans** `gol_` | Clankrieger, Speerwerfer, Eisgeist, Klippenspringer, Rammtrupp | Hallenwächter (gepanzert), Berserker (Raserei) | Feuerkopf, Grom, Iskor (getarnt), Arnora, Blutsonne, Regin Skorrisson, Reithur |
 | **Heer von Zireal** `zir_` | Landwehr, Armbrustschütze, Geweihter Falke, Klingenläufer, Ballista | Speerträger, Templer (gepanzert), Feldheiler (Heilaura) | Thorgrimm, Egon Lund, Lorin Rin, Hauptmann Thorgrimm (`zir_boss_captain`, zieht ab) |
 | **Harkims Erweckte** `hrk_` | Erweckter, Grabschütze, Aasvogel, Besessener (Raserei), Knochenkoloss | Palastwache (gepanzert), Totenbeschwörer (Totenruf) | Hauptmann der Palastwache, Knochenfürst, Sahir, der Prinz, Kevthar, Harkim (`_coast` zieht ab, im Finale 3 Phasen mit Drachensplitter) |
@@ -114,7 +114,7 @@ Totenruf, Getarnt (für Türme unsichtbar, bis er geblockt oder getroffen wird o
 **Die Alar** (`hrk_alar_blade/_judge/_monk`): fast Mini-Bosse ohne Boss-Leiste. Der Wellen-Generator zieht sie nie selbst, die Karten
 setzen sie einzeln (`guards` in `campaign_aza.gd`).
 
-✅ Es gibt nur **einen** Drachen, alles andere sind **Splitter**. ✅ **Dämonen haben viele Formen**, Horn, verbrannte Haut und Feuer verbinden sie (der Wichtel erscheint im Spiel in drei Gestalten). ✅ **Dämonen folgen nur der Macht**: Sie zählen zum Drachen,
+✅ Es gibt nur **einen** Drachen und genau **vier Splitter** (`LORE.md` §2), gewöhnliche Gegner tragen keinen. ✅ **Dämonen haben viele Formen**, Horn, verbrannte Haut und Feuer verbinden sie (der Wichtel erscheint im Spiel in drei Gestalten). ✅ **Dämonen folgen nur der Macht**: Sie zählen zum Drachen,
 aber die meisten wollen ihn stürzen (`LORE.md` §2). ✅ `myr_imp`/`myr_demon_lord` heißen jetzt `drc_imp`/`drc_demon_lord`.
 ✅ Der Drache ist nur Gegner, nicht spielbar. ✅ Helden der Spielfraktionen treten als **benannte Bosse** auf (eigene Einheiten, teamneutral).
 
