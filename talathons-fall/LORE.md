@@ -44,8 +44,7 @@ bestätigt · ❓ offen.
 - 📖 **Nas'pha'dai** ist der Name der bekannten Welt bzw. des Reiches, in dem Zirael, der Norden und der Süden
   liegen („das größte Kolosseum in ganz Nas'pha'dai", Prolog). ❓ Kontinent, Weltgegend oder alter Name?
 - 📖 Großgeografie: **Norden** (Gol'dagath, ewiges Eis, keine Sonne) · **Mitte** (Zirael) · **Süden** (Azar,
-  Feuerberge) · **Ozeana** (Meer/Wasser, Prolog) · das **Reich der Nebel** (verbotenes Land, wohl zwischen
-  Zirael und dem Norden).
+  Feuerberge) · **Ozeana** (Meer/Wasser, Prolog) · ✅ das **Reich der Nebel** umschließt alles als Rand der Welt (Abschnitt 2b).
 
 ### Die „Götter" — Ascharam und die Sechs (Fassade Myrkurs)
 - 📖 **Ascharam**: Götterkönig, „Drachentöter", „Bringer des Lichts allen Lebens". Spricht persönlich mit
@@ -137,6 +136,35 @@ bestätigt · ❓ offen.
 - 📖 **Slôd hima drauja**: Grenzgebirge oder Pfad im Norden. Lorin ist ihn vom Ìsnef hinabgestiegen
   *(Prolog)*. Illya herrscht „jenseits des Slôd hima drauja", das Land darunter gehört Blutsonne *(Kap. 3)*.
 - 📖 **Ìsnef**: der höchste Berg der Welt. Ein großer Eiswall führt dorthin *(Kap. 6)*.
+
+---
+
+## 2b. Kontinente und Kulturen ✅ (Fragenrunden vom 31.12.2026)
+Quelle: Weltkarte `../nasphadai.jpeg` und Antworten von Sebastian. Sprachen: `LANGUAGES.md`, Klang: `MUSIC.md`.
+
+- **Das Reich der Nebel ist der Rand der Welt.** Dahinter liegt die **Alte Welt**. Eine Machtexplosion verschlang dort alles Leben, nur wer
+  geflohen war, überlebte. Heute lebt dort nichts mehr. Das Scolarium ist eine ihrer Ruinen.
+- **Drei Kontinente, drei Völker der Alten Welt:**
+
+| | Zirael (Mitte) | Gol'dagath (Norden) | Azar (Süden) |
+|---|---|---|---|
+| Nachkommen der | Menschen | Halbriesen | Feuer- und Lichtwesen der Wüste |
+| Erbe heute | keines, darum abhängig von den Sechs | tiefe Stimmen, gewaltige Kraft | Feuer im Blut: Augen und Haut glühen bei starken Gefühlen |
+| Vorbild | Spätmittelalter, dazu Rom | nordisch | arabisch-persisch, dazu Japan und China (Samurai, Drei Reiche) |
+| Tote | — ❓ | nächtelange Totengesänge | **Feuerbestattung.** Genau das verwehrt Harkim den Erweckten |
+
+- **Handel:** Alle sind gierig nach den Waren der anderen. Er bricht immer wieder ab und beginnt immer wieder neu.
+- **Zirael ist eine Tyrannei der Sechs.** Die Oberschicht ist technisch weit voraus, durch ihren Segen steht dem Reich fast moderne
+  Kriegsführung zur Verfügung. Das Volk wird mit Absicht arm und mittelalterlich gehalten. Ohne die Sechs wären die Menschen den anderen
+  Völkern ausgeliefert. Verrat wird manchmal schon **in Gedanken** erkannt und bestraft, darum ist man fanatisch fromm. Widerstand ist
+  extrem selten und immer auf Lorins Schutz angewiesen. Die treusten Diener werden mit besonderen Kräften gesegnet.
+- **Söldner** dürfen über Hauptmann und Sold spotten, **niemals über die Sechs**.
+- 🔒 **Ziraels Kirchensprache ist Myrkurs Sprache.** Das Spiel erklärt das nie.
+- **Gol'dagath:** Man singt für Ruhm, Geister, Arbeit, Kampf und Tote. Die **Eldglodi** sind anders als alle übrigen und sprechen eine
+  eigene Mischsprache aus Halbriesisch und Dämonisch.
+- **Karte:** Die schwarze Küste im Nordosten Gol'dagaths ist die Spalte, das verbrannte Land im Nordosten Azars ist Kazuun.
+- ❓ War die Machtexplosion derselbe Weltenbrand von vor ~1000 Jahren? ❓ Die Karte schreibt „Gol Dargath“ und „Nasphan Phendain“, und
+  Ziraels Orte sind dort unleserlich. ❓ Der Marsch in `zir_a2_02` führt durchs Reich der Nebel: Streift das Heer dort den Rand der Welt?
 
 ---
 

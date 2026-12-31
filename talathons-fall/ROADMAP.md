@@ -230,6 +230,9 @@ Die Balance der Feldzüge bleibt unangetastet.*
 - [x] 🤖 `LYRICS.md`: deutsche Texte und Gesangs-Prompts für 26 Stücke. Die vier fertigen Lieder bleiben.
 - [ ] 🧑 Texte laut lesen, korrigieren und in die Fantasiesprachen umwandeln.
 - [ ] 🤖 Umgewandelte Texte in die Chronik bringen (`text.csv`, `Score.SONGS`), 🔒-Stücke ohne Übersetzung.
+- [x] 🤖 `LANGUAGES.md`: sieben Sprachen mit Grammatik und Wortschatz. Kulturen in `LORE.md` 2b, neue Klangregel in `MUSIC.md`.
+- [ ] 🧑 Musik-Pilot anhören: fünf Stücke aus `docs/MUSIC_PILOT.md`.
+- [ ] 🤖 Danach die übrigen 35 Prompts und 25 Lieder neu, vier Liedtexte im Spiel tauschen.
 - [ ] 🧑 Welle 1 in Suno (20 Stücke), Reihenfolge in `MUSIC.md`. Läuft neben dem Playtest.
 - [ ] 🧑 Welle 2 (20 Stücke), Effekte und Stimmen nach `SOUND.md`.
 

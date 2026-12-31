@@ -3,6 +3,8 @@
 26 Stücke aus `MUSIC.md` in einer **gesungenen Fassung**: deutscher Text, Prompt für **Suno** und Platz für die Übersetzung in deine Fantasiesprachen.
 Die vier fertigen Lieder (`song_zireal`, `song_goldagath`, `song_azar`, `song_credits`) stehen weiter in `MUSIC.md` und bleiben, wie sie sind ✅.
 
+⚠️ **Umbau läuft (31.12.2026).** Claude übersetzt jetzt selbst, in die Sprachen aus `LANGUAGES.md`. Auch die vier fertigen Lieder werden neu übersetzt ✅. Vorlagen und Prompts hier werden nach dem Pilot (`docs/MUSIC_PILOT.md`) neu geschrieben.
+
 ✅ entschieden · 💡 Entwurf von Claude, bitte korrigieren · 🔒 verrät etwas, das Spiel zeigt hier **keine** Übersetzung. **Alle Texte und Prompts sind 💡.**
 
 ⚠️ Dieses Dokument enthält Geheimnisse der Geschichte auf Deutsch. Es wird nicht mit ins Spiel exportiert (`*.md` ist in allen Presets ausgeschlossen), gehört aber auch nicht in ein öffentliches Repository.

@@ -41,6 +41,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Epilog: eine Szene, `CutscenePanel.if_faction` / `if_side` filtert die Bilder nach gewählter Seite. Die Chronik zeigt nur, was in `seen_dialogs` steht.
 - Bilder und Musik: Datei mit dem richtigen Namen ablegen genügt (`ASSETS.md`, `MUSIC.md`, `SOUND.md`), Datei geht vor Platzhalter.
 - Klang: Keys stehen nur in `Score` (`TRACKS`, `SFX`, `AMBIENCES`), jeder braucht einen Eintrag in `MUSIC.md` / `SOUND.md` (Test prüft das) und Stücke einen Titel `TRACK_<KEY>`. Fehlt die Datei, läuft die Ersatzkette (`Score.FALLBACK`, `SFX_FALLBACK`). Dumpf und leiser nur über `AudioManager.set_muffled(grund, an)` / `set_ducked`, jeder Szenenwechsel setzt beides zurück.
+- Erfundene Sprachen: Grammatik und Wortschatz nur in `LANGUAGES.md`. Neue Liedwörter zuerst dort eintragen, gleiches Wort immer gleich schreiben.
 - Liedtexte: deutsche Vorlagen und Gesangs-Prompts in `LYRICS.md`. Mit 🔒 markierte Stücke bekommen im Spiel nie ein `_MEANING` und keine Namen im Text.
 - Stück je Szene, Bild, Boss und Karte: Felder `music_key`, `ambience`, `sfx` in den `.tres`. `gen_score.gd` füllt nur leere Felder; nach neu erzeugtem Content erneut starten.
 - Ein Boss in der Warteschlange beschwört erst neu, wenn seine Diener weg sind (sonst Patt).

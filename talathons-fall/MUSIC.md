@@ -1,7 +1,9 @@
 # Musik
 
-40 Stücke, mit fertigen Prompts für **Suno**. Stil ✅: **dunkler Folk**, Orchester nur für große Momente. So wie das Artbook die Bilder zusammenhält, hält dieses Dokument
+40 Stücke, mit fertigen Prompts für **Suno**. Stil ✅ (31.12.2026): **Jedes Land hat sein eigenes Genre**, verbunden durch Motive und dunkle Stimmung. So wie das Artbook die Bilder zusammenhält, hält dieses Dokument
 den Klang zusammen. Effekte, Umgebung und Stimmen: `SOUND.md`. Was noch fehlt und welche Szene welches Stück nutzt: `docs/AUDIO_LIST.md`.
+
+⚠️ **Umbau läuft.** Die Prompts in Abschnitt 6 sind noch die alten, bitte nicht mehr benutzen. Erst `docs/MUSIC_PILOT.md` testen: fünf Stücke nach der neuen Regel.
 
 ✅ entschieden · 💡 Entwurf von Claude, bitte korrigieren. **Claude kann Musik nicht hören.** Ob ein Stück passt, entscheidest du.
 
@@ -58,6 +60,18 @@ Stand der Bedingungen: gültig seit 3.9.2026, gelesen am 27.12.2026. Vor dem Rel
 ## 3. Klangregel ✅
 Das Gegenstück zur Lichtregel im Artbook: **Das Licht lügt, und man kann es hören.**
 
+**Jeder Prompt muss sein Land in den ersten 150 Zeichen verraten.** Könnte das Stück auch in einem anderen Spiel laufen, ist es falsch.
+
+| Kultur | Genre | Leitinstrumente 💡 | Stimme und Raum 💡 |
+|---|---|---|---|
+| **Zirael, Volk** | Söldner-Folk | Drehleier, Sackpfeife, Schalmei, gekratzte Fidel, Stampfen auf Holz | heisere Männer, Klagechor der Frauen · eng, trocken |
+| **Zirael, Macht** | Sakral-Industrial, leicht elektronisch | riesige Orgel, Dampfhammer, Amboss, Uhrwerk, Röhrenglocken, verzerrter Subbass | Chor ohne Vibrato · trockener Chor, riesige Halle |
+| **Gol'dagath** | Ritual-Folk | mannshohe Felltrommeln, Knochenhörner, Tagelharpa, dagegen eine einzelne Knochenflöte | Kehlgesang, sehr tiefe Stimmen · offene, eisige Luft |
+| **Azar** | Wüsten-Cinematic | Oud, Kanun, Ney, Daf gegen Pipa, Guzheng, Shakuhachi, Taiko | gehaucht und heiser · trockene Trommeln, weiter Hall |
+
+**Form eines Prompts:** Genre-Kreuzung → 3–4 Instrumente **mit Spielweise** → Tempo, Tonart, Takt → Stimme → Raum und Aufnahme → 2–3 Stimmungswörter. Keine Handlung, keine
+Figuren, keine Vergleiche. Höchstens 600 Zeichen. Der Ablauf steht als Abschnitts-Tag im Feld „Lyrics“. Ausschlüsse kurz und passend zum Stück.
+
 | Macht | So klingt sie | Woran man sie erkennt |
 |---|---|---|
 | **Myrkur als Licht** (Ascharam, Veredelung) | reiner hoher Chor, Glas, Glocken | Sie atmet nie und hat keinen Nachhall |
@@ -66,11 +80,11 @@ Das Gegenstück zur Lichtregel im Artbook: **Das Licht lügt, und man kann es h�
 | **Galdur** (Zitadelle, Ritual) | alte, leicht verstimmte Orgel | Es fehlen Töne |
 | **Reich der Nebel** | Luft, Wasser, ferne Töne | kein Takt |
 
-| Land | Instrumente | Darunter |
-|---|---|---|
-| **Zirael** | Drehleier, Laute, Feldtrommel, raue Männerstimmen | Blech und Kirchenglocken der Macht. Von Akt 1 bis 3 überdecken sie das Lied immer mehr |
-| **Gol'dagath** | Tagelharpa, Knochenflöte, Kehlgesang, Felltrommeln | Leere. Zwischen den Schlägen hört man die Kälte |
-| **Azar** | Oud, Ney, Rahmentrommel, Klagestimme | der gleichmäßige Schritt der Toten, der nicht atmet |
+| Land | Darunter |
+|---|---|
+| **Zirael** | Orgel, Blech und Kirchenglocken der Macht. Von Akt 1 bis 3 überdecken sie das Lied immer mehr |
+| **Gol'dagath** | Leere. Zwischen den Schlägen hört man die Kälte |
+| **Azar** | der gleichmäßige Schritt der Toten, der nicht atmet |
 
 ## 4. Motive 💡
 Vorlagen zum Hochladen liegen in `docs/motifs/` (erzeugt von `tools/gen_motifs.gd`). Sie klingen absichtlich schlicht, es geht nur um die Töne. Du kannst jederzeit deine eigene Melodie einsummen.
@@ -85,7 +99,7 @@ Vorlagen zum Hochladen liegen in `docs/motifs/` (erzeugt von `tools/gen_motifs.g
 **Wo sie wiederkehren:** Lorin in `main_theme`, `boss_lorin`, `epilogue`, `end_zireal_chaos`, `song_credits`. Illya in `song_goldagath` und ihren beiden Enden. Ardavan in seinen beiden Enden.
 
 ## 5. Drei erfundene Sprachen ✅
-✅ Die vier fertigen Lieder bleiben in diesen Sprachen. 26 weitere Stücke haben deutsche Texte in `LYRICS.md`, die Sebastian in seine eigenen Fantasiesprachen umwandelt.
+⚠️ **Überholt.** Die neuen Sprachen stehen in `LANGUAGES.md`. Alle 30 Lieder werden von Claude dorthin übersetzt, auch die vier fertigen ✅. Bis der Pilot abgenommen ist, zeigt das Spiel noch die alten Fassungen, darum bleiben sie hier stehen.
 
 Fantasie mit vertrautem Klang, keine echten Sprachen. Geschrieben wie gesprochen, damit Suno sie trifft. Namen und Rufe aus dem Roman bleiben, wie sie sind.
 
