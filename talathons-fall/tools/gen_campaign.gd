@@ -860,15 +860,19 @@ func _gen_tilesets() -> void:
 			continue
 		if not ResourceLoader.exists(png):
 			continue
+		# The size comes from the sheet: painted ones (art_source) have larger tiles and several rows.
+		var tex: Texture2D = load(png)
+		var cell := Vector2i(tex.get_width() / tiles.size(), tex.get_width() / tiles.size() / 2)
 		var ts := TileSet.new()
 		ts.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
 		ts.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
-		ts.tile_size = TILE
+		ts.tile_size = cell
 		var src := TileSetAtlasSource.new()
-		src.texture = load(png)
-		src.texture_region_size = TILE
-		for i in tiles.size():
-			src.create_tile(Vector2i(i, 0))
+		src.texture = tex
+		src.texture_region_size = cell
+		for row in tex.get_height() / cell.y:
+			for i in tiles.size():
+				src.create_tile(Vector2i(i, row))
 		ts.add_source(src, 0)
 		made[skin] = _save(ts, "res://assets/tiles/%s_iso_tileset.tres" % skin)
 	if made.has("zireal"):

@@ -31,6 +31,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_xt4qe"]
 script = ExtResource("1_xa4oh")
 image_id = "cs_aza_a2_04_2"
+art_from = "cs_zir_a1_08_1"
+crop = Rect2(0, 0.15, 0.7, 0.7)
+tint = Color(0.55, 0.62, 0.85, 1)
 color = Color(0.24, 0.18, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_porir")

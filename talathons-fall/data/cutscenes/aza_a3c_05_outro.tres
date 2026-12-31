@@ -34,6 +34,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_aj5gv"]
 script = ExtResource("1_qlagm")
 image_id = "cs_aza_a3c_05_2"
+art_from = "cs_aza_a3c_05_1"
+crop = Rect2(0.22, 0.16, 0.56, 0.56)
+tint = Color(1, 0.92, 0.72, 1)
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_fsr2b")

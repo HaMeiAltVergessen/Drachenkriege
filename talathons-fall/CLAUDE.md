@@ -18,7 +18,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 | `data/rules/` | `target_rules.tres` (Zielregel-Matrix), `economy.tres` (Meta-Ökonomie-Zahlen) |
 | `assets/` | Grafik (`units/`, `tiles/`, `shaders/`), `audio/` Musik + SFX |
 | `addons/talathon_editor/` | Map- und Wellen-Editor (M5) |
-| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) (Wellen: `scripts/match/wave_gen.gd`), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `gen_endgame.gd` + `campaign_story_endgame.gd` (Schwellenwelt, Segen, Mythos-Fähigkeiten), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`), `gen_score.gd` + `campaign_score.gd` (Stück und Umgebung je Szene, Boss, Karte), `audio_report.gd` (fehlende Klänge → `docs/AUDIO_LIST.md`), `gen_motifs.gd` (Motiv-Vorlagen → `docs/motifs/`) |
+| `tools/` | Generatoren: `gen_placeholder_content.gd` (M0-Platzhalter), `gen_campaign.gd` (Kampagnen-Content, M7) mit `campaign_layouts.gd` (handentworfene Layouts als Daten) (Wellen: `scripts/match/wave_gen.gd`), `gen_enemies.gd` (Gegner-Einheiten + Roster, M8), `campaign_story.gd` (Szenen-Struktur: Sprecher, Bilder, Reihenfolge), `campaign_gol.gd` + `campaign_story_gol.gd` (dasselbe für Gol'dagath), `campaign_aza.gd` + `campaign_story_aza.gd` (Azar), `gen_endgame.gd` + `campaign_story_endgame.gd` (Schwellenwelt, Segen, Mythos-Fähigkeiten), `art_report.gd` (fehlende Bilder → `docs/ART_LIST.md`), `gen_score.gd` + `campaign_score.gd` (Stück und Umgebung je Szene, Boss, Karte), `audio_report.gd` (fehlende Klänge → `docs/AUDIO_LIST.md`), `gen_motifs.gd` (Motiv-Vorlagen → `docs/motifs/`), `gen_art_links.gd` + `campaign_art.gd` (geliehene Szenenbilder) |
 | `tests/` | Headless-Test-Szenen (`*_test.tscn`) + `run_tests.sh` |
 
 ## Namen
@@ -31,7 +31,9 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - **Kampfregeln nur in `MatchSim`/`Targeting`** (RefCounted, ohne Szene). Die Match-Szene beobachtet Signale und liest den Zustand — dadurch ist jede Regel headless testbar.
 - Sonderfälle gehören in Daten, nicht in Code: Zielregeln (`TargetRuleSet`), Platzierung (`HeroData.placement`), Ökonomie (`WaveSet`-Felder, `EconomyConfig`).
 - Eine Karte = `MapLayout` (fraktionsneutral, geteilt) + `WaveSet` (Wellen, Belohnungen, Fraktion, Akt).
-- Einheiten-Darstellung über `UnitVisual`: Standbild + Tweens, automatisch `SpriteFrames`, sobald hinterlegt.
+- Einheiten-Darstellung über `UnitVisual`: Standbild + Tweens, automatisch `SpriteFrames`, sobald hinterlegt. Echte Bilder stehen (Fußpunkt `UnitVisual.FOOT`), Platzhalter sind Medaillons. Auf dem Feld `PlaceholderArt.token_of`, in Listen und Karten `face_of`.
+- Spielgrafik kommt aus `../art_source` (Blender, `bash art_source/render.sh <name>`), nie von Hand ändern: Modell ändern und neu rendern. Maße in `ASSETS.md`.
+- Szenenbilder: `CutscenePanel.art_from` / `crop` / `tint` leihen ein Schlüsselbild, eigenes Bild geht vor. Tabelle `tools/campaign_art.gd`, geschrieben von `gen_art_links.gd` (nur leere Felder; nach neu erzeugtem Content erneut starten).
 - Eingaben nur über `InputRouter`-Signale, keine verstreuten `Input.*`-Abfragen.
 - Save ist versioniertes JSON (`SaveManager.VERSION`); jede Formatänderung bekommt einen Schritt in `_migrate()`.
 - Dateien in `user://` nur über `SafeFile` schreiben (temporär → `.bak` → umbenennen). Kaufstatus nie im Spielstand, immer `Unlock.is_full()` fragen.

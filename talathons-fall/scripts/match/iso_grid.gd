@@ -15,10 +15,10 @@ var axis_y := Vector2(-TILE_SIZE.x * 0.5, TILE_SIZE.y * 0.5)
 # Matches a TileMapLayer exactly (uses its cell centres).
 static func from_tilemap(tm: TileMapLayer) -> IsoGrid:
 	var g := IsoGrid.new()
-	g.origin = tm.map_to_local(Vector2i.ZERO)
-	g.axis_x = tm.map_to_local(Vector2i(1, 0)) - g.origin
-	g.axis_y = tm.map_to_local(Vector2i(0, 1)) - g.origin
-	g.origin = tm.to_global(g.origin) if tm.is_inside_tree() else g.origin + tm.position
+	var zero := tm.map_to_local(Vector2i.ZERO)
+	g.axis_x = (tm.map_to_local(Vector2i(1, 0)) - zero) * tm.scale
+	g.axis_y = (tm.map_to_local(Vector2i(0, 1)) - zero) * tm.scale
+	g.origin = tm.to_global(zero) if tm.is_inside_tree() else zero * tm.scale + tm.position
 	return g
 
 

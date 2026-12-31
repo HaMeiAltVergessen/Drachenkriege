@@ -106,12 +106,13 @@ func _show_panel(p: CutscenePanel) -> void:
 
 # The final art, or a placeholder: panel colour with a vignette and the image id.
 func _picture(p: CutscenePanel) -> Control:
-	var art := ArtLookup.cutscene(p.image_id)
+	var art := ArtLookup.panel(p)
 	if art == null:
 		art = p.texture
 	if art != null:
 		var tr_ := TextureRect.new()
 		tr_.texture = art
+		tr_.self_modulate = ArtLookup.panel_tint(p)
 		tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		UITheme.fill(tr_)

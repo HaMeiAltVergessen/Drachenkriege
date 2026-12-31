@@ -33,13 +33,21 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_mu7gb"]
 script = ExtResource("1_eh3kj")
 image_id = "cs_zir_a3c_07_2"
+art_from = "cs_zir_a3c_07_1"
+crop = Rect2(0.3, 0.15, 0.7, 0.7)
+tint = Color(0.62, 0.6, 0.64, 1)
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_f4p34")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("6_w6ix7")
 id = "zir_a3c_07_outro"
 panels = Array[ExtResource("1_eh3kj")]([SubResource("Resource_mu7gb")])
 music_key = ""
+music_far = false

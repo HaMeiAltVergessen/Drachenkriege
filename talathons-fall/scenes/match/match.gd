@@ -410,7 +410,7 @@ func _build_hud() -> void:
 	scroll.add_child(cards)
 	for id in sim.heroes:
 		var h: HeroData = sim.heroes[id]["data"]
-		cards.add_child(_make_card(id, tr(h.name_key), PlaceholderArt.token_of(h), sim.hero_cost(id), { "kind": "hero", "id": id, "data": h }, true))
+		cards.add_child(_make_card(id, tr(h.name_key), PlaceholderArt.face_of(h), sim.hero_cost(id), { "kind": "hero", "id": id, "data": h }, true))
 	cards.add_child(VSeparator.new())
 	for f in ContentDB.factions_of(ws):
 		for b in f.towers + f.barracks:
@@ -419,7 +419,7 @@ func _build_hud() -> void:
 			var art := ArtLookup.building(b)
 			if art == null:
 				art = b.texture
-			var tex: Texture2D = art if art != null else (PlaceholderArt.token_of(b.unit) if b is BarracksData and b.unit != null else _swatch(b.color))
+			var tex: Texture2D = art if art != null else (PlaceholderArt.face_of(b.unit) if b is BarracksData and b.unit != null else _swatch(b.color))
 			cards.add_child(_make_card(b.id, tr(b.name_key), tex, b.cost, { "kind": "building", "id": b.id, "data": b }, false))
 
 	# Selection panel (right)

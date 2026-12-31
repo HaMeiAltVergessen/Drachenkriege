@@ -32,6 +32,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_bdxfp"]
 script = ExtResource("1_keg6a")
 image_id = "cs_gol_a3c_01_2"
+art_from = "cs_gol_a2_choice"
+crop = Rect2(0.22, 0.16, 0.56, 0.56)
+tint = Color(1, 0.7, 0.58, 1)
 color = Color(0.24, 0.18, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_nprsi")

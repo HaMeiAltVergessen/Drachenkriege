@@ -24,6 +24,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_h8o2d"]
 script = ExtResource("1_bxm6v")
 image_id = "cs_gol_a1_07_2"
+art_from = "cs_gol_a1_07_1"
+crop = Rect2(0.3, 0.15, 0.7, 0.7)
+tint = Color(1, 1, 1, 1)
 color = Color(0.24, 0.18, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_ewny4")

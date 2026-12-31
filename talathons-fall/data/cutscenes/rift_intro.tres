@@ -42,6 +42,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_ccxj4"]
 script = ExtResource("1_q84ly")
 image_id = "cs_rift_1"
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = "MAP_RIFT_NAME"
 dialog = SubResource("Resource_l68se")
@@ -97,6 +100,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_arcbp"]
 script = ExtResource("1_q84ly")
 image_id = "cs_rift_2"
+art_from = "cs_zir_p_00_1"
+crop = Rect2(0, 0.15, 0.7, 0.7)
+tint = Color(0.55, 0.62, 0.85, 1)
 color = Color(0.3, 0.32, 0.31, 1)
 title_key = ""
 dialog = SubResource("Resource_karhy")

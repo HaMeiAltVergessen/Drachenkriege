@@ -46,6 +46,12 @@ window/handheld/orientation=4
 
 enabled=PackedStringArray("res://addons/talathon_editor/plugin.cfg")
 
+[importer_defaults]
+
+texture={
+"mipmaps/generate": true
+}
+
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true

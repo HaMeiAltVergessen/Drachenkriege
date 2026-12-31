@@ -45,7 +45,7 @@ func _rebuild() -> void:
 		b.toggle_mode = true
 		b.button_pressed = h.id == _hero_id
 		b.custom_minimum_size = Vector2(0, 64)
-		b.icon = PlaceholderArt.token_of(h)
+		b.icon = PlaceholderArt.face_of(h)
 		UITheme.style_toggle(b, 52)
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -70,7 +70,7 @@ func _build_detail() -> void:
 	var top := UITheme.hbox(16)
 	_detail.add_child(top)
 	var portrait := TextureRect.new()
-	portrait.texture = PlaceholderArt.portrait_of(h)
+	portrait.texture = PlaceholderArt.face_of(h)
 	portrait.custom_minimum_size = Vector2(128, 128)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

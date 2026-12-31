@@ -42,6 +42,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_gx05d"]
 script = ExtResource("1_ck67d")
 image_id = "cs_zir_a2_05_1"
+art_from = "cs_zir_a2_intro"
+crop = Rect2(0, 0.15, 0.7, 0.7)
+tint = Color(1, 1, 1, 1)
 color = Color(0.16, 0.24, 0.32, 1)
 title_key = "MAP_ZIR_A2_05_NAME"
 dialog = SubResource("Resource_b4i0d")

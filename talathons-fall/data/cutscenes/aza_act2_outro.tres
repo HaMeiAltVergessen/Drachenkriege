@@ -24,6 +24,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_k3h8t"]
 script = ExtResource("1_f4oio")
 image_id = "cs_aza_a2_choice"
+art_from = "cs_aza_a2_05_1"
+crop = Rect2(0.3, 0.15, 0.7, 0.7)
+tint = Color(0.55, 0.62, 0.85, 1)
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
 dialog = SubResource("Resource_pscnh")
@@ -47,6 +50,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_65ole"]
 script = ExtResource("1_f4oio")
 image_id = "cs_aza_a2_choice_light"
+art_from = "cs_zir_a2_choice_light"
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 0.92, 0.72, 1)
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_76ux6")
@@ -85,6 +91,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_2xlf3"]
 script = ExtResource("1_f4oio")
 image_id = "cs_aza_a2_choice_fire"
+art_from = "cs_aza_a3_chaos"
+crop = Rect2(0.22, 0.16, 0.56, 0.56)
+tint = Color(1, 0.7, 0.58, 1)
 color = Color(0.3, 0.12, 0.08, 1)
 title_key = ""
 dialog = SubResource("Resource_i551s")

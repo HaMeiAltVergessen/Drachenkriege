@@ -108,7 +108,7 @@ func _on_boss_phase(u: SimUnit, _index: int, ph: BossPhase) -> void:
 	if not is_instance_valid(v) or (ph.form_token == null and ph.form_scale <= 0.0):
 		return
 	var art := ArtLookup.unit(u.data, "_form")
-	v.set_form(art if art != null else ph.form_token, ph.form_scale if ph.form_scale > 0.0 else v.size_mult)
+	v.set_form(art if art != null else ph.form_token, ph.form_scale if ph.form_scale > 0.0 else v.size_mult, art != null)
 
 
 func _on_overload(u: SimUnit, _started: bool) -> void:
@@ -160,7 +160,7 @@ func _on_unit_spawned(u: SimUnit) -> void:
 			var ud: UnitData = u.data
 			ring = RING_BOSS if ud.is_boss else RING_ENEMY
 			mult = ud.visual_scale
-	v.setup(tex, frames, ring, mult)
+	v.setup(tex, frames, ring, mult, ArtLookup.unit(u.data) != null)
 	v.position = map.grid.to_world(u.pos)
 	entities.add_child(v)
 	unit_visuals[u] = v

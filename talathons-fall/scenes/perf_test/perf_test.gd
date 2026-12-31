@@ -29,6 +29,9 @@ var _result: Label
 
 func _ready() -> void:
 	_enemy = ContentDB.get_unit("drc_imp")
+	for a in OS.get_cmdline_user_args():   # "-- --measure --unit=myr_myrk": with real art
+		if a.begins_with("--unit="):
+			_enemy = ContentDB.get_unit(a.trim_prefix("--unit="))
 	_start()
 	var layer := CanvasLayer.new()
 	add_child(layer)

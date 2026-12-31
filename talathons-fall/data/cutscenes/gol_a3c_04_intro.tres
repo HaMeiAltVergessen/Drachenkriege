@@ -42,6 +42,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_j41jf"]
 script = ExtResource("1_ogief")
 image_id = "cs_gol_a3c_04_1"
+art_from = "cs_zir_a3c_04_1"
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = "MAP_GOL_A3C_04_NAME"
 dialog = SubResource("Resource_pgn60")

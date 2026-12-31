@@ -219,7 +219,7 @@ func _recruit_service() -> void:
 		any = true
 		var row := UITheme.hbox(8)
 		var tex := TextureRect.new()
-		tex.texture = PlaceholderArt.token_of(h)
+		tex.texture = PlaceholderArt.face_of(h)
 		tex.custom_minimum_size = Vector2(48, 48)
 		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

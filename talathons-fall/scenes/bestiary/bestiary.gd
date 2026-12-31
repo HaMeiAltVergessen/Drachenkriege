@@ -131,7 +131,7 @@ func _tile(u: UnitData) -> Button:
 		b.disabled = true
 		b.tooltip_text = tr("UI_BESTIARY_LOCKED")
 		return b
-	b.icon = PlaceholderArt.token_of(u)
+	b.icon = PlaceholderArt.face_of(u)
 	b.text = tr(u.name_key)
 	var longest := 0
 	for w in b.text.split(" "):
@@ -158,7 +158,7 @@ func _build_detail() -> void:
 	var top := UITheme.hbox(14)
 	_detail.add_child(top)
 	var pic := TextureRect.new()
-	pic.texture = PlaceholderArt.token_of(u)
+	pic.texture = PlaceholderArt.face_of(u)
 	pic.custom_minimum_size = Vector2(112, 112)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

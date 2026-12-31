@@ -79,3 +79,22 @@ static func building(data: Resource, level := 1) -> Texture2D:
 
 static func cutscene(image_id: String) -> Texture2D:
 	return find(CUTSCENES + image_id) if image_id != "" else null
+
+
+## Picture of a panel: its own file, else the cut of the one it borrows (then with .tint), else null.
+static func panel(p: CutscenePanel) -> Texture2D:
+	var own := cutscene(p.image_id)
+	if own != null or p.art_from == "":
+		return own
+	var source := cutscene(p.art_from)
+	if source == null or p.crop == Rect2(0, 0, 1, 1):
+		return source
+	var cut := AtlasTexture.new()
+	cut.atlas = source
+	cut.region = Rect2(p.crop.position * source.get_size(), p.crop.size * source.get_size())
+	return cut
+
+
+## Colour for panel(): own pictures stay as painted.
+static func panel_tint(p: CutscenePanel) -> Color:
+	return p.tint if cutscene(p.image_id) == null and p.art_from != "" and cutscene(p.art_from) != null else Color.WHITE

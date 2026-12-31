@@ -57,7 +57,7 @@ func _rebuild() -> void:
 		b.toggle_mode = true
 		b.button_pressed = h.id == _hero_id
 		b.custom_minimum_size = Vector2(0, 64)
-		b.icon = PlaceholderArt.token_of(h)
+		b.icon = PlaceholderArt.face_of(h)
 		UITheme.style_toggle(b, 52)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text = "%s\n%s" % [tr(h.name_key), tr(Enums.tier_name_key(GameState.hero_tier(h.id)))]

@@ -21,11 +21,14 @@ static func token_of(data: Resource) -> Texture2D:
 	return token(_faction_color(str(data.get("faction_id"))), glyph_of(data))
 
 
-static func portrait_of(data: HeroData) -> Texture2D:
-	var art := ArtLookup.portrait(data)
+## Face for cards, lists and dialogs: portrait file, else the figure, else the token (HeroData or UnitData).
+static func face_of(data: Resource) -> Texture2D:
+	var art := ArtLookup.portrait(data) if data != null else null
 	if art != null:
 		return art
-	return data.portrait if data.portrait != null else token_of(data)
+	if data != null and data.get("portrait") != null:
+		return data.portrait
+	return token_of(data)
 
 
 static func glyph_of(data: Resource) -> int:

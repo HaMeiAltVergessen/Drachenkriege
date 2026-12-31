@@ -26,13 +26,21 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_gcqpc"]
 script = ExtResource("1_eb2dk")
 image_id = "cs_zir_a2_01_2"
+art_from = "cs_zir_a2_01_1"
+crop = Rect2(0.3, 0.15, 0.7, 0.7)
+tint = Color(1, 1, 1, 1)
 color = Color(0.22, 0.21, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_dexgr")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("5_xvyip")
 id = "zir_a2_01_outro"
 panels = Array[ExtResource("1_eb2dk")]([SubResource("Resource_gcqpc")])
 music_key = ""
+music_far = false

@@ -44,13 +44,21 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_si2n6"]
 script = ExtResource("1_7nh41")
 image_id = "cs_aza_a3n_07_1"
+art_from = "cs_aza_a3c_07_1"
+crop = Rect2(0, 0, 1, 1)
+tint = Color(0.78, 0.9, 1, 1)
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = "MAP_AZA_A3N_07_NAME"
 dialog = SubResource("Resource_3oxu3")
+if_faction = ""
+if_side = 0
 zoom = true
+music_key = ""
+ambience = ""
 
 [resource]
 script = ExtResource("4_5ylgy")
 id = "aza_a3n_07_intro"
 panels = Array[ExtResource("1_7nh41")]([SubResource("Resource_si2n6")])
 music_key = ""
+music_far = false

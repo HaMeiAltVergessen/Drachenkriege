@@ -13,6 +13,8 @@ func _run() -> void:
 	await _chronicle()
 	_music()
 	_art()
+	_borrowed_art()
+	_standing()
 
 
 func _finish(fid: String, side: int) -> void:
@@ -192,14 +194,94 @@ func _art() -> void:
 	expect(ArtLookup.find("res://assets/units/heroes/gareth_face") != null, "finds a file by name")
 	expect(ArtLookup.find("res://assets/units/heroes/nobody") == null, "missing files are null")
 	var warden := ContentDB.get_hero("zir_warden")
-	if ArtLookup.unit(warden) == null:
-		expect_eq(PlaceholderArt.token_of(warden), warden.token, "falls back to the token in the data")
+	for h: HeroData in ContentDB.heroes.values():
+		if ArtLookup.unit(h) == null and h.token != null:
+			expect_eq(PlaceholderArt.token_of(h), h.token, "falls back to the token in the data")
+			break
 	# A picture in the cache stands in for a dropped file.
 	var pic := PlaceholderTexture2D.new()
 	ArtLookup._cache[ArtLookup.HEROES + "zir_warden"] = pic
 	expect_eq(PlaceholderArt.token_of(warden), pic, "a file beats the token in the data")
+	ArtLookup._cache[ArtLookup.HEROES + "zir_warden_portrait"] = null
 	expect_eq(ArtLookup.speaker("HERO_ZIR_WARDEN_NAME"), pic, "dialogs show it as well")
+	expect_eq(PlaceholderArt.face_of(warden), pic, "cards show the figure without a portrait")
+	var face := PlaceholderTexture2D.new()
+	ArtLookup._cache[ArtLookup.HEROES + "zir_warden_portrait"] = face
+	expect_eq(PlaceholderArt.face_of(warden), face, "a portrait beats the figure on cards")
+	expect_eq(PlaceholderArt.token_of(warden), pic, "the map keeps the figure")
 	var tower: TowerData = ContentDB.towers.values()[0]
 	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_2"] = pic
+	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_3"] = null
 	expect_eq(ArtLookup.building(tower, 3), pic, "a level without a picture shows the one below")
 	ArtLookup._cache.clear()
+
+
+# Pictures that borrow another one: the source exists and is a key image itself, an own file wins.
+func _borrowed_art() -> void:
+	var borrows := {}
+	for file in ResourceLoader.list_directory("res://data/cutscenes"):
+		for p in (load("res://data/cutscenes/" + file) as CutsceneData).panels:
+			borrows[p.image_id] = p.art_from
+			expect(p.crop.position.x >= 0.0 and p.crop.position.y >= 0.0 and p.crop.end.x <= 1.001 and p.crop.end.y <= 1.001, "crop inside the picture: %s" % p.image_id)
+			expect(is_equal_approx(p.crop.size.x, p.crop.size.y), "crop keeps 16:9: %s" % p.image_id)
+	for id in borrows:
+		if borrows[id] != "":
+			expect(borrows.has(borrows[id]), "%s borrows an existing picture" % id)
+			expect_eq(borrows.get(borrows[id], ""), "", "%s borrows a key image, not a borrowed one" % id)
+	var p := CutscenePanel.new()
+	p.image_id = "cs_test_own"
+	p.art_from = "cs_test_source"
+	p.crop = Rect2(0.5, 0.5, 0.5, 0.5)
+	p.tint = Color.RED
+	expect(ArtLookup.panel(p) == null, "no picture at all")
+	var source := PlaceholderTexture2D.new()
+	source.size = Vector2(1600, 900)
+	ArtLookup._cache[ArtLookup.CUTSCENES + "cs_test_source"] = source
+	var cut := ArtLookup.panel(p) as AtlasTexture
+	expect(cut != null and cut.region == Rect2(800, 450, 800, 450), "shows the cut of the borrowed picture")
+	expect_eq(ArtLookup.panel_tint(p), Color.RED, "in the borrowed light")
+	var own := PlaceholderTexture2D.new()
+	ArtLookup._cache[ArtLookup.CUTSCENES + "cs_test_own"] = own
+	expect_eq(ArtLookup.panel(p), own, "a picture of its own wins")
+	expect_eq(ArtLookup.panel_tint(p), Color.WHITE, "and keeps its colours")
+	ArtLookup._cache.clear()
+
+
+# Real art stands on the ground, placeholders stay medallions.
+func _standing() -> void:
+	var tex := PlaceholderTexture2D.new()
+	tex.size = Vector2(512, 512)
+	var fig := UnitVisual.new()
+	fig.setup(tex, null, Color.RED, 1.0, true)
+	expect(fig.is_standing() and fig._sprite.material == null, "a figure has no mask")
+	expect_eq(fig._body.position, Vector2.ZERO, "a figure stands on the ground point")
+	expect_eq(fig._sprite.scale.x * 512.0, UnitVisual.FIGURE_SIZE, "width of a figure on the map")
+	var feet := (fig._sprite.offset.y + 256.0) - 512.0 * UnitVisual.FOOT
+	expect(absf(feet) < 0.01, "the feet are on the ground point")
+	var token := UnitVisual.new()
+	token.setup(tex, null, Color.RED)
+	expect(not token.is_standing() and token._sprite.material != null, "a placeholder stays a medallion")
+	expect(token._body.position.y < 0.0, "and floats above the ground")
+	fig.free()
+	token.free()
+	# Painted tile sheets are larger than a field: the grid must not change.
+	for path in DirAccess.get_files_at("res://assets/tiles"):
+		if not path.ends_with("_tileset.tres"):
+			continue
+		var ground := TileMapLayer.new()
+		ground.tile_set = load("res://assets/tiles/" + path)
+		ground.scale = Vector2(IsoGrid.TILE_SIZE) / Vector2(ground.tile_set.tile_size)
+		var g := IsoGrid.from_tilemap(ground)
+		expect_eq(g.axis_x, Vector2(64, 32), "axis x with %s" % path)
+		expect_eq(g.axis_y, Vector2(-64, 32), "axis y with %s" % path)
+		var src := ground.tile_set.get_source(0) as TileSetAtlasSource
+		for row in MapView.variants(ground.tile_set):
+			for col in 6:
+				expect(src.has_tile(Vector2i(col, row)), "tile %d/%d in %s" % [col, row, path])
+		ground.free()
+	var seen := [0, 0, 0]
+	for i in 144:
+		seen[MapView.variant_at(Vector2i(i % 12, i / 12), 3)] += 1
+	expect(seen.min() > 30, "variants are mixed evenly: %s" % str(seen))
+	expect_eq(MapView.variant_at(Vector2i(3, 4), 1), 0, "one row: always the first")
+	expect_eq(MapView.variant_at(Vector2i(3, 4), 3), MapView.variant_at(Vector2i(3, 4), 3), "a cell keeps its variant")

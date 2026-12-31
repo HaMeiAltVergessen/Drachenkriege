@@ -127,7 +127,8 @@ func _test_placeholder_tokens() -> void:
 	u.target_class = Enums.TargetClass.SIEGE
 	expect(PlaceholderArt.token_of(u) != a, "class changes the glyph")
 	var h := ContentDB.get_hero("zir_warden")
-	expect_eq(PlaceholderArt.token_of(h), h.token, "real art wins")
+	var file := ArtLookup.unit(h)
+	expect_eq(PlaceholderArt.token_of(h), file if file != null else h.token, "real art wins")
 
 
 func _test_wave_gen_elites() -> void:

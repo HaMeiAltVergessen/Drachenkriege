@@ -3,8 +3,9 @@
 Arbeitsdokument für die **Story-Bilder** von Talathons Fall: Cutscene-Bilder, Key Art, Poster und Flyer.
 Spielgrafik (Iso-Einheiten, Kacheln) steht weiter in `ASSETS.md`. Die Welt kommt aus `LORE.md`, die Beats aus
 `STORY.md`.
-**Workflow:** 🤖 schreibt Prompts, 🧑 generiert mit **Flux**, gute Treffer kommen samt Seed in die
-Referenzliste (Abschnitt 1.8), danach wird nachjustiert.
+**Workflow:** 🤖 schreibt Prompts, 🧑 generiert mit **Nano Banana**, gute Treffer kommen in die Referenzliste
+(Abschnitt 1.8) und dienen den nächsten Bildern als Vorlage. Korrekturen in Krita. Figuren, Gebäude und Kacheln auf dem
+Spielfeld entstehen in Blender, siehe `ASSETS.md`.
 
 **Kennzeichnung:** ✅ entschieden · 📖 Romanbeleg · 💡 Vorschlag von Claude · ❓ offen (Lore fehlt, Bild bleibt
 bis dahin bewusst vage oder als Silhouette).
@@ -54,7 +55,7 @@ Gold, nie in reinem Weiß.
 ob der Romantitel aufs Poster soll).
 
 ### 1.4 Stilblock (an jeden Prompt anhängen)
-Flux versteht natürliche Sprache am besten, deshalb sind die Prompts englische Sätze. In den Prompts unten steht
+Die Prompts sind englische Sätze, das versteht Nano Banana am besten. In den Prompts unten steht
 **`[STIL]`** für diesen Block, **`[RÜCKBLENDE]`** für die Kindheitsszenen und **`[LORIN]`**, **`[ILLYA]`** usw.
 für die Figurenblätter aus 1.5. Beim Generieren den Platzhalter durch den Text ersetzen.
 
@@ -133,7 +134,7 @@ Harkim, Blutsonne, Ascharam, Mak'gorax, der Wärelf, die Optik des Dracul-Modus.
 | Vatnsborg | a northern capital of timber and black stone, an endless war camp before its walls, red sun banners |
 | Azar | a southern kingdom of basalt and red earth, volcanic fire mountains on the horizon, a great defensive wall across the land |
 
-### 1.7 Formate und Flux-Praxis
+### 1.7 Formate und Praxis mit Nano Banana
 | Zweck | Seitenverhältnis | Generieren in | Text-Freiraum |
 |---|---|---|---|
 | Cutscene | 16:9 | 1920×1080 (Spiel: 1280×720) | unteres Viertel für den Dialograhmen |
@@ -142,48 +143,57 @@ Harkim, Blutsonne, Ascharam, Mak'gorax, der Wärelf, die Optik des Dracul-Modus.
 | Poster / Flyer | 2:3 | 1600×2400, für Druck hochskalieren | oberes Fünftel für die Wortmarke |
 | X / Banner | 16:9 bzw. 3:1 | 1920×1080 bzw. 1500×500 | mittig frei |
 
-- **Keine Schrift von Flux**: Wortmarke und Taglines kommen nachträglich drauf (Canva, Photopea, GIMP).
-- Pro Prompt **4–8 Varianten** erzeugen und die beste weiterverfolgen. Seed notieren.
+- **Keine Schrift aus der Bild-KI**: Wortmarke und Taglines kommen nachträglich in Krita drauf.
+- Das Seitenverhältnis ausdrücklich einstellen oder dazuschreiben („wide 16:9 image").
+- Pro Prompt **ein paar Varianten** erzeugen, die beste behalten und **im selben Gespräch verbessern**: „same image, but …" ändert
+  nur das Genannte. Lieber drei kleine Änderungen nacheinander als ein neuer Prompt.
 - Wenn ein Bild zu sauber wirkt: „rough unfinished brushwork" ergänzen. Wenn es zu bunt wird: „almost
   monochrome".
-- Figuren mit vielen Details (Lorin) erst als **Einzelporträt** fixieren, danach in Szenen einsetzen. Bei Flux
-  mit Bildreferenz (Redux/Kontext o. Ä.) das Porträt als Referenz mitgeben.
-- ⚠️ Vor kommerzieller Nutzung die **Lizenz der genutzten Flux-Variante** prüfen. Auf Social Media verlangen
+- **Referenz statt Seed:** Jede benannte Figur bekommt zuerst ihr Porträt. In jeder Szene mit ihr wird es hochgeladen, dazu der Satz
+  „The man is the person in the reference image, keep his face, hair and scars." Der Textbaustein aus 1.5 bleibt zusätzlich im Prompt.
+- **Stil festhalten:** Ein gelungenes Bild derselben Welt als zweite Referenz mitgeben („match the painting style of the second image").
+- Kleine Fehler (Hände, Augen, Säume) in Krita übermalen statt neu würfeln.
+- ⚠️ Vor dem Release die **Nutzungsbedingungen von Nano Banana** prüfen (M15, zusammen mit der KI-Angabe auf Steam). Auf Social Media verlangen
   Instagram, TikTok und YouTube eine **KI-Kennzeichnung**. 💡 Offen damit umgehen („KI-gestützt, Welt und
   Geschichte aus unserem Roman"). Die eigene Story ist das Alleinstellungsmerkmal, nicht die Technik.
 
 ### 1.8 Referenzliste (🧑 füllt beim Generieren)
-| Bild-ID | Flux-Variante | Seed | Datei | Notiz |
-|---|---|---|---|---|
-| `test_lorin` | | | | |
-| `test_myrk` | | | | |
-| `test_keyart` | | | | |
+| Bild-ID | Mitgegebene Referenzen | Datei | Notiz |
+|---|---|---|---|
+| `test_lorin` | keine, wird selbst zur Referenz für `[LORIN]` | | |
+| `test_myrk` | Spielfigur `assets/units/enemies/myr_myrk.png` (nur Form) | | |
+| `test_keyart` | `test_lorin` für den Riesen | | |
+
+**Porträts, die gebraucht werden (29)**, 1:1, Schulterstück, dunkler Hintergrund, `[Figur]` + `[STIL]`: die 20 Helden (Etrusial und Liliana
+einmal, sie sehen in beiden Feldzügen gleich aus), St. Ohmear, Ascharam, Harkim, der Prinz, Blutsonne, die Drachenfrau, Sahir, Regin, Feuerkopf.
+Ablage als `assets/units/heroes/<id>_portrait.png` bzw. `assets/units/enemies/<id>_portrait.png`.
 
 **Ablage** 💡: `art/story/cutscenes/<id>.png` und `art/story/marketing/<id>_<format>.png` außerhalb von
 `assets/`, damit Rohbilder nicht importiert werden. Erst ausgewählte Cutscene-Bilder wandern skaliert nach
 `assets/cutscenes/`.
 
 ### 1.9 Stiltest — die drei ersten Bilder
-Diese drei Bilder zuerst generieren und damit Stilblock und Figurenblätter justieren:
+Diese drei Bilder zuerst generieren und damit Stilblock und Figurenblätter justieren. Die Platzhalter sind hier schon eingesetzt,
+also einfach kopieren:
 
 `test_lorin` — Porträt, 4:5
 ```
-Half-length portrait of [LORIN], standing in grey fog, rain dripping from his hair, the branded seals on his
+Tall 4:5 image. Half-length portrait of an extremely tall gaunt man, seven and a half feet, long matted brown hair and an unkempt beard, hollow cheeks, green eyes burning with wild golden fire, branded seal-runes burned into the skin of his chest and forearms, ragged dark travel clothes soaked through, a huge rusted two-handed greatsword on his back, three knives at his belt, standing in grey fog, rain dripping from his hair, the branded seals on his
 chest glowing faintly gold as if hot iron, his green eyes with golden fire staring past the viewer with a crooked
-mad grin, light from one side only. [STIL]
+mad grin, light from one side only. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro where deep shadow swallows most of the frame, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, monumental scale, epic dark fantasy, painterly soft edges, museum masterpiece quality, no lettering anywhere in the image.
 ```
 `test_myrk` — 16:9
 ```
-A [MYRK] rising out of a pitch-black sea of oily still water, only its glistening black body and the single huge pale eye
+Wide 16:9 image. A massive pitch-black slime creature forming crude arms, with one huge single eye hard and pale like cracked ice, black blood darker than the night rising out of a pitch-black sea of oily still water, only its glistening black body and the single huge pale eye
 catching a thin grey light, black ice floes around it, tiny warrior silhouettes with torches on the distant shore
-for scale. [STIL]
+for scale. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro where deep shadow swallows most of the frame, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, monumental scale, epic dark fantasy, painterly soft edges, museum masterpiece quality, no lettering anywhere in the image.
 ```
 `test_keyart` — 2:3
 ```
-A black sun with a thin ring of cold white-gold fire hangs in a dark sky; beneath it three tiny silhouettes stand
+Tall 2:3 image. A black sun with a thin ring of cold white-gold fire hangs in a dark sky; beneath it three tiny silhouettes stand
 on a ridge: a giant gaunt man with a huge greatsword, a slender woman with twin swords, and a lean figure with a
 curved blade; behind them on the left a golden sandstone city, on the right black ice mountains, below a land of
-fire mountains; the light of the black sun casts their long shadows forward. [POSTER] [STIL]
+fire mountains; the light of the black sun casts their long shadows forward. Vertical poster composition, strong central silhouette, the top fifth is empty dark sky for a title. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro where deep shadow swallows most of the frame, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, monumental scale, epic dark fantasy, painterly soft edges, museum masterpiece quality, no lettering anywhere in the image.
 ```
 
 ---
@@ -195,6 +205,146 @@ dazu Schlüsselbilder für Akt-Enden. Alle Prompts bekommen am Ende `[CUTSCENE] 
 `[RÜCKBLENDE]`.
 **Bildsprache:** Gegenwart in harter Ölmalerei, Rückblenden sepia und weich. Erinnerungen in Lorins Kopf (Ìsnef)
 kalt und blaustichig.
+
+### 2.0 Was wird wirklich gemalt? ✅ Schlüsselbilder zuerst
+Das Spiel kennt 240 Bild-IDs. **101 davon sind Schlüsselbilder** und werden mit Nano Banana erzeugt. Die übrigen 139 zeigen
+vorerst einen Ausschnitt oder eine andere Lichtstimmung eines Schlüsselbilds. Welche ID was ausleiht, steht in
+`tools/campaign_art.gd`; `tools/gen_art_links.gd` schreibt es in die Szenen.
+**Ein eigenes Bild geht immer vor:** Wer später `assets/cutscenes/<id>.png` ablegt, ersetzt die Leihgabe ohne weitere Änderung.
+Alle anderen Prompts in 2.1 bis 2.5 sind damit Kür.
+
+Reihenfolge = Reihenfolge der Tabellen. „§“ verweist auf einen fertigen Prompt weiter unten.
+
+**Demo: Prolog und Zirael Akt 1** (18)
+
+| Bild-ID | Prompt |
+|---|---|
+| `cs_zir_p_00_1` | § 2.1 Prolog, Bild 1 |
+| `cs_zir_p_00_2` | § 2.1 Prolog, Bild 2 |
+| `cs_zir_p_00_3` | § 2.1 Prolog, Bild 3 |
+| `cs_zir_p_00_4` | § 2.1 Prolog, Bild 4 |
+| `cs_zir_a1_01_1` | § 2.1 `zir_a1_01`, Bild 1 |
+| `cs_zir_a1_02_1` | § 2.1 `zir_a1_02`, Bild 1 |
+| `cs_zir_a1_03_1` | § 2.1 `zir_a1_03`, Bild 1 |
+| `cs_zir_a1_03_2` | `An ancient armored lord crumbling to ash in a ruined temple hall, bending down in his last moment to whisper into the ear of [LORIN_KIND], one glowing eye still open. [RÜCKBLENDE] [CUTSCENE] [STIL]` |
+| `cs_zir_a1_04_2` | § 2.1 `zir_a1_04`, Bild 1 |
+| `cs_zir_a1_05_1` | § 2.1 `zir_a1_05`, Bild 1 |
+| `cs_zir_a1_05_2` | § 2.1 `zir_a1_05`, Bild 3 |
+| `cs_zir_a1_05_3` | `A captain's room in a sandstone city at dawn, [THORGRIMM] at the window rubbing his face, in the dark doorway behind him leans [LORIN] dressed all in black. [CUTSCENE] [STIL]` |
+| `cs_zir_a1_06_1` | § 2.1 `zir_a1_06`, Bild 1 |
+| `cs_zir_a1_07_1` | § 2.1 `zir_a1_07`, Bild 1 |
+| `cs_zir_a1_08_1` | § 2.1 `zir_a1_08`, Bild 1 |
+| `cs_zir_a1_09_1` | § 2.1 `zir_a1_09`, Bild 1 |
+| `cs_zir_a1_09_3` | § 2.1 `zir_a1_09`, Bild 3 |
+| `cs_zir_a1_09_2` | § 2.1 `zir_a1_09`, Bild 4 |
+
+**Seitenwahl und Enden** (23)
+
+| Bild-ID | Prompt |
+|---|---|
+| `cs_zir_a2_choice` | `An army camp at night squeezed between an ice wall and a black sea, hundreds of small fires, nobody asleep, [THORGRIMM] sitting alone at the front with his shield beside him. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_choice_light` | `A colossal faceless figure of cold white-gold light bending down from a black sky over a sleeping army, its open hand offered, hard black shadows running from every tent. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_choice_fire` | `Split light: [THORGRIMM] stands in the middle, his left half lit by cold white-gold light, his right half by red embers, behind the embers [LORIN] waits with cracking seals. [CUTSCENE] [STIL]` |
+| `cs_zir_a3_dark` | `[THORGRIMM] kneeling in the snow, cold white-gold light resting on his shoulders like a hand, behind him thousands of kneeling soldiers whose eyes begin to turn white. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_end` | `Close-up of [LORIN] with seals burned fresh and golden into his skin, his eyes just opened and completely empty, cold light on his face. [CUTSCENE] [STIL]` |
+| `cs_zir_a3_chaos` | § 2.1 Akt 2 und 3 |
+| `cs_zir_a3c_end` | `A calm morning in a fjord, a gigantic sea dragon resting its head on the shore, a warm ember glow deep in its chest, a few exhausted people sitting beside it. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_choice` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a3_dark` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a3n_end` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a3_chaos` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a3c_end` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a3c_egg` | `An empty timber bed chamber, a round black egg with faintly glowing cracks lying in the furs, [ARNORA] in the doorway with a candle, frozen in surprise. [CUTSCENE] [STIL]` |
+| `cs_aza_a3_dark` | `[ARDAVAN] kneeling on a beach at night before a wall of cold white-gold light, his flames going out in his hands. [CUTSCENE] [STIL]` |
+| `cs_aza_a3n_lorin` | `A hall of glass and frozen sand, [LORIN] walking through ranks of radiant faceless soldiers, every rank he passes goes dark. [CUTSCENE] [STIL]` |
+| `cs_aza_a3n_end` | `A dead man rising slowly in a dark temple, golden light shining through a hole in his chest, his face peaceful and wrong, seen from behind his shoulder. [CUTSCENE] [STIL]` |
+| `cs_aza_a3_chaos` | `[ARDAVAN] reaching into a fire while a burning hand reaches back for his, on the dark beach behind him a thousand ember eyes open. [CUTSCENE] [STIL]` |
+| `cs_aza_a3c_harbour` | `A southern harbor at night, a lantern burning on a ship with a new mast, on the quay wall [LILIANA] and [ARDAVAN] sit side by side, he warms her hands. [CUTSCENE] [STIL]` |
+| `cs_epilogue_1` | § 2.4, Bild 1 |
+| `cs_epilogue_2` | `[LORIN] sitting on the edge of a floating fog island, legs dangling into the void, looking down at his own scarred hands, seen slightly from the side with much empty space around him. [CUTSCENE] [STIL]` |
+| `cs_epilogue_3` | § 2.4, Bild 3 |
+| `cs_epilogue_4` | § 2.4, Bild 4 |
+| `cs_epilogue_5` | `A colossal dark stairway without end leading down into the burning heart of hell, armies of demons camped around a sealed palace far below, a tiny young priestess at the first step holding a glowing egg to her chest. [CUTSCENE] [STIL]` |
+
+**Zirael Akt 2 und 3** (17)
+
+| Bild-ID | Prompt |
+|---|---|
+| `cs_zir_a2_intro` | § 2.1 Akt 2 und 3 |
+| `cs_zir_a2_01_1` | `A single mountain road climbing in hairpin turns through snow-dusted cliffs, a long column in gold and sandstone colors on it, on the rocks above the first northern warriors stand and wait. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_04_1` | `The bank of a half-frozen border river, between supply wagons [LILIANA] gets down from a tired horse, soldiers turning around, black mountains behind the river. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_08_1` | `A northern fjord under storm clouds, [DRACHENFRAU] without any wounds, standing knee-deep in the surf and waiting, on the far shore a city of black stone, in the foreground the backs of soldiers. [CUTSCENE] [STIL]` |
+| `cs_zir_a2_boss` | `A gigantic sea dragon with ice-blue eyes rearing out of a fjord, bleeding fire into the water, a huge wave breaking over a fleet of wooden ships. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_01_1` | `Rigid ranks of soldiers in gold armor marching in perfect step through snow, all eyes white as milk, [LILIANA] at the roadside with a hand over her mouth. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_02_2` | `A black rock reef in a grey sea, a woman with long black hair lying still under a dark cloak, four spears standing upright in the rock around her, a tiny boat leaving. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_05_1` | `Night inside a temple of blue-black ice, a lean young man with black hair and a black sword sits at a small fire holding both hands in the flames, they do not burn. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_06_1` | `The innermost circle of an ice temple, a lean young man with black hair whose right arm has become a long black blade, darkness streaming from it, white-eyed soldiers stepping back. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_06_2` | `[EGON_STREITER] kneeling on bare ice holding an empty black shirt with both hands, a last thread of light rising from it. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_07_1` | `[LORIN] waiting at the foot of the highest mountain in the world before a burning horizon, behind him the silhouettes of horned demons and burning beasts. [CUTSCENE] [STIL]` |
+| `cs_zir_a3n_07_2` | `[LORIN] lying in melted snow and laughing, [EGON_STREITER] standing over him with a raised sword of light that does not fall. [CUTSCENE] [STIL]` |
+| `cs_zir_a3c_02_1` | `[LORIN] standing neck-deep in a black sea at night, in front of him under the surface a single ice-blue dragon eye opens, larger than a house. [CUTSCENE] [STIL]` |
+| `cs_zir_a3c_04_1` | `[EGON_STREITER] standing alone on a snowy crossroads before a northern city, the snow melting in a wide circle around him. [CUTSCENE] [STIL]` |
+| `cs_zir_a3c_06_1` | `The sky tearing open in a line of cold white-gold light, an army of faceless radiant soldiers descending on a black shore, in the foreground the bare scarred back of [LORIN] with glowing seals. [CUTSCENE] [STIL]` |
+| `cs_zir_a3c_06_2` | `A black sun over a black sea, snow burning on the shore, [LORIN] with arms spread, the last seal on his chest breaking apart into sparks. [CUTSCENE] [STIL]` |
+| `cs_zir_a3c_07_1` | `[ASCHARAM] walking over a black sea toward the shore, his spear throwing a hard black shadow across the ice, a handful of tiny warriors waiting for him. [CUTSCENE] [STIL]` |
+
+**Gol'dagath** (20)
+
+| Bild-ID | Prompt |
+|---|---|
+| `cs_gol_a1_intro` | § 2.2 `gol_a1_01`, Bild 1 |
+| `cs_gol_a1_02_1` | § 2.2 `gol_a1_02`, Bild 1 |
+| `cs_gol_a1_03_1` | § 2.2 `gol_a1_03`, Bild 1 |
+| `cs_gol_a1_04_1` | § 2.2 `gol_a1_04` |
+| `cs_gol_a1_05_1` | § 2.2 `gol_a1_05` |
+| `cs_gol_a1_06_1` | § 2.2 `gol_a1_06`, Bild 1 |
+| `cs_gol_a1_07_1` | § 2.2 `gol_a1_07` |
+| `cs_gol_a1_08_1` | § 2.2 `gol_a1_08` |
+| `cs_gol_a1_09_1` | § 2.2 `gol_a1_09`, Bild 1 |
+| `cs_gol_a1_09_2` | `The great hall of an ice temple, [ILLYA] and [ARNORA] circling each other like lionesses, steam rising from the cracked ice floor between them. [CUTSCENE] [STIL]` |
+| `cs_gol_a2_01_2` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a2_04_1` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a2_08_1` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a2_guest` | `A great northern hall at night, [LORIN] standing in the middle dripping with melted snow, the guards at the doors have not noticed him, [ILLYA] on her throne leans forward. [CUTSCENE] [STIL]` |
+| `cs_gol_a3n_01_1` | `[LORIN] with tears on his face drawing his huge rusted greatsword in a dark timber hall, the air around him catching fire, [ILLYA] with white glowing eyes facing him calmly. [CUTSCENE] [STIL]` |
+| `cs_gol_a3n_02_1` | `A fjord at night full of large southern war ships at anchor, between the hulls dozens of pale single eyes float in the black water and wait. [CUTSCENE] [STIL]` |
+| `cs_gol_a3n_03_1` | `The closed iron-bound gates of a northern city of timber and black stone at noon, archers on the wall, a silent army with torches in the snow before it. [CUTSCENE] [STIL]` |
+| `cs_gol_a3n_07_1` | § 2.2 Akt 2 und 3 |
+| `cs_gol_a3n_07_2` | `Empty ice after a fight, a tower shield, a spear and a tipped-over small barrel lying in the snow, footprints ending beside them, no people. [CUTSCENE] [STIL]` |
+| `cs_gol_a3c_07_1` | § 2.2 Akt 2 und 3 |
+
+**Azar** (21)
+
+| Bild-ID | Prompt |
+|---|---|
+| `cs_aza_a1_intro` | `A southern land of red earth and black basalt, burning mountains on the horizon, a great wall crossing the plain, in the far distance a pale desert under a dark haze. [CUTSCENE] [STIL]` |
+| `cs_aza_a1_01_1` | § 2.3 `aza_a1_01`, Bild 2 |
+| `cs_aza_a1_02_1` | `Night at a great defensive wall, [HARKIM] without any weapon laying one hand on the stone, cracks running from his palm to the top of the wall, the silent grey army behind him. [CUTSCENE] [STIL]` |
+| `cs_aza_a1_03_1` | § 2.3 `aza_a1_03` |
+| `cs_aza_a1_04_1` | `A family at the supper table in a small southern house, mother and three children eating, the father sitting still with a calm grey face and a dark hole in his shirt, [ARDAVAN] in the doorway. [CUTSCENE] [STIL]` |
+| `cs_aza_a1_05_1` | `A southern capital celebrating at night, a thousand lanterns, drummers and dancers, in the middle of the crowd some calm grey faces that do not move. [CUTSCENE] [STIL]` |
+| `cs_aza_a1_06_1` | § 2.3 `aza_a1_06` |
+| `cs_aza_a1_07_1` | `A dungeon without light except one thin ray, [ARDAVAN] chained to the wall, in the neighboring cell [SHANYI] sitting upright with closed eyes. [CUTSCENE] [STIL]` |
+| `cs_aza_a1_07_3` | § 2.3 `aza_a1_07` |
+| `cs_aza_a1_08_2` | `A southern harbor quay at night, women and children standing close together with lanterns, watching a small ship that has no room for them. [CUTSCENE] [STIL]` |
+| `cs_aza_a1_09_1` | `A small smuggler ship at night, a lantern flaring up on a large patrol ship right in front of it, [NADARIN] at the helm, men hiding between bales of silk. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_intro` | `Twelve small southern ships on an open grey sea, behind them a coastline of fire mountains disappearing in smoke, [ARDAVAN] at the stern looking back. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_05_1` | `A great signal fire on a sandstone coast at night, fishing boats, rafts and floating doors full of refugees drifting toward its light. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_06_1` | `Twelve riders in deep red cloaks standing in a line on a pale beach, no army behind them, [ALAR]. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_08_1` | `Sunrise over a sea completely covered with the heads of walking dead men up to the horizon, a thin line of defenders with torches on the beach. [CUTSCENE] [STIL]` |
+| `cs_aza_a2_08_2` | `[HARKIM] turning his back and walking calmly into the sea, behind him a coast of ash and smoking glass, [ARDAVAN] on his knees in the foreground. [CUTSCENE] [STIL]` |
+| `cs_aza_a3n_06_1` | `[SCHAMANE] waiting in a desert hollow before a dark temple, sober and upright, the sand around him melted to glowing glass. [CUTSCENE] [STIL]` |
+| `cs_aza_a3c_03_1` | `Ruins of a great wall at sunset, living people standing hand in hand with calm grey dead relatives, small fires being lit, a quiet farewell. [CUTSCENE] [STIL]` |
+| `cs_aza_a3c_05_1` | `A long empty desert barrack seen from the open door, small iron chains hanging on the wall, a beam of sun falling in, no people. [CUTSCENE] [STIL]` |
+| `cs_aza_a3c_06_2` | `[SHANYI] sitting on temple steps holding the head of [KEVTHAR] in her lap, a red cloak spread around them, a small white flame going out. [CUTSCENE] [STIL]` |
+| `cs_aza_a3c_07_1` | `A desert temple with wide stairs, [HARKIM] sitting tiredly on the steps on a silk cushion between two ranks of [ALAR]. [CUTSCENE] [STIL]` |
+
+**Schwellenwelt und Ritual** (2)
+
+| Bild-ID | Prompt |
+|---|---|
+| `cs_rift_1` | § 2.5 |
+| `cs_ritual_1` | § 2.5 |
 
 ### 2.1 Zirael
 

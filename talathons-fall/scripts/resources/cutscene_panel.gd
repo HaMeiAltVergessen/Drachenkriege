@@ -6,6 +6,12 @@ extends Resource
 
 ## Image id from ARTBOOK.md section 2 (e.g. "ZIR-A1-01").
 @export var image_id: String = ""
+## Until (or instead of) an own picture: show the picture of this other image id, cut and
+## coloured by `crop` and `tint`. Table: tools/campaign_art.gd, written by tools/gen_art_links.gd.
+@export var art_from: String = ""
+## Part of that picture (0..1); the whole picture by default.
+@export var crop: Rect2 = Rect2(0, 0, 1, 1)
+@export var tint: Color = Color.WHITE
 ## Final art; null = placeholder (colour + title + image id).
 @export var texture: Texture2D
 @export var color: Color = Color(0.12, 0.10, 0.14)

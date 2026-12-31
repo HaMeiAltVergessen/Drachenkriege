@@ -39,6 +39,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_cr43s"]
 script = ExtResource("1_644n7")
 image_id = "cs_aza_a2_01_1"
+art_from = "cs_aza_a2_intro"
+crop = Rect2(0.22, 0.16, 0.56, 0.56)
+tint = Color(1, 0.92, 0.72, 1)
 color = Color(0.07, 0.17, 0.24, 1)
 title_key = "MAP_AZA_A2_01_NAME"
 dialog = SubResource("Resource_wwncg")

@@ -4,6 +4,10 @@ class_name BuildingVisual
 extends Node2D
 
 const HALF := Vector2(52, 26)   # footprint half-diagonals (slightly inside the tile)
+## Real art: width on the map and where the tile centre is in it (share of the width above
+## the lower edge). Fixed by art_source/blender/render.py.
+const ART_WIDTH := 128.0
+const FOOT := 136.0 / 512.0
 
 var color := Color(0.8, 0.8, 0.8)
 var height := 46.0
@@ -23,7 +27,15 @@ func setup(data: Resource, tower: bool) -> void:
 	height = 64.0 if tower else 40.0
 	var art := ArtLookup.building(data)
 	_texture = art if art != null else data.texture
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_fit_height()
 	queue_redraw()
+
+
+# HP bar and charge ring sit above the picture, not above the placeholder block.
+func _fit_height() -> void:
+	if _texture != null:
+		height = ART_WIDTH * (float(_texture.get_height()) / maxf(1.0, _texture.get_width()) - FOOT) - HALF.y * 0.5
 
 
 func set_state(hp: float, ch: float) -> void:
@@ -38,6 +50,7 @@ func set_level(lv: int, max_lv: int, tex: Texture2D) -> void:
 	level = lv
 	max_level = max_lv
 	_texture = tex
+	_fit_height()
 	queue_redraw()
 	scale = Vector2(1.15, 0.85)
 	modulate = Color(1.5, 1.4, 1.0)
@@ -70,8 +83,8 @@ func _draw() -> void:
 	var s := Vector2(0, HALF.y)
 	var w := Vector2(-HALF.x, 0)
 	if _texture != null:
-		var sz := Vector2(HALF.x * 2.0, HALF.x * 2.0 * _texture.get_height() / maxf(1.0, _texture.get_width()))
-		draw_texture_rect(_texture, Rect2(Vector2(-sz.x * 0.5, HALF.y - sz.y), sz), false)
+		var sz := Vector2(ART_WIDTH, ART_WIDTH * _texture.get_height() / maxf(1.0, _texture.get_width()))
+		draw_texture_rect(_texture, Rect2(Vector2(-sz.x * 0.5, ART_WIDTH * FOOT - sz.y), sz), false)
 	else:
 		# left + right faces, then the lid
 		draw_colored_polygon(PackedVector2Array([w, s, s + top, w + top]), color.darkened(0.35))

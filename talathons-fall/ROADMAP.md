@@ -51,8 +51,8 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Maps | **24 Layouts** (Akt 1: 9, Akt 2: 8, Akt 3: 7), pro Fraktion neu geskinnt statt neu gebaut |
 | Wellen je Map | Richtwert Akt 1: 5–7, Akt 2: 7–9, Akt 3: 9–12 (Editor-Warnung, kein Fehler) |
 | Leben | 3 pro Map, als Modifier offen gehalten |
-| Assets | **Flux-Standbilder** + Nachbearbeitung; Bewegung zuerst per Tween (Bob/Lunge/Flash), Spritesheets optional |
-| Platzhalter | Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
+| Assets | **Spielgrafik aus Blender** (`art_source/`, gemalter Stil, stehende Figuren, ein Standbild je Figur + Tweens), **Porträts und Story-Bilder mit Nano Banana**, Korrekturen in Krita. Zwischensequenzen: Schlüsselbilder zuerst, der Rest leiht sich Ausschnitte. Aufteilung in `ASSETS.md` |
+| Platzhalter | Laufen neben echter Grafik weiter. Neutrale `[PH]`-Inhalte; Grafik aus Eldmyrdur (Gesichter als Medaillon-Token), Iso-Kacheln prozedural |
 | Monetarisierung | **Free + Werbung/Unlock**: Demo gratis, Vollversion per Einmal-Kauf, optionale Rewarded Ads (M15) |
 | PvP | ✅ **Gestrichen**, auch die Vorbereitung (serialisierbares Layout). Das Spiel bleibt klein |
 | Ordner | Eldmyrdur-Spiegel: `scripts/{autoload,resources,match,meta,ui,input}`, `scenes/<name>/`, `data/<typ>/*.tres`, `assets/`, `localization/`, `tests/`, `addons/talathon_editor/`; snake_case-Dateien, PascalCase-Klassen |
@@ -234,8 +234,17 @@ Die Balance der Feldzüge bleibt unangetastet.*
 - [ ] 🧑 Welle 2 (20 Stücke), Effekte und Stimmen nach `SOUND.md`.
 
 ## 🎨 M14 — Echte Assets
-Asset-Pipeline festzurren (Flux-Standbild je Einheit, Freistellen, Referenz-Einheit als Stiltest — aus M1 offen), dann Rosters, Tilesets,
-Cutscenes nach `ASSETS.md`/`ARTBOOK.md`, Musik und Klänge nach `MUSIC.md`/`SOUND.md`. Der Anschluss steht seit M12: Datei ablegen genügt.
+Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge in `MUSIC.md`/`SOUND.md`. Datei ablegen genügt.
+
+- [x] 🤖 **14.1 Werkzeug:** `art_source/` (Blender-Modelle in Python, gemalter Stil, 30° Iso-Kamera, automatische Randprüfung).
+- [x] 🤖 **14.2 Anschluss:** stehende Figuren neben Medaillons, Gesichter auf Karten, größere Kachelblätter mit Spielarten, geliehene Szenenbilder.
+- [ ] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. 🧑 **Abnahme steht aus.**
+- [ ] 🧑 **14.4 Stiltest Nano Banana:** `test_lorin`, `test_myrk`, `test_keyart` (`ARTBOOK.md` §1.9), dann neben die Spielgrafik legen.
+- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder).
+- [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
+- [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
+- [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.
+- [ ] 🤝 **14.9 Welle 5:** Kontinent- und Akt-Karten, Gegenstände, Wappen, App-Symbol.
 
 **Danach, vor dem Release: Schicksalsschlacht** ✅ — vierte, extrem schwere Schwierigkeit für jeden Feldzug, der auf Schwer geschafft ist.
 Vorher eine kurze Fragenrunde. Sie rechnet mit aufgestiegenen Helden (M13).
