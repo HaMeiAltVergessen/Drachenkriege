@@ -33,7 +33,7 @@ func _initialize() -> void:
 	_collect()
 
 	_lines.append("\n# 1. Sebastian: Nano Banana")
-	_lines.append("\nZuerst der Stiltest (`test_lorin`, `test_myrk`, `test_keyart`, Prompts in `ARTBOOK.md` §1.9). Danach von oben nach unten.")
+	_lines.append("\nVon oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ARTBOOK.md` §1.8b. Rohbilder nach `art_source/raw/`, Zuschnitt über `tools/import_art.gd`.")
 	_portraits()
 	_key_images()
 	_lines.append("\n## Zuletzt, noch ohne festen Dateinamen\n\n- 3 Kontinentkarten (Welle 5)\n- etwa 16 Bilder für Key Art und Poster (M15, `ARTBOOK.md` §3)")

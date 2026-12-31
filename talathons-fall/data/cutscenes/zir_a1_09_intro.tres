@@ -11,21 +11,25 @@
 script = ExtResource("2_bw3ec")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A1_09_INTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_3x44l"]
 script = ExtResource("2_bw3ec")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A1_09_INTRO_2"
+look = ""
 
 [sub_resource type="Resource" id="Resource_3kp4y"]
 script = ExtResource("2_bw3ec")
 speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
 text_key = "CS_ZIR_A1_09_INTRO_3"
+look = ""
 
 [sub_resource type="Resource" id="Resource_r3lyj"]
 script = ExtResource("2_bw3ec")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A1_09_INTRO_4"
+look = ""
 
 [sub_resource type="Resource" id="Resource_d56r6"]
 script = ExtResource("3_pr6xl")
@@ -36,6 +40,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_lwxit"]
 script = ExtResource("1_um83x")
 image_id = "cs_zir_a1_09_1"
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.26, 0.2, 0.14, 1)
 title_key = "MAP_ZIR_A1_09_NAME"
 dialog = SubResource("Resource_d56r6")
@@ -50,12 +57,14 @@ script = ExtResource("2_bw3ec")
 speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
 text_key = "CS_ZIR_A1_09_INTRO_5"
 portrait = ExtResource("4_qoejp")
+look = "maimed"
 
 [sub_resource type="Resource" id="Resource_vy1gy"]
 script = ExtResource("2_bw3ec")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_ZIR_A1_09_INTRO_6"
 portrait = ExtResource("5_affwu")
+look = ""
 
 [sub_resource type="Resource" id="Resource_ywmnt"]
 script = ExtResource("3_pr6xl")
@@ -66,6 +75,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_5dvo0"]
 script = ExtResource("1_um83x")
 image_id = "cs_zir_a1_09_3"
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.36, 0.32, 0.2, 1)
 title_key = ""
 dialog = SubResource("Resource_ywmnt")

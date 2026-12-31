@@ -12,36 +12,42 @@
 script = ExtResource("2_rmqqi")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A2_04_INTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_bs60n"]
 script = ExtResource("2_rmqqi")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_ZIR_A2_04_INTRO_2"
 portrait = ExtResource("3_ae607")
+look = ""
 
 [sub_resource type="Resource" id="Resource_0ik83"]
 script = ExtResource("2_rmqqi")
 speaker_name_key = "HERO_ZIR_LILIANA_NAME"
 text_key = "CS_ZIR_A2_04_INTRO_3"
 portrait = ExtResource("4_k1eij")
+look = "winter"
 
 [sub_resource type="Resource" id="Resource_m5t3h"]
 script = ExtResource("2_rmqqi")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_ZIR_A2_04_INTRO_4"
 portrait = ExtResource("5_heemh")
+look = ""
 
 [sub_resource type="Resource" id="Resource_he2aw"]
 script = ExtResource("2_rmqqi")
 speaker_name_key = "HERO_ZIR_LILIANA_NAME"
 text_key = "CS_ZIR_A2_04_INTRO_5"
 portrait = ExtResource("4_k1eij")
+look = "winter"
 
 [sub_resource type="Resource" id="Resource_r4o07"]
 script = ExtResource("2_rmqqi")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_ZIR_A2_04_INTRO_6"
 portrait = ExtResource("3_ae607")
+look = ""
 
 [sub_resource type="Resource" id="Resource_hj6f3"]
 script = ExtResource("6_ascfs")
@@ -52,6 +58,9 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_7p4xf"]
 script = ExtResource("1_m0d85")
 image_id = "cs_zir_a2_04_1"
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.16, 0.24, 0.32, 1)
 title_key = "MAP_ZIR_A2_04_NAME"
 dialog = SubResource("Resource_hj6f3")

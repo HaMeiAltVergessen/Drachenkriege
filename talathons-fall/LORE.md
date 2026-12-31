@@ -143,7 +143,8 @@ bestätigt · ❓ offen.
 Quelle: Weltkarte `../nasphadai.jpeg` und Antworten von Sebastian. Sprachen: `LANGUAGES.md`, Klang: `MUSIC.md`.
 
 - **Das Reich der Nebel ist der Rand der Welt.** Dahinter liegt die **Alte Welt**. Eine Machtexplosion verschlang dort alles Leben, nur wer
-  geflohen war, überlebte. Heute lebt dort nichts mehr. Das Scolarium ist eine ihrer Ruinen.
+  geflohen war, überlebte. ✅ Sie **war der Weltenbrand** vor ~1000 Jahren: der Augenblick, in dem die List den Drachen zersplitterte (Abschnitt 2).
+  ✅ Am Nebelrand gibt es begehbares Land. In `zir_a2_02` streift das Heer nur diesen Rand, Lorin kennt den Weg. Heute lebt dort nichts mehr. Das Scolarium ist eine ihrer Ruinen.
 - **Drei Kontinente, drei Völker der Alten Welt:**
 
 | | Zirael (Mitte) | Gol'dagath (Norden) | Azar (Süden) |
@@ -163,8 +164,8 @@ Quelle: Weltkarte `../nasphadai.jpeg` und Antworten von Sebastian. Sprachen: `LA
 - **Gol'dagath:** Man singt für Ruhm, Geister, Arbeit, Kampf und Tote. Die **Eldglodi** sind anders als alle übrigen und sprechen eine
   eigene Mischsprache aus Halbriesisch und Dämonisch.
 - **Karte:** Die schwarze Küste im Nordosten Gol'dagaths ist die Spalte, das verbrannte Land im Nordosten Azars ist Kazuun.
-- ❓ War die Machtexplosion derselbe Weltenbrand von vor ~1000 Jahren? ❓ Die Karte schreibt „Gol Dargath“ und „Nasphan Phendain“, und
-  Ziraels Orte sind dort unleserlich. ❓ Der Marsch in `zir_a2_02` führt durchs Reich der Nebel: Streift das Heer dort den Rand der Welt?
+- ✅ **Orte in Zirael** (auf der Karte unleserlich): im Osten **Lassau, Samron, Kollsburg, Wallness und Ostzidel**, im Süden **Hammerstadt**, im
+  Norden **Northham**. ❓ Die Karte schreibt „Gol Dargath“ und „Nasphan Phendain“, das Spiel Gol'dagath und Nas'pha'dai.
 
 ---
 
@@ -186,17 +187,20 @@ und gefürchtet.
 | Große Ascharam-Statue / großer Platz | Ascharam spricht zu Egon | Kap. 22 |
 | Villa der Lunds | Egons Krankenlager | Kap. 7, 14 |
 | Feldlager der Söldnerarmee | vor Lassau, ein Silber Handgeld pro Söldner | Kap. 15, 18 |
-| Großer Palast von Samron | Ballsaal, Orchester des Senators | Prolog |
+| **Samron** ✅, Großer Palast | Stadt im Osten. Ballsaal, Orchester des Senators | Prolog |
+| **Kollsburg, Wallness, Ostzidel** ✅ | Städte im Osten, noch ohne Beschreibung | — |
+| **Hammerstadt** ✅ | im Süden, noch ohne Beschreibung | — |
+| **Northham** ✅ | im Norden, noch ohne Beschreibung | — |
 
 ### Figuren
 | Figur | Kurzprofil | Beleg |
 |---|---|---|
-| **Thorgrimm Asmund…** | POV. Groß, stark, Schildkampf als „Königsdisziplin". Hasst Magie, zwängt sich in teure Anzüge, will Adliger werden. Lilianas Geliebter. Wird Hauptmann, Lorin wird sein Berater. Bei Gefahr redet er zu viel. | Kap. 2, 10, 15, 21 |
+| **Thorgrimm Asmund…** | POV. ✅ Aussehen: blond, geflochtene Zöpfe, Stahl über Fell, Rundschild. Das rote Runenschwert trägt er erst spät. Groß, stark, Schildkampf als „Königsdisziplin". Hasst Magie, zwängt sich in teure Anzüge, will Adliger werden. Lilianas Geliebter. Wird Hauptmann, Lorin wird sein Berater. Bei Gefahr redet er zu viel. | Kap. 2, 10, 15, 21 |
 | **Liliana** | Das „Wunderkind": Laut Prophezeiung wird sie als Magus alle Zweige meistern. Grüne Augen, schulterlange braune Haare. Einst ausgehungert und kränklich, heute die mächtigste Magierin ihrer Zeit. Verabscheut Gewalt. ✅ **Lorin ist ihr Vater.** Beide wissen es und verschweigen es allen. Von Thorgrimm trennt sie sich in jedem Fall (er kommt bei Chaos mit Arnora zusammen), zwischen ihr und Ardavan entwickelt sich etwas. Lorin kennt ihr Geheimnis („wie sie immer mächtiger wird und sich fürchtet"). | Prolog, Kap. 4, 14 |
 | **Egon Lund** | Sohn des Klingenmeisters Lyndon. Als er Lorin angriff, verlor er durch ihn Arme und Beine fast ganz, ein Bein ist taub. Lebt nur noch für die Rache. Ascharam verspricht ihm Genesung und Macht → „Streiter der Menschen". | Kap. 7, 10, 18, 22 |
 | **Etrusial** | ✅ **Lorins Neffe, von ihm aufgezogen, der „schwarze Schwertkämpfer"** (siehe unten). 📖 Egons bester Freund, immer abwesend und verändert. Warnt im Senat vor dem Krieg („im Norden ist ein Drache"). Laut der Stimme wird er Lorin töten wollen, sobald er „seinen Meister oder seinen Vater findet". | Prolog, Kap. 14, 21 |
 | **Lorin Rin** | Antiheld, siehe Abschnitt 6. | Prolog, Kap. 15, 21, 22 |
-| **Yskaria** | Hohepriesterin oder Priesterin des Lichts. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, nimmt Illyas Ei an und wird später zum **Schwert des Drachen** (Abschnitt 6). | Prolog, Epilog |
+| **Yskaria** | Hohepriesterin oder Priesterin des Lichts. ✅ Aussehen: Kriegspriesterin mit rotem Haar, Rüstung und zwei Schwertern. Das deutet still an, was sie später wird. Wollte die anderen aufhalten („Dies ist nicht der Weg des Lichts"). Im Epilog trifft sie Lorin im Reich der Träume, nimmt Illyas Ei an und wird später zum **Schwert des Drachen** (Abschnitt 6). | Prolog, Epilog |
 | **Lyndon** (†) | Der „größte Schwertkämpfer / Klingenmeister der Welt". Lorin hat ihn im göttlichen Richtkampf enthauptet. | Prolog |
 | **Aldwin** | Aus der Kindheitsgruppe. Ihn zu erwähnen ist „so klug wie Egon zu nennen". ❓ | Kap. 15 |
 | Kaiser, Senat, Gesandter | Der Kopf des Gesandten kommt in einer Truhe aus dem Norden zurück → Krieg. | Kap. 21 |
@@ -390,6 +394,7 @@ Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅,
   Herz, wörtlich. Er steht als seelenloser Avatar wieder auf.
 - ✅ **Chaos:** Letzter Pakt mit Agamoth. Sieg mit Schatten: Die Toten dürfen sterben, Liliana steht neben ihm, Nadarin wartet am Hafen, und
   Harkims Splitter flüstert jetzt in ihm. Lorin warnt ihn unter vier Augen.
+- ✅ **Waffen:** Er kämpft mit dem, was er gerade hat, und trägt gern viel bei sich, weil es abschreckt. Seine eigentliche Macht ist das Feuer.
 - 💡 Spielmechanik: Feuermagier im Nahkampf, Fläche und Brand, *Agamoths Flamme*.
 
 ### Epilog — Yskaria und das Schwert des Drachen ✅
@@ -460,10 +465,10 @@ Schwarzwasser. Ist der Beiname vertauscht?
    Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?
    ✅ Harkim gewann seinen Splitter im Ritus der Alar. Noch offen: Will Myrkur ihn über Harkim ernten?
 5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?
-6. Thorgrimm: Stammt er aus dem Norden (sein Name, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
+6. Thorgrimm: Stammt er aus dem Norden (sein Name, sein nordisches Aussehen, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
 7. ✅ ~~Vargo~~ ist Etrusials Vater, ✅ ~~Airis~~ seine Mutter. Was ist Airis, wenn kein Mensch? Wer sind Aldwin und der gefangene Nordmann?
 8. ✅ ~~Süden~~ ist entschieden. Noch zu bestätigen: die 💡-Namen der vier Städte und *Sahir*.
 9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
 10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?
-11. Aussehen für die Bilder (`ARTBOOK.md` nutzt bis dahin 💡-Entwürfe oder Silhouetten): Ardavan, Harkim,
-    Blutsonne, Ascharam, Mak'gorax, der Wärelf, Illya im Dracul-Modus.
+11. ✅ ~~Aussehen für die Bilder~~: Ardavan, Harkim, Blutsonne, Ascharam, Mak'gorax und Illya im Dracul-Modus sind gemalt
+    (`ARTBOOK.md` §1.8). Noch offen: der Wärelf.

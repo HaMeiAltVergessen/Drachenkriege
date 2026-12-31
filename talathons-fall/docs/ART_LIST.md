@@ -1,13 +1,13 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **11 von 342**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **42 von 343**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
 
 # 1. Sebastian: Nano Banana
 
-Zuerst der Stiltest (`test_lorin`, `test_myrk`, `test_keyart`, Prompts in `ARTBOOK.md` §1.9). Danach von oben nach unten.
+Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ARTBOOK.md` §1.8b. Rohbilder nach `art_source/raw/`, Zuschnitt über `tools/import_art.gd`.
 
 ## Porträts (29 Stück, 1:1)
 
@@ -15,20 +15,20 @@ Zuerst der Stiltest (`test_lorin`, `test_myrk`, `test_keyart`, Prompts in `ARTBO
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/zir_myth_portrait.png` | Lorin Rin | 122 |
-| 🔧 | `assets/units/heroes/zir_warden_portrait.png` | Thorgrimm | 74 |
-| – | `assets/units/heroes/zir_bladesinger_portrait.png` | Egon Lund | 36 |
-| – | `assets/units/heroes/zir_liliana_portrait.png` | Liliana | 36 |
+| ✅ | `assets/units/heroes/zir_myth_portrait.png` | Lorin Rin | 122 |
+| ✅ | `assets/units/heroes/zir_warden_portrait.png` | Thorgrimm | 74 |
+| ✅ | `assets/units/heroes/zir_bladesinger_portrait.png` | Egon Lund | 36 |
+| ✅ | `assets/units/heroes/zir_liliana_portrait.png` | Liliana | 36 |
 | – | `assets/units/heroes/zir_etrusial_portrait.png` | Etrusial | 25 |
-| – | `assets/units/heroes/zir_mender_portrait.png` | Yskaria | 9 |
+| ✅ | `assets/units/heroes/zir_mender_portrait.png` | Yskaria | 9 |
 | – | `assets/units/heroes/zir_archer_portrait.png` | Kessa | 0 |
 
 ### Zirael Akt 2 und 3 (4)
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/gol_arnora_portrait.png` | Arnora | 16 |
-| – | `assets/units/enemies/myr_ascharam_portrait.png` | Ascharam | 13 |
+| ✅ | `assets/units/heroes/gol_arnora_portrait.png` | Arnora | 16 |
+| ✅ | `assets/units/enemies/myr_ascharam_portrait.png` | Ascharam | 13 |
 | – | `assets/units/enemies/drc_dragon_woman_portrait.png` | Die Frau vom Ìsnef | 5 |
 | – | `assets/units/enemies/gol_boss_feuerkopf_portrait.png` | Feuerkopf | 2 |
 
@@ -36,26 +36,26 @@ Zuerst der Stiltest (`test_lorin`, `test_myrk`, `test_keyart`, Prompts in `ARTBO
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/gol_illya_portrait.png` | Illya | 65 |
-| – | `assets/units/heroes/gol_grom_portrait.png` | Grom Schwarzwasser | 37 |
-| – | `assets/units/heroes/gol_reithur_portrait.png` | Reithur ej gor | 30 |
-| – | `assets/units/heroes/gol_iskor_portrait.png` | Iskor Hvitur dautha | 24 |
-| – | `assets/units/heroes/gol_fala_portrait.png` | Fala | 20 |
+| ✅ | `assets/units/heroes/gol_illya_portrait.png` | Illya | 65 |
+| ✅ | `assets/units/heroes/gol_grom_portrait.png` | Grom Schwarzwasser | 37 |
+| ✅ | `assets/units/heroes/gol_reithur_portrait.png` | Reithur ej gor | 30 |
+| ✅ | `assets/units/heroes/gol_iskor_portrait.png` | Iskor Hvitur dautha | 24 |
+| ✅ | `assets/units/heroes/gol_fala_portrait.png` | Fala | 20 |
 | – | `assets/units/heroes/gol_thora_portrait.png` | Thora | 8 |
-| – | `assets/units/enemies/gol_boss_blutsonne_portrait.png` | Blutsonne | 6 |
+| ✅ | `assets/units/enemies/gol_boss_blutsonne_portrait.png` | Blutsonne | 6 |
 | – | `assets/units/enemies/gol_boss_regin_portrait.png` | Regin Skorrisson | 2 |
 
 ### Azar (9)
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/aza_ardavan_portrait.png` | Ardavan | 75 |
-| – | `assets/units/heroes/aza_ibraham_portrait.png` | Ibraham | 41 |
-| – | `assets/units/heroes/aza_azagor_portrait.png` | Azagor | 22 |
-| – | `assets/units/heroes/aza_shanyi_portrait.png` | Shanyi | 18 |
-| – | `assets/units/heroes/aza_kevthar_portrait.png` | Kevthar | 15 |
+| ✅ | `assets/units/heroes/aza_ardavan_portrait.png` | Ardavan | 75 |
+| ✅ | `assets/units/heroes/aza_ibraham_portrait.png` | Ibraham | 41 |
+| ✅ | `assets/units/heroes/aza_azagor_portrait.png` | Azagor | 22 |
+| ✅ | `assets/units/heroes/aza_shanyi_portrait.png` | Shanyi | 18 |
+| ✅ | `assets/units/heroes/aza_kevthar_portrait.png` | Kevthar | 15 |
 | – | `assets/units/heroes/aza_nadarin_portrait.png` | Nadarin | 14 |
-| – | `assets/units/enemies/hrk_harkim_portrait.png` | Harkim | 11 |
+| ✅ | `assets/units/enemies/hrk_harkim_portrait.png` | Harkim | 11 |
 | – | `assets/units/enemies/hrk_boss_prince_portrait.png` | Der Prinz von Azar | 9 |
 | – | `assets/units/enemies/hrk_boss_sahir_portrait.png` | Sahir | 4 |
 
@@ -65,31 +65,32 @@ Zuerst der Stiltest (`test_lorin`, `test_myrk`, `test_keyart`, Prompts in `ARTBO
 |---|---|---|---|
 | – | `assets/units/heroes/st_ohmear_portrait.png` | St. Ohmear | 7 |
 
-## Schlüsselbilder der Zwischensequenzen (101 Stück, 16:9, mindestens 1280 × 720)
+## Schlüsselbilder der Zwischensequenzen (102 Stück, 16:9, mindestens 1280 × 720)
 
 Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt, wie viele weitere Bilder sich einen Ausschnitt leihen.
 
-### Demo: Prolog und Zirael Akt 1 (18)
+### Demo: Prolog und Zirael Akt 1 (19)
 
 | | Datei | Name | Leihgaben |
 |---|---|---|---|
-| – | `assets/cutscenes/cs_zir_p_00_1.png` |  | 2 |
+| ✅ | `assets/cutscenes/cs_zir_p_00_1.png` |  | 2 |
 | – | `assets/cutscenes/cs_zir_p_00_2.png` |  | 0 |
-| – | `assets/cutscenes/cs_zir_p_00_3.png` |  | 1 |
-| – | `assets/cutscenes/cs_zir_p_00_4.png` |  | 1 |
+| – | `assets/cutscenes/cs_zir_p_00_3.png` |  | 0 |
+| ✅ | `assets/cutscenes/cs_zir_p_00_4.png` |  | 0 |
+| ✅ | `assets/cutscenes/cs_zir_p_00_5.png` |  | 1 |
 | – | `assets/cutscenes/cs_zir_a1_01_1.png` |  | 1 |
 | – | `assets/cutscenes/cs_zir_a1_02_1.png` |  | 0 |
 | – | `assets/cutscenes/cs_zir_a1_03_1.png` |  | 1 |
 | – | `assets/cutscenes/cs_zir_a1_03_2.png` |  | 0 |
 | – | `assets/cutscenes/cs_zir_a1_04_2.png` |  | 0 |
-| – | `assets/cutscenes/cs_zir_a1_05_1.png` |  | 0 |
+| ✅ | `assets/cutscenes/cs_zir_a1_05_1.png` |  | 0 |
 | – | `assets/cutscenes/cs_zir_a1_05_2.png` |  | 1 |
 | – | `assets/cutscenes/cs_zir_a1_05_3.png` |  | 0 |
 | – | `assets/cutscenes/cs_zir_a1_06_1.png` |  | 1 |
-| – | `assets/cutscenes/cs_zir_a1_07_1.png` |  | 1 |
+| ✅ | `assets/cutscenes/cs_zir_a1_07_1.png` |  | 1 |
 | – | `assets/cutscenes/cs_zir_a1_08_1.png` |  | 3 |
 | – | `assets/cutscenes/cs_zir_a1_09_1.png` |  | 2 |
-| – | `assets/cutscenes/cs_zir_a1_09_3.png` |  | 0 |
+| ✅ | `assets/cutscenes/cs_zir_a1_09_3.png` |  | 0 |
 | – | `assets/cutscenes/cs_zir_a1_09_2.png` |  | 0 |
 
 ### Seitenwahl und Enden (23)
@@ -146,13 +147,13 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Leihgaben |
 |---|---|---|---|
-| – | `assets/cutscenes/cs_gol_a1_intro.png` |  | 4 |
-| – | `assets/cutscenes/cs_gol_a1_02_1.png` |  | 5 |
-| – | `assets/cutscenes/cs_gol_a1_03_1.png` |  | 3 |
+| ✅ | `assets/cutscenes/cs_gol_a1_intro.png` |  | 4 |
+| ✅ | `assets/cutscenes/cs_gol_a1_02_1.png` |  | 5 |
+| ✅ | `assets/cutscenes/cs_gol_a1_03_1.png` |  | 3 |
 | – | `assets/cutscenes/cs_gol_a1_04_1.png` |  | 5 |
-| – | `assets/cutscenes/cs_gol_a1_05_1.png` |  | 2 |
+| ✅ | `assets/cutscenes/cs_gol_a1_05_1.png` |  | 2 |
 | – | `assets/cutscenes/cs_gol_a1_06_1.png` |  | 4 |
-| – | `assets/cutscenes/cs_gol_a1_07_1.png` |  | 2 |
+| ✅ | `assets/cutscenes/cs_gol_a1_07_1.png` |  | 2 |
 | – | `assets/cutscenes/cs_gol_a1_08_1.png` |  | 4 |
 | – | `assets/cutscenes/cs_gol_a1_09_1.png` |  | 2 |
 | – | `assets/cutscenes/cs_gol_a1_09_2.png` |  | 1 |
@@ -171,8 +172,8 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Leihgaben |
 |---|---|---|---|
-| – | `assets/cutscenes/cs_aza_a1_intro.png` |  | 0 |
-| – | `assets/cutscenes/cs_aza_a1_01_1.png` |  | 3 |
+| ✅ | `assets/cutscenes/cs_aza_a1_intro.png` |  | 0 |
+| ✅ | `assets/cutscenes/cs_aza_a1_01_1.png` |  | 3 |
 | – | `assets/cutscenes/cs_aza_a1_02_1.png` |  | 1 |
 | – | `assets/cutscenes/cs_aza_a1_03_1.png` |  | 1 |
 | – | `assets/cutscenes/cs_aza_a1_04_1.png` |  | 1 |
@@ -488,7 +489,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/drc_surt.png` | Surt | 1, Boss |
 | – | `assets/units/enemies/drc_surt_portrait.png` | Surt | Gesicht |
 | ✅ | `assets/units/enemies/zir_boss_thorgrimm.png` | Thorgrimm | 1, Boss |
-| ✅ | `assets/units/enemies/zir_boss_thorgrimm_portrait.png` | Thorgrimm | Gesicht |
+| – | `assets/units/enemies/zir_boss_thorgrimm_portrait.png` | Thorgrimm | Gesicht |
 | – | `assets/units/enemies/myr_myrk_lord.png` | Myrk-Fürst | Truppe, Boss |
 | – | `assets/units/enemies/myr_myrk_lord_portrait.png` | Myrk-Fürst | Gesicht |
 | – | `assets/units/enemies/zir_boss_lorin.png` | Lorin Rin | Truppe, Boss |

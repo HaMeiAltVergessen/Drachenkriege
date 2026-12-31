@@ -34,8 +34,11 @@ feste **Lichtregel** für alle Bilder:
 | **Finsternis** | Myrks, Schwarzes Wasser | Pechschwarz, das das Licht schluckt. Ein **eishelles Auge** als einziger Glanzpunkt |
 | **Grau** | Reich der Nebel, Tod, Erweckte | Nebelgrau, alles Leben herausgewaschen |
 
+✅ **Eine Ausnahme:** Illyas Dracul-Form leuchtet **eisblau** statt glutrot. Außen Frost, innen der Drache.
+
 💡 Die wiederkehrende Bildformel ist eine **schwarze Sonne mit weißgoldenem Ring** (Sonnenfinsternis) am Himmel.
 Sie taucht auf Key Art, Teasern und den Seitenwahl-Bildern auf und wird zum Erkennungszeichen der Marke.
+Das Testcover zeigt die Sonne rot. ✅ Es gilt vorerst trotzdem (Hauptmenü), neue Bilder bleiben bei Weißgold.
 
 ### 1.3 Paletten
 | Welt | Grundfarben | Akzent | Licht |
@@ -64,7 +67,7 @@ für die Figurenblätter aus 1.5. Beim Generieren den Platzhalter durch den Text
 Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish,
 dramatic chiaroscuro where deep shadow swallows most of the frame, a single strong light source, muted earthy
 palette of umber, ash grey and bone white with only a few glowing accents, monumental scale, epic dark fantasy,
-painterly soft edges, museum masterpiece quality, no lettering anywhere in the image.
+painterly soft edges, museum masterpiece quality, no lettering anywhere in the image, no signature, no crosses.
 ```
 
 ```
@@ -89,36 +92,37 @@ Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wö
 | Platzhalter | Status | Text |
 |---|---|---|
 | `[LORIN]` | 📖 | an extremely tall gaunt man, seven and a half feet, long matted brown hair and an unkempt beard, hollow cheeks, green eyes burning with wild golden fire, branded seal-runes burned into the skin of his chest and forearms, ragged dark travel clothes soaked through, a huge rusted two-handed greatsword on his back, three knives at his belt |
-| `[LORIN_KIND]` | 💡 | a tall skinny boy of about fourteen with tangled brown hair and fierce green eyes, too-large mercenary clothes, a chipped knife in his hand |
+| `[LORIN_KIND]` | ✅ Bild | a tall skinny boy of about fourteen with tangled brown hair and fierce green eyes, a ragged brown hooded cloak over too-large mercenary clothes |
 | `[ILLYA]` | 📖 | a young woman of about twenty, pale almost white skin, dark-blue hair, eyes that glow faintly, a black cuirass of strange dark metal from the black water, furs over her shoulders, twin swords, frost forming around her though she feels no cold, a fierce mocking grin |
-| `[ILLYA_DRACUL]` | 💡❓ | the same young woman transformed, molten ember-light breaking through cracks in her pale skin, her glowing eyes turned to dragon slits, the vague shape of vast wings made of smoke and fire behind her |
-| `[THORGRIMM]` | 📖 | a big broad-shouldered young man forced into an expensive tight noble coat, heavy tower shield on his arm, short hair, stubborn jaw, trying hard to look like a nobleman |
-| `[LILIANA]` | 📖💡 | a slender young woman with shoulder-length brown hair and bright green eyes, plain scholar's robe, faint pale-green magical light gathering around her hands, gentle but frightened by her own power |
-| `[EGON]` | 📖 | a young man broken in body, arms and legs reduced to bandaged stumps, lying on fine linen, gaunt face burning with hatred |
-| `[EGON_STREITER]` | 💡 | a young man whose lost arms and legs have been replaced by limbs of rigid cold white-gold light, glowing runes running across them, empty white eyes, standing like a statue of a saint |
-| `[FALA]` | 📖 | a giant silent warrior a head taller than everyone, pitch-black hair, dull violet eyes, black armor from the black water, an enormous two-handed sword with red runes dripping darkness |
-| `[GROM]` | 📖 | a short man as broad as he is tall, iron-studded hood pulled low with hot breath steaming out, two axes and a tower shield, a mug of grog |
-| `[REITHUR]` | 📖 | an old fat scarred warrior with an owl-like face, bushy dark-grey brows and yellow eyes, round shield |
-| `[ISKOR]` | 📖 | a lean northern warrior with white hair, a short well-kept beard and white-blue eyes, spear and bow |
+| `[ILLYA_DRACUL]` | ✅ Bild | the same young woman transformed, white cracked skin with ice-blue light breaking through, small dark horns in her black-blue hair, glowing ice-blue eyes, the vague shape of vast wings of frost and smoke behind her |
+| `[THORGRIMM]` | ✅ Bild | a big broad-shouldered young man with braided blond hair and short stubble, blue eyes, a scar on his cheek, steel shoulder plates and breastplate over fur and leather, bare muscular arms, a round wooden shield with an iron boss, a plain sword |
+| `[LILIANA]` | ✅ Bild | a slender young woman with brown hair in a loose braid and bright green eyes, dark blue scholar's robe, a blue pendant, pale-green lightning crackling between her hands, frightened by her own power (in the north: the same robe with a thick fur collar) |
+| `[EGON]` | ✅ Bild | a gaunt young man with ash-blond shoulder-length hair and burning, sleepless eyes, wrapped in linen, his body broken, bandaged and leaning on a crutch |
+| `[EGON_STREITER]` | ✅ Bild | the same gaunt young man with ash-blond hair, his eyes empty and glowing white, golden light-runes branded into neck and cheek, white-gold armor covered in glowing runes, standing like a statue of a saint |
+| `[FALA]` | ✅ Bild | a giant silent warrior a head taller than everyone, long pitch-black hair, dull violet eyes, bare tattooed chest, a dark fur over his shoulders, an enormous two-handed sword with red runes |
+| `[GROM]` | ✅ Bild | a short man as broad as he is tall, iron-studded leather hood, braided brown beard, hot breath steaming, two axes on his back, a tower shield, a mug of grog |
+| `[REITHUR]` | ✅ Bild | an old fat scarred warrior with a broad stern face, dark hair combed back, a grey-black beard, bones and fur on his scale armor, round wooden shield |
+| `[ISKOR]` | ✅ Bild | a lean northern warrior with long white hair and one thin braid, a short well-kept white beard, ice-blue eyes, steel and fur, spear, bow and quiver |
 | `[MYRK]` | 📖 | a massive pitch-black slime creature forming crude arms, with one huge single eye hard and pale like cracked ice, black blood darker than the night |
 | `[DRACHENFRAU]` | 📖 | a woman lying on bloody ice, black hair, ice-blue eyes without pupils, pierced by four spears, still trying to fight |
-| `[ASCHARAM]` | 💡❓ | a colossal crowned figure whose face is lost in blinding cold white-gold light, holding a spear, the light around him casting long pitch-black shadows |
-| `[MAKGORAX]` | 💡❓ | an ancient demon like a gigantic scorpion of obsidian and rust, with a half-human face, glowing ember eyes in the darkness |
-| `[YSKARIA]` | 💡 | a young priestess of the light in white and gold robes, serious face, holding a lantern |
-| `[ARNORA]` | 📖💡 | a young priestess in a pale robe with a fresh blood stain, wounds on her arms closing by themselves, cold eyes |
-| `[BLUTSONNE]` | 💡❓ | a massive northern king with a red sun painted across his face, crown of iron and bone, heavy furs |
-| `[HARKIM]` | 💡❓ | a calm smiling man in fine southern robes, his shadow moving independently and wrongly, cold violet light deep in his eyes |
+| `[ASCHARAM]` | ✅ Bild | a colossal figure in ornate white-gold plate armor, a tall spiked crown, his face lost in blinding cold white-gold light bursting from the eye slits, a spear in his hand, long pitch-black shadows |
+| `[MAKGORAX]` | ✅ Bild | an ancient demon of rust and obsidian, half man, half gigantic scorpion, a scarred bald human face, a fanged maw across his chest, one huge ember eye in his belly, bladed wings, many claws and a stinger tail |
+| `[YSKARIA]` | ✅ Bild | a young war priestess with long red braided hair, freckles and grey-blue eyes, a white cloak over plate and chain mail, two swords crossed on her back |
+| `[ETRUSIAL]` | 💡, Bild fehlt | a silent young man of about twenty-five with pitch-black hair and dark absent eyes, pale skin, dressed entirely in black, a long pitch-black sword that swallows the light |
+| `[ARNORA]` | ✅ Bild | a young northern priestess with blond braids and cold blue eyes, a pale fur cloak with a fresh blood stain over a dark embroidered robe, wounds on her arms closing by themselves |
+| `[BLUTSONNE]` | ✅ Bild | a massive northern king with red war paint across his scarred face, a tall crown of iron, bone and skulls, a long braided dark beard, heavy furs |
+| `[HARKIM]` | ✅ Bild | a gaunt smiling man with long black hair, dark violet veins spreading around his eyes, rich dark embroidered robes, a golden goblet in his hand, a carved throne behind him |
 | `[ERWECKTE]` | 💡 | the risen dead living peacefully among the living, grey skin, calm vacant faces, still wearing their everyday clothes |
-| `[ARDAVAN]` | ✅ Eckdaten, 💡 Details | a strikingly handsome southern man who looks thirty, sun-dark skin, a charming self-assured smile, ember light deep in his eyes, elegant open red and black robes of a fire shaman, faint old chain scars on his wrists, no weapon, flames curling around his bare hands |
-| `[IBRAHAM]` | 💡 | an old scarred southern commander with a grey beard and tired eyes, worn plate armor with the insignia torn off, a heavy shield |
-| `[SHANYI]` | 💡 | a quiet southern healer in plain linen, a calm sorrowful face, a small white flame in her cupped hands |
-| `[KEVTHAR]` | 💡 | a gaunt young man with shaved head and haunted eyes, an old branded mark on his chest, simple clothes, a plain sword |
-| `[NADARIN]` | 💡 | a sharp-eyed southern smuggler captain in a long sea coat full of throwing knives, a mocking half smile |
+| `[ARDAVAN]` | ✅ Bild | a strikingly handsome southern man who looks thirty, short black hair, sun-dark skin, ember light deep in his eyes, a sand-colored cloak over leather, and far more weapons than he needs: a sword and a bow on his back, a curved knife in his hand |
+| `[IBRAHAM]` | ✅ Bild | an old southern commander with grey hair, a grey beard and tired eyes, scars, worn plate armor with the insignia torn off, a dented shield |
+| `[SHANYI]` | ✅ Bild | a quiet southern healer with dark hair tied back, plain undyed linen and a shawl, a calm sorrowful face, a small white flame in her cupped hands |
+| `[KEVTHAR]` | ✅ Bild | a gaunt young man with shaved head and haunted eyes, old scars on his chest, a coarse linen shirt, a plain sword |
+| `[NADARIN]` | ✅ Frau, Bild fehlt | a sharp-eyed southern woman of about thirty, captain of a smuggler ship, black wind-blown hair, sun-dark skin, gold earrings, a long dark sea coat full of throwing knives, a mocking half smile |
 | `[ALAR]` | 💡 | blood paladins of the desert in deep red cloaks and dark ornate armor, faces calm and fanatical |
-| `[SCHAMANE]` | Azagor, 💡 | an old drunk fire-spirit shaman, his skin glowing from within where fire spirits live in his body, wild grey hair, beads and charms |
+| `[SCHAMANE]` | ✅ Bild | Azagor, an old drunk fire-spirit shaman with dark skin, curled ram horns, wild white hair and beard, small flames flickering in his hair and shoulders, beads, bones and charms |
 
-❓ **Fehlt in der Lore** (Bilder zeigen diese Figuren bis dahin als Silhouette oder im Schatten):
-Harkim, Blutsonne, Ascharam, Mak'gorax, der Wärelf, die Optik des Dracul-Modus. Siehe `LORE.md` §9.
+„✅ Bild“ heißt: Der Text beschreibt das gemalte Porträt (§1.8), das bei jeder Szene als Referenz mitgegeben wird.
+❓ Noch ohne Vorgabe: der Wärelf (bis dahin Silhouette).
 
 ### 1.6 Orte (Bausteine)
 | Ort | Prompt-Baustein |
@@ -157,22 +161,93 @@ Harkim, Blutsonne, Ascharam, Mak'gorax, der Wärelf, die Optik des Dracul-Modus.
   Instagram, TikTok und YouTube eine **KI-Kennzeichnung**. 💡 Offen damit umgehen („KI-gestützt, Welt und
   Geschichte aus unserem Roman"). Die eigene Story ist das Alleinstellungsmerkmal, nicht die Technik.
 
-### 1.8 Referenzliste (🧑 füllt beim Generieren)
-| Bild-ID | Mitgegebene Referenzen | Datei | Notiz |
-|---|---|---|---|
-| `test_lorin` | keine, wird selbst zur Referenz für `[LORIN]` | | |
-| `test_myrk` | Spielfigur `assets/units/enemies/myr_myrk.png` (nur Form) | | |
-| `test_keyart` | `test_lorin` für den Riesen | | |
+### 1.8 Referenzliste ✅ (31.12.2026)
+Rohbilder in `art_source/raw/`, den Zuschnitt fürs Spiel macht `tools/import_art.gd`.
 
-**Porträts, die gebraucht werden (29)**, 1:1, Schulterstück, dunkler Hintergrund, `[Figur]` + `[STIL]`: die 20 Helden (Etrusial und Liliana
-einmal, sie sehen in beiden Feldzügen gleich aus), St. Ohmear, Ascharam, Harkim, der Prinz, Blutsonne, die Drachenfrau, Sahir, Regin, Feuerkopf.
-Ablage als `assets/units/heroes/<id>_portrait.png` bzw. `assets/units/enemies/<id>_portrait.png`.
+| Figur | Rohbild | Im Spiel |
+|---|---|---|
+| Lorin | `Lorin.jpeg`, als Junge `Lorin_Kind.jpeg` | `zir_myth`, `_child` in den Rückblenden |
+| Thorgrimm | `Gemini_Generated_Image_a2921a0754e0d0ce.jpeg`, Runenschwert `Thorgrimm.jpeg` | `zir_warden`, `_rune` auf der Chaos-Seite |
+| Egon | `Egon_Streiter.jpeg`, vor dem Pakt `Egon.jpeg` | `zir_bladesinger`, `_maimed` bis `zir_a1_09` |
+| Liliana | `Liliana.jpeg`, im Norden `Liliana_north.jpeg` | `zir_liliana`, `_winter` ab Akt 2 |
+| Yskaria | `yskaria.jpeg` | `zir_mender` |
+| Illya | `Illya.jpeg`, Dracul-Form `Illya_dracul.jpeg` | `gol_illya`, die Form ist noch nicht eingebaut |
+| Arnora, Fala, Grom, Iskor, Reithur | `arnora`, `Fala`, `Grom`, `Iskor`, `Reithur` (alle `.jpeg`) | `gol_…` |
+| Blutsonne | `blutsonne.jpeg` | `gol_boss_blutsonne` |
+| Ardavan, Ibraham, Azagor, Shanyi, Kevthar | `ardavan`, `Ibrahim`, `schamane`, `shanyi`, `kevthar` (alle `.jpeg`) | `aza_…` |
+| Ascharam | `Ascharam.jpeg` | `myr_ascharam` |
+| Harkim | `harkim.jpeg` (die schmale Fassung, `harkim2.jpeg` gilt nicht) | `hrk_harkim` |
+| Mak'gorax, Myrk | `makgorax.jpeg`, `MyrkTest.jpeg` | Vorlage für Szenen, `cs_zir_a1_05_1` |
+| Alar, Erweckte | `alar.jpeg`, `erweckte.jpeg` | Vorlage für die Blender-Figuren |
+| Orte | Scolarium, Isora, Nebel, Lassau (2), Spalte, Schwarzes Wasser, Halle der Feuer, Ìsnef, Vatnsborg, Azar (2) | Szenenbilder ohne Figuren, bis die gemalte Szene kommt |
+| Cover | `CoverTest.jpeg` | Hauptmenü |
 
-**Ablage** 💡: `art/story/cutscenes/<id>.png` und `art/story/marketing/<id>_<format>.png` außerhalb von
-`assets/`, damit Rohbilder nicht importiert werden. Erst ausgewählte Cutscene-Bilder wandern skaliert nach
-`assets/cutscenes/`.
+`nadarin.jpeg` zeigt einen Mann und wird nicht benutzt.
 
-### 1.9 Stiltest — die drei ersten Bilder
+### 1.8b Nächste Porträts: fertig zum Kopieren
+Jeweils in Nano Banana **`Lorin.jpeg` als Stilvorlage hochladen**. Seitenverhältnis 1:1. Zuerst die ersten zwei, damit sind die Porträts der Demo komplett.
+Fertiges Bild nach `art_source/raw/` legen, Claude schneidet es zu.
+
+**1. Etrusial** (`zir_etrusial`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A silent young man of about twenty-five with pitch-black hair falling over his forehead and dark absent eyes that look through the viewer, pale skin, dressed entirely in black, both hands resting on the hilt of a long pitch-black sword that swallows the light, a thin line of cold violet light creeping from the blade up his wrist. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**2. Kessa** (`zir_archer`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A tough young woman, a mercenary scout from the poor quarters, short dark hair, a crooked broken nose, watchful brown eyes, a worn leather jerkin with a faded purple scarf, a heavy crossbow resting on her shoulder. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**3. Nadarin** (`aza_nadarin`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A woman. A sharp-eyed southern woman of about thirty, captain of a smuggler ship, black wind-blown hair, sun-dark skin, gold earrings, a long dark sea coat lined with throwing knives, one knife spinning between her fingers, a mocking half smile. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**4. Frau vom Ìsnef** (`drc_dragon_woman`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A proud ageless woman with long black hair and ice-blue eyes without pupils, wet pale skin with faint dark scales along her neck, wrapped in a heavy dark cloak soaked with sea water, old spear scars at her shoulder, ember light glowing deep in her throat as if she were about to breathe fire. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**5. Feuerkopf** (`gol_boss_feuerkopf`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A huge northern lord with a wild flaming-red mane and beard, a flushed scarred face, a furious grin, blackened steel and bear fur, a massive war hammer over his shoulder, lit by a hall fire from below. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**6. Thora** (`gol_thora`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A northern shaman woman of about forty with ash-blond hair full of small bones and feathers, calm pale-grey eyes, faded blue ritual paint across her brow, layers of wolf fur and leather, a gnarled staff hung with charms, faint grey spirit shapes drifting like breath in the cold air behind her. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**7. Regin Skorrisson** (`gol_boss_regin`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A cunning northern nobleman of about forty with sleek dark hair, a trimmed beard and a cold false smile, a fine fur-lined cloak with a silver clasp over polished mail, one hand on a dagger. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**8. Der Prinz** (`hrk_boss_prince`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A beautiful young southern prince in gold-embroidered red silk and a thin golden crown, his skin greyish, dark violet veins around his eyes, an empty borrowed smile that does not belong to him, a shadow behind him that has a different shape. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**9. Sahir** (`hrk_boss_sahir`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A southern paladin of about fifty with a shaved head and a short black beard, a calm fanatical face, dark ornate armor under a deep red cloak, a curved sword held upright before him, blood running down the blade. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+**10. St. Ohmear** (`st_ohmear`)
+```
+Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A very old northern priest, wise and unsettling, long thin white beard, deep-set dark eyes that have seen too much, a heavy black hooded robe with worn silver embroidery, bony hands resting on a tall black staff, an unnatural darkness gathering around his shoulders as if the shadows leaned towards him, one weak cold candle as the only light. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+```
+
+💡 Kessa, Thora, Feuerkopf, Regin, Sahir und St. Ohmear haben im Roman kein festes Aussehen, die Beschreibungen sind Vorschläge.
+
+### 1.8c Danach: Szenenbilder der Demo
+Prompt aus §2.0 nehmen, Platzhalter ersetzen und die Porträts als Referenz hochladen. An jeden Prompt anhängen: `No signature, no crosses.`
+
+| Reihenfolge | Bild-ID | Referenzen aus `art_source/raw/` |
+|---|---|---|
+| 1 | `cs_zir_p_00_2`, `cs_zir_p_00_3` | `Lorin.jpeg` |
+| 2 | `cs_zir_a1_01_1`, `cs_zir_a1_02_1`, `cs_zir_a1_03_1`, `cs_zir_a1_03_2`, `cs_zir_a1_04_2` | `Lorin_Kind.jpeg` |
+| 3 | `cs_zir_a1_05_2` | `Lorin_Kind.jpeg` |
+| 4 | `cs_zir_a1_05_3` | Thorgrimm, Etrusial (sobald gemalt) |
+| 5 | `cs_zir_a1_06_1` | Thorgrimm, `MyrkTest.jpeg` |
+| 6 | `cs_zir_a1_08_1` | `Lorin.jpeg`, `Egon.jpeg` |
+| 7 | `cs_zir_a1_09_1` | `Lassau.png` als Stil und Ort |
+| 8 | `cs_zir_a1_09_2` | `Egon_Streiter.jpeg`, `Ascharam.jpeg` |
+
+Schon belegt, später mit Figuren neu malen: `cs_zir_p_00_1`, `cs_zir_p_00_4`, `cs_zir_p_00_5`, `cs_zir_a1_05_1`, `cs_zir_a1_07_1`, `cs_zir_a1_09_3`.
+
+### 1.9 Stiltest — die drei ersten Bilder ✅ bestanden (31.12.2026)
 Diese drei Bilder zuerst generieren und damit Stilblock und Figurenblätter justieren. Die Platzhalter sind hier schon eingesetzt,
 also einfach kopieren:
 
@@ -207,7 +282,7 @@ dazu Schlüsselbilder für Akt-Enden. Alle Prompts bekommen am Ende `[CUTSCENE] 
 kalt und blaustichig.
 
 ### 2.0 Was wird wirklich gemalt? ✅ Schlüsselbilder zuerst
-Das Spiel kennt 240 Bild-IDs. **101 davon sind Schlüsselbilder** und werden mit Nano Banana erzeugt. Die übrigen 139 zeigen
+Das Spiel kennt 240 Bild-IDs. **102 davon sind Schlüsselbilder** und werden mit Nano Banana erzeugt. Die übrigen 138 zeigen
 vorerst einen Ausschnitt oder eine andere Lichtstimmung eines Schlüsselbilds. Welche ID was ausleiht, steht in
 `tools/campaign_art.gd`; `tools/gen_art_links.gd` schreibt es in die Szenen.
 **Ein eigenes Bild geht immer vor:** Wer später `assets/cutscenes/<id>.png` ablegt, ersetzt die Leihgabe ohne weitere Änderung.
@@ -215,7 +290,7 @@ Alle anderen Prompts in 2.1 bis 2.5 sind damit Kür.
 
 Reihenfolge = Reihenfolge der Tabellen. „§“ verweist auf einen fertigen Prompt weiter unten.
 
-**Demo: Prolog und Zirael Akt 1** (18)
+**Demo: Prolog und Zirael Akt 1** (19)
 
 | Bild-ID | Prompt |
 |---|---|
@@ -223,6 +298,7 @@ Reihenfolge = Reihenfolge der Tabellen. „§“ verweist auf einen fertigen Pro
 | `cs_zir_p_00_2` | § 2.1 Prolog, Bild 2 |
 | `cs_zir_p_00_3` | § 2.1 Prolog, Bild 3 |
 | `cs_zir_p_00_4` | § 2.1 Prolog, Bild 4 |
+| `cs_zir_p_00_5` | § 2.1 Prolog, Bild 5 |
 | `cs_zir_a1_01_1` | § 2.1 `zir_a1_01`, Bild 1 |
 | `cs_zir_a1_02_1` | § 2.1 `zir_a1_02`, Bild 1 |
 | `cs_zir_a1_03_1` | § 2.1 `zir_a1_03`, Bild 1 |
@@ -230,7 +306,7 @@ Reihenfolge = Reihenfolge der Tabellen. „§“ verweist auf einen fertigen Pro
 | `cs_zir_a1_04_2` | § 2.1 `zir_a1_04`, Bild 1 |
 | `cs_zir_a1_05_1` | § 2.1 `zir_a1_05`, Bild 1 |
 | `cs_zir_a1_05_2` | § 2.1 `zir_a1_05`, Bild 3 |
-| `cs_zir_a1_05_3` | `A captain's room in a sandstone city at dawn, [THORGRIMM] at the window rubbing his face, in the dark doorway behind him leans [LORIN] dressed all in black. [CUTSCENE] [STIL]` |
+| `cs_zir_a1_05_3` | `A captain's room in a sandstone city at dawn, [THORGRIMM] at the window rubbing his face, in the dark doorway behind him leans [ETRUSIAL]. [CUTSCENE] [STIL]` |
 | `cs_zir_a1_06_1` | § 2.1 `zir_a1_06`, Bild 1 |
 | `cs_zir_a1_07_1` | § 2.1 `zir_a1_07`, Bild 1 |
 | `cs_zir_a1_08_1` | § 2.1 `zir_a1_08`, Bild 1 |
@@ -372,6 +448,11 @@ The fog lifts like a curtain over a valley with a river and a lake ringed by pea
 distance an immense dead city with colossal walls and five towers rising like a giant's spears into the grey fog;
 a tiny gaunt figure stands at the edge of the valley. [CUTSCENE] [STIL]
 ```
+**5 · Fünf Türme.** Lorin vor den Mauern des Scolariums.
+```
+[LORIN] kneeling in wet grass before the colossal ruined walls of a dead city, five broken towers rising into the fog
+behind them, the seals on his chest still smoking. [CUTSCENE] [STIL]
+```
 
 #### Akt 1 — Lassau (Rückblenden 01–05, Gegenwart 06–09)
 
@@ -439,7 +520,7 @@ stumbling behind him, the darkness behind them full of watching eyes. [RÜCKBLEN
 **`zir_a1_06` Die Akademie** 📖 Kap. 2, 10
 1. Schildkampf im Hof.
 ```
-[THORGRIMM] in a sandstone training yard, raising his tower shield against three cadets, sunlight cutting
+[THORGRIMM] in a sandstone training yard, raising his round shield against three cadets, sunlight cutting
 through dust, golden statues of the gods looking down from the arcades. [CUTSCENE] [STIL]
 ```
 2. Liliana sieht zu.

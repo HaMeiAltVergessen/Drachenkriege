@@ -11,6 +11,18 @@ const TROOPS := "res://assets/units/troops/"
 const BUILDINGS := "res://assets/buildings/"
 const CUTSCENES := "res://assets/cutscenes/"
 
+## Look of a DialogLine that shows no portrait at all (e.g. the children in the flashbacks).
+const NO_PORTRAIT := "none"
+
+## Boss id -> hero id: the same person on the other side has the same face.
+const SAME_FACE := {
+	"zir_boss_thorgrimm": "zir_warden", "zir_boss_captain": "zir_warden", "zir_boss_egon": "zir_bladesinger",
+	"zir_boss_lorin": "zir_myth", "drc_boss_lorin": "zir_myth", "drc_boss_lorin_robbed": "zir_myth",
+	"myr_boss_etrusial": "zir_etrusial", "myr_boss_fala": "gol_fala", "gol_boss_arnora": "gol_arnora",
+	"gol_boss_grom": "gol_grom", "gol_boss_iskor": "gol_iskor", "gol_boss_reithur": "gol_reithur",
+	"drc_boss_azagor": "aza_azagor", "hrk_boss_kevthar": "aza_kevthar",
+}
+
 static var _cache := {}   # path without extension -> Texture2D or null
 
 
@@ -50,22 +62,41 @@ static func id_of_key(name_key: String) -> String:
 	return ""
 
 
-## Portrait for dialogs and the hero screen: <id>_portrait, else the token.
+## Portrait for dialogs and the hero screen: <id>_portrait, else that of the same person, else the token.
 static func portrait(data: Resource) -> Texture2D:
 	var t := unit(data, "_portrait")
+	if t == null:
+		for id in unit_ids(data):
+			if t == null and SAME_FACE.has(id):
+				t = find(HEROES + SAME_FACE[id] + "_portrait")
 	return t if t != null else unit(data)
 
 
-static func speaker(name_key: String) -> Texture2D:
+## look: another portrait of the same person, the usual one if that file is missing.
+static func speaker(name_key: String, look := "") -> Texture2D:
 	var id := id_of_key(name_key)
 	if id == "":
 		return null
+	var bases: Array[String] = []
+	for suffix in (["_portrait_" + look, "_portrait"] if look != "" else ["_portrait"]):
+		for dir in [HEROES, ENEMIES, TROOPS]:
+			bases.append(dir + id + suffix)
+		if SAME_FACE.has(id):
+			bases.append(HEROES + SAME_FACE[id] + suffix)
 	for dir in [HEROES, ENEMIES, TROOPS]:
-		for suffix in ["_portrait", ""]:
-			var t := find(dir + id + suffix)
-			if t != null:
-				return t
+		bases.append(dir + id)
+	for base in bases:
+		var t := find(base)
+		if t != null:
+			return t
 	return null
+
+
+static func line_portrait(line: DialogLine) -> Texture2D:
+	if line.look == NO_PORTRAIT:
+		return null
+	var t := speaker(line.speaker_name_key, line.look)
+	return t if t != null else line.portrait
 
 
 ## <id>_<level>, falling back to lower levels, then <id> (= level 1).

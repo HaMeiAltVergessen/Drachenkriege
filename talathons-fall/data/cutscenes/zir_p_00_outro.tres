@@ -31,8 +31,8 @@ requires_cleared = ""
 [sub_resource type="Resource" id="Resource_xigex"]
 script = ExtResource("1_qja04")
 image_id = "cs_zir_p_00_5"
-art_from = "cs_zir_p_00_3"
-crop = Rect2(0.22, 0.16, 0.56, 0.56)
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
 tint = Color(1, 1, 1, 1)
 color = Color(0.3, 0.32, 0.31, 1)
 title_key = ""

@@ -8,12 +8,14 @@
 script = ExtResource("1_5kto3")
 speaker_name_key = "SPEAKER_SOLDIER"
 text_key = "DIALOG_ZIR_HUB_CAMP_2_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_abxa0"]
 script = ExtResource("1_5kto3")
 speaker_name_key = "HERO_ZIR_LILIANA_NAME"
 text_key = "DIALOG_ZIR_HUB_CAMP_2_2"
 portrait = ExtResource("2_nyssi")
+look = "winter"
 
 [resource]
 script = ExtResource("3_ha8d7")

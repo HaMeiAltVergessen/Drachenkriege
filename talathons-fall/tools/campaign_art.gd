@@ -16,7 +16,6 @@ const TONES := {
 ## Picture id -> [borrowed key image, crop, tone]
 const LINKS := {
 	# --- Prolog und Zirael ---
-	"cs_zir_p_00_5": ["cs_zir_p_00_3", "close", ""],
 	"cs_zir_a1_01_2": ["cs_zir_a1_01_1", "right", "night"],
 	"cs_zir_a1_02_2": ["cs_zir_a1_05_2", "close", "gold"],
 	"cs_zir_a1_04_1": ["cs_zir_a1_03_1", "left", "night"],
@@ -25,7 +24,7 @@ const LINKS := {
 	"cs_zir_a1_08_2": ["cs_zir_a1_08_1", "right", "dim"],
 	"cs_zir_a2_01_2": ["cs_zir_a2_01_1", "right", ""],
 	"cs_zir_a2_02_1": ["cs_zir_p_00_1", "full", "cold"],
-	"cs_zir_a2_02_2": ["cs_zir_p_00_4", "full", "dim"],
+	"cs_zir_a2_02_2": ["cs_zir_p_00_5", "full", "dim"],
 	"cs_zir_a2_03_1": ["cs_zir_a2_01_1", "left", "cold"],
 	"cs_zir_a2_03_2": ["cs_gol_a1_05_1", "full", ""],
 	"cs_zir_a2_04_2": ["cs_zir_a2_04_1", "close", "cold"],
@@ -159,3 +158,23 @@ const LINKS := {
 	"cs_rift_2": ["cs_zir_p_00_1", "left", "night"],
 	"cs_ritual_2": ["cs_ritual_1", "close", "dim"],
 }
+
+const CHILDREN := { "HERO_ZIR_MYTH_NAME": "child", "HERO_ZIR_WARDEN_NAME": "none", "HERO_ZIR_BLADESINGER_NAME": "none",
+	"HERO_ZIR_LILIANA_NAME": "none", "HERO_ZIR_ETRUSIAL_NAME": "none" }
+
+## [scene or dialog ids, {speaker: look}]: who wears another portrait where (DialogLine.look).
+const LOOKS := [
+	# the flashbacks; only Lorin is painted as a boy
+	[["zir_a1_01_*", "zir_a1_02_*", "zir_a1_03_*", "zir_a1_04_*", "zir_a1_05_intro*"], CHILDREN],
+	# Egon before his pact with Ascharam
+	[["zir_a1_06_*", "zir_a1_07_*", "zir_a1_08_*", "zir_a1_09_intro*"], { "HERO_ZIR_BLADESINGER_NAME": "maimed" }],
+	[["zir_a2_*", "zir_act2_*", "zir_a3*", "zir_act3_*", "zir_hub_camp_2"], { "HERO_ZIR_LILIANA_NAME": "winter" }],
+	[["zir_a3c_*", "zir_act3_corrupt_*"], { "HERO_ZIR_WARDEN_NAME": "rune" }],
+]
+
+
+static func look_of(scene_id: String, speaker_key: String) -> String:
+	for row in LOOKS:
+		if row[1].has(speaker_key) and row[0].any(func(pattern): return scene_id.match(pattern)):
+			return row[1][speaker_key]
+	return ""

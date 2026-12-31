@@ -5,7 +5,7 @@
 |---|---|---|
 | Einheiten auf dem Feld (101 Dateien, etwa 86 Modelle), Verwandlungen, Türme und Kasernen in 3 Stufen, Kacheln, Gesichter namenloser Einheiten, Gegenstände | 🤖 **Blender**, als Python-Modell | `../art_source/` |
 | Akt-Karten (Ausschnitte der Kontinentkarten), Wappen, App-Symbol, Wortmarke | 🤖 Skript und **Krita** | später |
-| 29 Porträts benannter Figuren, 101 Schlüsselbilder, 3 Kontinentkarten, Key Art und Poster | 🧑 **Nano Banana** | Prompts in `ARTBOOK.md` |
+| 29 Porträts benannter Figuren, 102 Schlüsselbilder, 3 Kontinentkarten, Key Art und Poster | 🧑 **Nano Banana** | Prompts in `ARTBOOK.md` |
 | Korrekturen: Hände, Augen, Säume, Posterschrift | 🧑 **Krita** | direkt in der Datei |
 
 Entschieden: stehende Figuren statt Medaillons, gemalter Stil auch auf dem Feld, je Figur **ein** Standbild (Bewegung über Tweens,
@@ -20,6 +20,15 @@ bash art_source/render.sh thorgrimm --blend    # zusätzlich .blend zum Anschaue
 Danach einmal `--headless --import`. Ein Modell = `art_source/blender/figures/<name>.py` mit `FILES` (Bilddatei → Farbvariante) und `build()`.
 Der Renderer malt jedes Bild (Pinselstriche, dunkle Kontur) und warnt, wenn etwas den Rand berührt.
 `<id>_portrait.png` entsteht mit, **überschreibt aber nie ein gemaltes Porträt**.
+
+## Gemalte Bilder einbauen
+Rohbilder nach `art_source/raw/`, Zeile in `tools/import_art.gd` eintragen (Quelle, Ausschnitt, Ziel), dann:
+```
+--headless --script res://tools/import_art.gd                          # nur Fehlendes; -- --force --only=zir_myth schneidet neu
+--headless --import
+--headless --script res://tools/art_report.gd                          # docs/ART_LIST.md neu
+```
+Geschnitten wird oben, weil Nano Banana gern erfundene Signaturen an den unteren Rand malt.
 
 ## Maße
 | Was | Datei | Regel |
@@ -39,12 +48,13 @@ Eine Datei geht immer vor den Platzhalter. **Was noch fehlt, steht nach Relevanz
 
 | Was | Pfad | Zusätze |
 |---|---|---|
-| Held | `assets/units/heroes/<id>.png` | `<id>_portrait.png` für Dialoge, Karten und Heldenansicht (sonst die Figur) |
+| Held | `assets/units/heroes/<id>.png` | `<id>_portrait.png` für Dialoge, Karten und Heldenansicht (sonst die Figur). `<id>_portrait_<look>.png` für einzelne Szenen: `DialogLine.look`, Tabelle `LOOKS` in `tools/campaign_art.gd`, geschrieben von `gen_art_links.gd`. `none` zeigt kein Porträt |
 | Gegner, Truppe | `assets/units/enemies/<id>.png` oder `assets/units/troops/<id>.png` | `<id>_form.png` für die Boss-Verwandlung, `<id>_portrait.png` für Dialoge, Karten und Bestiarium |
 | Turm, Kaserne | `assets/buildings/<id>.png` | `<id>_2.png`, `<id>_3.png` für die Ausbaustufen |
 | Zwischensequenz | `assets/cutscenes/<bild-id>.png` | Bild-IDs aus `ARTBOOK.md` §2.0; ohne eigenes Bild gilt die Leihgabe aus `tools/campaign_art.gd` |
 | Tileset | `assets/tiles/<fraktion>_iso.png` | Ändert sich die Kachelgröße, die `<fraktion>_iso_tileset.tres` löschen und `gen_campaign.gd` starten |
 
+Kämpft ein Held als Boss, gilt sein Heldenporträt (`ArtLookup.SAME_FACE`).
 Boss-Varianten auf anderen Karten zeigen das Bild der Einheit, mit der sie sich die Texte teilen.
 
 ## Platzhalter

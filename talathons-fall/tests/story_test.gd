@@ -209,6 +209,19 @@ func _art() -> void:
 	ArtLookup._cache[ArtLookup.HEROES + "zir_warden_portrait"] = face
 	expect_eq(PlaceholderArt.face_of(warden), face, "a portrait beats the figure on cards")
 	expect_eq(PlaceholderArt.token_of(warden), pic, "the map keeps the figure")
+	ArtLookup._cache[ArtLookup.HEROES + "zir_warden_portrait_test"] = pic
+	expect_eq(ArtLookup.speaker("HERO_ZIR_WARDEN_NAME", "test"), pic, "a scene can ask for another look")
+	expect_eq(ArtLookup.speaker("HERO_ZIR_WARDEN_NAME", "unknown"), face, "a look without a file shows the usual portrait")
+	expect_eq(ArtLookup.speaker("UNIT_ZIR_BOSS_THORGRIMM_NAME"), face, "the same person as a boss has the same face")
+	expect_eq(ArtLookup.portrait(ContentDB.get_unit("zir_boss_thorgrimm")), face, "in the bestiary as well")
+	var line := DialogLine.new()
+	line.speaker_name_key = "HERO_ZIR_WARDEN_NAME"
+	line.portrait = pic
+	expect_eq(ArtLookup.line_portrait(line), face, "a line shows the portrait")
+	line.look = ArtLookup.NO_PORTRAIT
+	expect(ArtLookup.line_portrait(line) == null, "or none at all")
+	for boss in ArtLookup.SAME_FACE:
+		expect(ContentDB.get_hero(ArtLookup.SAME_FACE[boss]) != null and ContentDB.get_unit(boss) != null, "same face: %s exists" % boss)
 	var tower: TowerData = ContentDB.towers.values()[0]
 	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_2"] = pic
 	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_3"] = null

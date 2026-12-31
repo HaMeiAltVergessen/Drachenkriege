@@ -11,28 +11,33 @@
 script = ExtResource("2_v1kry")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A3C_03_INTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_rvnxj"]
 script = ExtResource("2_v1kry")
 speaker_name_key = "SPEAKER_NORTHMAN"
 text_key = "CS_ZIR_A3C_03_INTRO_2"
+look = ""
 
 [sub_resource type="Resource" id="Resource_ak0bx"]
 script = ExtResource("2_v1kry")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_ZIR_A3C_03_INTRO_3"
 portrait = ExtResource("3_6th3x")
+look = "rune"
 
 [sub_resource type="Resource" id="Resource_fux20"]
 script = ExtResource("2_v1kry")
 speaker_name_key = "SPEAKER_NORTHMAN"
 text_key = "CS_ZIR_A3C_03_INTRO_4"
+look = ""
 
 [sub_resource type="Resource" id="Resource_6nldq"]
 script = ExtResource("2_v1kry")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_ZIR_A3C_03_INTRO_5"
 portrait = ExtResource("4_p67hj")
+look = ""
 
 [sub_resource type="Resource" id="Resource_sbaih"]
 script = ExtResource("5_5n200")

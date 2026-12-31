@@ -26,6 +26,7 @@ func _ready() -> void:
 	panel.offset_left = 160
 	panel.offset_right = -160
 	panel.offset_bottom = -24
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN  # long lines push the box up, not off the screen
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.gui_input.connect(_on_panel_input)
 	add_child(panel)
@@ -89,8 +90,7 @@ func _show_line() -> void:
 	var line := _dialog.lines[_index]
 	_speaker.text = tr(line.speaker_name_key)
 	_text.text = tr(line.text_key)
-	var art := ArtLookup.speaker(line.speaker_name_key)
-	_portrait.texture = art if art != null else line.portrait
+	_portrait.texture = ArtLookup.line_portrait(line)
 	_portrait.visible = _portrait.texture != null
 
 

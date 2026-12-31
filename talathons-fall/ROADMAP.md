@@ -241,9 +241,9 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
 
 - [x] 🤖 **14.1 Werkzeug:** `art_source/` (Blender-Modelle in Python, gemalter Stil, 30° Iso-Kamera, automatische Randprüfung).
 - [x] 🤖 **14.2 Anschluss:** stehende Figuren neben Medaillons, Gesichter auf Karten, größere Kachelblätter mit Spielarten, geliehene Szenenbilder.
-- [ ] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. 🧑 **Abnahme steht aus.**
-- [ ] 🧑 **14.4 Stiltest Nano Banana:** `test_lorin`, `test_myrk`, `test_keyart` (`ARTBOOK.md` §1.9), dann neben die Spielgrafik legen.
-- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder).
+- [ ] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. Thorgrimm am 31.12.2026 nach dem gemalten Porträt neu gebaut. 🧑 **Abnahme steht aus**, davor keine weiteren Figuren.
+- [x] 🧑 **14.4 Stiltest Nano Banana:** bestanden. 19 von 29 Porträts, 13 Ortsbilder und das Testcover sind im Spiel, Porträts wechseln je Szene.
+- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). 🧑 Als Nächstes Etrusial und Kessa, dann Nadarin neu (Frau), Prompts in `ARTBOOK.md` §1.8b.
 - [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
 - [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
 - [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.

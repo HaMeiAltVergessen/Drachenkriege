@@ -3,8 +3,25 @@
 extends Control
 
 
+# Painting behind the menu, darkened so that the buttons stay readable.
+func _backdrop() -> void:
+	var art := ArtLookup.find("res://assets/ui/main_menu")
+	if art == null:
+		return
+	var r := TextureRect.new()
+	r.texture = art
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.self_modulate = Color(0.42, 0.42, 0.42)
+	UITheme.fill(r)
+	add_child(r)
+	move_child(r, 1)  # above the plain background, below the buttons
+
+
 func _ready() -> void:
 	var vb := UITheme.screen(self, 12)
+	_backdrop()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(UITheme.title(tr("UI_TITLE")))
 	vb.add_child(UITheme.label(tr("UI_SUBTITLE"), 22, UITheme.MUTED))

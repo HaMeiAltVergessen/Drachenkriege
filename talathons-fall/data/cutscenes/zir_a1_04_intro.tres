@@ -12,35 +12,41 @@
 script = ExtResource("2_ltjg3")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_ZIR_A1_04_INTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_ynmwx"]
 script = ExtResource("2_ltjg3")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_ZIR_A1_04_INTRO_2"
 portrait = ExtResource("3_j8iwk")
+look = "child"
 
 [sub_resource type="Resource" id="Resource_jv3qq"]
 script = ExtResource("2_ltjg3")
 speaker_name_key = "HERO_ZIR_BLADESINGER_NAME"
 text_key = "CS_ZIR_A1_04_INTRO_3"
 portrait = ExtResource("4_4p383")
+look = "none"
 
 [sub_resource type="Resource" id="Resource_uvhnj"]
 script = ExtResource("2_ltjg3")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_ZIR_A1_04_INTRO_4"
 portrait = ExtResource("3_j8iwk")
+look = "child"
 
 [sub_resource type="Resource" id="Resource_2te7f"]
 script = ExtResource("2_ltjg3")
 speaker_name_key = "HERO_ZIR_ETRUSIAL_NAME"
 text_key = "CS_ZIR_A1_04_INTRO_5"
+look = "none"
 
 [sub_resource type="Resource" id="Resource_06c0h"]
 script = ExtResource("2_ltjg3")
 speaker_name_key = "HERO_ZIR_WARDEN_NAME"
 text_key = "CS_ZIR_A1_04_INTRO_6"
 portrait = ExtResource("5_qtfd1")
+look = "none"
 
 [sub_resource type="Resource" id="Resource_no07r"]
 script = ExtResource("6_2c4se")
