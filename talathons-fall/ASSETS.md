@@ -34,6 +34,13 @@ Geschnitten wird oben, weil Nano Banana gern erfundene Signaturen an den unteren
 `map_<akt-id>`. Orte stehen als Pixel des Rohbilds in `ZIR_PLACES` (`gen_campaign.gd`), der Generator schreibt daraus `map_pos` und `station_pos` als Anteil
 am Ausschnitt. `MapFrame` hält sie bei jedem Seitenverhältnis auf ihrem Platz. Eine neue Karte sollte 2048 Punkte breit und lesbar beschriftet sein.
 
+**So entsteht eine Figur** (Muster: `figures/yskaria.py`):
+1. **Vorlage:** Das gemalte Bild in `art_source/raw/` gilt, auch gegen ältere Entwürfe.
+2. **Oberflächen** aus `lib/surface.py` (`cloth`, `leather`, `steel`, `mail`, `wood`, `locks`), Licht aus `surface.studio`, Malstufe mit `PAINT = surface.brush(glow=…, halo=…)`.
+3. **Einzelteile** aus `lib/gear.py` (`boots`, `mane`, `braid`, `Front` für alles auf der Brust, `rivets`, `flame`) und `person.cuirass` für Harnische, die dem Körper folgen.
+4. **Hände** aus `lib/grasp.py`: `fingers(b, rechts, links)` wählt `griff`, `faust`, `locker`, `schale` oder `offen` und kommt vor `person.face`. Nach `h.pose()` setzt `hold` eine Faust um einen Griff, `both` beide Fäuste an eine Waffe, `turn` richtet eine leere Hand aus, `palm_at` gibt den Punkt über der Handfläche. Der Renderer warnt, wenn eine Hand über 1 cm danebenliegt oder das Gelenk über 70° knickt.
+5. **Prüfen:** `bash art_source/render.sh <figur> --probe --fast` für das Bild, `--hands --fast` für beide Hände vergrößert (`art_source/.out/hand_<name>_r.png`, `_l.png`).
+
 **Übermalte Figuren (Test, `ARTBOOK.md` §1.8d):** `bash art_source/render.sh <figur> --big` legt eine große Vorlage auf magentafarbenem Grund nach
 `art_source/vorlagen/`. Das übermalte Bild kommt nach `art_source/raw/figuren/` und wird mit `import_figure.gd` freigestellt und auf Höhe und Fußpunkt der
 Blender-Figur gebracht. Ohne `--game` landet es nur zum Vergleich in `art_source/.out/uebermalt/`:

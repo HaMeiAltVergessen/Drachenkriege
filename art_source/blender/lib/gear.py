@@ -113,6 +113,21 @@ class Front:
         self.line(k, name + '_dorn', mat, [np.array([-wide * 1.2, 0]) @ turn + at, np.array([wide, 0]) @ turn + at], r * 0.8, tip=0.6)
         self.off = old
 
+    def runes(self, k, mat, spots, size=0.07, r=0.006):
+        """Runen auf Platte oder Haut: spots = (y, z) in Ruhehaltung."""
+        for i, at in enumerate(spots):
+            for line in person.RUNES[i % len(person.RUNES)]:
+                self.line(k, 'rune', mat, np.array(line) * size + at, r, tip=0.5)
+
+    def vine(self, k, mat, at, size, side=1, r=0.0045):
+        """Ranke: S-Bogen mit eingerolltem Ende und zwei Blaettern."""
+        t = np.linspace(0, 1, 26)
+        a, q = 4.6 * t ** 1.4, 1 - 0.80 * t
+        pts = np.stack([side * np.sin(a) * q, np.cos(a) * q - 1], 1) * size + at
+        self.line(k, 'ranke', mat, pts, r, tip=0.4, steps=50)
+        for i in (6, 13):
+            self.line(k, 'ranke', mat, [pts[i], pts[i] + np.array([side * 0.30, 0.36]) * size], r * 1.3, tip=0.1)
+
     def sun(self, k, mat, at, r, rays=12, thick=0.007):
         """Ziraels Sonne: Ring und geflammte Strahlen, auf das Tuch gestickt."""
         a = np.linspace(0, 2 * math.pi, 40)
@@ -211,11 +226,10 @@ def braid(k, mat, start, st, long, r=0.026, ring=None, links=8, seed=1):
 
 # --- Flamme -------------------------------------------------------------------------------------
 
-def flame(k, joint, at, high=0.30, wide=0.060, colors=('#d63a16', '#ffa82c', '#ffeaa6'), power=(1.4, 1.6, 2.0), light=5.0, seed=2):
+def flame(k, joint, at, high=0.30, wide=0.060, colors=('#d63a16', '#ffa82c', '#ffeaa6'), power=(1.4, 1.6, 2.0), light=5.0, seed=2, sparks=6):
     """Flamme aus drei Lagen: aussen `colors[0]`, innen `colors[-1]`; die inneren stehen naeher an der Kamera. light = Schein auf die Umgebung (Watt)."""
     rng = np.random.default_rng(seed)
-    front = np.array([math.sin(-k.yaw), -math.cos(-k.yaw), 0.0])  # zur Kamera, in Wurzelkoordinaten
-    across = np.array([-front[1], front[0], 0.0])
+    front, across = np.array([0.0, -1.0, 0.0]), np.array([1.0, 0.0, 0.0])  # Welt: zur Kamera, quer im Bild
     q = np.linspace(0, 1, 14)
     for lage, (color, watt) in enumerate(zip(colors, power)):
         name = 'flamme%d' % lage
@@ -228,21 +242,20 @@ def flame(k, joint, at, high=0.30, wide=0.060, colors=('#d63a16', '#ffa82c', '#f
 
         def points(tongues=tongues, size=size, lage=lage):
             m = np.array(k.joints[joint].matrix_world)
-            base = m[:3, :3] @ np.array(at, float) + m[:3, 3] + (m[:3, :3] @ front) * 0.022 * lage
-            cross = m[:3, :3] @ across
+            base = m[:3, :3] @ np.array(at, float) + m[:3, 3] + front * 0.022 * lage
             out = []
             for u, long, shift in tongues:
                 belly = np.sin(math.pi * np.minimum(q * 1.25 + 0.12, 1.0)) * 0.85 + 0.25 * q
                 sway = u * wide * size * belly + 0.20 * wide * np.sin(5.2 * q + shift) * q
-                out.append(base + cross * sway[:, None] + np.array([0, 0, 1.0]) * (long * q)[:, None])
+                out.append(base + across * sway[:, None] + np.array([0, 0, 1.0]) * (long * q)[:, None])
             return np.array(out)
         Strands(k, name, name, points, wide * size * 0.42, sides=10, tip=0.02, taper=1.1)
-    for i in range(6):  # Funken
-        k.ball(joint, 'flamme1', np.array(at, float) + across * wide * rng.uniform(-1.3, 1.3) + [0, 0, high * rng.uniform(0.75, 1.35)], rng.uniform(0.004, 0.0075), scale=(1, 1, 1.6), line='flamme_funke')
+    for i in range(sparks):  # Funken
+        k.ball(joint, 'flamme1', np.array(at, float) + [0, wide * rng.uniform(-1.6, 1.6), high * rng.uniform(0.75, 1.35)], rng.uniform(0.004, 0.0075), scale=(1, 1, 1.6), line='flamme_funke')
     if light:
         lamp = bpy.data.objects.new('schein', bpy.data.lights.new('schein', 'POINT'))
         lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = light, srgb(colors[1])[:3], 0.05
-        lamp.parent, lamp.location = k.joints[joint], np.array(at, float) + front * 0.10 + [0, 0, high * 0.4]
+        lamp.parent, lamp.location = k.joints[joint], np.array(at, float) + [0.05, -0.05, high * 0.4]
         k.scene.collection.objects.link(lamp)
 
 
@@ -270,3 +283,12 @@ def flamberge(k, joint, blade, metal, grip, long=1.10, wide=0.036, wave=0.017, w
         k.ring(joint, metal, (0, 0, z), 0.021, 0.0075, line='zwinge_' + joint)
     k.cyl(joint, metal, (0, 0, 0.005 - hilt), 0.036, 0.060, r2=0.020, verts=6, bevel=0.004, line='knauf_' + joint)
     k.cyl(joint, metal, (0, 0, -0.035 - hilt), 0.016, 0.026, r2=0.036, verts=6, bevel=0.003, line='knauf_' + joint)
+
+
+def glow_lamp(k, joint, at, color, watt):
+    """Schein einer Lichtquelle auf Haut und Kleidung."""
+    lamp = bpy.data.objects.new('schein', bpy.data.lights.new('schein', 'POINT'))
+    lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = watt, srgb(color)[:3], 0.05
+    lamp.parent, lamp.location = k.joints[joint], at
+    k.scene.collection.objects.link(lamp)
+    return lamp

@@ -49,7 +49,7 @@ class Woman(Person):
             arm = sum(w[j + s] for j in ('arm_', 'fore_', 'hand_'))
             self.v[:, 1] -= y * 0.045 * arm
             for n in b:
-                if n.endswith('_' + s) and n[:-2] in ('upperarm', 'lowerarm', 'hand'):
+                if n.endswith('_' + s) and n[:-2].split('_')[0] in ('upperarm', 'lowerarm', 'hand', 'grip', 'thumb', 'index', 'middle', 'ring', 'pinky'):
                     b[n] = b[n] - [0, y * 0.045, 0]
         slim = 1 - 0.16 * w['chest'] - 0.20 * w['waist'] - 0.22 * w['neck']
         self.v[:, 1] *= slim

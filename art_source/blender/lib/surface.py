@@ -171,3 +171,24 @@ def studio(k, key=4.6, rim=4.2, fill=0.7, sky='#9aa3b4', ground='#4a3424', world
     l.new(ramp.outputs[0], bg.inputs[0])
     bg.inputs[1].default_value = world
     k.scene.view_settings.exposure = exposure
+
+
+def wood(k, name, color, dark, light, scale=1.0, grain=(1, 1, 0.07)):
+    """Holz: Maserung laengs der gestauchten Achse (`grain`), dunkle Risse, helle Fasern."""
+    n = Nodes(k.soft(name, color, dark, light=light, rough=0.75, spec=0.15))
+    line = n.noise(30.0 * scale, 5.0, grain, twist=0.7)
+    base = n.mix(n.color(), srgb(dark), n.span(line, 0.54, 0.66, (0.0, 0.85)))
+    base = n.mix(base, srgb(light), n.span(line, 0.44, 0.34, (0.0, 0.6)))
+    n.put(n.b.inputs['Base Color'], base)
+    n.bump(line, 0.6, 0.015)
+    return n
+
+
+FINE = ('haut', 'augapfel', 'pupille', 'glut', 'flamme', 'sonne', 'strahl', 'schnalle', 'zopf', 'fibel', 'borte', 'nieten', 'rune', 'blitz', 'handschuh', 'heft')
+QUIET = ('haar', 'seiten', 'nacken', 'lose', 'stirn', 'bart', 'flamme', 'sonnenring', 'strahl', 'borte', 'nieten', 'augapfel', 'pupille', 'glut', 'schaft', 'schuh', 'heft', 'rune', 'blitz')
+
+
+def brush(glow=(), halo=0.0, fine=(), quiet=(), **kw):
+    """Malstufe der Feldfiguren (PAINT): abgenommen an Yskaria. glow = leuchtende Teile mit Schein `halo`, fine / quiet zusaetzlich zu den ueblichen."""
+    return {**dict(brush=5.0, bristle=0.06, lines=0.42, mute=0.04, contrast=1.08, rest=0.30, form=0.50, sharp=0.50, deep=(0.105, 0.070, 0.085), touch=2.2,
+                   glow=glow, halo=halo, fine=FINE + tuple(fine), quiet=QUIET + tuple(quiet)), **kw}

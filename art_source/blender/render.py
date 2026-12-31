@@ -71,9 +71,10 @@ def shoot(k, name, parts):
     return color, ids[..., 0] * (ids[..., 3] > 0.5)
 
 
-def brushes(k, mod):
-    """PAINT der Figur; `fine`, `quiet` und `glow` nennen Teile beim Namen (Anfang genuegt), die Malstufe braucht ihre Nummern."""
-    out = dict(getattr(mod, 'PAINT', {}))
+def brushes(k, mod, variant=None):
+    """PAINT der Figur (auch als Funktion der Variante); `fine`, `quiet` und `glow` nennen Teile beim Namen (Anfang genuegt), die Malstufe braucht ihre Nummern."""
+    out = getattr(mod, 'PAINT', {})
+    out = dict(out(variant) if callable(out) else out)
     for key in ('fine', 'quiet', 'glow'):
         if key in out:
             out[key] = [i for n, i in k.lines.items() if n.startswith(tuple(out[key]))]
@@ -101,6 +102,9 @@ def main():
             k.update_cables()
             parts = part_material()
             name = os.path.basename(path)
+            if '--hands' in flags:
+                hands(k, name)
+                continue
             if '--big' in flags:
                 big(k, name)
                 continue
@@ -109,12 +113,24 @@ def main():
             if hasattr(mod, 'sheet'):  # Kachelblatt: die Figur setzt ihre Bilder selbst zusammen
                 cell = mod.sheet(k, lambda n: shoot(k, name + n, parts))
             else:
-                cell = paint.finish(*shoot(k, name, parts), **brushes(k, mod))
+                cell = paint.finish(*shoot(k, name, parts), **brushes(k, mod, variant))
                 check(name, cell)
             paint.save(os.path.join(target, *path.split('/')) + '.png', cell)
             print('FERTIG', path, flush=True)
             if getattr(mod, 'PORTRAIT', None):
                 face(k, mod, path, name, parts, target)
+
+
+def hands(k, name):
+    """Pruefbild je Hand, stark vergroessert, aus der Spielkamera."""
+    s = k.scene
+    s.render.resolution_x = s.render.resolution_y = 480
+    s.render.image_settings.file_format, s.render.image_settings.color_mode = 'PNG', 'RGBA'
+    for side in 'rl':
+        k.look(k.joints['hand_' + side].matrix_world.translation, 30.0, 0.55)
+        s.render.filepath = os.path.join(OUT, 'hand_%s_%s.png' % (name, side))
+        bpy.ops.render.render(write_still=True)
+    print('FERTIG Haende', name, flush=True)
 
 
 def big(k, name):

@@ -7,15 +7,14 @@ import numpy as np
 import ash
 import corpse
 import gear
+import grasp
 import hero
 import person
 import surface
 from person import P
 
 FILES = {'units/heroes/zir_mender': 'held'}
-PAINT = dict(brush=5.0, bristle=0.06, lines=0.42, mute=0.04, contrast=1.08, rest=0.30, form=0.50, sharp=0.50, deep=(0.105, 0.070, 0.085), touch=2.2, glow=('flamme',), halo=0.9,
-             fine=('haut', 'augapfel', 'pupille', 'glut', 'flamme', 'sonne', 'strahl', 'schnalle', 'zopf', 'fibel', 'borte', 'nieten'),
-             quiet=('haar', 'seiten', 'nacken', 'lose', 'stirn', 'flamme', 'sonnenring', 'strahl', 'borte', 'nieten', 'augapfel', 'pupille', 'glut', 'schaft', 'schuh', 'heft'))
+PAINT = surface.brush(glow=('flamme',), halo=0.9)
 SKIN = ('#d8a184', '#7d4335', '#f4cdb2')
 
 
@@ -45,7 +44,7 @@ def build(k, variant):
     k.glow('iris', '#3f9dff', 1.3)
     b, st = h.body, h.state
     neck, hips = b.head_of('neck')[2], b.head_of('hips')[2]
-    b.palm = (0.0, 0.85)
+    grasp.fingers(b, 'locker', 'schale')
     # Kriegsbemalung: gezackte Streifen ueber und unter dem rechten Auge
     x, y, z = b.v.T
     eye = b.bone['eye_r'][0]
@@ -116,6 +115,9 @@ def build(k, variant):
         gear.flamberge(k, name, 'klinge', 'stahl', 'leder')
         k.joints[name].rotation_euler = (math.radians(180 - side * 40), math.radians(11), 0)
     # Heilflamme ueber der linken Hand
-    k.joint('segen', 'root', (0.41, 0.19, 1.225))
+    k.joint('segen', 'root', (0, 0, 0))
     gear.flame(k, 'segen', (0, 0, 0), high=0.34, wide=0.080)
-    h.pose(P(person.STAND, hr=(0.10, -0.36, 0.88), hl=(0.36, 0.20, 1.18), el=(-0.3, 0.7, -0.3), twist=4, fr=(-0.14, 0, 0), fl=(0.16, 0, 0), z=-0.03, neck=-2.0, head=-4.0, turn=-4.0, hand=10.0))
+    h.pose(P(person.STAND, twist=4, fr=(-0.14, 0, 0), fl=(0.16, 0, 0), z=-0.03, neck=-2.0, head=-4.0, turn=-4.0))
+    grasp.turn(h, 'r', (0.06, -0.335, 0.93), (0.25, 0.10, -1.0), (0.1, 1.0, 0.1), elbow=(-0.8, -0.5, 0.0))
+    grasp.turn(h, 'l', (0.36, 0.22, 1.17), (0.85, -0.35, 0.10), (0.0, 0.15, 1.0), elbow=(-0.3, 0.7, -0.3))
+    grasp.set_at(k, 'segen', grasp.palm_at(h, 'l', 0.040, 0.085))
