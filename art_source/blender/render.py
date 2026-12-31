@@ -20,6 +20,7 @@ from kit import Kit
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, 'art_source', '.out')
 ASSETS = os.path.join(ROOT, 'talathons-fall', 'assets')
+KEY = np.array([0.85, 0.15, 0.80])  # Grund der Uebermal-Vorlagen: kommt in keiner Figur vor
 
 
 def use_gpu(scene):
@@ -70,6 +71,14 @@ def shoot(k, name, parts):
     return color, ids[..., 0] * (ids[..., 3] > 0.5)
 
 
+def brushes(k, mod):
+    """PAINT der Figur; `fine`, `quiet` und `glow` nennen Teile beim Namen (Anfang genuegt), die Malstufe braucht ihre Nummern."""
+    out = dict(getattr(mod, 'PAINT', {}))
+    for key in ('fine', 'quiet', 'glow'):
+        if key in out:
+            out[key] = [i for n, i in k.lines.items() if n.startswith(tuple(out[key]))]
+    return out
+
 def check(name, cell):
     a = cell[..., 3]
     if max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max()) > 0.05:
@@ -92,17 +101,34 @@ def main():
             k.update_cables()
             parts = part_material()
             name = os.path.basename(path)
+            if '--big' in flags:
+                big(k, name)
+                continue
             if '--blend' in flags:
                 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), copy=True)
             if hasattr(mod, 'sheet'):  # Kachelblatt: die Figur setzt ihre Bilder selbst zusammen
                 cell = mod.sheet(k, lambda n: shoot(k, name + n, parts))
             else:
-                cell = paint.finish(*shoot(k, name, parts), **getattr(mod, 'PAINT', {}))
+                cell = paint.finish(*shoot(k, name, parts), **brushes(k, mod))
                 check(name, cell)
             paint.save(os.path.join(target, *path.split('/')) + '.png', cell)
             print('FERTIG', path, flush=True)
             if getattr(mod, 'PORTRAIT', None):
                 face(k, mod, path, name, parts, target)
+
+
+def big(k, name):
+    """Vorlage zum Uebermalen: 2048 Punkte, einfarbiger Grund, ohne Malstufe. Freistellen: talathons-fall/tools/import_figure.gd."""
+    s = k.scene
+    s.render.resolution_percentage = 200
+    s.render.filepath = os.path.join(ROOT, 'art_source', 'vorlagen', name + '.png')
+    s.render.image_settings.file_format, s.render.image_settings.color_mode = 'PNG', 'RGBA'
+    bpy.ops.render.render(write_still=True)
+    a = paint.load(s.render.filepath)
+    a[..., :3] = a[..., :3] * a[..., 3:] + KEY * (1 - a[..., 3:])
+    a[..., 3] = 1
+    paint.save(s.render.filepath, a)
+    print('FERTIG', s.render.filepath, flush=True)
 
 
 def face(k, mod, path, name, parts, target):
@@ -114,7 +140,7 @@ def face(k, mod, path, name, parts, target):
         print('WARNUNG gemaltes Portraet bleibt:', path)
         return
     k.portrait_camera(*mod.PORTRAIT)
-    cell = paint.finish(*shoot(k, name + '_portrait', parts), **{**getattr(mod, 'PAINT', {}), 'outline': 0, 'bristle': 0.05, 'brush': 7.0})
+    cell = paint.finish(*shoot(k, name + '_portrait', parts), **{**brushes(k, mod), 'outline': 0, 'bristle': 0.05, 'brush': 7.0})
     paint.save(png, paint.backdrop(cell))
     if target == ASSETS and path not in mine:
         with open(book, 'w', encoding='utf-8', newline='\n') as f:

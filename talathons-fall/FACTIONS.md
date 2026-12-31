@@ -29,7 +29,7 @@ Runen Ascharams) · **Starter:** `zir_warden`
 |---|---|---|---|---|---|
 | `zir_warden` | **Thorgrimm** | Champion | Nahkampf, Block 3 / Pfad | Schildstoß (Betäubung) — Akademie-Schildkämpfer | Starter, kehrt nie unter 30 % LP zurück |
 | `zir_archer` | 💡 **Kessa**, Söldnerschützin aus dem Feldlager | Champion | Fernkampf / Rand | Salve (Fläche) | Anwerben |
-| `zir_mender` | **Yskaria** (Priesterin des Lichts) | Champion | Support (Heilung) / Rand | Heilendes Licht | Anwerben 💡 oder Story |
+| `zir_mender` | **Yskaria** (Priesterin des Lichts) | Champion | Support (Heilung) / Rand | Heilende Flamme (Gold mit rotem Rand) | Anwerben 💡 oder Story |
 | `zir_etrusial` | **Etrusial** — der schwarze Schwertkämpfer, Myrkurs versiegelte Waffe | Legende | Nahkampf, Block 1 / Pfad | ✅ **Seelenklinge**: ein sehr harter Treffer, heilt ihn um einen Teil des Schadens | Story: Gast in den Rückblenden, fest nach `zir_a1_05`. Geht bei Finsternis verloren (Boss) |
 | `zir_bladesinger` | **Egon Lund** — Sohn des Klingenmeisters, Streiter Ascharams | Legende | Mischklasse, Block 2 / Pfad | Klingentanz | Story: nach dem Pakt mit Ascharam (✅ nach `zir_a1_09`). Verlässt das Team bei Chaos (Boss) |
 | `zir_liliana` | **Liliana** — Wunderkind-Magierin | Legende | Fernkampf (Fläche) / Rand | ✅ Schaden **wächst mit jeder Welle** auf dem Feld. Bleibt sie zu lange, **überlädt** sie und schadet auch Verbündeten. Rückzug setzt alles zurück | Story: nach `zir_a2_04`. Geht bei Finsternis |

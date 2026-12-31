@@ -243,7 +243,9 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
 - [x] 🤖 **14.2 Anschluss:** stehende Figuren neben Medaillons, Gesichter auf Karten, größere Kachelblätter mit Spielarten, geliehene Szenenbilder.
 - [x] 🤖 **14.3 Pilot:** Thorgrimm, Myrk, Mak'gorax, Balliste (3 Stufen), Kacheln Zirael. ✅ Stil an Thorgrimm abgenommen (31.12.2026).
 - [x] 🧑 **14.4 Stiltest Nano Banana:** bestanden. 21 von 29 Porträts, 13 Ortsbilder und das Testcover sind im Spiel, Porträts wechseln je Szene.
-- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). ✅ Karte von Zirael in Basis und Akt 1, Etrusial als Held und Boss. 🧑 Als Nächstes Kessa (§1.8b) und `cs_zir_a1_05_3`. 🤖 Als Nächstes Lorin, Egon, Liliana, Yskaria.
+- [ ] 🤝 **14.5 Welle 1, Demo:** Prolog und Zirael Akt 1 (🤖 Einheiten, Gebäude, Gesichter · 🧑 Porträts, Schlüsselbilder). ✅ Karte von Zirael in Basis und Akt 1, Etrusial als Held und Boss. 🧑 Als Nächstes Kessa (§1.8b) und `cs_zir_a1_05_3`. ✅ Feldfiguren Lorin (Held und drei Bossfassungen), Egon (Held und Boss), Liliana, Yskaria (🧑 Urteil offen).
+  - 🧑 **Qualitätssprung der Feldfiguren:** Yskaria ist das neue Muster (Oberflächen `lib/surface.py`, Einzelteile `lib/gear.py`, feiner Pinsel in `lib/paint.py`). Urteil offen, dazu ein Übermal-Test (`ARTBOOK.md` §1.8d). Nach dem Ja 🤖 Thorgrimm, Etrusial (Brustpanzer sitzt zu tief), Lorin, Egon, Liliana, Myrk, Mak'gorax.
+  - 💡 Später: Atmen, flackernde Flammen und Runen, besserer Bodenschatten auf dem Feld (`UnitVisual`).
 - [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
 - [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
 - [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.

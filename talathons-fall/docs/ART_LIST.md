@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **47 von 346**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **55 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -240,11 +240,11 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/zir_myth.png` | Lorin Rin | 122 |
+| ✅ | `assets/units/heroes/zir_myth.png` | Lorin Rin | 122 |
 | ✅ | `assets/units/heroes/zir_warden.png` | Thorgrimm | 74 |
-| – | `assets/units/heroes/zir_bladesinger.png` | Egon Lund | 36 |
+| ✅ | `assets/units/heroes/zir_bladesinger.png` | Egon Lund | 36 |
 | ✅ | `assets/units/heroes/zir_etrusial.png` | Etrusial | 25 |
-| – | `assets/units/heroes/zir_mender.png` | Yskaria | 9 |
+| ✅ | `assets/units/heroes/zir_mender.png` | Yskaria | 9 |
 | – | `assets/units/heroes/zir_archer.png` | Kessa | 0 |
 
 ### Gegner und Truppen (9 Modelle) (18)
@@ -282,7 +282,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/zir_liliana.png` | Liliana | 36 |
+| ✅ | `assets/units/heroes/zir_liliana.png` | Liliana | 36 |
 
 ### Gegner und Truppen (33 Modelle) (65)
 
@@ -342,9 +342,9 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/drc_leviathan_portrait.png` | Leviathan | Gesicht |
 | – | `assets/units/enemies/gol_boss_grom.png` | Grom | 3, Boss |
 | – | `assets/units/enemies/gol_boss_grom_portrait.png` | Grom | Gesicht |
-| – | `assets/units/enemies/zir_boss_egon.png` | Egon Lund | 3, Boss |
+| ✅ | `assets/units/enemies/zir_boss_egon.png` | Egon Lund | 3, Boss |
 | – | `assets/units/enemies/zir_boss_egon_portrait.png` | Egon Lund | Gesicht |
-| – | `assets/units/enemies/drc_boss_lorin.png` | Lorin Rin | 2, Boss |
+| ✅ | `assets/units/enemies/drc_boss_lorin.png` | Lorin Rin | 2, Boss |
 | – | `assets/units/enemies/drc_boss_lorin_portrait.png` | Lorin Rin | Gesicht |
 | – | `assets/units/enemies/drc_dragon_woman.png` | Die Frau vom Ìsnef | 1, Boss |
 | – | `assets/units/enemies/drc_dragon_woman_form.png` | Die Frau vom Ìsnef | Verwandlung |
@@ -392,7 +392,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/gol_boss_blutsonne.png` | Blutsonne | 2, Boss |
 | – | `assets/units/enemies/gol_boss_iskor.png` | Iskor | 2, Boss |
 | – | `assets/units/enemies/gol_boss_iskor_portrait.png` | Iskor | Gesicht |
-| – | `assets/units/enemies/drc_boss_lorin_robbed.png` | Lorin, der Beraubte | 1, Boss |
+| ✅ | `assets/units/enemies/drc_boss_lorin_robbed.png` | Lorin, der Beraubte | 1, Boss |
 | – | `assets/units/enemies/drc_boss_lorin_robbed_portrait.png` | Lorin, der Beraubte | Gesicht |
 | – | `assets/units/enemies/gol_boss_arnora.png` | Arnora | 1, Boss |
 | – | `assets/units/enemies/gol_boss_arnora_portrait.png` | Arnora | Gesicht |
@@ -499,7 +499,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | – | `assets/units/enemies/zir_boss_thorgrimm_portrait.png` | Thorgrimm | Gesicht |
 | – | `assets/units/enemies/myr_myrk_lord.png` | Myrk-Fürst | Truppe, Boss |
 | – | `assets/units/enemies/myr_myrk_lord_portrait.png` | Myrk-Fürst | Gesicht |
-| – | `assets/units/enemies/zir_boss_lorin.png` | Lorin Rin | Truppe, Boss |
+| ✅ | `assets/units/enemies/zir_boss_lorin.png` | Lorin Rin | Truppe, Boss |
 | – | `assets/units/enemies/zir_boss_lorin_portrait.png` | Lorin Rin | Gesicht |
 
 ## Zuletzt, noch ohne Anschluss im Spiel

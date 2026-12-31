@@ -107,26 +107,65 @@ def grow(alpha, r):
     return np.clip(soft * 5.0, 0, 1)
 
 
-def finish(color, parts, brush=10.0, bristle=0.10, outline=4.0, lines=0.45, mute=0.16, contrast=1.10, ink=INK):
-    """color = Render (doppelte Groesse), parts = Teilnummern; -> Bild in halber Groesse (rgb, alpha)."""
+def finish(color, parts, brush=10.0, bristle=0.10, outline=4.0, lines=0.45, mute=0.16, contrast=1.10, ink=INK,
+           fine=None, quiet=(), touch=3.0, rest=0.20, form=0.0, sharp=0.0, deep=None, glow=(), halo=0.0):
+    """color = Render (doppelte Groesse), parts = Teilnummern; -> Bild in halber Groesse (rgb, alpha).
+    fine = Teilnummern mit feinem Pinsel `touch` (Gesicht, Haende, Leuchten), quiet = Teile ohne harte Innenlinie (Haar, Stickerei), rest = Anteil Feinzeichnung,
+    form = gemaltes Licht (Kopf hell, Fuesse dunkel, helle Kante), sharp = Nachschaerfen in Spielgroesse, deep = Farbe, in die Schatten auslaufen,
+    glow = leuchtende Teile: ohne dunkle Kontur, mit Schein der Staerke halo."""
     pad = 32  # Rand gegen das Umlaufen der Fourier-Filter
     color = np.pad(color, ((pad, pad), (pad, pad), (0, 0)), 'edge' if outline == 0 else 'constant')
     parts = np.pad(parts, pad, 'edge')
     alpha = color[..., 3]
     rgb = np.where(alpha[..., None] > 1e-3, color[..., :3], 0)
     flat = kuwahara(rgb, alpha, brush)
-    flat = 0.80 * flat + 0.20 * rgb  # ein Rest Feinzeichnung fuer Gesicht und Metall
-    edge = np.zeros_like(alpha)
     ids = np.round(parts)
+    flat = (1 - rest) * flat + rest * rgb  # ein Rest Feinzeichnung fuer Gesicht und Metall
+    if fine is not None:
+        near = np.clip(blur(np.isin(ids, list(fine)).astype(np.float32), 2.5) * 1.6, 0, 1)[..., None]
+        flat = flat * (1 - near) + (0.55 * kuwahara(rgb, alpha, touch) + 0.45 * rgb) * near
+    if deep is not None:
+        l = (flat @ LUMA)[..., None]
+        flat = flat + (np.array(deep, np.float32) - flat) * 0.55 * np.clip(1 - l * 5.0, 0, 1)
+    if form:
+        flat = shape_light(flat, alpha, form)
+    edge = np.zeros_like(alpha)
+    hush = np.isin(ids, list(quiet)) if len(quiet) else np.zeros(ids.shape, bool)
     for ax in (0, 1):
-        edge = np.maximum(edge, (np.abs(ids - np.roll(ids, 1, ax)) > 0.5).astype(np.float32))
+        edge = np.maximum(edge, (np.abs(ids - np.roll(ids, 1, ax)) > 0.5) * np.where(hush | np.roll(hush, 1, ax), 0.30, 1.0).astype(np.float32))
     edge = np.clip(blur(edge, 1.3) * 2.2, 0, 1) * lines
     flat = grade(flat, mute, contrast)
     flat = flat * (1 + bristle * strokes(flat, alpha)[..., None] * (0.6 + 0.8 * (flat @ LUMA))[..., None])
     flat = flat * (1 - edge[..., None]) + ink * edge[..., None]
-    whole = np.maximum(alpha, grow(alpha, outline) * 0.92) if outline else alpha
+    shine = np.isin(ids, list(glow)).astype(np.float32) * alpha if len(glow) else np.zeros_like(alpha)
+    whole = np.maximum(alpha, grow(alpha - shine, outline) * 0.92) if outline else alpha
     rgb = (flat * alpha[..., None] + ink * (whole - alpha)[..., None]) / np.maximum(whole, 1e-4)[..., None]
-    return half(np.dstack([np.clip(rgb, 0, 1), whole])[pad:-pad, pad:-pad])
+    if halo:  # Schein hinter und ueber der Figur
+        near, far = blur(shine, 9.0), blur(shine, 26.0)
+        tint = blur(flat * shine[..., None], 26.0) / np.maximum(far, 1e-4)[..., None]
+        light = np.clip(halo * (0.45 * near + 1.1 * far), 0, 0.75) * (1 - shine)
+        rgb = rgb + (1 - rgb) * (tint * light[..., None]) * whole[..., None]
+        total = whole + light * (1 - whole)
+        rgb = (rgb * whole[..., None] + tint * (light * (1 - whole))[..., None]) / np.maximum(total, 1e-4)[..., None]
+        whole = total
+    cell = half(np.dstack([np.clip(rgb, 0, 1), whole])[pad:-pad, pad:-pad])
+    if sharp:
+        a = cell[..., 3:]
+        soft = blur(cell[..., :3] * a, 1.1) / np.maximum(blur(cell[..., 3], 1.1), 1e-3)[..., None]
+        cell[..., :3] = np.clip(cell[..., :3] + sharp * (cell[..., :3] - soft) * a, 0, 1)
+    return cell
+
+
+def shape_light(rgb, alpha, power):
+    """Gemaltes Licht: oben heller, unten dunkler und satter, schmale warme Kante auf der Lichtseite (oben links)."""
+    rows = np.nonzero(alpha.max(1) > 0.5)[0]
+    y = np.clip((np.arange(len(alpha)) - rows[0]) / max(rows[-1] - rows[0], 1), 0, 1)[:, None, None]
+    rgb = rgb * (1 + power * (0.26 - 0.62 * y ** 1.4))
+    l = (rgb @ LUMA)[..., None]
+    rgb = l + (rgb - l) * (1 + 0.35 * power * y)
+    inner = np.clip(alpha - np.roll(blur(alpha, 1.5), (7, 6), (0, 1)), 0, 1)
+    rgb = rgb + (blur(inner, 1.5) * 0.22 * power)[..., None] * np.array([1.0, 0.93, 0.80], np.float32) * (0.35 + rgb)
+    return np.clip(rgb, 0, 1).astype(np.float32)
 
 
 def half(a):

@@ -6,21 +6,12 @@ import numpy as np
 
 import ash
 import corpse
-import hero
 import person
 import void
 from person import P
 
 FILES = {'units/heroes/zir_etrusial': 'held', 'units/enemies/myr_boss_etrusial': 'waffe'}
 PAINT = dict(lines=0.25, ink=np.array([0.13, 0.12, 0.17], np.float32))  # kalte Kontur, sonst verschwindet Schwarz auf dunklem Boden
-
-
-def bolt(k, joint, pts, r=0.008, mat='blitz'):
-    """Blitz: Zickzack durch pts, laeuft an beiden Enden spitz zu."""
-    n = len(pts) - 1
-    wide = [r * (0.3 + 0.7 * math.sin(math.pi * i / n)) for i in range(n + 1)]
-    for i in range(n):
-        void.rod(k, joint, mat, pts[i], pts[i + 1], wide[i], wide[i + 1], line='blitz')
 
 
 def build(k, variant):
@@ -39,16 +30,9 @@ def build(k, variant):
     k.glow('iris', '#a868ff', 3.0 if foe else 1.6)
     b, st = h.body, h.state
     person.face(k, h, iris='iris')
-    for s in 'lr':  # auf dem Feld nur wenige Bildpunkte gross, darum groesser als eine Iris
-        eye = b.bone['eye_' + s]
-        size = np.abs(eye[1] - eye[0]).max()
-        k.ball('head', 'iris', eye[0] - b.head_of('head') + [size * 1.0, 0, 0], size * (0.62 if foe else 0.46), scale=(0.6, 1.25, 0.8), line='glut' + s)
+    person.gaze(k, h, 'iris', 0.62 if foe else 0.46)
     person.hair(k, h, 'haar', long=0.12, r=0.015, gap=0.013, back=0.6, down=0.7)
-    roots, head = b.roots(b.scalp, 0.022), b.head_of('head')
-    side = roots[(roots[:, 0] > head[0] - 0.02) & (np.abs(roots[:, 1]) > 0.075)]
-    hero.hair(k, 'locken', 'haar', b, st, side, 0.27, r=0.013, back=-0.05, down=1.0, wave=0.014, curl=0.018)
-    brow = roots[(roots[:, 0] > head[0] + 0.06) & (np.abs(roots[:, 1]) < 0.075)]
-    hero.hair(k, 'stirn', 'haar', b, st, brow[::7], 0.13, r=0.008, back=-0.10, down=0.9, wave=0.010, curl=0.012)
+    person.locks(k, h, 'haar', 0.27)
     person.coat(k, h, 'stoff', 'stoff', 'stiefel')
     # Umhang im Ruecken, Kragen und Kapuze
     ash.drape(k, 'umhang', 'mantel', ash.around(k, 'chest', 0.215, 0.245, 0.13, -0.02, arc=(75, 285)), 1.02, st, rows=20, cols=34, rag=0.40, sway=0.05, tone=ash.folds(11, 0.0), out=-0.16, seed=8, holes=0.02)
@@ -88,7 +72,7 @@ def build(k, variant):
     rng = np.random.default_rng(7)
     for i in range(5 if foe else 3):  # Risse auf der Klinge, Kameraseite
         a = 0.14 + (0.20 if foe else 0.32) * i
-        bolt(k, 'schwert', [((-1) ** j * rng.uniform(0.008, 0.028), -0.021, a + 0.058 * j) for j in range(5)], r=0.0085 if foe else 0.0065)
+        person.bolt(k, 'schwert', [((-1) ** j * rng.uniform(0.008, 0.028), -0.021, a + 0.058 * j) for j in range(5)], r=0.0085 if foe else 0.0065)
     # Violette Blitze ueber Ruestung
     marks = [('arm_r', (0, -0.030, 0.050), (0.156, 0.150, 0.118), [(-88, 48), (-66, 30), (-74, 12), (-50, -4)]),
              ('chest', (0.012, 0, 0.0), (0.262, 0.250, 0.235), [(-42, 30), (-26, 14), (-34, -4), (-14, -22)]),

@@ -34,7 +34,8 @@ feste **Lichtregel** für alle Bilder:
 | **Finsternis** | Myrks, Schwarzes Wasser | Pechschwarz, das das Licht schluckt. Ein **eishelles Auge** als einziger Glanzpunkt |
 | **Grau** | Reich der Nebel, Tod, Erweckte | Nebelgrau, alles Leben herausgewaschen |
 
-✅ **Eine Ausnahme:** Illyas Dracul-Form leuchtet **eisblau** statt glutrot. Außen Frost, innen der Drache.
+✅ **Zwei Ausnahmen:** Illyas Dracul-Form leuchtet **eisblau** statt glutrot. Außen Frost, innen der Drache.
+Yskarias **Heilflamme** ist Gold mit rotem Rand und gehört nur ihr. 🔒 Warum der Rand rot ist, sagt das Spiel nie.
 
 💡 Die wiederkehrende Bildformel ist eine **schwarze Sonne mit weißgoldenem Ring** (Sonnenfinsternis) am Himmel.
 Sie taucht auf Key Art, Teasern und den Seitenwahl-Bildern auf und wird zum Erkennungszeichen der Marke.
@@ -107,7 +108,7 @@ Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wö
 | `[DRACHENFRAU]` | 📖 | a woman lying on bloody ice, black hair, ice-blue eyes without pupils, pierced by four spears, still trying to fight |
 | `[ASCHARAM]` | ✅ Bild | a colossal figure in ornate white-gold plate armor, a tall spiked crown, his face lost in blinding cold white-gold light bursting from the eye slits, a spear in his hand, long pitch-black shadows |
 | `[MAKGORAX]` | ✅ Bild | an ancient demon of rust and obsidian, half man, half gigantic scorpion, a scarred bald human face, a fanged maw across his chest, one huge ember eye in his belly, bladed wings, many claws and a stinger tail |
-| `[YSKARIA]` | ✅ Bild | a young war priestess with long red braided hair, freckles and grey-blue eyes, a white cloak over plate and chain mail, two swords crossed on her back |
+| `[YSKARIA]` | ✅ Bild | a young war priestess with long red braided hair, freckles and grey-blue eyes, a white cloak over plate and chain mail, two flamberges (great swords with wavy, flame-shaped blades and wavy crossguards) crossed on her back, she heals with a small golden flame with a red rim |
 | `[ETRUSIAL]` | ✅ Bild | a silent pale young man of about twenty-five with long black curls and glowing violet eyes, a torn dark hood, battered black plate armor with large pauldrons, a long dark greatsword, thin violet lightning crawling over blade and gauntlets |
 | `[ARNORA]` | ✅ Bild | a young northern priestess with blond braids and cold blue eyes, a pale fur cloak with a fresh blood stain over a dark embroidered robe, wounds on her arms closing by themselves |
 | `[BLUTSONNE]` | ✅ Bild | a massive northern king with red war paint across his scarred face, a tall crown of iron, bone and skulls, a long braided dark beard, heavy furs |
@@ -243,6 +244,21 @@ Prompt aus §2.0 nehmen, Platzhalter ersetzen und die Porträts als Referenz hoc
 | 8 | `cs_zir_a1_09_2` | `Egon_Streiter.jpeg`, `Ascharam.jpeg` |
 
 Schon belegt, später mit Figuren neu malen: `cs_zir_p_00_1`, `cs_zir_p_00_4`, `cs_zir_p_00_5`, `cs_zir_a1_05_1`, `cs_zir_a1_07_1`, `cs_zir_a1_09_3`.
+
+### 1.8d Übermal-Test: Feldfigur Yskaria 🧑
+**Frage:** Lohnt es sich, wichtige Blender-Figuren mit Nano Banana zu übermalen? Einmal ausprobieren, dann auf dem Feld vergleichen.
+
+1. Zwei Bilder hochladen: zuerst `art_source/vorlagen/zir_mender.png` (Pose), dann `art_source/raw/yskaria.jpeg` (Aussehen).
+2. Diesen Prompt einfügen:
+```
+Repaint the first image as a dark fantasy oil painting. The second image shows the same woman: take her face, hair,
+armor details and painting style from it. Keep the first image exactly as it is in pose, proportions, camera angle,
+size and position in the frame: full body, both feet visible, two wavy flamberge swords crossed on her back, her left
+hand raised with a small golden healing flame with a red rim. Visible brush strokes, worn steel, rough cloth, strong
+readable shapes, because the figure will be shown very small in a game. Keep the background one flat, even magenta
+colour without any shadow, gradient, glow or texture. No ground, no text, no signature, no frame. Square image.
+```
+3. Ergebnis als `art_source/raw/figuren/yskaria.png` ablegen. Freistellen und anpassen: `ASSETS.md`, „Übermalte Figuren“.
 
 ### 1.9 Stiltest — die drei ersten Bilder ✅ bestanden (31.12.2026)
 Diese drei Bilder zuerst generieren und damit Stilblock und Figurenblätter justieren. Die Platzhalter sind hier schon eingesetzt,

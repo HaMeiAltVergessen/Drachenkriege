@@ -34,6 +34,13 @@ Geschnitten wird oben, weil Nano Banana gern erfundene Signaturen an den unteren
 `map_<akt-id>`. Orte stehen als Pixel des Rohbilds in `ZIR_PLACES` (`gen_campaign.gd`), der Generator schreibt daraus `map_pos` und `station_pos` als Anteil
 am Ausschnitt. `MapFrame` hält sie bei jedem Seitenverhältnis auf ihrem Platz. Eine neue Karte sollte 2048 Punkte breit und lesbar beschriftet sein.
 
+**Übermalte Figuren (Test, `ARTBOOK.md` §1.8d):** `bash art_source/render.sh <figur> --big` legt eine große Vorlage auf magentafarbenem Grund nach
+`art_source/vorlagen/`. Das übermalte Bild kommt nach `art_source/raw/figuren/` und wird mit `import_figure.gd` freigestellt und auf Höhe und Fußpunkt der
+Blender-Figur gebracht. Ohne `--game` landet es nur zum Vergleich in `art_source/.out/uebermalt/`:
+```
+--headless --script res://tools/import_figure.gd -- figuren/yskaria.png heroes/zir_mender [--game]
+```
+
 ## Maße
 | Was | Datei | Regel |
 |---|---|---|
