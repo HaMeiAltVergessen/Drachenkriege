@@ -36,6 +36,7 @@ const PORTRAITS := {
 	"enemies/myr_ascharam_portrait": ["Ascharam.jpeg", 0.13, 0.0, 0.74],
 	"enemies/gol_boss_blutsonne_portrait": ["blutsonne.jpeg", 0.11, 0.0, 0.78],
 	"enemies/hrk_harkim_portrait": ["harkim.jpeg", 0.17, 0.05, 0.62],
+	"enemies/drc_makgorax_portrait": ["makgorax.jpeg", 0.355, 0.035, 0.275],
 }
 
 ## Target below assets/ -> [raw picture, left edge, top edge, width] in pixels, always 16:9.

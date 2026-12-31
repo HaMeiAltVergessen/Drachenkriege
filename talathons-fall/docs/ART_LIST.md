@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **55 von 346**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **84 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -222,19 +222,19 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | | Datei | Name | Art |
 |---|---|---|---|
 | ✅ | `assets/tiles/zireal_iso.png` |  | Kachelblatt |
-| – | `assets/tiles/fog_iso.png` |  | Kachelblatt |
+| ✅ | `assets/tiles/fog_iso.png` |  | Kachelblatt |
 | ✅ | `assets/buildings/zir_ballista.png` | Balliste | Stufe 1 |
 | ✅ | `assets/buildings/zir_ballista_2.png` | Balliste | Stufe 2 |
 | ✅ | `assets/buildings/zir_ballista_3.png` | Balliste | Stufe 3 |
-| – | `assets/buildings/zir_sun_spire.png` | Sonnenturm | Stufe 1 |
-| – | `assets/buildings/zir_sun_spire_2.png` | Sonnenturm | Stufe 2 |
-| – | `assets/buildings/zir_sun_spire_3.png` | Sonnenturm | Stufe 3 |
-| – | `assets/buildings/zir_barracks_footman.png` | Kaserne: Fußsoldaten | Stufe 1 |
-| – | `assets/buildings/zir_barracks_footman_2.png` | Kaserne: Fußsoldaten | Stufe 2 |
-| – | `assets/buildings/zir_barracks_footman_3.png` | Kaserne: Fußsoldaten | Stufe 3 |
-| – | `assets/buildings/zir_barracks_spear.png` | Kaserne: Speerträger | Stufe 1 |
-| – | `assets/buildings/zir_barracks_spear_2.png` | Kaserne: Speerträger | Stufe 2 |
-| – | `assets/buildings/zir_barracks_spear_3.png` | Kaserne: Speerträger | Stufe 3 |
+| ✅ | `assets/buildings/zir_sun_spire.png` | Sonnenturm | Stufe 1 |
+| ✅ | `assets/buildings/zir_sun_spire_2.png` | Sonnenturm | Stufe 2 |
+| ✅ | `assets/buildings/zir_sun_spire_3.png` | Sonnenturm | Stufe 3 |
+| ✅ | `assets/buildings/zir_barracks_footman.png` | Kaserne: Fußsoldaten | Stufe 1 |
+| ✅ | `assets/buildings/zir_barracks_footman_2.png` | Kaserne: Fußsoldaten | Stufe 2 |
+| ✅ | `assets/buildings/zir_barracks_footman_3.png` | Kaserne: Fußsoldaten | Stufe 3 |
+| ✅ | `assets/buildings/zir_barracks_spear.png` | Kaserne: Speerträger | Stufe 1 |
+| ✅ | `assets/buildings/zir_barracks_spear_2.png` | Kaserne: Speerträger | Stufe 2 |
+| ✅ | `assets/buildings/zir_barracks_spear_3.png` | Kaserne: Speerträger | Stufe 3 |
 
 ### Helden (6)
 
@@ -251,24 +251,24 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Karten |
 |---|---|---|---|
-| – | `assets/units/enemies/myr_gargoyle.png` | Diener des Lichts | 28 |
-| – | `assets/units/enemies/myr_gargoyle_portrait.png` | Diener des Lichts | Gesicht |
-| – | `assets/units/enemies/myr_hexer.png` | Schleimwerfer | 28 |
-| – | `assets/units/enemies/myr_hexer_portrait.png` | Schleimwerfer | Gesicht |
-| – | `assets/units/enemies/myr_wraith.png` | Schemen | 26 |
-| – | `assets/units/enemies/myr_wraith_portrait.png` | Schemen | Gesicht |
-| – | `assets/units/enemies/drc_imp.png` | Dämonenwichtel | 21 |
-| – | `assets/units/enemies/drc_imp_portrait.png` | Dämonenwichtel | Gesicht |
-| – | `assets/units/enemies/myr_colossus.png` | Großer Myrk | 21 |
-| – | `assets/units/enemies/myr_colossus_portrait.png` | Großer Myrk | Gesicht |
-| – | `assets/units/enemies/zir_spearman.png` | Zirael-Speerträger | 10 |
-| – | `assets/units/enemies/zir_spearman_portrait.png` | Zirael-Speerträger | Gesicht |
-| – | `assets/units/enemies/drc_demon_lord.png` | Dämonenfürst | 2, Boss |
-| – | `assets/units/enemies/drc_demon_lord_portrait.png` | Dämonenfürst | Gesicht |
-| – | `assets/units/enemies/myr_light_herald.png` | Herold des Lichts | 1, Boss |
-| – | `assets/units/enemies/myr_light_herald_portrait.png` | Herold des Lichts | Gesicht |
-| – | `assets/units/enemies/zir_footman.png` | Zirael-Fußsoldat | Truppe |
-| – | `assets/units/enemies/zir_footman_portrait.png` | Zirael-Fußsoldat | Gesicht |
+| ✅ | `assets/units/enemies/myr_gargoyle.png` | Diener des Lichts | 28 |
+| ✅ | `assets/units/enemies/myr_gargoyle_portrait.png` | Diener des Lichts | Gesicht |
+| ✅ | `assets/units/enemies/myr_hexer.png` | Schleimwerfer | 28 |
+| ✅ | `assets/units/enemies/myr_hexer_portrait.png` | Schleimwerfer | Gesicht |
+| ✅ | `assets/units/enemies/myr_wraith.png` | Schemen | 26 |
+| ✅ | `assets/units/enemies/myr_wraith_portrait.png` | Schemen | Gesicht |
+| ✅ | `assets/units/enemies/drc_imp.png` | Dämonenwichtel | 21 |
+| ✅ | `assets/units/enemies/drc_imp_portrait.png` | Dämonenwichtel | Gesicht |
+| ✅ | `assets/units/enemies/myr_colossus.png` | Großer Myrk | 21 |
+| ✅ | `assets/units/enemies/myr_colossus_portrait.png` | Großer Myrk | Gesicht |
+| ✅ | `assets/units/enemies/zir_spearman.png` | Zirael-Speerträger | 10 |
+| ✅ | `assets/units/enemies/zir_spearman_portrait.png` | Zirael-Speerträger | Gesicht |
+| ✅ | `assets/units/enemies/drc_demon_lord.png` | Dämonenfürst | 2, Boss |
+| ✅ | `assets/units/enemies/drc_demon_lord_portrait.png` | Dämonenfürst | Gesicht |
+| ✅ | `assets/units/enemies/myr_light_herald.png` | Herold des Lichts | 1, Boss |
+| ✅ | `assets/units/enemies/myr_light_herald_portrait.png` | Herold des Lichts | Gesicht |
+| ✅ | `assets/units/enemies/zir_footman.png` | Zirael-Fußsoldat | Truppe |
+| ✅ | `assets/units/enemies/zir_footman_portrait.png` | Zirael-Fußsoldat | Gesicht |
 
 ## Zirael Akt 2 und 3
 
@@ -276,7 +276,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Art |
 |---|---|---|---|
-| – | `assets/tiles/goldagath_iso.png` |  | Kachelblatt |
+| ✅ | `assets/tiles/goldagath_iso.png` |  | Kachelblatt |
 
 ### Helden (1)
 

@@ -14,6 +14,7 @@ var entities: Node2D
 var camera: MatchCamera
 var popups := true
 var unit_visuals: Dictionary = {}       # SimUnit -> UnitVisual
+var _looks_shown := {}   # unit id -> how many have appeared, for units with several pictures
 var building_visuals: Dictionary = {}   # SimBuilding -> BuildingVisual
 
 
@@ -138,9 +139,19 @@ func _on_trait(u: SimUnit, t: UnitTrait) -> void:
 			v.flash(Color(0.6, 1.6, 0.7) if t.kind == Enums.TraitKind.HEAL_AURA else Color(1.2, 0.7, 1.8))
 
 
+## Units with several pictures take turns, so a pack never looks like copies.
+func _look_of(data: Resource) -> Texture2D:
+	var looks := ArtLookup.variants(data)
+	if looks.size() < 2:
+		return PlaceholderArt.token_of(data)
+	var n: int = _looks_shown.get(data.id, 0)
+	_looks_shown[data.id] = n + 1
+	return looks[n % looks.size()]
+
+
 func _on_unit_spawned(u: SimUnit) -> void:
 	var v := UnitVisual.new()
-	var tex: Texture2D = PlaceholderArt.token_of(u.data)
+	var tex := _look_of(u.data)
 	var frames: SpriteFrames = u.data.sprite_frames
 	var ring := RING_ENEMY
 	var mult := 1.0

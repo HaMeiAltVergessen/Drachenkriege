@@ -1,2 +1,10 @@
-units/enemies/drc_makgorax
+units/enemies/drc_demon_lord
+units/enemies/drc_imp
+units/enemies/myr_colossus
+units/enemies/myr_gargoyle
+units/enemies/myr_hexer
+units/enemies/myr_light_herald
 units/enemies/myr_myrk
+units/enemies/myr_wraith
+units/enemies/zir_footman
+units/enemies/zir_spearman

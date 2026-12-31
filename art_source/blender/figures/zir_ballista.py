@@ -12,29 +12,12 @@ SETUP = dict(size=(512, 640), foot=136, yaw=45.0)
 def build(k, level):
     zirael.mats(k)
     k.joint('bau', 'root', (0, 0, 0))
-    # Unterbau
-    k.box('bau', 'sandstein2', (0, 0, 0.06), (1.42, 1.42, 0.12), bevel=0.03, line='stufe')
-    top = 0.12
-    for i in range(level):
-        w, high = 1.24 - 0.08 * i, 0.20 + 0.03 * (level - 1)
-        k.box('bau', 'sandstein', (0, 0, top + high / 2), (w, w, high), top=(0.96, 0.96), bevel=0.025, line='block%d' % i)
-        for a in (-1, 1):  # sichtbare Fugen
-            for j in range(1, 4):
-                k.box('bau', 'sandstein2', (w / 2 - 0.004, -w / 2 + w * j / 4, top + high / 2), (0.022, 0.014, high * 0.9), bevel=0, line='fuge')
-                k.box('bau', 'sandstein2', (-w / 2 + w * j / 4, -w / 2 + 0.004, top + high / 2), (0.014, 0.022, high * 0.9), bevel=0, line='fuge')
-        top += high
-        if level > 1:
-            k.box('bau', 'gold' if level == 3 else 'sandstein2', (0, 0, top + 0.012), (w * 1.02, w * 1.02, 0.035), bevel=0.012, line='sims%d' % i)
-            top += 0.03
-    k.box('bau', 'sandstein', (0, 0, top + 0.012), (w * 0.93, w * 0.93, 0.03), bevel=0.012, line='boden')
-    top += 0.025
+    top = zirael.plinth(k, level)
     if level > 1:  # Zinnen an den Ecken
         q = 0.50 - 0.035 * level
         for x in (-1, 1):
             for y in (-1, 1):
-                k.box('bau', 'sandstein', (x * q, y * q, top + 0.09), (0.17, 0.17, 0.16), top=(0.9, 0.9), bevel=0.02, line='zinne%d%d' % (x, y))
-                if level == 3:
-                    k.cyl('bau', 'gold', (x * q, y * q, top + 0.24), 0.085, 0.13, r2=0.005, verts=8, line='spitze%d%d' % (x, y))
+                zirael.merlon(k, x * q, y * q, top, gold=level == 3)
     # Geschuetz: Drehfuss, Lauf, Bogenarme, Sehne, Bolzen
     size = 1.0 + 0.08 * (level - 1)
     k.joint('fuss', 'bau', (0, 0, top))

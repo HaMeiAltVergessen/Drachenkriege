@@ -109,6 +109,9 @@ Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wö
 | `[ASCHARAM]` | ✅ Bild | a colossal figure in ornate white-gold plate armor, a tall spiked crown, his face lost in blinding cold white-gold light bursting from the eye slits, a spear in his hand, long pitch-black shadows |
 | `[MAKGORAX]` | ✅ Bild | an ancient demon of rust and obsidian, half man, half gigantic scorpion, a scarred bald human face, a fanged maw across his chest, one huge ember eye in his belly, bladed wings, many claws and a stinger tail |
 | `[YSKARIA]` | ✅ Bild | a young war priestess with long red braided hair, freckles and grey-blue eyes, a white cloak over plate and chain mail, two flamberges (great swords with wavy, flame-shaped blades and wavy crossguards) crossed on her back, she heals with a small golden flame with a red rim |
+| `[DAEMON]` | ✅ Vorgabe | a demon, one of many shapes (upright and horned, hound-like on all fours, or armored with rust and obsidian grown into the flesh), curved horns, burnt dark red skin, fire glowing through the cracks |
+| `[DIENER_DES_LICHTS]` | ✅ Vorgabe | an empty suit of small ornate white-gold armor with nobody inside, only cold white-gold light where the face should be, wings of metal feathers, a rune-covered spear |
+| `[HEER_ZIRAEL]` | ✅ Vorgabe | soldiers in chain mail and steel helmets with a nose guard, sand-white surcoats with a golden sun, purple shields and cloaks |
 | `[ETRUSIAL]` | ✅ Bild | a silent pale young man of about twenty-five with long black curls and glowing violet eyes, a torn dark hood, battered black plate armor with large pauldrons, a long dark greatsword, thin violet lightning crawling over blade and gauntlets |
 | `[ARNORA]` | ✅ Bild | a young northern priestess with blond braids and cold blue eyes, a pale fur cloak with a fresh blood stain over a dark embroidered robe, wounds on her arms closing by themselves |
 | `[BLUTSONNE]` | ✅ Bild | a massive northern king with red war paint across his scarred face, a tall crown of iron, bone and skulls, a long braided dark beard, heavy furs |
@@ -180,7 +183,7 @@ Rohbilder in `art_source/raw/`, den Zuschnitt fürs Spiel macht `tools/import_ar
 | Nadarin | `nadarin.jpeg` | `aza_nadarin` |
 | Ascharam | `Ascharam.jpeg` | `myr_ascharam` |
 | Harkim | `harkim.jpeg` (die schmale Fassung, `harkim2.jpeg` gilt nicht) | `hrk_harkim` |
-| Mak'gorax, Myrk | `makgorax.jpeg`, `MyrkTest.jpeg` | Vorlage für Szenen, `cs_zir_a1_05_1` |
+| Mak'gorax, Myrk | `makgorax.jpeg`, `MyrkTest.jpeg` | Vorlage für Szenen, `cs_zir_a1_05_1`; Mak'gorax' Porträt im Spiel ist ein Ausschnitt daraus |
 | Alar, Erweckte | `alar.jpeg`, `erweckte.jpeg` | Vorlage für die Blender-Figuren |
 | Orte | Scolarium, Isora, Nebel, Lassau (2), Spalte, Schwarzes Wasser, Halle der Feuer, Ìsnef, Vatnsborg, Azar (2) | Szenenbilder ohne Figuren, bis die gemalte Szene kommt |
 | Zirael-Karte | `zirael/Zirael.jpg` | Basis und Feldzugkarte Akt 1. Vorbild für die Karten von Gol'dagath und Azar |

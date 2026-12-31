@@ -11,17 +11,13 @@ import hero
 import person
 import surface
 import void
+from demon import claws, spike
 from skin import unit
 
 FILES = {'units/enemies/drc_makgorax': 0}
 SETUP = dict(ppm=104.0, yaw=45.0)
-PORTRAIT = (0.42, 0.0, 2.02, 1.10)
 PAINT = surface.brush(glow=('glut',), halo=0.85, fine=('zahn', 'dorn', 'kralle', 'lid'), quiet=('zahn', 'dorn', 'kralle'), deep=(0.110, 0.055, 0.045), ink=np.array([0.075, 0.045, 0.040], np.float32))
 S = 1.38
-
-
-def spike(k, joint, a, b, r, mat='kante'):
-    void.rod(k, joint, mat, tuple(a), tuple(b), r, 0.003, line='dorn')
 
 
 def leg(k, i, y):
@@ -38,18 +34,6 @@ def leg(k, i, y):
     for t in (0.35, 0.70):
         spike(k, 'leib', p[1] + way * t, p[1] + way * t + np.array([0.02, y * 0.17, 0.12]), 0.035)
     void.rod(k, 'leib', 'glut', tuple(p[1] + way * 0.22 + [0.02, -0.085, 0.02]), tuple(p[1] + way * 0.50 + [0.0, -0.075, 0.0]), 0.012, 0.005, line='glut_b')
-
-
-def claws(k, b, side, rest):
-    """Krallen an den Fingerspitzen; rest = Fingerversatz der offenen Ruhehand."""
-    back = np.linalg.inv(b.bind['hand_' + side])
-    flat, now = b.v + rest * b.size, b.v + b.open
-    for n in ('thumb',) + grasp.FINGERS:
-        base, tip = b.bone['%s_03_%s' % (n, side)]
-        i, j = (np.argmin(np.linalg.norm(flat - p, axis=1)) for p in (base, tip))
-        way = unit(now[j] - now[i])
-        a, c = now[j] - way * 0.015, now[j] + way * 0.085
-        void.rod(k, 'hand_' + side, 'zahn', tuple((back @ [*a, 1])[:3]), tuple((back @ [*c, 1])[:3]), 0.021, 0.002, line='kralle')
 
 
 def build(k, variant):

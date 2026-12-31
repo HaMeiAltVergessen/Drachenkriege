@@ -48,13 +48,15 @@ Blender-Figur gebracht. Ohne `--game` landet es nur zum Vergleich in `art_source
 --headless --script res://tools/import_figure.gd -- figuren/yskaria.png heroes/zir_mender [--game]
 ```
 
+Gemeinsame Bausteine je Volk: `lib/zirael.py` (Gebäude), `lib/soldier.py` (Heer), `lib/servant.py` (Diener des Lichts), `lib/demon.py` (Dämonen), `lib/slime.py` (Myrkur).
+
 ## Maße
 | Was | Datei | Regel |
 |---|---|---|
 | Figur | 512 × 512, transparent | Kamera 30° von oben. Füße 96 Punkte über dem unteren Rand, mittig (`UnitVisual.FOOT`). 128 Spielpunkte breit, Mensch etwa 94 hoch, große Gegner zusätzlich über `visual_scale` |
 | Porträt | 512 × 512 | Schulterstück, dunkler Hintergrund |
 | Gebäude | 512 breit, beliebig hoch, transparent | Mitte der Kachel 136 Punkte über dem unteren Rand (`BuildingVisual.FOOT`) |
-| Kachelblatt | 6 Spalten, je Kachel 2:1 | Spalten: Boden, Pfad, Pfad-Feld, Rand-Feld, Bau-Slot, Blockiert. Jede weitere Zeile ist eine Spielart, das Spiel mischt sie. Kachelgröße frei (gemalt 256 × 128) |
+| Kachelblatt | 6 Spalten, je Kachel 2:1 | Spalten: Boden, Pfad, Pfad-Feld, Rand-Feld, Bau-Slot, Blockiert. Jede weitere Zeile ist eine Spielart, das Spiel mischt sie. Kachelgröße frei (gemalt 256 × 128). Zutaten einer Welt (Wurzeln, Eisschollen): `extra` in `figures/<fraktion>_iso.py` |
 | Zwischensequenz | 16:9, mindestens 1280 × 720 | unteres Viertel ruhig (Dialograhmen) |
 
 Echte Animationen bleiben möglich: `SpriteFrames` mit `idle`, `walk`, `attack` an `UnitData`/`HeroData`, `UnitVisual` schaltet um.
@@ -67,10 +69,10 @@ Eine Datei geht immer vor den Platzhalter. **Was noch fehlt, steht nach Relevanz
 | Was | Pfad | Zusätze |
 |---|---|---|
 | Held | `assets/units/heroes/<id>.png` | `<id>_portrait.png` für Dialoge, Karten und Heldenansicht (sonst die Figur). `<id>_portrait_<look>.png` für einzelne Szenen: `DialogLine.look`, Tabelle `LOOKS` in `tools/campaign_art.gd`, geschrieben von `gen_art_links.gd`. `none` zeigt kein Porträt |
-| Gegner, Truppe | `assets/units/enemies/<id>.png` oder `assets/units/troops/<id>.png` | `<id>_form.png` für die Boss-Verwandlung, `<id>_portrait.png` für Dialoge, Karten und Bestiarium |
+| Gegner, Truppe | `assets/units/enemies/<id>.png` oder `assets/units/troops/<id>.png` | `<id>_form.png` für die Boss-Verwandlung, `<id>_portrait.png` für Dialoge, Karten und Bestiarium. `<id>_b.png`, `<id>_c.png`, `<id>_d.png` sind weitere Gestalten derselben Einheit: Auf dem Feld wechseln sie reihum, Listen zeigen die erste (`ArtLookup.variants`) |
 | Turm, Kaserne | `assets/buildings/<id>.png` | `<id>_2.png`, `<id>_3.png` für die Ausbaustufen |
 | Zwischensequenz | `assets/cutscenes/<bild-id>.png` | Bild-IDs aus `ARTBOOK.md` §2.0; ohne eigenes Bild gilt die Leihgabe aus `tools/campaign_art.gd` |
-| Tileset | `assets/tiles/<fraktion>_iso.png` | Ändert sich die Kachelgröße, die `<fraktion>_iso_tileset.tres` löschen und `gen_campaign.gd` starten |
+| Tileset | `assets/tiles/<fraktion>_iso.png` | Ändert sich die Kachelgröße, die `<fraktion>_iso_tileset.tres` löschen und `gen_campaign.gd` starten. Ein zweiter Lauf muss ohne Fehler durchgehen, beim ersten lassen sich die Karten mit dem gelöschten Tileset noch nicht laden |
 
 Kämpft ein Held als Boss, gilt sein Heldenporträt (`ArtLookup.SAME_FACE`).
 Boss-Varianten auf anderen Karten zeigen das Bild der Einheit, mit der sie sich die Texte teilen.

@@ -1,6 +1,6 @@
 """Rendert Spielbilder nach talathons-fall/assets (Aufruf: ../render.sh). Eine Figur = figures/<id>.py:
 FILES   {Dateipfad unter assets ohne Endung: Variante}, build(k, Variante) baut und stellt sie
-SETUP   optional: ppm (Bildpunkte je Meter, Standard 230), size, foot, yaw (foot nur fuer Kacheln und Gebaeude aendern); PORTRAIT = (x, y, z, Hoehe des Ausschnitts in m) in Metern vor der Drehung
+SETUP   optional: ppm (Bildpunkte je Meter, Standard 230), size, foot, yaw (foot nur fuer Kacheln und Gebaeude aendern); PORTRAIT = (x, y, z, Hoehe des Ausschnitts in m) in Metern vor der Drehung, NO_FACE = Pfade ohne eigenes Gesicht
 PAINT   optional: Werte fuer paint.finish. SHEET = Kachelblatt statt Einzelbild (tiles.py)
 Boden = z 0, Fusspunkt im Bild 96 von 512 Punkten ueber dem unteren Rand, bei Gebaeuden 136 (UnitVisual.FOOT, BuildingVisual.FOOT)."""
 import importlib
@@ -117,7 +117,7 @@ def main():
                 check(name, cell)
             paint.save(os.path.join(target, *path.split('/')) + '.png', cell)
             print('FERTIG', path, flush=True)
-            if getattr(mod, 'PORTRAIT', None):
+            if getattr(mod, 'PORTRAIT', None) and path not in getattr(mod, 'NO_FACE', ()):
                 face(k, mod, path, name, parts, target)
 
 
@@ -127,6 +127,8 @@ def hands(k, name):
     s.render.resolution_x = s.render.resolution_y = 480
     s.render.image_settings.file_format, s.render.image_settings.color_mode = 'PNG', 'RGBA'
     for side in 'rl':
+        if 'hand_' + side not in k.joints:
+            continue
         k.look(k.joints['hand_' + side].matrix_world.translation, 30.0, 0.55)
         s.render.filepath = os.path.join(OUT, 'hand_%s_%s.png' % (name, side))
         bpy.ops.render.render(write_still=True)

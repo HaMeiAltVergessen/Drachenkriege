@@ -122,6 +122,8 @@ bestätigt · ❓ offen.
   „taucht".
 - ✅ **Für Dämonen zählt nur Macht.** Sie gehören zur Fraktion des Drachen, aber die meisten halten seinen Schlaf für Schwäche und
   planen seinen **Sturz**. Treu sind nur wenige.
+- ✅ **Dämonen haben viele Formen.** Die meisten eint Horn und verbrannte Haut, das verbindende Element ist fast immer das **Feuer** (Glut in
+  den Rissen). Es gibt gehörnte, tierhafte und solche, denen Rost und Obsidian in die Haut gewachsen sind, wie Mak'gorax.
 - ✅ **Der Thron des Drachen** steht in einem Palast im Herzen der Hölle. Seine **Wächter** sind die mächtigsten aller Dämonen, dazu
   kommt eine **Ehrengarde**. Nur eine gewaltige Dämonenarmee könnte sie überwinden.
 - ✅ **Surt** ist ein Dämon und Illyas Vater. Er lebte in Thorg i dalkum und starb im Süden (siehe Abschnitt 4).

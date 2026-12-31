@@ -227,6 +227,11 @@ func _art() -> void:
 	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_2"] = pic
 	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id + "_3"] = null
 	expect_eq(ArtLookup.building(tower, 3), pic, "a level without a picture shows the one below")
+	var tall := PlaceholderTexture2D.new()
+	tall.size = Vector2(512, 768)
+	ArtLookup._cache[ArtLookup.BUILDINGS + tower.id] = tall
+	expect_eq(ArtLookup.building_icon(tower).get_size(), Vector2(512, 512), "cards get a square of a tall building")
+	_check_looks(pic, face)
 	ArtLookup._cache.clear()
 
 
@@ -341,3 +346,24 @@ func _standing() -> void:
 	expect(seen.min() > 30, "variants are mixed evenly: %s" % str(seen))
 	expect_eq(MapView.variant_at(Vector2i(3, 4), 1), 0, "one row: always the first")
 	expect_eq(MapView.variant_at(Vector2i(3, 4), 3), MapView.variant_at(Vector2i(3, 4), 3), "a cell keeps its variant")
+
+
+# Several pictures of one unit: only on the field, in turns, and never with a gap.
+func _check_looks(pic: Texture2D, other: Texture2D) -> void:
+	var imp: UnitData = ContentDB.get_unit("drc_imp")
+	var base := ArtLookup.ENEMIES + imp.id
+	for suffix in ["_b", "_c", "_d"]:
+		ArtLookup._cache[base + suffix] = null
+	ArtLookup._cache[base] = null
+	expect_eq(ArtLookup.variants(imp).size(), 0, "no picture, no looks")
+	ArtLookup._cache[base] = pic
+	expect_eq(ArtLookup.variants(imp).size(), 1, "one picture is one look")
+	ArtLookup._cache[base + "_c"] = other
+	expect_eq(ArtLookup.variants(imp).size(), 1, "a gap ends the list")
+	ArtLookup._cache[base + "_b"] = other
+	expect_eq(ArtLookup.variants(imp).size(), 3, "three pictures are three looks")
+	expect_eq(PlaceholderArt.token_of(imp), pic, "lists keep the first look")
+	var world: Node = load("res://scripts/match/match_world.gd").new()
+	var seen := [world._look_of(imp), world._look_of(imp), world._look_of(imp), world._look_of(imp)]
+	expect_eq(seen, [pic, other, other, pic], "units on the field take turns")
+	world.free()

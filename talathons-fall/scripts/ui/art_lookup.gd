@@ -24,6 +24,9 @@ const SAME_FACE := {
 	"drc_boss_azagor": "aza_azagor", "hrk_boss_kevthar": "aza_kevthar",
 }
 
+## Suffixes of further looks, without a gap.
+const VARIANTS := ["_b", "_c", "_d"]
+
 static var _cache := {}   # path without extension -> Texture2D or null
 
 
@@ -45,6 +48,20 @@ static func unit(data: Resource, suffix := "") -> Texture2D:
 			if t != null:
 				return t
 	return null
+
+
+## All looks of a unit on the field: <id>, <id>_b, <id>_c ... Same kind, same rules, only the picture differs.
+static func variants(data: Resource) -> Array[Texture2D]:
+	var out: Array[Texture2D] = []
+	var first := unit(data)
+	if first != null:
+		out.append(first)
+		for suffix in VARIANTS:
+			var t := unit(data, suffix)
+			if t == null:
+				break
+			out.append(t)
+	return out
 
 
 static func unit_ids(data: Resource) -> Array[String]:
@@ -107,6 +124,17 @@ static func building(data: Resource, level := 1) -> Texture2D:
 		if t != null:
 			return t
 	return find(BUILDINGS + data.id)
+
+
+## Square cut from the foot of the picture for cards: buildings may be any height, cards may not.
+static func building_icon(data: Resource) -> Texture2D:
+	var t := building(data)
+	if t == null or t.get_height() <= t.get_width():
+		return t
+	var cut := AtlasTexture.new()
+	cut.atlas = t
+	cut.region = Rect2(0, t.get_height() - t.get_width(), t.get_width(), t.get_width())
+	return cut
 
 
 ## Painted map of a faction or an act: assets/ui/map_<id>.

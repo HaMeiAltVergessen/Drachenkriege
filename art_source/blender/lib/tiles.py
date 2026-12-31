@@ -96,7 +96,8 @@ def layout(k, kind, row, m):
         field(k, m['ground'])
         if kind == 'boden':
             scatter(k, m['slab2'], 20 + row, (3, 7, 1)[row], 0.09)
-            tufts(k, m['tuft'], 30 + row, (1, 0, 4)[row])
+            if m.get('tuft'):
+                tufts(k, m['tuft'], 30 + row, (1, 0, 4)[row])
         else:
             paving(k, m['slab2'], m['slab2'], 41, count=2, inset=0.17, high=0.055, gap=0.03)
             rim(k, m['blue'], at=0.86)
@@ -111,6 +112,8 @@ def layout(k, kind, row, m):
         rim(k, m['white'], at=0.80, z=0.09)
     else:
         field(k, m['rock'], high=0.05)
+        if not m.get('boulders', True):
+            return
         rng = np.random.default_rng(70 + row)
         for i in range(9):  # Felsbrocken, die den Weg versperren; innerhalb der Raute, nichts ragt ueber
             x, y = rng.uniform(-0.62, 0.62, 2) * SIDE / 2
@@ -118,8 +121,8 @@ def layout(k, kind, row, m):
             k.box('platte', m['rock'], (x, y, s * 0.12), (s, s * 0.8, s * 0.6), rot=(rng.uniform(-20, 20), rng.uniform(-20, 20), rng.uniform(0, 180)), top=(0.55, 0.65), bevel=0.03, line='fels%d' % i)
 
 
-def sheet(k, shoot, rows, **mats):
-    """Blatt aus sechs Spalten und `rows` Zeilen."""
+def sheet(k, shoot, rows, extra=None, **mats):
+    """extra(kind, row) baut die Zutaten einer Welt dazu. Blatt aus sechs Spalten und `rows` Zeilen."""
     h = W // 2
     y, x = np.mgrid[0:h, 0:W] + 0.5
     inside = np.abs(x - W / 2) / (W / 2) + np.abs(y - h / 2) / (h / 2)
@@ -135,6 +138,8 @@ def sheet(k, shoot, rows, **mats):
             k.lines.clear()
             k.joint('platte', 'root', (0, 0, 0))
             layout(k, kind, r, mats)
+            if extra:
+                extra(kind, r)
             cell = paint.finish(*shoot('_%s%d' % (kind, r)), outline=0, brush=8.0, lines=0.30, bristle=0.045, mute=0.30, contrast=1.0)
             cut = cell[h:2 * h, W:2 * W].copy()
             cut[..., 3] = mask

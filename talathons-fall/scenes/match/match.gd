@@ -416,7 +416,7 @@ func _build_hud() -> void:
 		for b in f.towers + f.barracks:
 			if not sim.allowed_buildings.is_empty() and b.id not in sim.allowed_buildings:
 				continue
-			var art := ArtLookup.building(b)
+			var art := ArtLookup.building_icon(b)
 			if art == null:
 				art = b.texture
 			var tex: Texture2D = art if art != null else (PlaceholderArt.face_of(b.unit) if b is BarracksData and b.unit != null else _swatch(b.color))
