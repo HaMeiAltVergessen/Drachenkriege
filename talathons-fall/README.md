@@ -20,10 +20,12 @@ Android-SDK + JDK 17 in den Editor-Einstellungen (*Export → Android*).
 GODOT="E:/Godot/Godot_v4.4-stable_win64_console.exe"
 
 # Windows (eine .exe, PCK eingebettet)
-"$GODOT" --headless --path . --export-release "Windows Desktop" builds/windows/TalathonsFall.exe
+"$GODOT" --headless --path . --export-debug "Windows Demo" builds/windows/TalathonsFall-Demo.exe
+"$GODOT" --headless --path . --export-debug "Windows Vollversion" builds/windows/TalathonsFall.exe
 
 # Android (Debug-signiert – zum Testen auf dem eigenen Gerät)
-"$GODOT" --headless --path . --export-debug "Android" builds/android/TalathonsFall.apk
+"$GODOT" --headless --path . --export-debug "Android Demo" builds/android/TalathonsFall-Demo.apk
+"$GODOT" --headless --path . --export-debug "Android Vollversion" builds/android/TalathonsFall.apk
 adb install -r builds/android/TalathonsFall.apk
 ```
 

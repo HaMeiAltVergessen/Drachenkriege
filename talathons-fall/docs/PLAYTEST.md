@@ -1,4 +1,4 @@
-# Playtest — Version 0.13
+# Playtest — Version 0.14
 
 ## Welche Datei?
 | Datei | Für wen |
@@ -8,7 +8,7 @@
 
 - Demo und Vollversion lassen sich nebeneinander installieren und haben getrennte Spielstände.
 - Android: APK aufs Handy kopieren, öffnen, „Installation aus unbekannter Quelle" erlauben. Eine Warnung ist normal, die App ist nur testsigniert.
-- Die Grafik ist Platzhalter: Medaillons, Farbflächen, Bild-IDs in eckigen Klammern.
+- Das Feld ist fertig bebildert. Bei den Zwischensequenzen fehlen noch viele Bilder (geliehene Ausschnitte oder Bild-IDs in eckigen Klammern), die Musik ist Platzhalter.
 
 ## Fragen an Tester:innen (Demo, etwa 1–2 Stunden)
 1. Wo wusstest du nicht, was du tun sollst?
@@ -26,6 +26,13 @@ Bitte dazu notieren: Gerät, Schwierigkeit, Karte (Name reicht), Versionsnummer 
 - [ ] Zurück-Taste: im Match Pause, in Menüs eine Ebene zurück, im Hauptmenü Rückfrage.
 - [ ] Mitten im Match auf den Startbildschirm und zurück: Das Match ist pausiert.
 - [ ] Sind Knöpfe und Texte groß genug? Sonst Einstellungen → Oberflächengröße.
+
+**Bilder auf dem Feld** (neu in 0.14: passt die Figur, greifen die Hände, erkennt man sie im Getümmel?)
+- [ ] Kessa
+- [ ] Zirael Akt 2, der Norden: Clan-Gegner, Feuerkopf, Grom, Frau vom Ìsnef, Leviathan
+- [ ] Rest von Zirael: Ziraels Heer, Drache mit Surt, Myrkur mit Ascharam
+- [ ] Gol'dagath: Helden, Bosse, Truppen, Gebäude, Illyas Dracul-Gestalt
+- [ ] Azar: Helden, Bosse, Alar, Erweckte, Feuergeister, Gebäude, Kacheln, Harkim als Drache
 
 **Spielstände**
 - [ ] Dein alter Spielstand liegt auf Platz 1.
