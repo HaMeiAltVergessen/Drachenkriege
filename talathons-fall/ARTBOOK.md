@@ -642,6 +642,12 @@ At the foot of the highest mountain in the world, the storm clouds above the pea
 dragon made of fire and shadow, a lone young woman with dark-blue hair looking up, her eyes glowing in answer.
 [CUTSCENE] [STIL]
 ```
+Bild 3, in der Nacht danach auf dem Gipfel (`cs_gol_a1_05_3`, leiht vorerst Bild 1; ein eigenes Bild geht vor):
+```
+Night on the summit of a black glass mountain, [ILLYA] alone and kneeling before two hollows in the dark ice,
+one hollow empty, in the other a single glowing ember-red shard, its light on her face, snow melting around her
+bare hands, endless aurora above. [CUTSCENE] [STIL]
+```
 
 **`gol_a1_06` Die Holzstadt** 📖 Kap. 12
 1. Arm und reich.

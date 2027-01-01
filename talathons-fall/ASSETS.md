@@ -53,7 +53,7 @@ Blender-Figur gebracht. Ohne `--game` landet es nur zum Vergleich in `art_source
 ```
 
 Gemeinsame Bausteine je Volk: `lib/zirael.py` (Gebäude), `lib/soldier.py` (Heer), `lib/servant.py` (Diener des Lichts), `lib/demon.py` (Dämonen), `lib/slime.py` (Myrkur),
-`lib/clan.py` (Clans des Nordens: `build` zieht einen Krieger komplett an, dazu Äxte, Rund- und Setzschild, Fell). Mehrere Körper in einem Bild: Muster `figures/gol_ram_crew.py`.
+`lib/clan.py` (Clans des Nordens: `build` zieht einen Krieger komplett an, dazu Äxte, Rund- und Setzschild, Fell). `lib/north.py` (Gebäude des Nordens: gefrorener Fels, Balken, Felle, Schädel, Eis). Mehrere Körper in einem Bild: Muster `figures/gol_ram_crew.py`.
 
 ## Maße
 | Was | Datei | Regel |
@@ -73,7 +73,7 @@ Eine Datei geht immer vor den Platzhalter. **Was noch fehlt, steht nach Relevanz
 
 | Was | Pfad | Zusätze |
 |---|---|---|
-| Held | `assets/units/heroes/<id>.png` | `<id>_portrait.png` für Dialoge, Karten und Heldenansicht (sonst die Figur). `<id>_portrait_<look>.png` für einzelne Szenen: `DialogLine.look`, Tabelle `LOOKS` in `tools/campaign_art.gd`, geschrieben von `gen_art_links.gd`. `none` zeigt kein Porträt |
+| Held | `assets/units/heroes/<id>.png` | `<id>_portrait.png` für Dialoge, Karten und Heldenansicht (sonst die Figur). `<id>_portrait_<look>.png` für einzelne Szenen: `DialogLine.look`, Tabelle `LOOKS` in `tools/campaign_art.gd`, geschrieben von `gen_art_links.gd`. `none` zeigt kein Porträt. `<id>_form.png` für eine Fähigkeit der Art `FORM` (Illyas Dracul): gilt auf dem Feld, solange die Form läuft; ohne die Datei leuchtet der Held nur orange |
 | Gegner, Truppe | `assets/units/enemies/<id>.png` oder `assets/units/troops/<id>.png` | `<id>_form.png` für die Boss-Verwandlung, `<id>_portrait.png` für Dialoge, Karten und Bestiarium. `<id>_b.png`, `<id>_c.png`, `<id>_d.png` sind weitere Gestalten derselben Einheit: Auf dem Feld wechseln sie reihum, Listen zeigen die erste (`ArtLookup.variants`) |
 | Turm, Kaserne | `assets/buildings/<id>.png` | `<id>_2.png`, `<id>_3.png` für die Ausbaustufen |
 | Zwischensequenz | `assets/cutscenes/<bild-id>.png` | Bild-IDs aus `ARTBOOK.md` §2.0; ohne eigenes Bild gilt die Leihgabe aus `tools/campaign_art.gd` |

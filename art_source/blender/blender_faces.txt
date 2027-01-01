@@ -11,9 +11,11 @@ units/enemies/drc_surt
 units/enemies/drc_whelp
 units/enemies/gol_berserker
 units/enemies/gol_clan_warrior
+units/enemies/gol_clansman
 units/enemies/gol_cliff_jumper
 units/enemies/gol_hall_guard
 units/enemies/gol_ice_spirit
+units/enemies/gol_icebiter
 units/enemies/gol_ram_crew
 units/enemies/gol_spear_thrower
 units/enemies/myr_boss_lordling

@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **156 von 346**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **184 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -15,7 +15,7 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| ✅ | `assets/units/heroes/zir_myth_portrait.png` | Lorin Rin | 122 |
+| ✅ | `assets/units/heroes/zir_myth_portrait.png` | Lorin Rin | 124 |
 | ✅ | `assets/units/heroes/zir_warden_portrait.png` | Thorgrimm | 74 |
 | ✅ | `assets/units/heroes/zir_bladesinger_portrait.png` | Egon Lund | 36 |
 | ✅ | `assets/units/heroes/zir_liliana_portrait.png` | Liliana | 36 |
@@ -36,11 +36,11 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| ✅ | `assets/units/heroes/gol_illya_portrait.png` | Illya | 65 |
+| ✅ | `assets/units/heroes/gol_illya_portrait.png` | Illya | 70 |
 | ✅ | `assets/units/heroes/gol_grom_portrait.png` | Grom Schwarzwasser | 37 |
 | ✅ | `assets/units/heroes/gol_reithur_portrait.png` | Reithur ej gor | 30 |
 | ✅ | `assets/units/heroes/gol_iskor_portrait.png` | Iskor Hvitur dautha | 24 |
-| ✅ | `assets/units/heroes/gol_fala_portrait.png` | Fala | 20 |
+| ✅ | `assets/units/heroes/gol_fala_portrait.png` | Fala | 23 |
 | ✅ | `assets/units/heroes/gol_thora_portrait.png` | Thora | 8 |
 | ✅ | `assets/units/enemies/gol_boss_blutsonne_portrait.png` | Blutsonne | 6 |
 | ✅ | `assets/units/enemies/gol_boss_regin_portrait.png` | Regin Skorrisson | 2 |
@@ -151,7 +151,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 | ✅ | `assets/cutscenes/cs_gol_a1_02_1.png` |  | 5 |
 | ✅ | `assets/cutscenes/cs_gol_a1_03_1.png` |  | 3 |
 | – | `assets/cutscenes/cs_gol_a1_04_1.png` |  | 5 |
-| ✅ | `assets/cutscenes/cs_gol_a1_05_1.png` |  | 2 |
+| ✅ | `assets/cutscenes/cs_gol_a1_05_1.png` |  | 3 |
 | – | `assets/cutscenes/cs_gol_a1_06_1.png` |  | 4 |
 | ✅ | `assets/cutscenes/cs_gol_a1_07_1.png` |  | 2 |
 | – | `assets/cutscenes/cs_gol_a1_08_1.png` |  | 4 |
@@ -240,7 +240,7 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| ✅ | `assets/units/heroes/zir_myth.png` | Lorin Rin | 122 |
+| ✅ | `assets/units/heroes/zir_myth.png` | Lorin Rin | 124 |
 | ✅ | `assets/units/heroes/zir_warden.png` | Thorgrimm | 74 |
 | ✅ | `assets/units/heroes/zir_bladesinger.png` | Egon Lund | 36 |
 | ✅ | `assets/units/heroes/zir_etrusial.png` | Etrusial | 25 |
@@ -360,55 +360,55 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Art |
 |---|---|---|---|
-| – | `assets/buildings/gol_hearth.png` | Feuerstelle der Halle | Stufe 1 |
-| – | `assets/buildings/gol_hearth_2.png` | Feuerstelle der Halle | Stufe 2 |
-| – | `assets/buildings/gol_hearth_3.png` | Feuerstelle der Halle | Stufe 3 |
-| – | `assets/buildings/gol_stake_wall.png` | Pfahlwall | Stufe 1 |
-| – | `assets/buildings/gol_stake_wall_2.png` | Pfahlwall | Stufe 2 |
-| – | `assets/buildings/gol_stake_wall_3.png` | Pfahlwall | Stufe 3 |
-| – | `assets/buildings/gol_barracks_clan.png` | Langhaus der Clans | Stufe 1 |
-| – | `assets/buildings/gol_barracks_clan_2.png` | Langhaus der Clans | Stufe 2 |
-| – | `assets/buildings/gol_barracks_clan_3.png` | Langhaus der Clans | Stufe 3 |
-| – | `assets/buildings/gol_barracks_cliff.png` | Lager der Eisbeißer | Stufe 1 |
-| – | `assets/buildings/gol_barracks_cliff_2.png` | Lager der Eisbeißer | Stufe 2 |
-| – | `assets/buildings/gol_barracks_cliff_3.png` | Lager der Eisbeißer | Stufe 3 |
+| ✅ | `assets/buildings/gol_hearth.png` | Feuerstelle der Halle | Stufe 1 |
+| ✅ | `assets/buildings/gol_hearth_2.png` | Feuerstelle der Halle | Stufe 2 |
+| ✅ | `assets/buildings/gol_hearth_3.png` | Feuerstelle der Halle | Stufe 3 |
+| ✅ | `assets/buildings/gol_stake_wall.png` | Pfahlwall | Stufe 1 |
+| ✅ | `assets/buildings/gol_stake_wall_2.png` | Pfahlwall | Stufe 2 |
+| ✅ | `assets/buildings/gol_stake_wall_3.png` | Pfahlwall | Stufe 3 |
+| ✅ | `assets/buildings/gol_barracks_clan.png` | Langhaus der Clans | Stufe 1 |
+| ✅ | `assets/buildings/gol_barracks_clan_2.png` | Langhaus der Clans | Stufe 2 |
+| ✅ | `assets/buildings/gol_barracks_clan_3.png` | Langhaus der Clans | Stufe 3 |
+| ✅ | `assets/buildings/gol_barracks_cliff.png` | Lager der Eisbeißer | Stufe 1 |
+| ✅ | `assets/buildings/gol_barracks_cliff_2.png` | Lager der Eisbeißer | Stufe 2 |
+| ✅ | `assets/buildings/gol_barracks_cliff_3.png` | Lager der Eisbeißer | Stufe 3 |
 
 ### Helden (7)
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/gol_illya.png` | Illya | 65 |
+| ✅ | `assets/units/heroes/gol_illya.png` | Illya | 70 |
 | ✅ | `assets/units/heroes/gol_grom.png` | Grom Schwarzwasser | 37 |
-| – | `assets/units/heroes/gol_reithur.png` | Reithur ej gor | 30 |
-| – | `assets/units/heroes/gol_iskor.png` | Iskor Hvitur dautha | 24 |
-| – | `assets/units/heroes/gol_fala.png` | Fala | 20 |
-| – | `assets/units/heroes/gol_arnora.png` | Arnora | 16 |
-| – | `assets/units/heroes/gol_thora.png` | Thora | 8 |
+| ✅ | `assets/units/heroes/gol_reithur.png` | Reithur ej gor | 30 |
+| ✅ | `assets/units/heroes/gol_iskor.png` | Iskor Hvitur dautha | 24 |
+| ✅ | `assets/units/heroes/gol_fala.png` | Fala | 23 |
+| ✅ | `assets/units/heroes/gol_arnora.png` | Arnora | 16 |
+| ✅ | `assets/units/heroes/gol_thora.png` | Thora | 8 |
 
 ### Gegner und Truppen (11 Modelle) (20)
 
 | | Datei | Name | Karten |
 |---|---|---|---|
-| – | `assets/units/enemies/gol_boss_blutsonne.png` | Blutsonne | 2, Boss |
-| – | `assets/units/enemies/gol_boss_iskor.png` | Iskor | 2, Boss |
+| ✅ | `assets/units/enemies/gol_boss_blutsonne.png` | Blutsonne | 2, Boss |
+| ✅ | `assets/units/enemies/gol_boss_iskor.png` | Iskor | 2, Boss |
 | – | `assets/units/enemies/gol_boss_iskor_portrait.png` | Iskor | Gesicht |
 | ✅ | `assets/units/enemies/drc_boss_lorin_robbed.png` | Lorin, der Beraubte | 1, Boss |
 | – | `assets/units/enemies/drc_boss_lorin_robbed_portrait.png` | Lorin, der Beraubte | Gesicht |
-| – | `assets/units/enemies/gol_boss_arnora.png` | Arnora | 1, Boss |
+| ✅ | `assets/units/enemies/gol_boss_arnora.png` | Arnora | 1, Boss |
 | – | `assets/units/enemies/gol_boss_arnora_portrait.png` | Arnora | Gesicht |
-| – | `assets/units/enemies/gol_boss_regin.png` | Regin Skorrisson | 1, Boss |
-| – | `assets/units/enemies/gol_boss_reithur.png` | Reithur ej gor | 1, Boss |
+| ✅ | `assets/units/enemies/gol_boss_regin.png` | Regin Skorrisson | 1, Boss |
+| ✅ | `assets/units/enemies/gol_boss_reithur.png` | Reithur ej gor | 1, Boss |
 | – | `assets/units/enemies/gol_boss_reithur_portrait.png` | Reithur ej gor | Gesicht |
-| – | `assets/units/enemies/myr_boss_fala.png` | Fala, der Ertrunkene | 1, Boss |
+| ✅ | `assets/units/enemies/myr_boss_fala.png` | Fala, der Ertrunkene | 1, Boss |
 | – | `assets/units/enemies/myr_boss_fala_portrait.png` | Fala, der Ertrunkene | Gesicht |
 | ✅ | `assets/units/enemies/myr_boss_lordling.png` | Myrk-Fürstling | 1, Boss |
 | ✅ | `assets/units/enemies/myr_boss_lordling_portrait.png` | Myrk-Fürstling | Gesicht |
 | ✅ | `assets/units/enemies/zir_boss_captain.png` | Hauptmann Thorgrimm | 1, Boss |
 | – | `assets/units/enemies/zir_boss_captain_portrait.png` | Hauptmann Thorgrimm | Gesicht |
-| – | `assets/units/enemies/gol_clansman.png` | Wellenbrecher | Truppe |
-| – | `assets/units/enemies/gol_clansman_portrait.png` | Wellenbrecher | Gesicht |
-| – | `assets/units/enemies/gol_icebiter.png` | Eisbeißer | Truppe |
-| – | `assets/units/enemies/gol_icebiter_portrait.png` | Eisbeißer | Gesicht |
+| ✅ | `assets/units/enemies/gol_clansman.png` | Wellenbrecher | Truppe |
+| ✅ | `assets/units/enemies/gol_clansman_portrait.png` | Wellenbrecher | Gesicht |
+| ✅ | `assets/units/enemies/gol_icebiter.png` | Eisbeißer | Truppe |
+| ✅ | `assets/units/enemies/gol_icebiter_portrait.png` | Eisbeißer | Gesicht |
 
 ## Azar
 

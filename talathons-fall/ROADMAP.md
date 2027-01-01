@@ -254,8 +254,11 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
 - [ ] 🤝 **14.6 Welle 2:** übriges Zirael-Heer, Myrkur, Drache.
   - [x] 🤖 **Zirael Akt 2, der Norden:** sieben Clan-Gegner samt Gesichtern, Feuerkopf, Grom (Held und Boss), Frau vom Ìsnef und Leviathan. Porträts von Thora, Regin, dem Prinzen und St. Ohmear sind eingebaut. St. Ohmear ist jetzt offen untot (`LORE.md` §4). 🧑 Urteil offen.
   - [x] 🤖 **Rest von Zirael:** 26 Feldbilder samt Gesichtern, damit ist jeder Gegner des Zirael-Feldzugs auf dem Feld bebildert (Test `_field_art`). Ziraels Heer mit drei Landwehr-Gestalten und Hauptmann Thorgrimm, die Drachen-Fraktion samt Surt (letzte Phase: nur noch Flamme), Myrkur bis Ascharam (ohne Helm nach dem Bruch). 🧑 Urteil offen.
-  - [x] 🤝 **Lore dazu:** genau vier Splitter, neue Namen *Wyver*, *Az Ar Gull*, *Ke Baché* (`LORE.md` §2). Vor dem Gol'dagath-Durchgang klären: Woher kommt Illyas Splitter, was raubt sie Lorin?
-- [ ] 🤝 **14.7 Welle 3:** Gol'dagath.
+  - [x] 🤝 **Lore dazu:** genau vier Splitter, neue Namen *Wyver*, *Az Ar Gull*, *Ke Baché* (`LORE.md` §2). ✅ Die offenen Fragen zu Illya und Lorin sind beantwortet und in den Szenen (14.7).
+- [ ] 🤝 **14.7 Welle 3:** Gol'dagath. 🧑 Offen: Urteil zu den Figuren und Gebäuden, Schlüsselbilder, Karte des Nordens (14.9).
+  - [x] 🤝 **Splitter-Szenen:** Illya holt ihren Splitter in der Nacht nach `gol_a1_05` vom Gipfel des Ìsnef, nur Fala weiß davon. Lorin verlor seinen an den Drachen, geblieben ist ihm die Glut (`LORE.md` §2). Neues Bild `cs_gol_a1_05_3` leiht vorerst.
+  - [x] 🤖 **Feld komplett bebildert:** Illya, Iskor, Reithur, Fala, Arnora, Thora, die Bosse Blutsonne, Regin, Iskor, Reithur, Arnora und der ertrunkene Fala, Wellenbrecher und Eisbeißer samt Gesichtern, alle vier Gebäude in drei Stufen. Test `_field_art` gilt jetzt für beide Feldzüge. 🧑 Urteil offen.
+  - [x] 🤖 **Dracul-Modus** als eigene Gestalt auf dem Feld (`gol_illya_form.png`, `MatchWorld._shape_hero`).
 - [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.
 - [ ] 🤝 **14.9 Welle 5:** Karten von Gol'dagath und Azar im Stil der Zirael-Karte (🧑, danach 🤖 Orte für Akt 2 und 3), Gegenstände, Wappen, App-Symbol.
 

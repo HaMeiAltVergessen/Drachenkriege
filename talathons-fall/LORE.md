@@ -88,9 +88,11 @@ bestätigt · ❓ offen.
 - ✅ **Es gibt genau vier Splitter.** Jeder Mensch kann einen aufnehmen. Er wird dadurch zum Dämon und zum Anwärter auf den Drachen:
   1. **Harkim**, gewonnen im Ritus der Alar.
   2. **Die Drachenfrau vom Ìsnef** (der Leviathan). Im Finsternis-Ende nimmt Ascharam ihn an sich.
-  3. **Lorin** fand einen und band ihn an sich, verlor ihn aber vor Band 1 an den Drachen. Daher die Narbe über seinem Auge. Das Spiel darf es offen
-     sagen (die Szenen dazu folgen mit dem Gol'dagath-Durchgang).
-  4. **Illya** wurde nicht mit ihm geboren, sie bekommt ihn im Gol'dagath-Feldzug. Um diesen Splitter geht ihr Kampf mit Lorin.
+  3. **Lorin** fand einen und band ihn an sich. Vor Band 1 zog er gegen den Drachen und verlor ihn. Ein Kampf war das nicht, sondern eine
+     **Machtdemonstration**: Der Drache sah ihn an und holte sich den Splitter durch das Auge. Daher die Narbe. Geblieben ist Lorin die **Glut** des Splitters.
+  4. **Illya** wurde nicht mit ihm geboren. Sie holt ihn in der Nacht nach `gol_a1_05` allein vom Gipfel des Ìsnef. Um diesen Splitter geht ihr Kampf mit Lorin.
+- ✅ **Zwei der vier lagen auf dem Gipfel des Ìsnef.** Den einen nahm die Drachenfrau auf und wurde zum Leviathan, der andere wartete auf Illya.
+  Deshalb nennt der Leviathan sie „kleine Schwester“.
 - ✅ **Drachenkinder** sind keine Splitter: Kinder des einen Drachen wie Vargo, Gestaltwandler, die zum Drachen werden oder jede Form annehmen können.
 - ✅ **Myrkur will die Splitter**, um sich die Macht des Drachen anzueignen. Er ist der „Herr", dessen
   Ankunft die Myrks Illya verkünden *(Kap. 3)*.
@@ -243,6 +245,7 @@ Aldwin?) — seine einzigen Freunde. Gemeinsame Kinderabenteuer, in denen Lorin 
   mit anschließendem Pakt? 💡 Lorin ist einige Jahre älter und hat den Neffen selbst noch als Junge zu den anderen gebracht.
 
 ### Die Drachenfrau vom Ìsnef — der Leviathan ✅
+- ✅ Auf dem Gipfel des Ìsnef lagen zwei Splitter. Sie nahm den einen auf, der andere blieb für Illya liegen. „Ich war zuerst wach.“
 - Die Frau mit den eisblauen Augen, die Lorin gerettet hat, erwartet Ziraels Heer an der Küste des Nordens. Sie verwandelt sich
   in ein gewaltiges Meeresungeheuer (**Leviathan**) und zieht sich ins Meer zurück. Seitdem fürchtet jeder die Überfahrt.
 - ✅ **Gestalt der Frau:** nasses schwarzes Haar, eisblaue Augen ohne Pupillen, graue Schuppen an Wange und Hals, Glut in der Kehle.
@@ -379,6 +382,8 @@ Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅,
 - 📖 **Die Stimme** in ihm: „Ich bin, was ich will, und mein Wille, das bin ich." Sie behauptet, die 5537
   Magier überwunden zu haben, will Ascharam vernichten und die Welt in Asche legen.
 - 📖 Er wird Thorgrimms Berater im Feldzug gegen den Norden *(Kap. 21)*.
+- ✅ **Sein Ziel im Norden:** Illyas Splitter darf nicht zu Myrkur. Illya ist ihm wichtig, aber wenn es nicht anders geht, tötet er sie dafür.
+  Seinen eigenen Splitter hat er an den Drachen verloren (Abschnitt 2), nur dessen Glut trägt er noch in sich.
 - 💡 Spielmechanik: **Siegel** als Stufen. Die aktive Fähigkeit „Tauchen" stapelt Macht, kostet aber eigene LP
   oder ruft Kreaturen aus dem verbotenen Zeitalter, die auch ihn angreifen.
 
@@ -393,18 +398,19 @@ Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅,
   und ein Drache lebt in ihr (Dracul-Modus).
 - 📖 Will gegen die Langeweile wieder echte Kämpfe. Erwägt, Blutsonne zu stürzen, weil sie die Armut
   unerträglich findet *(Kap. 12)*.
-- ✅ **Drachenmutter:** Illya trägt einen Drachen in sich und ist damit eine Art **Halbdrache**. Sie ist nicht
+- ✅ **Drachenmutter:** Illya trägt seit der Nacht auf dem Ìsnef einen Splitter in sich und ist damit eine Art **Halbdrache**. Sie ist nicht
   der Drache vom Ìsnef. Der Drache in ihr knurrt (Kap. 12) und bricht im Dracul-Modus hervor (Kap. 23).
   Das „Ei von Illya", das Yskaria im Epilog erhält, stammt aus dieser Mutterschaft.
-- ✅ **Herkunft:** Ihr Vater ist der **Dämon Surt**. Der Drache in ihr ist nur ein **Fragment** (Splitter).
+- ✅ **Herkunft:** Ihr Vater ist der **Dämon Surt**. Von ihm hat sie das Feuerblut, nicht den Drachen: Der ist ein **Splitter**.
   Myrkur will diesen Splitter, deshalb sprechen die Myrks zu ihr: „Unser Herr naht … du an seiner Seite".
 - ✅ **Was Illya weiß:** Sie wusste schon immer, dass Surt ihr Vater war, und **liebte ihn**. Alle in ihrem Dorf sind Feuerblut.
   Die Nachricht von seinem Tod erreicht sie erst zu Beginn von Akt 2. Wer ihn getötet hat, erfährt sie nicht.
-- ✅ **Finsternis:** Sie verbringt eine Nacht mit Lorin und raubt ihm dabei einen Teil seiner Macht. Ihre alten Gefährten wollen nicht
+- ✅ **Finsternis:** Sie verbringt eine Nacht mit Lorin und raubt ihm dabei die Glut, die von seinem Splitter in ihm geblieben ist. Ihre alten Gefährten wollen nicht
   wahrhaben, was aus ihr wird, und gehen erst kurz vor dem Ende. **Chaos:** Sie geht nach Falas Tod ins Schwarze Wasser (offenes Ende).
 - ✅ **Das Ei** stammt aus der Nacht mit Lorin. Es wird in beiden Enden nur angedeutet.
-- ✅ Der Splitter ist **nicht angeboren**, sie bekommt ihn im Gol'dagath-Feldzug (Abschnitt 2). Was vorher in ihr knurrt, ist ihr Feuerblut 💡.
-- ❓ Woher kommt ihr Splitter, und was genau raubt sie Lorin in der Nacht (Finsternis)? Vor dem Gol'dagath-Durchgang klären.
+- ✅ Der Splitter ist **nicht angeboren**. Vorher knurrt in ihr **Surts Feuerblut**. In der Nacht nach `gol_a1_05` steigt sie allein auf den Ìsnef und nimmt
+  den Splitter auf, der dort auf sie gewartet hat. Ab da antwortet das Knurren. **Nur Fala** hat es gesehen, und er schweigt. Durch ihn weiß es auch Myrkur.
+- ✅ **Dracul-Modus:** eigene Gestalt auf dem Feld, eisblaue Risse, kleine Hörner, Schwingen aus Frost. Illya sieht in beiden Enden gleich aus.
 - 💡 Spielmechanik: Doppelklingen, Sprungangriff auf Gegner hinter der Blocklinie. Ultimativ: Dracul-Modus
   (kurzzeitig Drachenmacht, die zur Seitenwahl passt).
 
@@ -482,7 +488,7 @@ Schwarzwasser. Ist der Beiname vertauscht?
 ## 9. Offene Fragen
 1. ✅ ~~Illya und der Drache~~ — Drachenmutter mit Dämonenvater, trägt einen Splitter. Es gibt nur einen
    Drachen, Myrkur (der „Herr") jagt die Splitter. Vater: Surt, das weiß sie. ✅ Das ganze Dorf ist halbdämonisch.
-   ✅ Der Splitter ist nicht angeboren. Noch offen: Woher bekommt sie ihn? Wer stahl das Relikt?
+   ✅ Der Splitter ist nicht angeboren, sie holt ihn vom Gipfel des Ìsnef (Abschnitt 2). Noch offen: Wer stahl das Relikt?
 2. ✅ Der Drache ist in diesem Spiel nicht spielbar, nur Gegner und Machtquelle der Verderbnis-Seite. ✅ Seine Gegnerfraktion
    besteht aus Dämonen, Halbdämonen (Ke Baché), Drachenjüngern (Az Ar Gull), Wyvern und Feuerbrut. Splitter gibt es nur vier.
 3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?

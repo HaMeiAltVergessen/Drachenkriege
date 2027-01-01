@@ -57,6 +57,7 @@ const LINKS := {
 	"cs_gol_a1_03_2": ["cs_gol_a1_03_1", "close", "red"],
 	"cs_gol_a1_04_2": ["cs_gol_a1_04_1", "left", "dim"],
 	"cs_gol_a1_05_2": ["cs_gol_a1_05_1", "close", "red"],
+	"cs_gol_a1_05_3": ["cs_gol_a1_05_1", "full", "night"],
 	"cs_gol_a1_06_2": ["cs_gol_a1_06_1", "right", "night"],
 	"cs_gol_a1_07_2": ["cs_gol_a1_07_1", "right", ""],
 	"cs_gol_a1_08_2": ["cs_gol_a1_08_1", "close", "dim"],

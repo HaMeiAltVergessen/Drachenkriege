@@ -64,7 +64,7 @@ mit (Kap. 3) · **Starter** 💡: Grom
 | `gol_thora` | ✅ **Thora** vom Plateau der Geister | Champion | Support (Heilung) / Rand | *Ruf der Geister*: große Flächenheilung | Anwerben |
 | `gol_fala` | **Fala** mit Grimm | Legende | Nahkampf, Block 2 / Pfad | *Grimm erwacht*: Fläche mit Lebensraub | nach `gol_a1_05` |
 | `gol_arnora` | **Arnora** | Legende | Fernkampf mit Fläche / Rand | *Eisige Stimme*: Schaden und Selbstheilung | nach `gol_a1_09` ✅ |
-| `gol_illya` | **Illya frá myrkur og eldur** — Drachenmutter (Halbdrache) | Mythos | Nahkampf, Doppelklingen, Block 2 / Pfad | **Dracul-Modus**: lädt durch 12 gefallene Gegner, dann 10 s doppelter Angriff, Fläche und Lebensraub | Feldzug-Finale |
+| `gol_illya` | **Illya frá myrkur og eldur** — Drachenmutter (Halbdrache) | Mythos | Nahkampf, Doppelklingen, Block 2 / Pfad | **Dracul-Modus**: lädt durch 12 gefallene Gegner, dann 10 s doppelter Angriff, Fläche und Lebensraub. ✅ Eigene Gestalt auf dem Feld | Feldzug-Finale |
 
 ✅ **Fraktionsidentität Feuerblut** (`HeroData.blood_rage`): Je weniger Leben, desto mehr Angriff. Illya, Fala und Thora bis +60 %,
 Truppen +50 %, Arnora und die Nordmänner aus anderen Clans +30 %. Heilen kühlt das Blut also ab.

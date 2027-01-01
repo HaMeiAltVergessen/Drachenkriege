@@ -192,16 +192,17 @@ def mane(k, h, mat, sides=0.30, back=0.32, cap=0.12, brow=0.0, loose=26, swept=0
         tint(hero.hair(k, 'lose', mat, b, st, pick, max(sides, 0.16) * 0.8, r=0.0032, back=0.45, down=0.55, wave=0.030, curl=0.035, seed=15), 5, light=0.9)
 
 
-def braid(k, mat, start, st, long, r=0.026, ring=None, links=8, seed=1):
-    """Zopf aus drei Straengen, die sich sichtbar kreuzen, mit Metallringen und Quaste."""
+def braid(k, mat, start, st, long, r=0.026, ring=None, links=8, seed=1, lean=(0.0, 0.0)):
+    """Zopf aus drei Straengen, die sich sichtbar kreuzen, mit Metallringen und Quaste. lean = (x, y) in der Welt: so weit legt er sich ueber einen Kragen nach vorn."""
     t = np.linspace(0, 1, links * 7)
+    out = lambda u: np.array([lean[0], lean[1], 0.0]) * np.sin(math.pi / 2 * np.minimum(np.asarray(u, float) * 2.2, 1.0))[..., None]
     name = 'zopf%d' % len(k.lines)
 
     def strand(side):  # quer zur Kamera geflochten, sonst sieht man die Kreuzungen nicht
         a = t * links * math.pi / 2 + side * 2 * math.pi / 3
         thin = 1 - 0.30 * t
         way = np.stack([0.75 * np.sin(a) * thin, 0.75 * np.sin(a) * thin, 0 * t], -1) + np.stack([1, -1, 0] * np.ones((len(t), 1)), 0) * (0.42 * np.sin(2 * a) * thin)[:, None]
-        return (start() + r * way + np.array([0, 0, -long]) * t[:, None])[None]
+        return (start() + r * way + np.array([0, 0, -long]) * t[:, None] + out(t))[None]
     for s in range(3):  # drei Teile, damit die Malstufe dazwischen Linien zieht
         tint(Strands(k, '%s_%d' % (name, s), mat, lambda s=s: strand(s), r * 0.60, tip=0.72, taper=3.0), seed + s, light=0.9)
     rng = np.random.default_rng(seed)
@@ -210,7 +211,7 @@ def braid(k, mat, start, st, long, r=0.026, ring=None, links=8, seed=1):
     size = long * rng.uniform(0.22, 0.34, n)
 
     def tassel():
-        p = start() + [0, 0, -long * 0.97]
+        p = start() + [0, 0, -long * 0.97] + out(1.0)
         x = np.sin(q * 2.4)[None] * spread[:, :1] * r * 0.42
         y = np.sin(q * 2.4)[None] * spread[:, 1:] * r * 0.42
         return p + np.stack([x, y, -size[:, None] * q[None]], -1)
@@ -219,7 +220,7 @@ def braid(k, mat, start, st, long, r=0.026, ring=None, links=8, seed=1):
         for i, u in enumerate((0.16, 0.55, 0.96)):
             def band(u=u, wide=(1 - 0.30 * u)):
                 a = np.linspace(0, 2 * math.pi, 16)
-                c = start() + [0, 0, -long * u]
+                c = start() + [0, 0, -long * u] + out(u)
                 return (c + np.stack([r * 1.02 * wide * np.cos(a), r * 1.18 * wide * np.sin(a), 0 * a], -1))[None]
             Strands(k, '%s_ring%d' % (name, i), ring, band, r * 0.27, tip=1.0, taper=9.0)
 

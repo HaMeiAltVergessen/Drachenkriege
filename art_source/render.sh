@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rendert Spielbilder: bash art_source/render.sh thorgrimm [weitere figuren] [--probe] [--fast] [--blend]
 # --probe: nur nach .out/probe, das Spiel bleibt unberuehrt. --fast: wenig Strahlen. --blend: Szene als .out/<id>.blend ablegen.
+# --only=<Ende des Pfads>: nur dieses Bild der Figur, z. B. --only=heroes/gol_iskor.
 # Anderer Blender-Ort: Umgebungsvariable BLENDER. Ablauf und Masse: talathons-fall/ASSETS.md
 BLENDER="${BLENDER:-E:/SteamLibrary/steamapps/common/Blender/blender.exe}"
 here="$(cd "$(dirname "$0")" && pwd)"

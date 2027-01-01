@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_od8ud"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_lbb43"]
@@ -10,79 +10,132 @@
 script = ExtResource("2_lbb43")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_GOL_ACT2_OUTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_6q3sk"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_GOL_ACT2_OUTRO_2"
 portrait = ExtResource("3_mixe0")
+look = ""
 
 [sub_resource type="Resource" id="Resource_i0nny"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "HERO_GOL_ILLYA_NAME"
 text_key = "CS_GOL_ACT2_OUTRO_3"
+look = ""
 
 [sub_resource type="Resource" id="Resource_lnnbn"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "HERO_ZIR_MYTH_NAME"
 text_key = "CS_GOL_ACT2_OUTRO_4"
 portrait = ExtResource("3_mixe0")
+look = ""
 
 [sub_resource type="Resource" id="Resource_u81ho"]
-script = ExtResource("4_1u2is")
-id = "gol_act2_outro_1"
-lines = Array[ExtResource("2_lbb43")]([SubResource("Resource_u1j0b"), SubResource("Resource_6q3sk"), SubResource("Resource_i0nny"), SubResource("Resource_lnnbn")])
-requires_cleared = ""
+script = ExtResource("2_lbb43")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_ACT2_OUTRO_5"
+look = ""
 
 [sub_resource type="Resource" id="Resource_m0rfj"]
+script = ExtResource("2_lbb43")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_ACT2_OUTRO_6"
+look = ""
+
+[sub_resource type="Resource" id="Resource_3o6c2"]
+script = ExtResource("2_lbb43")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_GOL_ACT2_OUTRO_7"
+portrait = ExtResource("3_mixe0")
+look = ""
+
+[sub_resource type="Resource" id="Resource_igjuq"]
+script = ExtResource("2_lbb43")
+speaker_name_key = "SPEAKER_NARRATOR"
+text_key = "CS_GOL_ACT2_OUTRO_8"
+look = ""
+
+[sub_resource type="Resource" id="Resource_mncea"]
+script = ExtResource("2_lbb43")
+speaker_name_key = "HERO_ZIR_MYTH_NAME"
+text_key = "CS_GOL_ACT2_OUTRO_9"
+portrait = ExtResource("3_mixe0")
+look = ""
+
+[sub_resource type="Resource" id="Resource_dv50d"]
+script = ExtResource("2_lbb43")
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
+text_key = "CS_GOL_ACT2_OUTRO_10"
+look = ""
+
+[sub_resource type="Resource" id="Resource_haw6c"]
+script = ExtResource("4_1u2is")
+id = "gol_act2_outro_1"
+lines = Array[ExtResource("2_lbb43")]([SubResource("Resource_u1j0b"), SubResource("Resource_6q3sk"), SubResource("Resource_i0nny"), SubResource("Resource_lnnbn"), SubResource("Resource_u81ho"), SubResource("Resource_m0rfj"), SubResource("Resource_3o6c2"), SubResource("Resource_igjuq"), SubResource("Resource_mncea"), SubResource("Resource_dv50d")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_lucin"]
 script = ExtResource("1_od8ud")
 image_id = "cs_gol_a2_guest"
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.26, 0.2, 0.14, 1)
 title_key = ""
-dialog = SubResource("Resource_u81ho")
+dialog = SubResource("Resource_haw6c")
 if_faction = ""
 if_side = 0
 zoom = true
 music_key = ""
 ambience = "hall"
 
-[sub_resource type="Resource" id="Resource_3o6c2"]
+[sub_resource type="Resource" id="Resource_u4euk"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "SPEAKER_NARRATOR"
-text_key = "CS_GOL_ACT2_OUTRO_5"
+text_key = "CS_GOL_ACT2_OUTRO_11"
+look = ""
 
-[sub_resource type="Resource" id="Resource_igjuq"]
+[sub_resource type="Resource" id="Resource_plnbv"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "SPEAKER_LORD"
-text_key = "CS_GOL_ACT2_OUTRO_6"
+text_key = "CS_GOL_ACT2_OUTRO_12"
+look = ""
 
-[sub_resource type="Resource" id="Resource_mncea"]
+[sub_resource type="Resource" id="Resource_4ci3u"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "SPEAKER_DRAGON"
-text_key = "CS_GOL_ACT2_OUTRO_7"
+text_key = "CS_GOL_ACT2_OUTRO_13"
+look = ""
 
-[sub_resource type="Resource" id="Resource_dv50d"]
+[sub_resource type="Resource" id="Resource_2uu51"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "HERO_GOL_ILLYA_NAME"
-text_key = "CS_GOL_ACT2_OUTRO_8"
+text_key = "CS_GOL_ACT2_OUTRO_14"
+look = ""
 
-[sub_resource type="Resource" id="Resource_haw6c"]
+[sub_resource type="Resource" id="Resource_w48t6"]
 script = ExtResource("2_lbb43")
 speaker_name_key = "SPEAKER_NARRATOR"
-text_key = "CS_GOL_ACT2_OUTRO_9"
+text_key = "CS_GOL_ACT2_OUTRO_15"
+look = ""
 
-[sub_resource type="Resource" id="Resource_lucin"]
+[sub_resource type="Resource" id="Resource_0ao0a"]
 script = ExtResource("4_1u2is")
 id = "gol_act2_outro_2"
-lines = Array[ExtResource("2_lbb43")]([SubResource("Resource_3o6c2"), SubResource("Resource_igjuq"), SubResource("Resource_mncea"), SubResource("Resource_dv50d"), SubResource("Resource_haw6c")])
+lines = Array[ExtResource("2_lbb43")]([SubResource("Resource_u4euk"), SubResource("Resource_plnbv"), SubResource("Resource_4ci3u"), SubResource("Resource_2uu51"), SubResource("Resource_w48t6")])
 requires_cleared = ""
 
-[sub_resource type="Resource" id="Resource_u4euk"]
+[sub_resource type="Resource" id="Resource_v5ndb"]
 script = ExtResource("1_od8ud")
 image_id = "cs_gol_a2_choice"
+art_from = ""
+crop = Rect2(0, 0, 1, 1)
+tint = Color(1, 1, 1, 1)
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = ""
-dialog = SubResource("Resource_lucin")
+dialog = SubResource("Resource_0ao0a")
 if_faction = ""
 if_side = 0
 zoom = true
@@ -92,6 +145,6 @@ ambience = "black_water"
 [resource]
 script = ExtResource("5_m8yyu")
 id = "gol_act2_outro"
-panels = Array[ExtResource("1_od8ud")]([SubResource("Resource_m0rfj"), SubResource("Resource_u4euk")])
+panels = Array[ExtResource("1_od8ud")]([SubResource("Resource_lucin"), SubResource("Resource_v5ndb")])
 music_key = "night"
 music_far = false

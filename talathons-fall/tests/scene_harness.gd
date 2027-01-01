@@ -28,6 +28,7 @@ func _run() -> void:
 			GameState.pending_cutscenes = [c] as Array[CutsceneData]
 			GameState.after_cutscene = "base"
 		await _try_scene(SceneRouter.SCENES[key], key)
+	await _hero_form()
 	await _back_key()
 	await _endgame()
 	await _leads_on()
@@ -154,3 +155,58 @@ func _leads_on() -> void:
 	expect(get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("credits"), "and the scene is there")
 	if get_tree().current_scene != null:
 		get_tree().current_scene.queue_free()
+
+
+# Illya's Dracul has an own picture: it comes with the form and goes with it, and nobody returns to the field in it.
+func _hero_form() -> void:
+	GameState.start_new_game("goldagath")
+	GameState.own("gol_illya")
+	GameState.team_ids = ["gol_illya"] as Array[String]
+	GameState.pending_waveset = ContentDB.get_waveset("gol_a1_09")
+	var m: Node = load(SceneRouter.SCENES["match"]).instantiate()
+	add_child(m)
+	await get_tree().process_frame
+	m.set_process(false)   # only the test moves the clock
+	var sim: MatchSim = m.sim
+	var world: MatchWorld = m.world
+	expect(sim.heroes.has("gol_illya"), "Illya is in the match")
+	var data: HeroData = sim.heroes["gol_illya"]["data"]
+	var plain := ArtLookup.unit(data)
+	var dracul := ArtLookup.unit(data, "_form")
+	expect(plain != null and dracul != null and plain != dracul, "two pictures")
+	for end in ["over", "retreated", "died"]:
+		sim.resource = 99.0
+		sim.heroes["gol_illya"]["cooldown_left"] = 0.0
+		sim.heroes["gol_illya"]["hp"] = int(sim.heroes["gol_illya"]["stats"]["max_hp"])
+		var u: SimUnit = null
+		for y in sim.layout.size.y:
+			for x in sim.layout.size.x:
+				if u == null:
+					u = sim.deploy_hero("gol_illya", Vector2i(x, y))
+		expect(u != null, "deployed (%s)" % end)
+		if u == null:
+			break
+		var v: UnitVisual = world.unit_visuals[u]
+		world._process(0.0)
+		expect(v._sprite.texture == plain, "starts as herself (%s)" % end)
+		sim.heroes["gol_illya"]["charge"] = data.ability.charge_kills
+		expect(sim.trigger_hero_ability("gol_illya", 0), "the dragon breaks out (%s)" % end)
+		world._process(0.0)
+		expect(v._sprite.texture == dracul and v.is_standing(), "shows the Dracul (%s)" % end)
+		expect(v._sprite.modulate.r <= v._sprite.modulate.b, "cold light, no orange (%s)" % end)
+		match end:
+			"over":
+				u.form = null
+				world._process(0.0)
+				expect(v._sprite.texture == plain, "and turns back")
+				sim.retreat(u)
+			"retreated":
+				sim.retreat(u)
+				world._process(0.0)
+			"died":
+				u.hp = 0.0
+				sim._kill(u)
+				world._process(0.0)
+		expect(not world.unit_visuals.has(u), "gone from the field (%s)" % end)
+	m.queue_free()
+	await get_tree().process_frame

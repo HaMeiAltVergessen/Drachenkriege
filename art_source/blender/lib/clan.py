@@ -29,12 +29,12 @@ def fur(k, name, joint, st, rows, arc, count, long, radius=0.015, seed=4):
     return corpse.shreds(k, name, 'fell', roots, st, radius=radius, links=6, flat=0.75)
 
 
-def pelt(k, name, b, deep, long, gap=0.021, r=0.013, seed=6):
-    """Fellkragen auf der Haut der Schultern, bis `deep` unter den Halsansatz; liegt ueber dem Wams."""
+def pelt(k, name, b, deep, long, gap=0.021, r=0.013, seed=6, side=0):
+    """Fellkragen auf der Haut der Schultern, bis `deep` unter den Halsansatz; liegt ueber dem Wams. side = 1 / -1: nur ueber der linken / rechten Schulter."""
     rng = np.random.default_rng(seed)
     x, y, z = b.v.T
     neck = b.head_of('neck')[2]
-    root = b.roots((b.of['head'] < 0.2) & (z > neck - deep - 0.05 * np.cos(9 * y)) & (np.abs(y) < 0.25) & (z < neck + 0.05), gap)
+    root = b.roots((b.of['head'] < 0.2) & (z > neck - deep - 0.05 * np.cos(9 * y)) & (np.abs(y) < 0.25) & (z < neck + 0.05) & ((y * side > -0.015) if side else True), gap)
     n = b.n[b.near(root, 1)[0][:, 0]]
     way = unit(n * 0.45 + [0, 0, -0.9] + np.stack([0 * n[:, 0], 0.7 * np.sign(root[:, 1]) * np.abs(n[:, 1]), 0 * n[:, 0]], 1) + rng.normal(0, 0.16, n.shape))
     size = long * rng.uniform(0.7, 1.25, len(root))
@@ -66,12 +66,14 @@ def mats(k, hair=('#5b3d25', '#20130b', '#9a7048'), pelt_=('#6f6357', '#251d18',
 
 
 def build(k, size=1.0, skin=('#c08d6e', '#5d3a2c', '#e9bd9c'), hair=None, pelt_=None, cloth=None, arms='wams', chest='leder', collar=0.13, long=0.10, beard=0.07,
-          head='haar', sides=0.22, back=0.26, skirt=True, right='griff', left='griff', paint=None, kind=person.Person, bracers='leder', belt=0.0):
+          head='haar', sides=0.22, back=0.26, skirt=True, right='griff', left='griff', paint=None, kind=person.Person, bracers='leder', belt=0.0, mark='#22384c', stuff=None):
     """arms: 'nackt', 'wams' oder 'kette'; chest: Material des Harnischs oder None (blosse Brust); collar = Tiefe des Fellkragens (0 = keiner);
-    head: 'haar', 'helm', 'voll' (geschlossener Helm) oder 'wolf'; paint(b) -> Bemalung 0..1 je Hautpunkt."""
+    head: 'haar', 'helm', 'voll' (geschlossener Helm) oder 'wolf'; paint(b) -> Bemalung 0..1 je Hautpunkt, mark = ihre Farbe; stuff(k) ueberschreibt Stoffe, bevor etwas gebaut wird."""
     h = person.make(k, size=size, skin=skin[0], shade=skin[1], light=skin[2], kind=kind)
-    hero.skin(k, *skin, dead='#22384c')  # zweite Hautfarbe = Bemalung
+    hero.skin(k, *skin, dead=mark)  # zweite Hautfarbe = Bemalung
     mats(k, **{n: v for n, v in (('hair', hair), ('pelt_', pelt_), ('cloth', cloth)) if v})
+    if stuff:
+        stuff(k)
     b, st = h.body, h.state
     s = b.size
     neck, hips = b.head_of('neck')[2], b.head_of('hips')[2]
@@ -305,3 +307,26 @@ def straps(k, h, off=0.050, mat='leder', cross=True):
         front.line(k, 'riemen%d' % y, mat, np.stack([y * (0.17 - 0.33 * t), neck - 0.09 - 0.34 * t], 1), 0.020, flat=0.35, tip=1.0, steps=30)
     front.buckle(k, 'schnalle_r', 'kante', (-0.010, neck - 0.270), 45, wide=0.026, high=0.034)
     return front
+
+
+def scales(k, h, mat, low, high, wide=0.17, size=1.0, off=0.044, name='schuppe'):
+    """Schuppenpanzer auf der Vorderseite des Rumpfs: versetzte Reihen von low bis high (z in Ruhehaltung), jede Schuppe unten spitz."""
+    front, b = gear.Front(h, off), h.body
+    dy, dz, links = 0.050 * size, 0.043 * size, 6
+    y, z = [], []
+    for i, z0 in enumerate(np.arange(low, high, dz)):
+        for y0 in np.arange(-wide, wide + 0.001, dy) + (dy / 2 if i % 2 else 0):
+            y.append(np.full(links, y0))
+            z.append(z0 + np.linspace(0.6, -0.75, links) * dz)
+    y, z = np.array(y), np.array(z)
+    p, n = front.at(y.ravel(), z.ravel())
+    p = p + n * np.tile(np.linspace(-0.006, 0.010, links), len(y))[:, None]  # unten abstehend: die Reihen liegen uebereinander
+    w = b.weights(p)
+    move = lambda q: b.deform(q, w).reshape(len(y), links, 3)
+    return Strands(k, name, mat, lambda: move(p), 0.0285 * size, flat=0.20, tip=0.25, outward=lambda: move(p + n * 0.05) - move(p), sides=8, taper=5.0)
+
+
+def fur_rim(k, name, joint, roots, ways, long, r=0.0085, seed=3):
+    """Pelzrand entlang beliebiger Punkte eines Gelenks (Kapuze, Aermel), Buescheln zeigen nach `ways`."""
+    import demon
+    return gear.tint(demon.tongues(k, name, 'fell', joint, np.asarray(roots, float), unit(np.asarray(ways, float)), long, r, seed=seed, rise=-0.25), seed)

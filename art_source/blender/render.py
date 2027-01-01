@@ -95,7 +95,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for figure in [a for a in args if not a.startswith('--')]:
         mod = importlib.import_module(figure)
+        only = [f[7:] for f in flags if f.startswith('--only=')]
         for path, variant in mod.FILES.items():
+            if only and not path.endswith(tuple(only)):
+                continue
             k = Kit(samples=16 if '--fast' in flags else 64, **getattr(mod, 'SETUP', {}))
             use_gpu(k.scene)
             mod.build(k, variant)

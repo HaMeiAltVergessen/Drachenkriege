@@ -101,8 +101,8 @@ Hintergrund (Eldglodi, Surt, Vargo, Relikt): `LORE.md` §4. Umgesetzt in M10, al
 | `gol_a1_02` *Das Schwarze Wasser* | Die Myrks sprechen zu Illya („Unser Herr naht") | 📖 Kap. 3 |
 | `gol_a1_03` *Halle der Feuer* | Ein Bote meldet: Ein Nordmann wird in Lassau gefoltert, Zirael droht mit Krieg. Aufbruch | 📖 Kap. 6 |
 | `gol_a1_04` *Der große Eiswall* | Feuerkopfs Handlanger greifen an | 📖 Kap. 6 |
-| `gol_a1_05` *Am Fuß des Ìsnef* | 💡 Echo des Drachen. Grimm erwacht → **Fala** kämpft mit | 📖 Kap. 6, Prolog |
-| `gol_a1_06` *Die Holzstadt* | Bettler, arm und reich. Der Drache knurrt in Illya | 📖 Kap. 12 |
+| `gol_a1_05` *Am Fuß des Ìsnef* | 💡 Echo des Drachen. Grimm erwacht → **Fala** kämpft mit. ✅ In der Nacht holt Illya allein ihren Splitter vom Gipfel, nur Fala sieht es | 📖 Kap. 6, Prolog |
+| `gol_a1_06` *Die Holzstadt* | Bettler, arm und reich. ✅ Das Knurren in Illya antwortet zum ersten Mal | 📖 Kap. 12 |
 | `gol_a1_07` *Straße nach Vatnsborg* | 💡 Durch das Heerlager | 📖 Kap. 23 |
 | `gol_a1_08` *Vatnsborg* | Blutsonne schwört die Namhaften auf den Krieg ein | 📖 Kap. 23 |
 | `gol_a1_09` *Tempel des Eises* | Gast Illya. ✅ Boss **Arnora** unterliegt, unterwirft sich und kommt mit | 📖 Kap. 23, 24 |
@@ -117,13 +117,13 @@ Hintergrund (Eldglodi, Surt, Vargo, Relikt): `LORE.md` §4. Umgesetzt in M10, al
 | `gol_a2_05` *Die Heerstraße* | Überfall auf den Nachschub, Mehl für die Holzstadt |
 | `gol_a2_06` *Der verlorene Eiswall* | ✅ Boss **Thorgrimm**, zieht ab. Fala und Etrusial sehen sich an |
 | `gol_a2_07` *Die Holzstadt brennt* | Zwischen zwei Heeren, der König schickt keine Hilfe |
-| `gol_a2_08` *Thûr Dråck* | ✅ Boss **Blutsonne** (Gast Illya). Danach kommt Lorin, und Illya träumt vom Schwarzen Wasser → **Seitenwahl** |
+| `gol_a2_08` *Thûr Dråck* | ✅ Boss **Blutsonne** (Gast Illya). Danach kommt Lorin und erzählt, wie er seinen Splitter an den Drachen verlor. Myrkur darf Illyas nicht bekommen. Sie träumt vom Schwarzen Wasser → **Seitenwahl** |
 
 ### Akt 3 — zwei Varianten (je 7 Karten)
 | | Finsternis `gol_a3n_*` | Chaos `gol_a3c_*` |
 |---|---|---|
-| 01 | *Die geraubte Glut*: ✅ Boss **Lorin**, flieht | *Das Knurren*: Der Drache redet, Zirael greift an |
-| 02 | *Die Flotte*: Myrks kämpfen auf unserer Seite | *Der Fjord*: auf dem Leviathan (überleben, Gast Lorin) |
+| 01 | *Die geraubte Glut*: ✅ Illya nahm Lorin die Glut seines Splitters. Boss **Lorin**, flieht | *Das Knurren*: Der Drache redet, Zirael greift an |
+| 02 | *Die Flotte*: Myrks kämpfen auf unserer Seite | *Der Fjord*: auf dem Leviathan (überleben, Gast Lorin). ✅ „Zwei lagen im Eis.“ |
 | 03 | *Verschlossene Tore*: Die Clans fürchten ihre Königin | *Falsche Sonne*: Armee des Lichts, ✅ **Falas Verrat** |
 | 04 | *Der Aufstand*: Boss **Regin Skorrisson** | *Der Streiter*: ✅ Boss **Egon** (Gast Illya) |
 | 05 | *Die letzten Feuer*: Die Gefährten versuchen es noch einmal (überleben) | *Heimkehr*: zurück zur Spalte, Tjosen hat das Feuer gehütet |

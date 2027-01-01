@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_iia68"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_v5cq1"]
@@ -9,24 +9,33 @@
 script = ExtResource("2_v5cq1")
 speaker_name_key = "UNIT_DRC_LEVIATHAN_NAME"
 text_key = "CS_GOL_A3C_02_OUTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_vgpsa"]
 script = ExtResource("2_v5cq1")
-speaker_name_key = "HERO_GOL_ILLYA_NAME"
+speaker_name_key = "UNIT_DRC_LEVIATHAN_NAME"
 text_key = "CS_GOL_A3C_02_OUTRO_2"
+look = ""
 
 [sub_resource type="Resource" id="Resource_ao8us"]
 script = ExtResource("2_v5cq1")
-speaker_name_key = "UNIT_DRC_LEVIATHAN_NAME"
+speaker_name_key = "HERO_GOL_ILLYA_NAME"
 text_key = "CS_GOL_A3C_02_OUTRO_3"
+look = ""
 
 [sub_resource type="Resource" id="Resource_4cpet"]
-script = ExtResource("3_ixdq8")
-id = "gol_a3c_02_outro_1"
-lines = Array[ExtResource("2_v5cq1")]([SubResource("Resource_t4r5v"), SubResource("Resource_vgpsa"), SubResource("Resource_ao8us")])
-requires_cleared = ""
+script = ExtResource("2_v5cq1")
+speaker_name_key = "UNIT_DRC_LEVIATHAN_NAME"
+text_key = "CS_GOL_A3C_02_OUTRO_4"
+look = ""
 
 [sub_resource type="Resource" id="Resource_c13e4"]
+script = ExtResource("3_ixdq8")
+id = "gol_a3c_02_outro_1"
+lines = Array[ExtResource("2_v5cq1")]([SubResource("Resource_t4r5v"), SubResource("Resource_vgpsa"), SubResource("Resource_ao8us"), SubResource("Resource_4cpet")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_eirr6"]
 script = ExtResource("1_iia68")
 image_id = "cs_gol_a3c_02_2"
 art_from = "cs_zir_a3c_02_1"
@@ -34,7 +43,7 @@ crop = Rect2(0.22, 0.16, 0.56, 0.56)
 tint = Color(1, 1, 1, 1)
 color = Color(0.07, 0.17, 0.24, 1)
 title_key = ""
-dialog = SubResource("Resource_4cpet")
+dialog = SubResource("Resource_c13e4")
 if_faction = ""
 if_side = 0
 zoom = true
@@ -44,6 +53,6 @@ ambience = "black_water"
 [resource]
 script = ExtResource("4_vwr7d")
 id = "gol_a3c_02_outro"
-panels = Array[ExtResource("1_iia68")]([SubResource("Resource_c13e4")])
+panels = Array[ExtResource("1_iia68")]([SubResource("Resource_eirr6")])
 music_key = "dragon"
 music_far = false

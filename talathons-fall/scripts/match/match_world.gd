@@ -49,6 +49,8 @@ static func preload_art(p_sim: MatchSim, buildings: Array) -> void:
 	_preload_unit(ws.spirit_ranged, done)
 	for id in p_sim.heroes:
 		PlaceholderArt.token_of(p_sim.heroes[id]["data"])
+		if p_sim.heroes[id]["abilities"].any(func(ab): return ab.kind == Enums.AbilityKind.FORM):
+			ArtLookup.unit(p_sim.heroes[id]["data"], "_form")
 		for ab in p_sim.heroes[id]["abilities"]:
 			_preload_unit(ab.summon_unit, done)
 	for b in buildings:
@@ -109,6 +111,8 @@ func _process(_delta: float) -> void:
 		var v: UnitVisual = unit_visuals[u]
 		if not is_instance_valid(v):
 			continue
+		if u.kind == SimUnit.Kind.HERO and v.shaped != (u.form != null):
+			_shape_hero(u, v)
 		var at: Vector2 = u.pos if u.prev_pos.distance_squared_to(u.pos) > LEAP_DIST * LEAP_DIST else u.prev_pos.lerp(u.pos, alpha)
 		var target := map.grid.to_world(at)
 		var dx := target.x - v.position.x
@@ -152,6 +156,16 @@ func visual_of(obj: Object) -> Node2D:
 	if obj is SimUnit:
 		return unit_visuals.get(obj)
 	return building_visuals.get(obj)
+
+
+# A hero's form (Illya's Dracul) has its own picture as long as it lasts. Heroes without one keep theirs and only glow.
+func _shape_hero(u: SimUnit, v: UnitVisual) -> void:
+	v.shaped = u.form != null
+	var art := ArtLookup.unit(u.data, "_form")
+	if art == null:
+		return
+	v.own_form = v.shaped
+	v.set_form(art if v.shaped else PlaceholderArt.token_of(u.data), v.size_mult, true)
 
 
 # A boss changes its shape (dragon woman -> leviathan, Ascharam without his mask).
@@ -295,6 +309,8 @@ func _on_ability_used(source: Object, ab: AbilityData, at: Vector2) -> void:
 	var fx := AbilityFx.new()
 	fx.radius_px = maxf(0.6, ab.radius) * float(IsoGrid.TILE_SIZE.x) * 0.5
 	fx.color = _ability_color(ab.kind)
+	if ab.kind == Enums.AbilityKind.FORM and source is SimUnit and ArtLookup.unit(source.data, "_form") != null:
+		fx.color = Color(0.5, 0.85, 1.0)   # the picture shows the shape, the light stays cold
 	fx.position = map.grid.to_world(at)
 	add_child(fx)
 	AudioManager.play_sfx(_ability_sfx(ab), 0.05)
