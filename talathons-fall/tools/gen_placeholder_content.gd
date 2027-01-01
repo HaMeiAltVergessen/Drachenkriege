@@ -127,7 +127,7 @@ func _gen_abilities() -> Dictionary:
 	for a in [
 		_ability("shield_bash", K.STUN, 0.0, 1.3, 2.0, 18.0),
 		_ability("volley", K.STRIKE, 1.5, 2.0, 0.0, 20.0),
-		_ability("mending_light", K.HEAL, 2.5, 2.5, 0.0, 22.0),
+		_ability("mending_light", K.HEAL, 1.84, 2.5, 0.0, 22.0),
 		_ability("blade_dance", K.STRIKE, 2.5, 1.5, 0.0, 22.0),
 		dive,
 		_ability("radiant_blessing", K.BUFF_ATTACK, 0.4, 2.0, 8.0, 30.0),
@@ -230,8 +230,8 @@ func _gen_heroes(ab: Dictionary) -> Dictionary:
 	archer.recruitable = true
 	archer.recruit_gold = 250
 	archer.recruit_material = 2
-	var mender := _hero("zir_mender", T.CHAMPION, C.SUPPORT, P.EDGE, 800, 70, 20, 2.2, 0, 10, _pattern(2), ab["mending_light"], "mira")
-	mender.heals = true
+	var mender := _hero("zir_mender", T.CHAMPION, C.MELEE, P.PATH, 1300, 95, 50, 1.3, 2, 11, _pattern(1), ab["mending_light"], "mira")
+	mender.splash_radius = 0.9
 	mender.recruitable = true
 	mender.recruit_gold = 300
 	mender.recruit_material = 3

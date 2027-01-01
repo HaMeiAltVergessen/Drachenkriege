@@ -36,6 +36,8 @@ var moving := false
 ## 0..1 extra arc (ability charge / cooldown), < 0 = hidden.
 var charge := -1.0
 var selected := false
+## Heroes: stage bought in the match, shown as golden pips from stage 2 on.
+var stage := 1
 ## A hero's form is running, and it has its own picture (so no tint is needed).
 var shaped := false
 var own_form := false
@@ -169,6 +171,11 @@ func set_form(texture: Texture2D, mult: float, standing := false) -> void:
 	queue_redraw()
 
 
+func set_stage(v: int) -> void:
+	stage = v
+	queue_redraw()
+
+
 func set_selected(v: bool) -> void:
 	selected = v
 	queue_redraw()
@@ -246,6 +253,11 @@ func _draw_standing() -> void:
 
 
 func _draw_hp(top: float) -> void:
+	if stage > 1 and show_hp:
+		for i in Progression.STAGE_STATS.size():
+			var at := Vector2((i - 1) * 14.0, top - 9.0)
+			_mark(DISC, at, 5.5, Color(0, 0, 0, 0.75))
+			_mark(DISC, at, 4.0, Color(1.0, 0.85, 0.3) if i < stage else Color(0.35, 0.35, 0.4))
 	if show_hp and hp_ratio < 0.999:
 		var w := 56.0 * size_mult
 		_bar(Rect2(-w * 0.5 - 1, top - 1, w + 2, 8), Color(0, 0, 0, 0.7))

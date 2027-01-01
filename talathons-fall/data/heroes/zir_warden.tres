@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=8 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/shield_bash.tres" id="1_65u5g"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_iemih"]
@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_orqps"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/gareth_face.png" id="4_d85t4"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_4fayf"]
+[ext_resource type="Resource" path="res://data/passives/one_more.tres" id="5_orqps"]
 
 [resource]
 script = ExtResource("5_4fayf")
@@ -30,6 +31,7 @@ ability = ExtResource("1_65u5g")
 ability_noble = ExtResource("3_orqps")
 ability_corrupt = ExtResource("2_iemih")
 ability_myth = ExtResource("3_iemih")
+passive = ExtResource("5_orqps")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0

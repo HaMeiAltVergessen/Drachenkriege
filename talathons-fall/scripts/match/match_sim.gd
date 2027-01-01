@@ -12,6 +12,9 @@ signal unit_attacked(attacker: Object, target: Object, amount: float, is_heal: b
 signal building_added(b: SimBuilding)
 signal building_removed(b: SimBuilding)
 signal building_upgraded(b: SimBuilding)
+signal hero_upgraded(u: SimUnit)
+## A hero avoided a melee hit (DODGE).
+signal hit_dodged(u: SimUnit)
 signal wave_started(index: int)
 signal ability_used(source: Object, ability: AbilityData, at: Vector2)
 signal lives_changed(lives: int)
@@ -123,6 +126,10 @@ var _ability_count := 0
 var _offers_due := 0
 ## Wave of the enemy that broke through last: it never counts as cleared.
 var _lost_wave := -1
+var _dodge_rng := RandomNumberGenerator.new()
+## Heroes whose bonus reaches others, collected once per step.
+var _chieftains: Array[SimUnit] = []
+var _chillers: Array[SimUnit] = []
 var _shield_timer := 0.0
 var _endless_waves: Array[WaveData] = []
 var _endless_seed := 0
@@ -136,6 +143,7 @@ func setup(p_ws: WaveSet, hero_entries: Array, p_rules: TargetRuleSet = null) ->
 	layout = ws.layout
 	rules = p_rules if p_rules != null else TargetRuleSet.make_default()
 	resource = float(ws.start_resource)
+	_dodge_rng.seed = hash([ws.id, "dodge"])
 	lives = ws.lives
 	prep_left = ws.prep_time
 	survive_left = ws.survive_seconds
@@ -441,15 +449,65 @@ func hero_at(c: Vector2i) -> SimUnit:
 	return null
 
 
+# --- Stages: bought for a hero on the field, like tower levels ---
+func hero_stage_cost(u: SimUnit) -> int:
+	if u == null or u.stage > Progression.STAGE_COST.size():
+		return 0
+	return int(round(hero_cost(u.hero_id) * Progression.STAGE_COST[u.stage - 1]))
+
+
+func can_upgrade_hero(u: SimUnit) -> int:
+	if phase == Phase.ENDED:
+		return DeployError.ENDED
+	if u == null or not u.alive or u.kind != SimUnit.Kind.HERO:
+		return DeployError.UNKNOWN
+	if u.stage > Progression.STAGE_COST.size():
+		return DeployError.MAX_LEVEL
+	if resource_int() < hero_stage_cost(u):
+		return DeployError.COST
+	return DeployError.OK
+
+
+# Buys the next stage: HP and attack grow (HP ratio kept), stage 3 adds the hero's bonus.
+func upgrade_hero(u: SimUnit) -> bool:
+	if can_upgrade_hero(u) != DeployError.OK:
+		return false
+	var cost := hero_stage_cost(u)
+	resource -= cost
+	u.stage_paid += cost
+	var f := Progression.STAGE_STATS[u.stage] / Progression.STAGE_STATS[u.stage - 1]
+	u.stage += 1
+	u.max_hp *= f
+	u.hp *= f
+	u.attack *= f
+	if u.stage > Progression.STAGE_COST.size():
+		u.passive = (u.data as HeroData).passive
+		u.block_capacity += int(u.boon(Enums.PassiveKind.BLOCK))
+	hero_upgraded.emit(u)
+	return true
+
+
+# What a retreat returns: the refund share of everything paid for this hero.
+func retreat_refund(u: SimUnit) -> int:
+	return int(floor((hero_cost(u.hero_id) + u.stage_paid) * ws.retreat_refund_ratio))
+
+
+# HP without the stages: the HP ratio leaves the field, not the bought HP.
+func _base_hp(u: SimUnit) -> int:
+	if u.stage <= 1:
+		return int(ceil(u.hp))
+	return clampi(int(ceil(u.hp_ratio() * float(heroes[u.hero_id]["max_hp"]) - 0.001)), 1, int(heroes[u.hero_id]["max_hp"]))
+
+
 # Pull a hero back: keeps HP, refunds part of the cost, starts the redeploy cooldown.
 func retreat(u: SimUnit) -> int:
 	if u == null or not u.alive or u.kind != SimUnit.Kind.HERO or phase == Phase.ENDED:
 		return 0
 	var slot: Dictionary = heroes[u.hero_id]
 	var h: HeroData = slot["data"]
-	var refund := int(floor(hero_cost(u.hero_id) * ws.retreat_refund_ratio))
+	var refund := retreat_refund(u)
 	resource = minf(float(ws.resource_cap), resource + refund)
-	slot["hp"] = int(ceil(u.hp))
+	slot["hp"] = _base_hp(u)
 	slot["cooldown_left"] = h.redeploy_cooldown
 	_remove(u, "retreated")
 	return refund
@@ -752,7 +810,15 @@ func _tick_units(dt: float) -> void:
 			if u.lifetime <= 0.0:
 				_remove(u, "expired")
 		u.cooldown = maxf(0.0, u.cooldown - dt)
+		if u.zeal_left > 0.0:
+			u.zeal_left -= dt
+			if u.zeal_left <= 0.0:
+				u.zeal_bonus = 0.0
+		if u.warm_left > 0.0:
+			u.hp = minf(u.max_hp, u.hp + u.warm_rate * minf(dt, u.warm_left))
+			u.warm_left -= dt
 
+	_tick_passives()
 	_tick_traits(dt)
 
 	# Bosses after the loop: their skills may spawn units.
@@ -800,8 +866,17 @@ func _tick_units(dt: float) -> void:
 		if t != null:
 			u.cooldown = u.attack_interval
 			var form := u.form
-			var dealt := _hit(u, t, u.effective_attack())
+			var mult := 1.0
+			if u.passive != null:
+				u.blows += 1
+				mult = _blow_mult(u)
+				if u.passive.kind == Enums.PassiveKind.LAST_OATH and u.hp_ratio() < u.passive.limit:
+					u.cooldown /= 1.0 + u.passive.value
+			var dealt := _hit(u, t, u.effective_attack(), mult)
+			if u.passive != null and u.passive.kind == Enums.PassiveKind.STAGGER and t.alive and u.blows % int(u.passive.value) == 0:
+				t.stun_left = maxf(t.stun_left, u.passive.duration)
 			var splash: float = u.data.splash_radius if u.kind == SimUnit.Kind.HERO else 0.0
+			splash *= 1.0 + u.boon(Enums.PassiveKind.WIDE_BLAST)
 			if form != null:
 				splash = maxf(splash, form.radius)
 			if splash > 0.0:
@@ -810,6 +885,35 @@ func _tick_units(dt: float) -> void:
 						dealt += _hit(u, e, u.effective_attack() * 0.5)
 			if form != null and form.lifesteal > 0.0 and u.alive:
 				_heal(u, u, dealt * form.lifesteal)
+
+
+# Bonuses that reach others: who leads and who chills right now.
+func _tick_passives() -> void:
+	var led := not _chieftains.is_empty()
+	_chieftains.clear()
+	_chillers.clear()
+	for id in heroes:
+		var u: SimUnit = heroes[id]["unit"]
+		if u == null or u.passive == null:
+			continue
+		if u.passive.kind == Enums.PassiveKind.CHIEFTAIN:
+			_chieftains.append(u)
+		elif u.passive.kind == Enums.PassiveKind.CHILL:
+			_chillers.append(u)
+	if not led and _chieftains.is_empty():
+		return
+	for a in alive_defenders():
+		a.lead_bonus = 0.0
+		for c in _chieftains:
+			if a != c and a.pos.distance_to(c.pos) <= c.passive.radius:
+				a.lead_bonus = maxf(a.lead_bonus, c.passive.value)
+
+
+func _chill_mult(e: SimUnit) -> float:
+	for c in _chillers:
+		if c.alive and e.pos.distance_to(c.pos) <= c.passive.radius:
+			return 1.0 - c.passive.value
+	return 1.0
 
 
 # Blocking + queueing. A blocker with free capacity stops enemies in contact.
@@ -892,7 +996,7 @@ func _line_ahead(line: Dictionary, e: SimUnit) -> SimUnit:
 func _move(e: SimUnit, dt: float) -> void:
 	if e.path == null or e.path.cells.size() < 2:
 		return
-	e.progress += e.move_speed * e.speed_mult * dt
+	e.progress += e.move_speed * e.speed_mult * (1.0 if _chillers.is_empty() else _chill_mult(e)) * dt
 	if e.progress >= e.path.length():
 		leaks += 1
 		# A boss breaking through ends the match at once.
@@ -912,14 +1016,42 @@ static func path_point(p: MapPath, d: float) -> Vector2:
 
 
 # Returns the damage dealt.
-func _hit(attacker: Object, target: Object, atk: float) -> float:
+# WEAK_SPOT: every n-th normal attack of the hero counts double.
+func _blow_mult(u: SimUnit) -> float:
+	return 2.0 if u.passive.kind == Enums.PassiveKind.WEAK_SPOT and u.blows % int(u.passive.value) == 0 else 1.0
+
+
+# Stage-3 damage bonus of a hero against this enemy.
+func _passive_mult(p: HeroPassive, target: SimUnit) -> float:
+	var on := false
+	match p.kind:
+		Enums.PassiveKind.EXECUTE:
+			on = target.hp_ratio() < p.limit
+		Enums.PassiveKind.BIG_GAME:
+			on = target.is_boss() or (target.data as UnitData).threat >= p.limit
+		Enums.PassiveKind.WHITE_HEAT:
+			on = target.burn_left > 0.0
+	return 1.0 + p.value if on else 1.0
+
+
+# mult: extra factor on the damage that gets through (WEAK_SPOT).
+func _hit(attacker: Object, target: Object, atk: float, mult := 1.0) -> float:
 	if target == null or not target.alive:
+		return 0.0
+	if target is SimUnit and target.passive != null and attacker is SimUnit and not attacker.is_ranged \
+			and _dodge_rng.randf() < target.boon(Enums.PassiveKind.DODGE):
+		attacker.revealed = true
+		hit_dodged.emit(target)
 		return 0.0
 	var blessed := not _mods.is_empty() and _is_own(attacker)
 	if blessed:
 		atk = _blessed_attack(attacker, atk)
-	var amount := Targeting.damage(atk, float(target.defense) if target is SimUnit else 0.0)
+	var amount := Targeting.damage(atk, float(target.defense) if target is SimUnit else 0.0) * mult
 	if target is SimUnit:
+		if attacker is SimUnit and attacker.passive != null:
+			amount *= _passive_mult(attacker.passive, target)
+		if target.passive != null and target.passive.kind == Enums.PassiveKind.TOUGH and target.hp_ratio() < target.passive.limit:
+			amount *= 1.0 - target.passive.value
 		target.revealed = true
 		var armor: UnitTrait = target.get_trait(Enums.TraitKind.ARMORED)
 		if armor != null and attacker is SimBuilding:
@@ -931,6 +1063,8 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 			_ignite(target, burn.value, burn.duration)
 		elif attacker.kind == SimUnit.Kind.HERO:
 			_ignite(target, atk * (attacker.data as HeroData).burn_power, (attacker.data as HeroData).burn_time)
+			if attacker.passive != null and attacker.passive.kind == Enums.PassiveKind.BURN:
+				_ignite(target, atk * attacker.passive.value, attacker.passive.duration)
 	elif attacker is SimBuilding and attacker.is_tower:
 		_ignite(target, atk * (attacker.data as TowerData).burn_power, (attacker.data as TowerData).burn_time)
 	if blessed:
@@ -944,11 +1078,23 @@ func _hit(attacker: Object, target: Object, atk: float) -> float:
 	if target.hp <= 0.0:
 		if target is SimUnit:
 			_kill(target)
+			if attacker is SimUnit and attacker.passive != null and attacker.alive:
+				_credit_kill(attacker)
 		else:
 			_destroy_building(target)
 	if blessed and attacker is SimUnit and attacker.alive and mod(Enums.BlessingEffect.LIFESTEAL) > 0.0:
 		_heal(attacker, attacker, amount * mod(Enums.BlessingEffect.LIFESTEAL))
 	return amount
+
+
+# Bonuses for the one who struck the last blow (fire earns nothing).
+func _credit_kill(u: SimUnit) -> void:
+	u.stage_kills += 1
+	match u.passive.kind:
+		Enums.PassiveKind.BOUNTY:
+			resource = minf(float(ws.resource_cap), resource + u.passive.value)
+		Enums.PassiveKind.BLOODTHIRST:
+			_heal(u, u, u.max_hp * u.passive.value)
 
 
 # Sets a unit or building on fire (dps ignores defense); the hotter fire wins.
@@ -967,6 +1113,15 @@ func _heal(source: Object, target: SimUnit, amount: float) -> void:
 		return
 	target.hp += healed
 	unit_attacked.emit(source, target, healed, true)
+	var p: HeroPassive = source.passive if source is SimUnit else null
+	if p == null:
+		return
+	if p.kind == Enums.PassiveKind.ZEAL:
+		target.zeal_bonus = p.value
+		target.zeal_left = p.duration
+	elif p.kind == Enums.PassiveKind.WARMTH:
+		target.warm_rate = maxf(target.warm_rate if target.warm_left > 0.0 else 0.0, amount * p.value / p.duration)
+		target.warm_left = p.duration
 
 
 func _kill(u: SimUnit) -> void:
@@ -1117,7 +1272,7 @@ func result() -> Dictionary:
 	for id in heroes:
 		var slot: Dictionary = heroes[id]
 		var u: SimUnit = slot["unit"]
-		hp[id] = int(ceil(u.hp)) if u != null and u.alive else int(slot["hp"])
+		hp[id] = _base_hp(u) if u != null and u.alive else int(slot["hp"])
 	return { "victory": phase == Phase.ENDED and lives > 0, "hero_hp": hp, "kills": kills, "leaks": leaks,
 		"lives": lives, "potions_used": potions_used, "waves_cleared": waves_cleared(), "killed_types": killed_types.keys() }
 
@@ -1546,8 +1701,8 @@ func use_potion(hero_id: String) -> bool:
 	if not can_use_potion(hero_id):
 		return false
 	var slot: Dictionary = heroes[hero_id]
-	var amount := int(ceil(float(slot["max_hp"]) * potion_heal_ratio))
 	var u: SimUnit = slot["unit"]
+	var amount := int(ceil((u.max_hp if u != null else float(slot["max_hp"])) * potion_heal_ratio))
 	if u != null:
 		_heal(null, u, float(amount))
 	else:

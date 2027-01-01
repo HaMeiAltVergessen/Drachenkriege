@@ -59,6 +59,10 @@ enum BlessingPower { ELDUR, GALDUR }
 ## What a blessing does (see BlessingData; the rules are in MatchSim). Append only.
 enum BlessingEffect { ATTACK, BURN_HITS, BURN_POWER, LIFESTEAL, RAGE, BOUNTY, COOLDOWN, REGEN, TOWERS, SHIELD, HEAL, DEPLOY }
 
+## Passive bonus of a hero on stage 3 (see HeroPassive; the rules are in MatchSim). Append only.
+enum PassiveKind { BURN, BLOCK, BOUNTY, DODGE, EXECUTE, COMPOSURE, BLOODTHIRST, CHIEFTAIN, HUNGER, BIG_GAME, STAGGER, CHILL, ZEAL,
+	WHITE_HEAT, WIDE_BLAST, WEAK_SPOT, LAST_OATH, TOUGH, WARMTH }
+
 ## Tutorial step: when it appears and what completes it (see TutorialStep).
 enum TutorialShow { AFTER_PREVIOUS, WAVE, BLOCK, SECONDS }
 enum TutorialUntil { ACK, DEPLOY_HERO, BUILD, START_WAVES, ABILITY, RETREAT, UPGRADE }

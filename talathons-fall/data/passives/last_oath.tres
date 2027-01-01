@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_ahllr"]
+
+[resource]
+script = ExtResource("1_ahllr")
+id = "last_oath"
+name_key = "PASSIVE_LAST_OATH_NAME"
+desc_key = "PASSIVE_LAST_OATH_DESC"
+kind = 16
+value = 0.4
+duration = 0.0
+radius = 0.0
+limit = 0.4

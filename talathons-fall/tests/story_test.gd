@@ -155,7 +155,7 @@ func _sounds() -> void:
 		var re := RegEx.create_from_string("play_sfx\\(\"([a-z_]+)\"")
 		for m in re.search_all(FileAccess.get_file_as_string(path)):
 			expect(m.get_string(1) in Score.SFX, "%s plays the listed sound %s" % [path.get_file(), m.get_string(1)])
-	for pair in [["zir_archer", "hit_arrow"], ["zir_warden", "hit_blunt"], ["zir_mender", "hit_magic"], ["aza_ardavan", "hit_fire"]]:
+	for pair in [["zir_archer", "hit_arrow"], ["zir_warden", "hit_blunt"], ["zir_mender", "hit_blade"], ["aza_ardavan", "hit_fire"]]:
 		expect_eq(Score.hit(_Attacker.new(ContentDB.get_hero(pair[0]))), pair[1], "attack of %s" % pair[0])
 	for list in [ContentDB.heroes, ContentDB.units, ContentDB.towers]:
 		for d in list.values():

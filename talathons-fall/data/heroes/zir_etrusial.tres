@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/soul_blade.tres" id="1_ixfbi"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_gp83s"]
 [ext_resource type="Resource" path="res://data/abilities/what_sleeps_within.tres" id="3_gp83s"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_wdgcn"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_5t31f"]
+[ext_resource type="Resource" path="res://data/passives/executioner.tres" id="5_wdgcn"]
 
 [resource]
 script = ExtResource("4_5t31f")
@@ -29,6 +30,7 @@ ability = ExtResource("1_ixfbi")
 ability_noble = ExtResource("3_wdgcn")
 ability_corrupt = ExtResource("2_gp83s")
 ability_myth = ExtResource("3_gp83s")
+passive = ExtResource("5_wdgcn")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0
@@ -43,3 +45,4 @@ min_return_hp_ratio = 0.0
 recruitable = false
 recruit_gold = 0
 recruit_material = 0
+sfx = ""

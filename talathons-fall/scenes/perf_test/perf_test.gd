@@ -107,7 +107,7 @@ func _start() -> void:
 		_sim.deploy_hero("zir_warden", l.deploy_path_cells[0])
 		_sim.deploy_hero("zir_bladesinger", l.deploy_path_cells[2])
 		_sim.deploy_hero("zir_archer", l.deploy_edge_cells[1])
-		_sim.deploy_hero("zir_mender", l.deploy_edge_cells[4])
+		_sim.deploy_hero("zir_mender", l.deploy_path_cells[1])
 		_sim.build(ContentDB.barracks["zir_barracks_footman"], l.build_slots[1])
 		_sim.build(ContentDB.towers["zir_ballista"], l.build_slots[2])
 		_sim.build(ContentDB.towers["zir_sun_spire"], l.build_slots[3])

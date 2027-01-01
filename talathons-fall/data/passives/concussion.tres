@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_ofj6x"]
+
+[resource]
+script = ExtResource("1_ofj6x")
+id = "concussion"
+name_key = "PASSIVE_CONCUSSION_NAME"
+desc_key = "PASSIVE_CONCUSSION_DESC"
+kind = 10
+value = 5.0
+duration = 1.0
+radius = 0.0
+limit = 0.0

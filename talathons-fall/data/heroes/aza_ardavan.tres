@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/agamoths_flame.tres" id="1_bcut6"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_g7few"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_xr1pv"]
+[ext_resource type="Resource" path="res://data/passives/white_heat.tres" id="4_g7few"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_slq8m"]
 
 [resource]
@@ -27,6 +28,7 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_bcut6")
 ability_noble = ExtResource("3_xr1pv")
 ability_corrupt = ExtResource("2_g7few")
+passive = ExtResource("4_g7few")
 blood_rage = 0.0
 splash_radius = 0.9
 burn_power = 0.25
@@ -41,3 +43,4 @@ min_return_hp_ratio = 0.0
 recruitable = false
 recruit_gold = 0
 recruit_material = 0
+sfx = ""

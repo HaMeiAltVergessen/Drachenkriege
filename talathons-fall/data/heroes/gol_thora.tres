@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/spirit_call.tres" id="1_i8yx5"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_831wr"]
 [ext_resource type="Resource" path="res://data/abilities/plateau_spirits.tres" id="3_831wr"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_ojkr3"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_jia0y"]
+[ext_resource type="Resource" path="res://data/passives/ancestral_blood.tres" id="5_ojkr3"]
 
 [resource]
 script = ExtResource("4_jia0y")
@@ -29,6 +30,7 @@ ability = ExtResource("1_i8yx5")
 ability_noble = ExtResource("3_ojkr3")
 ability_corrupt = ExtResource("2_831wr")
 ability_myth = ExtResource("3_831wr")
+passive = ExtResource("5_ojkr3")
 blood_rage = 0.6
 splash_radius = 0.0
 burn_power = 0.0
@@ -43,3 +45,4 @@ min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 300
 recruit_material = 3
+sfx = ""

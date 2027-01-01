@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_56s3h"]
+
+[resource]
+script = ExtResource("1_56s3h")
+id = "warmth"
+name_key = "PASSIVE_WARMTH_NAME"
+desc_key = "PASSIVE_WARMTH_DESC"
+kind = 18
+value = 0.3
+duration = 3.0
+radius = 0.0
+limit = 0.0

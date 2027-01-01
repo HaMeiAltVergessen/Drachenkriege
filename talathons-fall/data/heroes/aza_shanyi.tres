@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/cleansing_fire.tres" id="1_ewobr"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_h5rfa"]
 [ext_resource type="Resource" path="res://data/abilities/phoenix_ash.tres" id="3_h5rfa"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_wb4ep"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_sa2u8"]
+[ext_resource type="Resource" path="res://data/passives/warmth.tres" id="5_wb4ep"]
 
 [resource]
 script = ExtResource("4_sa2u8")
@@ -29,6 +30,7 @@ ability = ExtResource("1_ewobr")
 ability_noble = ExtResource("3_wb4ep")
 ability_corrupt = ExtResource("2_h5rfa")
 ability_myth = ExtResource("3_h5rfa")
+passive = ExtResource("5_wb4ep")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0
@@ -43,3 +45,4 @@ min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 300
 recruit_material = 3
+sfx = ""

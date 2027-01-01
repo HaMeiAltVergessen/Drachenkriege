@@ -318,6 +318,11 @@ func _retreat(hero: SimUnit) -> void:
 		_select(null)
 
 
+func _upgrade_hero(u: SimUnit) -> void:
+	if not sim.upgrade_hero(u):
+		_toast_text(tr(_error_key(sim.can_upgrade_hero(u))))
+
+
 func _upgrade(b: SimBuilding) -> void:
 	if not sim.upgrade(b):
 		_toast_text(tr(_error_key(sim.can_upgrade(b))))
@@ -445,10 +450,11 @@ func _build_hud() -> void:
 	# Selection panel (right)
 	_sel_panel = UITheme.panel(Color(0.08, 0.07, 0.11, 0.9), UITheme.ACCENT, 2)
 	_sel_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	_sel_panel.offset_left = -280
+	_sel_panel.offset_left = -330
 	_sel_panel.offset_right = -12
-	_sel_panel.offset_top = -170
-	_sel_panel.offset_bottom = 170
+	_sel_panel.offset_top = -196   # grows both ways from the middle between top bar and cards
+	_sel_panel.offset_bottom = 124
+	_sel_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_sel_panel.visible = false
 	root.add_child(_sel_panel)
 	_hud_blockers.append(_sel_panel)
@@ -611,7 +617,7 @@ func _update_hud() -> void:
 		if c["card"]["kind"] == "hero":
 			var slot: Dictionary = sim.heroes[id]
 			var hp_now: float = slot["unit"].hp if slot["unit"] != null else float(slot["hp"])
-			c["hp"].value = hp_now / maxf(1.0, float(slot["max_hp"]))
+			c["hp"].value = hp_now / maxf(1.0, slot["unit"].max_hp if slot["unit"] != null else float(slot["max_hp"]))
 			var status := ""
 			if slot["gone"]:
 				status = tr("UI_SEALED")
@@ -660,14 +666,22 @@ func _rebuild_selection_panel() -> void:
 			b.pressed.connect(func(): sim.trigger_hero_ability(u.hero_id, idx))
 			b.set_meta("ability", idx)
 			_sel_buttons.add_child(b)
+		var up := UITheme.button("", 17)
+		up.pressed.connect(func(): _upgrade_hero(u))
+		up.set_meta("upgrade", true)
 		if sim.potions > 0:
 			var pb := UITheme.button("", 20, "")
 			pb.pressed.connect(func(): sim.use_potion(u.hero_id))
 			pb.set_meta("potion", true)
 			_sel_buttons.add_child(pb)
-		var r := UITheme.button(tr("UI_RETREAT") % int(floor(sim.hero_cost(u.hero_id) * ws.retreat_refund_ratio)), 20)
+		var r := UITheme.button("", 17)
 		r.pressed.connect(func(): _retreat(u))
-		_sel_buttons.add_child(r)
+		r.set_meta("retreat", true)
+		var row := UITheme.hbox(8)
+		for b in [up, r]:
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(b)
+		_sel_buttons.add_child(row)
 	else:
 		var bl: SimBuilding = _selected
 		_sel_title.text = tr(bl.data.name_key)
@@ -693,8 +707,15 @@ func _update_selection_panel() -> void:
 		_update_enemy_panel(_selected)
 	elif _selected is SimUnit:
 		var u: SimUnit = _selected
-		_sel_info.text = "%s %d / %d\n%s %d   %s %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp),
-			tr("UI_STAT_ATK"), int(u.effective_attack()), tr("UI_STAT_BLOCK"), u.block_capacity]
+		_sel_info.text = "%s %d / %d\n%s %d   %s %d   %s %d / %d" % [tr("UI_STAT_HP"), int(ceil(u.hp)), int(u.max_hp),
+			tr("UI_STAT_ATK"), int(u.effective_attack()), tr("UI_STAT_BLOCK"), u.block_capacity,
+			tr("UI_LEVEL"), u.stage, Progression.STAGE_STATS.size()]
+		if u.stage < Progression.STAGE_STATS.size():
+			var gain := Progression.STAGE_STATS[u.stage] / Progression.STAGE_STATS[u.stage - 1]
+			_sel_info.text += "\n" + tr("UI_NEXT_STAGE") % [int(u.max_hp * gain), int(u.effective_attack() * gain)]
+		var bonus: HeroPassive = (u.data as HeroData).passive
+		if bonus != null and u.stage >= 2:   # first as a promise, then as a fact
+			_sel_info.text += "\n" + (tr("UI_LEVEL") + " 3: %s. %s" if u.passive == null else "%s: %s") % [tr(bonus.name_key), tr(bonus.desc_key)]
 		if u.power_mult > 1.0:
 			_sel_info.text += "\n" + tr("UI_POWER_BONUS") % int(round((u.power_mult - 1.0) * 100.0))
 		if u.rage_bonus() >= 0.01:
@@ -702,7 +723,7 @@ func _update_selection_panel() -> void:
 		if u.overloaded():
 			_sel_info.text += "\n" + tr("UI_OVERLOADED")
 		var slot: Dictionary = sim.heroes[u.hero_id]
-		for b in _sel_buttons.get_children():
+		for b in _sel_buttons.find_children("*", "Button", true, false):
 			if b.has_meta("ability"):
 				var cd: float = slot["ability_cd"][b.get_meta("ability")]
 				b.disabled = not sim.hero_ability_ready(u.hero_id, b.get_meta("ability"))
@@ -713,6 +734,12 @@ func _update_selection_panel() -> void:
 				elif ab.charge_kills > 0:
 					wait = "  (%d / %d)" % [int(slot["charge"]), ab.charge_kills]
 				b.text = tr(ab.name_key) + wait
+			elif b.has_meta("upgrade"):
+				var err := sim.can_upgrade_hero(u)
+				b.disabled = err != MatchSim.DeployError.OK
+				b.text = tr("UI_MAX_LEVEL") if err == MatchSim.DeployError.MAX_LEVEL else tr("UI_UPGRADE") % sim.hero_stage_cost(u)
+			elif b.has_meta("retreat"):
+				b.text = tr("UI_RETREAT") % sim.retreat_refund(u)
 			elif b.has_meta("potion"):
 				b.text = tr("UI_POTION_DRINK") % (sim.potions - sim.potions_used)
 				b.disabled = not sim.can_use_potion(u.hero_id)
@@ -725,7 +752,7 @@ func _update_selection_panel() -> void:
 			extra = "   %s %d" % [tr("UI_STAT_ATK"), int(bl.attack())]
 		_sel_info.text = "%s %d / %d\n%s %d / %d%s" % [tr("UI_STAT_HP"), int(ceil(bl.hp)), int(bl.max_hp),
 			tr("UI_LEVEL"), bl.level, bl.max_level(), extra]
-		for b in _sel_buttons.get_children():
+		for b in _sel_buttons.find_children("*", "Button", true, false):
 			if b.has_meta("tower"):
 				b.disabled = not bl.ability_ready()
 			elif b.has_meta("upgrade"):

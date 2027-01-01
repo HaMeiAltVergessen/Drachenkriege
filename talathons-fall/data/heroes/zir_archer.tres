@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=8 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/volley.tres" id="1_bknki"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_idu62"]
@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/abilities/rain_of_arrows.tres" id="3_idu62"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/lyra_face.png" id="4_1xycn"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_4eghc"]
+[ext_resource type="Resource" path="res://data/passives/head_money.tres" id="5_5ysm3"]
 
 [resource]
 script = ExtResource("5_4eghc")
@@ -30,6 +31,7 @@ ability = ExtResource("1_bknki")
 ability_noble = ExtResource("3_5ysm3")
 ability_corrupt = ExtResource("2_idu62")
 ability_myth = ExtResource("3_idu62")
+passive = ExtResource("5_5ysm3")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0
@@ -44,5 +46,6 @@ min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 250
 recruit_material = 2
+sfx = ""
 token = ExtResource("4_1xycn")
 portrait = ExtResource("4_1xycn")

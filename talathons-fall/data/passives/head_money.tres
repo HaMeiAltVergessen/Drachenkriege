@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_qs1su"]
+
+[resource]
+script = ExtResource("1_qs1su")
+id = "head_money"
+name_key = "PASSIVE_HEAD_MONEY_NAME"
+desc_key = "PASSIVE_HEAD_MONEY_DESC"
+kind = 2
+value = 1.0
+duration = 0.0
+radius = 0.0
+limit = 0.0

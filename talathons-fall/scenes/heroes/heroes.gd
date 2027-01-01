@@ -138,6 +138,8 @@ func _build_detail() -> void:
 		_detail.add_child(_left(UITheme.label(tr("UI_BURN_HINT") % [int(round(h.burn_power * 100.0)), int(round(h.burn_time))], 16, Color(1.0, 0.7, 0.4), true)))
 	for ab in GameState.hero_abilities(h.id):
 		_detail.add_child(_left(UITheme.label("%s — %s" % [tr(ab.name_key), tr(ab.desc_key)], 16, UITheme.TEXT, true)))
+	if h.passive != null:
+		_detail.add_child(_left(UITheme.label(tr("UI_STAGE_BONUS") % [tr(h.passive.name_key), tr(h.passive.desc_key)], 16, Color(1.0, 0.85, 0.45), true)))
 	if GameState.get_transform(h.id) == Enums.TransformState.NONE:
 		var trow := UITheme.hbox(10)
 		for t in [Enums.TransformState.NOBLE, Enums.TransformState.CORRUPT]:

@@ -98,6 +98,8 @@ func start(p_sim: MatchSim) -> void:
 	sim.building_added.connect(_on_building_added)
 	sim.building_removed.connect(_on_building_removed)
 	sim.building_upgraded.connect(_on_building_upgraded)
+	sim.hero_upgraded.connect(_on_hero_upgraded)
+	sim.hit_dodged.connect(_on_dodged)
 	sim.ability_used.connect(_on_ability_used)
 	sim.trait_triggered.connect(_on_trait)
 	sim.boss_phase_changed.connect(_on_boss_phase)
@@ -295,6 +297,19 @@ func _on_building_upgraded(b: SimBuilding) -> void:
 		var art := ArtLookup.building(b.data, b.level)
 		bv.set_level(b.level, b.max_level(), art if art != null else b.level_texture())
 	AudioManager.play_sfx("building_upgrade")
+
+
+func _on_hero_upgraded(u: SimUnit) -> void:
+	var v: UnitVisual = unit_visuals.get(u)
+	if is_instance_valid(v):
+		v.set_stage(u.stage)
+		v.flash(Color(2.0, 1.7, 0.8))
+	AudioManager.play_sfx("building_upgrade")
+
+
+func _on_dodged(u: SimUnit) -> void:
+	if popups and unit_visuals.has(u):
+		numbers.add(unit_visuals[u].position + Vector2(-40, -69), tr("UI_DODGED"), Color(0.75, 0.9, 1.0))
 
 
 func _on_building_removed(b: SimBuilding) -> void:

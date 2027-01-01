@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/dracul.tres" id="1_k0d8y"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_8mn1f"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_wtirh"]
+[ext_resource type="Resource" path="res://data/passives/bloodthirst.tres" id="4_8mn1f"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_24v42"]
 
 [resource]
@@ -27,8 +28,11 @@ redeploy_cooldown = 20.0
 ability = ExtResource("1_k0d8y")
 ability_noble = ExtResource("3_wtirh")
 ability_corrupt = ExtResource("2_8mn1f")
+passive = ExtResource("4_8mn1f")
 blood_rage = 0.6
 splash_radius = 0.0
+burn_power = 0.0
+burn_time = 0.0
 wave_growth = 0.0
 wave_growth_max = 1.0
 overload_waves = 0
@@ -39,3 +43,4 @@ min_return_hp_ratio = 0.0
 recruitable = false
 recruit_gold = 0
 recruit_material = 0
+sfx = ""

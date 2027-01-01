@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_cfl3t"]
+
+[resource]
+script = ExtResource("1_cfl3t")
+id = "white_heat"
+name_key = "PASSIVE_WHITE_HEAT_NAME"
+desc_key = "PASSIVE_WHITE_HEAT_DESC"
+kind = 13
+value = 0.25
+duration = 0.0
+radius = 0.0
+limit = 0.0

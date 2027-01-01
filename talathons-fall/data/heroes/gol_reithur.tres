@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/dread_gaze.tres" id="1_7ugyj"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_4mk5k"]
 [ext_resource type="Resource" path="res://data/abilities/call_of_the_owls.tres" id="3_4mk5k"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_jgmpf"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_ytp21"]
+[ext_resource type="Resource" path="res://data/passives/concussion.tres" id="5_jgmpf"]
 
 [resource]
 script = ExtResource("4_ytp21")
@@ -29,6 +30,7 @@ ability = ExtResource("1_7ugyj")
 ability_noble = ExtResource("3_jgmpf")
 ability_corrupt = ExtResource("2_4mk5k")
 ability_myth = ExtResource("3_4mk5k")
+passive = ExtResource("5_jgmpf")
 blood_rage = 0.3
 splash_radius = 0.0
 burn_power = 0.0
@@ -43,3 +45,4 @@ min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 280
 recruit_material = 2
+sfx = ""

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Balance and economy report for one or more difficulties, all maps played by the bot.
 # Usage: OUT=dir tests/balance_report.sh [easy] [normal] [hard]   (default: all three)
+# ENEMY=hp,attack tries other enemy factors than those of the difficulty.
 # Writes $OUT/balance_<difficulty>.txt and prints losses, star counts and the economy per act.
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-E:/Godot/Godot_v4.4-stable_win64_console.exe}"
@@ -12,7 +13,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 for d in "$@"; do
 	for i in $(seq 0 $((SHARDS - 1))); do
 		while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
-		timeout 300 "$GODOT" --headless --path . res://tests/content_sim_test.tscn -- "--shard=$i/$SHARDS" "--difficulty=$d" </dev/null >"$tmp/$d.$i" 2>&1 &
+		timeout 300 "$GODOT" --headless --path . res://tests/content_sim_test.tscn -- "--shard=$i/$SHARDS" "--difficulty=$d" ${ENEMY:+"--enemy=$ENEMY"} </dev/null >"$tmp/$d.$i" 2>&1 &
 	done
 done
 wait

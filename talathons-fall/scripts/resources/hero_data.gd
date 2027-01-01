@@ -34,6 +34,8 @@ extends Resource
 @export var ability_corrupt: AbilityData
 ## Own ability of a hero the ritual has raised to a myth (real myths have none).
 @export var ability_myth: AbilityData
+## Bonus on stage 3, bought in the match.
+@export var passive: HeroPassive
 
 @export_group("Growth")
 ## Fire blood: +attack at 0 HP, growing with the missing HP (0.8 = up to +80 %).

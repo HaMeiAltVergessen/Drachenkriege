@@ -56,6 +56,9 @@ func _run() -> void:
 	_test_clock()
 	_test_line_ahead()
 	_test_unit_lists()
+	_test_hero_stages()
+	_test_stage_bonuses()
+	_test_yskaria()
 	for s in _sims:
 		s.dispose()
 
@@ -1509,3 +1512,248 @@ func _test_unit_lists() -> void:
 	expect_eq(s.alive_enemies().size(), 2, "the next one knows the newcomer")
 	s._remove(a, "died")
 	expect_eq(s.alive_enemies().size(), 1, "and who is gone")
+
+
+# --- stages of the heroes ---------------------------------------------------
+func _test_hero_stages() -> void:
+	var s := _open_match([_hero("w", Enums.Placement.PATH, 2, 100, 1000)])
+	var u := s.deploy_hero("w", Vector2i(5, 2))
+	u.hp = 500.0
+	var heard := []
+	s.hero_upgraded.connect(func(x): heard.append(x.stage))
+	expect_eq(s.hero_stage_cost(u), 8, "stage 2 costs 80 % of the deploy cost")
+	s.resource = 7.0
+	expect_eq(s.can_upgrade_hero(u), MatchSim.DeployError.COST, "too expensive")
+	expect(not s.upgrade_hero(u) and u.stage == 1, "nothing happens without the resource")
+	s.resource = 50.0
+	expect(s.upgrade_hero(u), "stage 2")
+	expect(is_equal_approx(u.max_hp, 1200.0) and is_equal_approx(u.attack, 120.0), "+20 %")
+	expect(is_equal_approx(u.hp, 600.0), "HP ratio kept")
+	expect_eq(s.resource_int(), 42, "paid")
+	expect_eq(s.hero_stage_cost(u), 12, "stage 3 costs 120 %")
+	expect(s.upgrade_hero(u), "stage 3")
+	expect(is_equal_approx(u.max_hp, 1400.0) and is_equal_approx(u.attack, 140.0) and is_equal_approx(u.hp, 700.0), "+40 %")
+	expect_eq(s.can_upgrade_hero(u), MatchSim.DeployError.MAX_LEVEL, "three stages")
+	expect_eq(heard, [2, 3], "reported")
+	expect_eq(int(s.result()["hero_hp"]["w"]), 500, "the bought HP stays in the match")
+	s.resource = 0.0
+	expect_eq(s.retreat(u), int(floor((10 + 8 + 12) * s.ws.retreat_refund_ratio)), "refund of everything paid")
+	expect_eq(int(s.heroes["w"]["hp"]), 500, "back to the HP without stages")
+	s.heroes["w"]["cooldown_left"] = 0.0
+	s.resource = 99.0
+	u = s.deploy_hero("w", Vector2i(5, 2))
+	expect(u.stage == 1 and is_equal_approx(u.max_hp, 1000.0) and u.stage_paid == 0, "a retreat costs the stages")
+	s.upgrade_hero(u)
+	s._hit(null, u, 99999.0)
+	expect_eq(int(s.heroes["w"]["hp"]), 0, "the fallen stay fallen")
+	expect_eq(s.can_upgrade_hero(u), MatchSim.DeployError.UNKNOWN, "no stages for the dead")
+
+
+# A real hero on the field with this stage, and the match around it.
+func _staged(id: String, stage: int, others: Array = []) -> Array:
+	var h := ContentDB.get_hero(id)
+	var st := Progression.hero_stats(h, 1, Enums.TransformState.NONE, {})
+	var s := _open_match([{ "id": id, "data": h, "stats": st, "hp": st["max_hp"], "abilities": [h.ability] }] + others)
+	var u := s.deploy_hero(id, Vector2i(5, 2) if h.placement == Enums.Placement.PATH else Vector2i(5, 1))
+	while u.stage < stage:
+		s.resource = 99.0
+		s.upgrade_hero(u)
+	s.resource = 20.0
+	return [s, u]
+
+
+func _dummy(s: MatchSim, at := Vector2(5, 2), hp := 100000, threat := 1.0, atk := 0) -> SimUnit:
+	var d := _unit(Enums.TargetClass.MELEE, hp, atk, 0.0)
+	d.threat = threat
+	var e := s.spawn_enemy(d)
+	e.progress = at.x
+	e.pos = at
+	return e
+
+
+# Runs the same probe on stage 2 and 3: probe(sim, hero) -> number.
+func _both(id: String, probe: Callable, others: Array = []) -> Array:
+	var out := []
+	for stage in [2, 3]:
+		var m := _staged(id, stage, others)
+		out.append(probe.call(m[0], m[1]))
+	return out
+
+
+func _ratio(got: Array, want2: float, want3: float, what: String) -> void:
+	expect(absf(got[0] - want2) < 0.001 and absf(got[1] - want3) < 0.001, "%s: got %s, wanted %s / %s" % [what, str(got), want2, want3])
+
+
+func _test_stage_bonuses() -> void:
+	# every hero carries a bonus, every kind is used
+	var kinds := {}
+	for h in ContentDB.heroes.values():
+		expect(h.passive != null, "%s has a stage bonus" % h.id)
+		if h.passive != null:
+			kinds[h.passive.kind] = true
+	expect_eq(kinds.size(), Enums.PassiveKind.size(), "every kind of bonus has a hero")
+	for pair in [["zir_etrusial", "aza_etrusial"], ["zir_liliana", "aza_liliana"]]:
+		expect_eq(ContentDB.get_hero(pair[0]).passive, ContentDB.get_hero(pair[1]).passive, "one person, one bonus")
+
+	for id in ["zir_mender", "zir_myth"]:   # fire
+		var share := 0.12 if id == "zir_mender" else 0.2
+		_ratio(_both(id, func(s, u):
+			var e := _dummy(s)
+			s._hit(u, e, 100.0)
+			return e.burn_dps if e.burn_left > 2.9 else 0.0), 0.0, 100.0 * share, "burn of " + id)
+	_ratio(_both("zir_warden", func(_s, u): return u.block_capacity), 3, 4, "Thorgrimm holds one more")
+	_ratio(_both("zir_archer", func(s, u):
+		var e := _dummy(s, Vector2(5, 2), 10)
+		s._hit(u, e, 500.0)
+		return s.resource - 20.0), 2, 3, "Kessa's head money")   # bounty 2
+	# Egon: melee hits only, about one in five
+	for stage in [2, 3]:
+		var m := _staged("zir_bladesinger", stage)
+		var s: MatchSim = m[0]
+		var melee := _dummy(s)
+		var shooter := s.spawn_enemy(_unit(Enums.TargetClass.RANGED, 100, 0, 0.0, 3.0, true))
+		var missed := [0]
+		s.hit_dodged.connect(func(_u): missed[0] += 1)
+		for i in 1000:
+			m[1].hp = m[1].max_hp
+			s._hit(melee, m[1], 50.0)
+		var near: int = missed[0]
+		for i in 200:
+			m[1].hp = m[1].max_hp
+			s._hit(shooter, m[1], 50.0)
+		expect(near == 0 if stage == 2 else near > 150 and near < 250, "Egon dodges a fifth (stage %d: %d of 1000)" % [stage, near])
+		expect_eq(missed[0], near, "but no shots")
+	var wounded := func(ratio: float): return func(s, u):
+		var e := _dummy(s)
+		var full: float = s._hit(u, e, 100.0)
+		e.hp = e.max_hp * ratio
+		return s._hit(u, e, 100.0) / full
+	_ratio(_both("zir_etrusial", wounded.call(0.25)), 1.0, 1.5, "Etrusial executes")
+	_ratio(_both("zir_etrusial", wounded.call(0.35)), 1.0, 1.0, "but only the nearly dead")
+	_ratio(_both("zir_liliana", func(_s, u):
+		u.waves_on_field = 7
+		var at7: bool = u.overloaded()
+		u.waves_on_field = 8
+		return 7.0 if at7 else (8.0 if u.overloaded() else 0.0)), 7, 8, "Liliana overloads later")
+	_ratio(_both("gol_illya", func(s, u):
+		u.hp = u.max_hp * 0.5
+		s._hit(u, _dummy(s, Vector2(5, 2), 10), 500.0)
+		return u.hp_ratio()), 0.5, 0.55, "Illya's bloodthirst")
+	_ratio(_both("gol_grom", func(s, u):
+		var near: SimUnit = s.deploy_hero("ally", Vector2i(5, 1))
+		var base: float = near.effective_attack()
+		var own: float = u.effective_attack()
+		s._tick_passives()
+		expect(is_equal_approx(u.effective_attack(), own), "a chieftain does not lead himself")
+		var led: float = near.effective_attack() / base
+		near.pos = Vector2(9, 1)
+		s._tick_passives()
+		expect(is_equal_approx(near.effective_attack(), base), "only next to him")
+		near.pos = Vector2(5, 1)
+		s._tick_passives()
+		s.retreat(u)
+		s._tick_passives()
+		expect(is_equal_approx(near.effective_attack(), base), "gone with him")
+		return led, [_hero("ally", Enums.Placement.EDGE, 0)]), 1.0, 1.15, "Grom leads")
+	for kills in [1, 30]:
+		_ratio(_both("gol_fala", func(s, u):
+			var base: float = u.effective_attack()
+			for i in kills:
+				s._hit(u, _dummy(s, Vector2(5, 2), 10), 500.0)
+			return u.effective_attack() / base), 1.0, 1.03 if kills == 1 else 1.45, "Grimm's hunger after %d" % kills)
+	for threat in [1.0, 2.0]:
+		_ratio(_both("gol_iskor", func(s, u): return s._hit(u, _dummy(s, Vector2(5, 2), 100000, threat), 100.0) / 100.0),
+			1.0, 1.3 if threat >= 2.0 else 1.0, "Iskor hunts elites (threat %.0f)" % threat)
+	_ratio(_both("gol_iskor", func(s, u):
+		return s._hit(u, s.spawn_enemy(_boss([] as Array[BossPhase], 100000)), 100.0) / 100.0), 1.0, 1.3, "and bosses")
+	_ratio(_both("gol_reithur", func(s, u):
+		var e := _dummy(s)
+		var stuns := 0
+		for i in 10:
+			u.cooldown = 0.0
+			e.stun_left = 0.0
+			s._tick_units(0.01)
+			stuns += 1 if e.stun_left > 0.9 else 0
+		return stuns), 0, 2, "Reithur stuns with every fifth blow")
+	_ratio(_both("gol_arnora", func(s, _u):
+		var e: SimUnit = s.spawn_enemy(_unit(Enums.TargetClass.MELEE, 100000, 0, 1.0))
+		e.progress = 4.0
+		e.pos = Vector2(4, 2)
+		s._tick_passives()
+		s._move(e, 0.1)
+		var near: float = (e.progress - 4.0) / 0.1
+		e.progress = 9.0
+		e.pos = Vector2(9, 2)
+		s._move(e, 0.1)
+		expect(absf(e.progress - 9.1) < 0.001, "only near her")
+		return near), 1.0, 0.85, "Arnora's icy air")
+	_ratio(_both("gol_thora", func(s, u):
+		var ally: SimUnit = s.deploy_hero("ally", Vector2i(5, 2))
+		var base: float = ally.effective_attack()
+		ally.hp = 500.0
+		s._heal(u, ally, 10.0)
+		var up: float = ally.effective_attack() / base
+		u.stun_left = 99.0
+		_run_for(s, 3.2)
+		expect(is_equal_approx(ally.effective_attack(), base), "for three seconds")
+		return up, [_hero("ally", Enums.Placement.PATH)]), 1.0, 1.15, "Thora's blood of the ancestors")
+	_ratio(_both("aza_ardavan", func(s, u):
+		var e := _dummy(s)
+		var cold: float = s._hit(u, e, 100.0)   # this blow sets it on fire
+		return s._hit(u, e, 100.0) / cold), 1.0, 1.25, "Ardavan against the burning")
+	var reach: float = ContentDB.get_hero("aza_azagor").splash_radius
+	_ratio(_both("aza_azagor", func(s, u):
+		_dummy(s, Vector2(6, 2))
+		var far := _dummy(s, Vector2(6.0 - reach * 1.3, 2))
+		var target := Targeting.defender_target(u, s.alive_enemies(), s.rules)
+		var other: SimUnit = far if target != far else s.alive_enemies()[0]
+		u.cooldown = 0.0
+		s._tick_units(0.01)
+		return 1.0 if other.hp < other.max_hp else 0.0), 0.0, 1.0, "Azagor's wider blast")
+	_ratio(_both("aza_nadarin", func(s, u):
+		var e := _dummy(s)
+		var dealt := []
+		for i in 4:
+			var before: float = e.hp
+			u.cooldown = 0.0
+			s._tick_units(0.01)
+			dealt.append(before - e.hp)
+		return dealt[3] / dealt[0]), 1.0, 2.0, "Nadarin's fourth throw")
+	for ratio in [0.3, 0.9]:
+		_ratio(_both("aza_kevthar", func(s, u):
+			_dummy(s)
+			u.hp = u.max_hp * ratio
+			u.cooldown = 0.0
+			s._tick_units(0.01)
+			return u.attack_interval / u.cooldown), 1.0, 1.4 if ratio < 0.4 else 1.0, "Kevthar's last oath at %.0f %%" % (ratio * 100.0))
+		_ratio(_both("aza_ibraham", func(s, u):
+			var e := _dummy(s)
+			u.hp = u.max_hp * ratio
+			return s._hit(e, u, 200.0) / Targeting.damage(200.0, u.defense)), 1.0, 0.7 if ratio < 0.5 else 1.0, "Ibraham is tough at %.0f %%" % (ratio * 100.0))
+	_ratio(_both("aza_shanyi", func(s, u):
+		var ally: SimUnit = s.deploy_hero("ally", Vector2i(5, 2))
+		ally.hp = 100.0
+		u.stun_left = 99.0
+		s._heal(u, ally, 100.0)
+		_run_for(s, 5.0)
+		return (ally.hp - 100.0) / 100.0, [_hero("ally", Enums.Placement.PATH)]), 1.0, 1.3, "Shanyi's warmth")
+
+
+# The priestess fights on the path now; her flame heals as much as it did from the edge.
+func _test_yskaria() -> void:
+	var m := _staged("zir_mender", 1, [_hero("ally", Enums.Placement.EDGE, 0)])
+	var s: MatchSim = m[0]
+	var u: SimUnit = m[1]
+	expect(u != null and not u.heals and u.block_capacity == 2, "on the path, holds two")
+	var foes := [_dummy(s), _dummy(s), _dummy(s, Vector2(5.4, 2))]
+	s._assign_blocks()
+	expect_eq(u.blocking.size(), 2, "two are held")
+	u.cooldown = 0.0
+	s._tick_units(0.01)
+	expect(foes.all(func(e): return e.hp < e.max_hp), "wide blows hit the neighbours too")
+	var ally := s.deploy_hero("ally", Vector2i(5, 1))
+	ally.hp = 100.0
+	s.heroes["zir_mender"]["ability_cd"][0] = 0.0
+	expect(s.trigger_hero_ability("zir_mender"), "mending flame")
+	expect(absf(ally.hp - 100.0 - 70.0 * 2.5) < 2.0, "heals as before (%.0f)" % (ally.hp - 100.0))
+	expect(absf(95.0 * ContentDB.get_hero("zir_mender").ability_myth.power - 70.0 * 4.0) < 2.0, "and so does the lantern")

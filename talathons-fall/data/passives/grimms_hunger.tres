@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_k7lxx"]
+
+[resource]
+script = ExtResource("1_k7lxx")
+id = "grimms_hunger"
+name_key = "PASSIVE_GRIMMS_HUNGER_NAME"
+desc_key = "PASSIVE_GRIMMS_HUNGER_DESC"
+kind = 8
+value = 0.03
+duration = 0.0
+radius = 0.0
+limit = 0.45

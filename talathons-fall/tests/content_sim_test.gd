@@ -15,6 +15,7 @@ var _built := {}
 var _idle := {}
 ## "--difficulty=easy|hard" (default normal). Only on normal a loss of the first maps fails.
 var _difficulty: int = Enums.Difficulty.NORMAL
+var _enemy := PackedFloat64Array()
 
 
 func _run() -> void:
@@ -22,6 +23,8 @@ func _run() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--difficulty="):
 			_difficulty = { "easy": Enums.Difficulty.EASY, "hard": Enums.Difficulty.HARD }.get(a.trim_prefix("--difficulty="), Enums.Difficulty.NORMAL)
+		elif a.begins_with("--enemy="):   # "--enemy=1.4,1.3": other enemy HP and attack (while balancing)
+			_enemy = a.trim_prefix("--enemy=").split_floats(",")
 	_economy_costs()
 	if "--probes" in OS.get_cmdline_user_args():
 		_roster_probes()
@@ -170,6 +173,9 @@ func _play(ws: WaveSet, only := "", level_override := 0) -> Dictionary:
 	sim.auto_tower_abilities = true
 	sim.enemy_hp_mult = ContentDB.economy.hp_mult(_difficulty)
 	sim.enemy_attack_mult = ContentDB.economy.attack_mult(_difficulty)
+	if _enemy.size() == 2:
+		sim.enemy_hp_mult = _enemy[0]
+		sim.enemy_attack_mult = _enemy[1]
 	var leaked := {}
 	sim.unit_removed.connect(func(u, why):
 		if why == "leaked":
@@ -219,6 +225,14 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 	# Blockers first (path heroes), then edge heroes; buildings only once all heroes stand.
 	var order: Array = sim.heroes.keys()
 	order.sort_custom(func(a, b): return sim.heroes[a]["data"].placement < sim.heroes[b]["data"].placement)
+	if _air_route(ws) != null:
+		# like a player: two blockers, then somebody who can hit flyers, then the rest
+		for id in order:
+			var h: HeroData = sim.heroes[id]["data"]
+			if h.placement == Enums.Placement.EDGE and not h.heals:
+				order.erase(id)
+				order.insert(mini(2, order.size()), id)
+				break
 	var waiting := false
 	for id in order:
 		var h: HeroData = sim.heroes[id]["data"]
@@ -270,6 +284,19 @@ func _bot(sim: MatchSim, ws: WaveSet, builds: Array) -> void:
 	for b in sim.buildings:
 		if b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.OK:
 			sim.upgrade(b)
+	# then the heroes, once every slot is built on and no tower waits for its upgrade, barracks last
+	var saving_for := func(b): return b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.COST
+	var free_slot := func(c): return sim.building_at(c) == null and int(_built.get(c, 0)) < 2
+	if ws.layout.build_slots.any(free_slot) or sim.buildings.any(saving_for):
+		return
+	for id in order:
+		var u: SimUnit = sim.heroes[id]["unit"]
+		if u == null or u.overloaded():
+			continue
+		if sim.can_upgrade_hero(u) == MatchSim.DeployError.OK:
+			sim.upgrade_hero(u)
+		elif sim.can_upgrade_hero(u) == MatchSim.DeployError.COST:
+			return
 	for b in sim.buildings:
 		if not b.is_tower and sim.can_upgrade(b) == MatchSim.DeployError.OK:
 			sim.upgrade(b)
@@ -323,7 +350,7 @@ func _block_score(l: MapLayout, c: Vector2i, open: Array[MapPath]) -> int:
 # A shooter without a target for a while, although the line is fighting elsewhere.
 func _idle_too_long(sim: MatchSim, id: String) -> bool:
 	var u: SimUnit = sim.heroes[id]["unit"]
-	if u.holds_line or sim.phase != MatchSim.Phase.RUNNING:
+	if u.holds_line or u.stage > 1 or sim.phase != MatchSim.Phase.RUNNING:
 		return false
 	var busy := Targeting.heal_target(u, sim.alive_defenders()) != null if u.heals \
 		else Targeting.defender_target(u, sim.alive_enemies(), sim.rules) != null

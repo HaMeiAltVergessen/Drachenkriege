@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_wcfex"]
+
+[resource]
+script = ExtResource("1_wcfex")
+id = "world_blaze"
+name_key = "PASSIVE_WORLD_BLAZE_NAME"
+desc_key = "PASSIVE_WORLD_BLAZE_DESC"
+kind = 14
+value = 0.4
+duration = 0.0
+radius = 0.0
+limit = 0.0

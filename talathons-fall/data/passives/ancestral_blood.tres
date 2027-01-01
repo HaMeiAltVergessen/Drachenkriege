@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_0ayu6"]
+
+[resource]
+script = ExtResource("1_0ayu6")
+id = "ancestral_blood"
+name_key = "PASSIVE_ANCESTRAL_BLOOD_NAME"
+desc_key = "PASSIVE_ANCESTRAL_BLOOD_DESC"
+kind = 12
+value = 0.15
+duration = 3.0
+radius = 0.0
+limit = 0.0

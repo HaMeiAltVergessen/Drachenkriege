@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_06b8y"]
+
+[resource]
+script = ExtResource("1_06b8y")
+id = "one_more"
+name_key = "PASSIVE_ONE_MORE_NAME"
+desc_key = "PASSIVE_ONE_MORE_DESC"
+kind = 1
+value = 1.0
+duration = 0.0
+radius = 0.0
+limit = 0.0

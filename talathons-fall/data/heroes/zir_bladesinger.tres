@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=8 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/blade_dance.tres" id="1_ike7t"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_3f48f"]
@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_i0j27"]
 [ext_resource type="Texture2D" path="res://assets/units/heroes/kaelen_face.png" id="4_44cyn"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="5_40ryf"]
+[ext_resource type="Resource" path="res://data/passives/dance_step.tres" id="5_i0j27"]
 
 [resource]
 script = ExtResource("5_40ryf")
@@ -30,6 +31,7 @@ ability = ExtResource("1_ike7t")
 ability_noble = ExtResource("3_i0j27")
 ability_corrupt = ExtResource("2_3f48f")
 ability_myth = ExtResource("3_3f48f")
+passive = ExtResource("5_i0j27")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0
@@ -44,5 +46,6 @@ min_return_hp_ratio = 0.0
 recruitable = false
 recruit_gold = 0
 recruit_material = 0
+sfx = ""
 token = ExtResource("4_44cyn")
 portrait = ExtResource("4_44cyn")

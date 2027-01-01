@@ -32,7 +32,7 @@ const MEMORIES := ["zir_boss_egon", "zir_boss_thorgrimm", "gol_boss_grom", "gol_
 const MYTH_ABILITIES := {
 	"royal_discipline": [["zir_warden"], K.STUN, 0.0, 3.0, 28.0, { "duration": 4.0 }],
 	"rain_of_arrows": [["zir_archer"], K.STRIKE, 3.0, 3.5, 24.0, {}],
-	"lantern_light": [["zir_mender"], K.HEAL, 4.0, 4.5, 28.0, {}],
+	"lantern_light": [["zir_mender"], K.HEAL, 2.95, 4.5, 28.0, {}],
 	"last_dance": [["zir_bladesinger"], K.FORM, 0.6, 1.4, 32.0, { "duration": 10.0, "lifesteal": 0.2 }],
 	"what_sleeps_within": [["zir_etrusial", "aza_etrusial"], K.FORM, 0.9, 1.5, 0.0, { "duration": 10.0, "lifesteal": 0.2, "charge_kills": 14 }],
 	"every_branch": [["zir_liliana", "aza_liliana"], K.STRIKE, 4.0, 4.0, 34.0, { "self_cost": 0.25 }],

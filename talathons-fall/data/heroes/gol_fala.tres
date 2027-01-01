@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/grimm_wakes.tres" id="1_jrgtb"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_3k324"]
 [ext_resource type="Resource" path="res://data/abilities/grimm_laughs.tres" id="3_3k324"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_wba81"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_n1t3x"]
+[ext_resource type="Resource" path="res://data/passives/grimms_hunger.tres" id="5_wba81"]
 
 [resource]
 script = ExtResource("4_n1t3x")
@@ -29,6 +30,7 @@ ability = ExtResource("1_jrgtb")
 ability_noble = ExtResource("3_wba81")
 ability_corrupt = ExtResource("2_3k324")
 ability_myth = ExtResource("3_3k324")
+passive = ExtResource("5_wba81")
 blood_rage = 0.6
 splash_radius = 0.0
 burn_power = 0.0
@@ -43,3 +45,4 @@ min_return_hp_ratio = 0.0
 recruitable = false
 recruit_gold = 0
 recruit_material = 0
+sfx = ""

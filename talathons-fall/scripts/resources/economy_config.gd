@@ -50,7 +50,7 @@ extends Resource
 
 @export_group("Difficulty")
 ## Per Enums.Difficulty (Easy, Normal, Hard): enemy HP / attack and reward multipliers.
-@export var enemy_hp_mult: Array[float] = [0.7, 1.0, 1.35]
+@export var enemy_hp_mult: Array[float] = [0.7, 1.0, 1.7]
 @export var enemy_attack_mult: Array[float] = [0.75, 1.0, 1.25]
 @export var reward_mult: Array[float] = [1.0, 1.0, 1.25]
 

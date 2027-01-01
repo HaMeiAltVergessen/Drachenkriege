@@ -65,6 +65,7 @@ Systeme wurden von dort kopiert und angepasst (siehe „Übernahme aus Eldmyrdur
 | Zielregel-Matrix | 5 Gegnerklassen: Nahkampf, Fernkampf/Artillerie, Flieger, Attentäter, **Belagerer** (greift Gebäude an) |
 | Kasernen | **Eine Kaserne je Truppentyp**, Sammelpunkt **fix** am nächsten Pfad-Feld |
 | Turmfähigkeit | Manuell, Einstellung „automatisch auslösen" |
+| Heldenstufen im Match | ✅ Drei Stufen wie bei Türmen, Stufe 3 mit eigenem passivem Bonus (`FACTIONS.md`). Rückzug kostet die Stufen |
 | Gebäude-Upgrades | Türme **und** Kasernen im Match aufwerten (3 Stufen, Werte je Stufe als Daten: `TowerLevel`, `BarracksLevel`) |
 | Blocken | **Stau hinter Helden**: an einem lebenden Helden kommt niemand vorbei; Truppen/Beschwörungen lassen Überzählige vorbei (`holds_line`), Flieger ignorieren Blocken |
 | Währungen | **Gold + Material je Fraktion + Energie** (Veredelung/Verderbnis). Zirael-Material: **Ziraels Zorn** |
@@ -264,6 +265,8 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
   - [x] 🤖 **Feld komplett bebildert:** sechs Helden, Harkim, der Prinz, Sahir, Azagor und Kevthar als Bosse, Knochenfürst und Hauptmann, drei Alar, Erweckte in drei Gestalten, alle übrigen Gegner, beide Feuergeister, Truppen, vier Gebäude in drei Stufen und neue Kacheln `azar_iso`. Damit sind alle drei Feldzüge auf dem Feld bebildert (Test `_field_art`).
   - [x] 🤖 **Harkim als Drache:** In Phase 2 wechselt sein Bild (`hrk_harkim_form.png`), Test in `scene_harness`.
 - [ ] 🤝 **14.9 Welle 5:** Karten von Gol'dagath und Azar im Stil der Zirael-Karte (🧑, danach 🤖 Orte für Akt 2 und 3), Gegenstände, Wappen, App-Symbol.
+
+- [x] 🤝 **Zwischenschritt 0.15, Heldenstufen:** Yskaria kämpft jetzt im Nahkampf, alle Helden haben drei Stufen im Match und einen Bonus auf Stufe 3. Schwer ist angeglichen. 🧑 Anspielen: Sind die Boni spürbar, lohnt Aufwerten gegen Türme?
 
 **Danach, vor dem Release: Schicksalsschlacht** ✅ — vierte, extrem schwere Schwierigkeit für jeden Feldzug, der auf Schwer geschafft ist.
 Vorher eine kurze Fragenrunde. Sie rechnet mit aufgestiegenen Helden (M13).

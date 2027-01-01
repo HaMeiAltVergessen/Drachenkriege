@@ -65,6 +65,7 @@ gleichem Universum: `E:\Fork\Eldmyrdur\eldmyrdur` (Systeme werden kopiert und an
 - Schwierigkeit einer Karte: zuerst `WaveSet.enemy_strength` (HP und Angriff je Gegner). Mehr Gegner bringen auch mehr Beute und helfen dem Spieler oft sogar.
 - Feuerblut (`blood_rage`) und Formen (`AbilityKind.FORM`, Laden über `charge_kills`) gelten nur für die Spielerseite.
 - Feuergeister (Azar): `WaveSet.spirit_melee/_ranged` gesetzt = eigene Gefallene kämpfen kurz weiter (`MatchSim._leave_spirit`). Brand der Spielerseite: `burn_power`/`burn_time` an Held, Turm und Fähigkeit.
+- Heldenstufen im Match: `MatchSim.upgrade_hero`, Werte für alle in `Progression.STAGE_*`, Bonus auf Stufe 3 als `HeroPassive` (`data/passives/`, Tabelle `tools/gen_passives.gd`). `SimUnit.passive` ist nur auf Stufe 3 gesetzt. LP verlassen das Feld immer über `_base_hp`.
 - Gäste mitten im Match: `WaveData.guests_arrive` (mit `event_dialog`), `WaveSet.secret_arrival` verbirgt ihre Karte bis dahin.
 - Die Alar (`hrk_alar_*`) stehen im Roster unter `summons` und kommen nur über `guards` im Karten-Datensatz.
 - Boss-Varianten für andere Karten teilen sich die Texte (`texts_of`) und damit den Bestiarium-Eintrag.
@@ -81,8 +82,9 @@ REPORT=bericht.txt bash tests/run_tests.sh   # zusätzlich Balance-Bericht speic
 Suiten: `match_test` (Kampfregeln), `meta_test` (Ökonomie/Progression), `save_test`, `content_loc_test`, `campaign_test` (Layouts, Wellen-Generator, Kampagnen-Verdrahtung), `content_sim_test` (Probelauf jeder Karte + Roster-Probe = Balance-Bericht),
 `endgame_test` (geteilte Wirtschaft, Endloswellen, Segen, Ritual), `rift_sim_test` (Bot in der Schwellenwelt, `-- --team=0 --steps=0,1,2 --seeds=3`),
 `story_test` (Epilog, Chronik, Musik- und Bild-Suche), `validator_test` (Editor-Validierung), `scene_harness` (jede Szene instanziiert), `loc_test.gd` (Script-Modus).
-Balance auf drei Schwierigkeiten mit Ökonomie je Akt: `OUT=<ordner> bash tests/balance_report.sh [easy] [normal] [hard]` (etwa 80 s).
-Tester-Builds: Presets `Windows Demo`, `Windows Vollversion`, `Android Demo`, `Android Vollversion` (`--export-debug "<Preset>" <Pfad>`), Merkmale `demo_version` / `full_version`.
+`ENEMY=1.5,1.25 bash tests/balance_report.sh hard` probiert andere Gegnerwerte (LP, Angriff), ohne Daten zu ändern.
+Balance auf drei Schwierigkeiten mit Ökonomie je Akt: `OUT=<ordner> bash tests/balance_report.sh [easy] [normal] [hard]` (etwa 4 Minuten).
+Tester-Builds (immer nacheinander bauen, Godot teilt sich Temp-Dateien): Presets `Windows Demo`, `Windows Vollversion`, `Android Demo`, `Android Vollversion` (`--export-debug "<Preset>" <Pfad>`), Merkmale `demo_version` / `full_version`.
 Jede neue Mechanik bekommt einen Headless-Test. Tests schreiben nie in den echten Spielstand.
 
 Nach neuen/umbenannten Assets einmal `--headless --import` laufen lassen. Platzhalter-Content neu erzeugen:

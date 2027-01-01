@@ -10,6 +10,10 @@ const TRANSFORM_BONUS := 0.30
 const ASCEND_STATS := 1.20
 const ASCEND_POWER := 1.25
 const ASCEND_COOLDOWN := 0.85
+## Stages bought in the match, the same for every hero: HP and attack per stage, and the price
+## of stage 2 and 3 as a share of the deploy cost. Stage 3 adds HeroData.passive.
+const STAGE_STATS: Array[float] = [1.0, 1.2, 1.4]
+const STAGE_COST: Array[float] = [0.8, 1.2]
 
 
 # base: { hp, attack, defense }. Returns the same keys, scaled.

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HeroPassive" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/hero_passive.gd" id="1_ws6mr"]
+
+[resource]
+script = ExtResource("1_ws6mr")
+id = "flame_blades"
+name_key = "PASSIVE_FLAME_BLADES_NAME"
+desc_key = "PASSIVE_FLAME_BLADES_DESC"
+kind = 0
+value = 0.12
+duration = 3.0
+radius = 0.0
+limit = 0.0

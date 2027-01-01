@@ -19,6 +19,35 @@ Texte werden ersetzt** (in `localization/text.csv`). 💡 = Vorschlag von Claude
 
 ---
 
+## Heldenstufen im Match ✅
+Jeder Held auf dem Feld lässt sich wie ein Turm zweimal aufwerten: Stufe 2 gibt 20 % mehr LP und Angriff (80 % der Aufstellkosten), Stufe 3 40 % (120 %) und den Bonus.
+Ein Rückzug kostet die Stufen. Zahlen in `tools/gen_passives.gd`, entschieden am 01.01.2027.
+
+| Held | Bonus auf Stufe 3 |
+|---|---|
+| Yskaria | **Flammenklingen:** Hiebe setzen leicht in Brand |
+| Thorgrimm | **Ein Gegner mehr:** Block 4 |
+| Kessa | **Kopfgeld:** 1 Ressource extra je getötetem Gegner |
+| Egon | **Tanzschritt:** weicht 20 % der Nahkampftreffer aus |
+| Etrusial | **Henker:** +50 % Schaden gegen Gegner unter 30 % Leben |
+| Liliana | **Beherrschung:** überlädt erst nach 8 Wellen |
+| Lorin | **Glut des Drachen:** Hiebe setzen in Brand |
+| Illya | **Blutdurst:** jeder getötete Gegner heilt sie um 5 % |
+| Grom | **Häuptling:** Verbündete auf Nachbarfeldern +15 % Angriff |
+| Fala | **Grimms Hunger:** +3 % Angriff je getötetem Gegner, bis 45 % |
+| Iskor | **Großwildjäger:** +30 % Schaden gegen Bosse und Elite |
+| Reithur | **Erschütterung:** jeder fünfte Hieb betäubt 1 s |
+| Arnora | **Eisige Luft:** Gegner in der Nähe 15 % langsamer |
+| Thora | **Blut der Ahnen:** Geheilte 3 s lang +15 % Angriff |
+| Ardavan | **Weiße Glut:** +25 % Schaden gegen brennende Gegner |
+| Azagor | **Weltenbrand:** Fläche +40 % |
+| Nadarin | **Wunder Punkt:** jeder vierte Wurf doppelt |
+| Kevthar | **Letzter Schwur:** unter 40 % Leben 40 % schneller |
+| Ibraham | **Zäher Hund:** unter 50 % Leben 30 % weniger Schaden |
+| Shanyi | **Wärme:** Heilung wirkt 3 s nach, zusammen +30 % |
+
+---
+
 ## Zirael (erster Feldzug, Demo)
 **Farbe:** Gold `#DB9E47` · **Material:** *Ziraels Zorn* (`mat_zireal`; 💡 Splitter geweihter Waffen bzw.
 Runen Ascharams) · **Starter:** `zir_warden`
@@ -29,7 +58,7 @@ Runen Ascharams) · **Starter:** `zir_warden`
 |---|---|---|---|---|---|
 | `zir_warden` | **Thorgrimm** | Champion | Nahkampf, Block 3 / Pfad | Schildstoß (Betäubung) — Akademie-Schildkämpfer | Starter, kehrt nie unter 30 % LP zurück |
 | `zir_archer` | 💡 **Kessa**, Söldnerschützin aus dem Feldlager | Champion | Fernkampf / Rand | Salve (Fläche) | Anwerben |
-| `zir_mender` | **Yskaria** (Priesterin des Lichts) | Champion | Support (Heilung) / Rand | Heilende Flamme (Gold mit rotem Rand) | Anwerben 💡 oder Story |
+| `zir_mender` | **Yskaria** (Priesterin des Lichts) | Champion | ✅ Nahkampf, Block 2, breite Hiebe / Pfad | Heilende Flamme (Gold mit rotem Rand) | Anwerben 💡 oder Story |
 | `zir_etrusial` | **Etrusial** — der schwarze Schwertkämpfer, Myrkurs versiegelte Waffe | Legende | Nahkampf, Block 1 / Pfad | ✅ **Seelenklinge**: ein sehr harter Treffer, heilt ihn um einen Teil des Schadens | Story: Gast in den Rückblenden, fest nach `zir_a1_05`. Geht bei Finsternis verloren (Boss) |
 | `zir_bladesinger` | **Egon Lund** — Sohn des Klingenmeisters, Streiter Ascharams | Legende | Mischklasse, Block 2 / Pfad | Klingentanz | Story: nach dem Pakt mit Ascharam (✅ nach `zir_a1_09`). Verlässt das Team bei Chaos (Boss) |
 | `zir_liliana` | **Liliana** — Wunderkind-Magierin | Legende | Fernkampf (Fläche) / Rand | ✅ Schaden **wächst mit jeder Welle** auf dem Feld. Bleibt sie zu lange, **überlädt** sie und schadet auch Verbündeten. Rückzug setzt alles zurück | Story: nach `zir_a2_04`. Geht bei Finsternis |

@@ -44,6 +44,12 @@ func _run() -> void:
 			for st in w.tutorial:
 				_check(st.text_key, "waveset %s tutorial" % w.id)
 				_check(st.speaker_key, "waveset %s tutorial speaker" % w.id)
+		for h in ContentDB.heroes.values():
+			if h.passive == null:
+				_missing.append("hero %s has no stage bonus" % h.id)
+				continue
+			_check(h.passive.name_key, "passive of %s" % h.id)
+			_check(h.passive.desc_key, "passive of %s" % h.id)
 		for i in ContentDB.items.values():
 			_check(i.name_key, "item %s" % i.id)
 		for f in ContentDB.factions.values():

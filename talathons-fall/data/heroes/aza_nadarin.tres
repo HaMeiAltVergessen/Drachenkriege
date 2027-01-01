@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=7 format=3]
 
 [ext_resource type="Resource" path="res://data/abilities/knife_fan.tres" id="1_vpb5w"]
 [ext_resource type="Resource" path="res://data/abilities/consuming_ember.tres" id="2_wp588"]
 [ext_resource type="Resource" path="res://data/abilities/radiant_blessing.tres" id="3_64v7g"]
 [ext_resource type="Resource" path="res://data/abilities/thousand_knives.tres" id="3_wp588"]
 [ext_resource type="Script" path="res://scripts/resources/hero_data.gd" id="4_psnts"]
+[ext_resource type="Resource" path="res://data/passives/weak_spot.tres" id="5_64v7g"]
 
 [resource]
 script = ExtResource("4_psnts")
@@ -29,6 +30,7 @@ ability = ExtResource("1_vpb5w")
 ability_noble = ExtResource("3_64v7g")
 ability_corrupt = ExtResource("2_wp588")
 ability_myth = ExtResource("3_wp588")
+passive = ExtResource("5_64v7g")
 blood_rage = 0.0
 splash_radius = 0.0
 burn_power = 0.0
@@ -43,3 +45,4 @@ min_return_hp_ratio = 0.0
 recruitable = true
 recruit_gold = 250
 recruit_material = 2
+sfx = ""

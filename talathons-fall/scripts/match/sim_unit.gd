@@ -90,6 +90,22 @@ var blood_rage := 0.0
 var form: AbilityData = null
 var form_left := 0.0
 
+## Bought in the match (1..3); lost with a retreat or death. `passive` is set on stage 3 only.
+var stage := 1
+var passive: HeroPassive = null
+## Match resource paid for the stages (part of it comes back on a retreat).
+var stage_paid := 0
+## Normal attacks on stage 3 and enemies killed there.
+var blows := 0
+var stage_kills := 0
+## Attack bonus from a chieftain next to this unit (set every step).
+var lead_bonus := 0.0
+## ZEAL: attack bonus after being healed. WARMTH: healing per second.
+var zeal_bonus := 0.0
+var zeal_left := 0.0
+var warm_rate := 0.0
+var warm_left := 0.0
+
 # --- Traits ---
 ## UnitData.traits (shared, read-only) and a cooldown per trait.
 var traits: Array[UnitTrait] = []
@@ -134,7 +150,7 @@ func overloaded() -> bool:
 	if kind != Kind.HERO:
 		return false
 	var h: HeroData = data
-	return h.overload_waves > 0 and waves_on_field >= h.overload_waves
+	return h.overload_waves > 0 and waves_on_field >= h.overload_waves + int(boon(Enums.PassiveKind.COMPOSURE))
 
 
 func is_player() -> bool:
@@ -166,8 +182,20 @@ func remaining_distance() -> float:
 	return path.length() - progress if path != null else 0.0
 
 
+## Value of the stage-3 bonus if it is of this kind, otherwise 0.
+func boon(passive_kind: int) -> float:
+	return passive.value if passive != null and passive.kind == passive_kind else 0.0
+
+
 func effective_attack() -> float:
-	return attack * buff_mult * power_mult * (1.0 + rage_bonus()) * (1.0 + (form.power if form != null else 0.0))
+	return attack * buff_mult * power_mult * (1.0 + rage_bonus()) * (1.0 + (form.power if form != null else 0.0)) \
+		* (1.0 + lead_bonus + zeal_bonus + hunger_bonus())
+
+
+## HUNGER: attack bonus from the enemies killed on stage 3.
+func hunger_bonus() -> float:
+	var per_kill := boon(Enums.PassiveKind.HUNGER)
+	return minf(passive.limit, per_kill * stage_kills) if per_kill > 0.0 else 0.0
 
 
 ## Attack bonus from the missing HP right now.
