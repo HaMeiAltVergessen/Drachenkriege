@@ -86,7 +86,7 @@ bestätigt · ❓ offen.
 - ✅ **Es gibt nur einen Drachen.** Alles andere sind **Splitter** von ihm. Der Drache versucht immer wieder,
   sich zusammenzusetzen, und man versucht, das zu verhindern.
 - ✅ **Es gibt genau vier Splitter.** Jeder Mensch kann einen aufnehmen. Er wird dadurch zum Dämon und zum Anwärter auf den Drachen:
-  1. **Harkim**, gewonnen im Ritus der Alar.
+  1. **Harkim**, gewonnen im Ritus der Alar. ✅ Damit sagte er sich von Myrkur los: Er hatte etwas gefunden, das heller brennt.
   2. **Die Drachenfrau vom Ìsnef** (der Leviathan). Im Finsternis-Ende nimmt Ascharam ihn an sich.
   3. **Lorin** fand einen und band ihn an sich. Vor Band 1 zog er gegen den Drachen und verlor ihn. Ein Kampf war das nicht, sondern eine
      **Machtdemonstration**: Der Drache sah ihn an und holte sich den Splitter durch das Auge. Daher die Narbe. Geblieben ist Lorin die **Glut** des Splitters.
@@ -338,15 +338,15 @@ wird ausgepeitscht), Teile des Hofs sehen Harkim als möglichen Verbündeten geg
 📖 Im Süden liegen die **Feuerberge**. Laut Prolog haben einige Südländer das Reich der Nebel erkundet.
 
 ### Orte
-Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅, die Namen selbst sind 💡.
+Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅, auch die Namen selbst gelten ✅.
 | Ort | Inhalt | Beleg |
 |---|---|---|
 | **Kazuun** ✅ | Wüste ganz im Süden, Heimat der Alar. Dort liegen das Sklavenlager (💡 Baracke neun) und der Tempel des Ritus | — |
-| **Die hohe Mauer / der Wall**, 💡 **Madina as-Sur** (Stadt der Mauer) | Grenzwall, den Harkim angreift und der fällt | Kap. 1, 5 |
-| Azagors Hütte, 💡 **Madina ar-Ramad** (Stadt der Asche) | Ardavan erwacht dort | Kap. 5 |
-| **Madina an-Nar** 💡 (Stadt des Feuers), Hauptstadt | feiert ahnungslos, im Palast herrscht der besessene Prinz | Kap. 8, 11 |
+| **Die hohe Mauer / der Wall**, ✅ **Madina as-Sur** (Stadt der Mauer) | Grenzwall, den Harkim angreift und der fällt | Kap. 1, 5 |
+| Azagors Hütte, ✅ **Madina ar-Ramad** (Stadt der Asche) | Ardavan erwacht dort | Kap. 5 |
+| **Madina an-Nar** ✅ (Stadt des Feuers), Hauptstadt | feiert ahnungslos, im Palast herrscht der besessene Prinz | Kap. 8, 11 |
 | Kerker der Hauptstadt | Massenausbruch, eine Mauer wird mit einem Feuergeist gesprengt | Kap. 16 |
-| **Madina al-Bahr** 💡 (Stadt des Meeres), Hafen / Kontrollschiffe | Flucht auf einem Schmugglerschiff, Gefecht, „blutroter Sonnenaufgang" | Kap. 20 |
+| **Madina al-Bahr** ✅ (Stadt des Meeres), Hafen / Kontrollschiffe | Flucht auf einem Schmugglerschiff, Gefecht, „blutroter Sonnenaufgang" | Kap. 20 |
 
 ### Figuren
 | Figur | Kurzprofil | Beleg |
@@ -358,9 +358,9 @@ Städte heißen nach arabischem Vorbild „Madina" plus beschreibendes Wort ✅,
 | **Shanyi** ✅ | Heilerin. Harkim machte ihre Familie zu Erweckten, sie musste zusehen. Kann Untote verbrennen. 💡 Floh vom Wall in die Hauptstadt und kam in den Kerker, weil sie die Wahrheit sagte. | Kap. 16, 20 |
 | **Kevthar** ✅ | Sklavenkind der Alar, gebrochen, entkam während Harkims Ritus. 💡 Kehrt bei Chaos zu den Alar zurück. | Kap. 16, 20 |
 | **Nadarin** ✅ | Kapitänin eines Schmugglerschiffs. Kurze Affäre mit Ardavan, gibt ihm vor der Ankunft den Laufpass. | Kap. 20 |
-| **Die Alar (Blutpaladine)** ✅ | Anbeter und Leibgarde Harkims, absolute Elite. Verschleppten Kinder nach Kazuun. 💡 Anführer: **Sahir**. 💡 Sie wollten einen Drachen-Heiligen und wissen nicht, dass Harkim Myrkur dient. | — |
+| **Die Alar (Blutpaladine)** ✅ | Anbeter und Leibgarde Harkims, absolute Elite. Verschleppten Kinder nach Kazuun. ✅ Anführer: **Sahir**. 💡 Sie wollten einen Drachen-Heiligen und wissen nicht, dass Harkim einmal Myrkur diente. ✅ Wer etwas davon wissen könnte, den tötet er oder lässt ihn verstummen. ✅ Sie unterscheiden sich nach Waffe, Gewand und Gesicht: Klinge (offenes Gesicht, Gleve), Richter (Eisenmaske, Brandpfeil), Blutmönch (verbundene Augen, Blutschale). | — |
 | **Agamoth** ✅ | Dämon, den die Alar gefangen hielten. Erster Pakt Ardavans, Feuer aus dem Arsenal des Drachen. | — |
-| **Harkim** | Antagonist. ✅ Ein **von Myrkur korrumpierter Mensch mit der Macht eines Drachensplitters**. Nimmt Städte ohne Blutvergießen ein und erweckt die Gefallenen, die nahezu willenlos, aber ewig mit den Lebenden zusammenleben. Besetzt Körper (den Prinzen). ✅ Selbst ein geraubtes Kind der Alar, aber auserwählt und wie ein König gehalten. Gewann den Splitter in ihrem Ritus. Feind Ardavans seit dem Lager. Lorin hoffte, Harkim und Vargo würden sich gegenseitig töten. | Prolog, Kap. 1, 8, 11 |
+| **Harkim** | Antagonist. ✅ Ein **von Myrkur korrumpierter Mensch mit der Macht eines Drachensplitters**. Nimmt Städte ohne Blutvergießen ein und erweckt die Gefallenen, die nahezu willenlos, aber ewig mit den Lebenden zusammenleben. Besetzt Körper (den Prinzen). ✅ Selbst ein geraubtes Kind der Alar, aber auserwählt und wie ein König gehalten. Gewann den Splitter in ihrem Ritus. ✅ **Abtrünnig:** Mit dem Splitter sagte er sich von Myrkur los, noch vor dem Angriff auf den Wall. Das Violett in seinen Adern ist ein Rest davon. ✅ **Ziel:** eine Welt ohne Tod, und dafür will er selbst der Drache werden. ✅ Im Finale verbrennt das Violett, und er ist ganz Dämon. 💡 Frisch Erweckte sehen fast lebendig aus, wer länger marschiert, verwest. Feind Ardavans seit dem Lager. Lorin hoffte, Harkim und Vargo würden sich gegenseitig töten. | Prolog, Kap. 1, 8, 11 |
 | **Vargo** | Gegenspieler Harkims und Lorins Feind, den Lorin „nicht töten konnte". ✅ **Etrusials Vater**, Sohn des einen Drachen, aus Thorg i dalkum (siehe Abschnitt 4). ✅ Lebt, aber auf einem **anderen Planeten**. In Azar gibt es nur Spuren. | Prolog |
 
 ---
@@ -494,11 +494,11 @@ Schwarzwasser. Ist der Beiname vertauscht?
 3. ✅ ~~Ascharam~~ ist ein Diener Myrkurs. Noch offen: seit wann, und freiwillig?
 4. ✅ ~~Dämonen~~ folgen nur der Macht, die meisten wollen den Drachen stürzen. ✅ Harkim ist ein von Myrkur korrumpierter
    Splitterträger. ✅ Die List hat den Drachen zersplittert (bleibt Mysterium). Noch offen: Was ist Uktrasul?
-   ✅ Harkim gewann seinen Splitter im Ritus der Alar. Noch offen: Will Myrkur ihn über Harkim ernten?
+   ✅ Harkim gewann seinen Splitter im Ritus der Alar und lief Myrkur damit davon (Abschnitt 5). Myrkur will ihn zurück.
 5. Was genau ist Nas'pha'dai (Kontinent, Weltreich, alter Name)?
 6. Thorgrimm: Stammt er aus dem Norden (sein Name, sein nordisches Aussehen, Schmerzfestigkeit?) oder aus Zirael? Voller Nachname?
 7. ✅ ~~Vargo~~ ist Etrusials Vater, ✅ ~~Airis~~ seine Mutter. Was ist Airis, wenn kein Mensch? Wer sind Aldwin und der gefangene Nordmann?
-8. ✅ ~~Süden~~ ist entschieden. Noch zu bestätigen: die 💡-Namen der vier Städte und *Sahir*.
+8. ✅ ~~Süden~~ ist entschieden, auch die Namen der vier Städte und *Sahir*.
 9. Wie rechnet der Norden die Zeit um: Wie viele Anstürme ergeben ein Südländer-Jahr?
 10. Was ist das „Okular" genau, und wie stehen die Magier Ziraels zur Kirche?
 11. ✅ ~~Aussehen für die Bilder~~: Ardavan, Harkim, Blutsonne, Ascharam, Mak'gorax und Illya im Dracul-Modus sind gemalt

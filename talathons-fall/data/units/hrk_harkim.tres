@@ -83,7 +83,7 @@ abilities = Array[ExtResource("2_n4gbe")]([SubResource("Resource_4epej"), SubRes
 announce_key = "BOSS_PHASE_HARKIM_SHARD"
 dialog = ExtResource("4_n4gbe")
 form_name_key = ""
-form_scale = 0.0
+form_scale = 2.1
 
 [sub_resource type="Resource" id="Resource_luhx7"]
 script = ExtResource("2_n4gbe")

@@ -1,3 +1,7 @@
+units/enemies/aza_emberblade
+units/enemies/aza_regiment
+units/enemies/aza_spirit_blade
+units/enemies/aza_spirit_spark
 units/enemies/drc_awakened_shard
 units/enemies/drc_demon_lord
 units/enemies/drc_ember
@@ -18,6 +22,19 @@ units/enemies/gol_ice_spirit
 units/enemies/gol_icebiter
 units/enemies/gol_ram_crew
 units/enemies/gol_spear_thrower
+units/enemies/hrk_alar_blade
+units/enemies/hrk_alar_judge
+units/enemies/hrk_alar_monk
+units/enemies/hrk_bone_giant
+units/enemies/hrk_boss_bone_lord
+units/enemies/hrk_boss_sahir
+units/enemies/hrk_carrion
+units/enemies/hrk_grave_archer
+units/enemies/hrk_necromancer
+units/enemies/hrk_palace_captain
+units/enemies/hrk_palace_guard
+units/enemies/hrk_possessed
+units/enemies/hrk_risen
 units/enemies/myr_boss_lordling
 units/enemies/myr_colossus
 units/enemies/myr_deep_myrk

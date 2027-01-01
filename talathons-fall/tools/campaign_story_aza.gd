@@ -62,7 +62,7 @@ const CUTSCENES := {
 	"aza_a2_07_outro": [["cs_aza_a2_07_2", "dark", "", "EGBG"]],
 	"aza_a2_08_intro": [["cs_aza_a2_08_1", "sea", "MAP_AZA_A2_08_NAME", "EHEASB"]],
 	"aza_a2_08_outro": [["cs_aza_a2_08_2", "sea", "", "EAIL"]],
-	"aza_act2_outro": [["cs_aza_a2_choice", "dark", "", "EE"], ["cs_aza_a2_choice_light", "light", "", "C"], ["cs_aza_a2_choice_fire", "fire", "", "DADA"]],
+	"aza_act2_outro": [["cs_aza_a2_choice", "dark", "", "EE"], ["cs_aza_a2_choice_light", "light", "", "CC"], ["cs_aza_a2_choice_fire", "fire", "", "DADA"]],
 	"aza_act3_noble_intro": [["cs_aza_a3_dark", "light", "", "ECDE"]],
 	"aza_a3n_01_intro": [["cs_aza_a3n_01_1", "light", "MAP_AZA_A3N_01_NAME", "EIAIRBG"]],
 	"aza_a3n_01_outro": [["cs_aza_a3n_01_2", "light", "", "EBA"]],
@@ -76,7 +76,7 @@ const CUTSCENES := {
 	"aza_a3n_05_outro": [["cs_aza_a3n_05_2", "dark", "", "EB"]],
 	"aza_a3n_06_intro": [["cs_aza_a3n_06_1", "fire", "MAP_AZA_A3N_06_NAME", "EGGAG"]],
 	"aza_a3n_06_outro": [["cs_aza_a3n_06_2", "dark", "", "EGE"]],
-	"aza_a3n_07_intro": [["cs_aza_a3n_07_1", "dark", "MAP_AZA_A3N_07_NAME", "EHAHZB"]],
+	"aza_a3n_07_intro": [["cs_aza_a3n_07_1", "dark", "MAP_AZA_A3N_07_NAME", "EHAHEZB"]],
 	"aza_a3n_07_outro": [["cs_aza_a3n_07_2", "light", "", "ECE"]],
 	"aza_act3_noble_outro": [["cs_aza_a3n_lorin", "fire", "", "ELAE"], ["cs_aza_a3n_end", "light", "", "EBCE"]],
 	"aza_act3_corrupt_intro": [["cs_aza_a3_chaos", "fire", "", "ADEIA"]],
@@ -94,7 +94,7 @@ const CUTSCENES := {
 	"aza_a3c_06_outro": [["cs_aza_a3c_06_2", "dark", "", "EKSE"]],
 	"aza_a3c_07_intro": [["cs_aza_a3c_07_1", "dark", "MAP_AZA_A3C_07_NAME", "EHAHZA"]],
 	"aza_a3c_07_outro": [["cs_aza_a3c_07_2", "fire", "", "EHAEDA"]],
-	"aza_act3_corrupt_outro": [["cs_aza_a3c_end", "fire", "", "EBAB"], ["cs_aza_a3c_lorin", "dark", "", "ELLAL"], ["cs_aza_a3c_harbour", "sea", "", "EX"]],
+	"aza_act3_corrupt_outro": [["cs_aza_a3c_end", "fire", "", "EBAB"], ["cs_aza_a3c_lorin", "dark", "", "ELELAL"], ["cs_aza_a3c_harbour", "sea", "", "EX"]],
 }
 
 ## Dialogs during a match

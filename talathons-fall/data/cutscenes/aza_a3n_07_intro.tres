@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CutsceneData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="CutsceneData" load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/cutscene_panel.gd" id="1_7nh41"]
 [ext_resource type="Script" path="res://scripts/resources/dialog_line.gd" id="2_gilu6"]
@@ -9,39 +9,51 @@
 script = ExtResource("2_gilu6")
 speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_AZA_A3N_07_INTRO_1"
+look = ""
 
 [sub_resource type="Resource" id="Resource_mi2x7"]
 script = ExtResource("2_gilu6")
 speaker_name_key = "UNIT_HRK_HARKIM_NAME"
 text_key = "CS_AZA_A3N_07_INTRO_2"
+look = ""
 
 [sub_resource type="Resource" id="Resource_exfyd"]
 script = ExtResource("2_gilu6")
 speaker_name_key = "HERO_AZA_ARDAVAN_NAME"
 text_key = "CS_AZA_A3N_07_INTRO_3"
+look = ""
 
 [sub_resource type="Resource" id="Resource_48hl7"]
 script = ExtResource("2_gilu6")
 speaker_name_key = "UNIT_HRK_HARKIM_NAME"
 text_key = "CS_AZA_A3N_07_INTRO_4"
+look = ""
 
 [sub_resource type="Resource" id="Resource_bdol0"]
 script = ExtResource("2_gilu6")
-speaker_name_key = "UNIT_HRK_BOSS_SAHIR_NAME"
+speaker_name_key = "SPEAKER_NARRATOR"
 text_key = "CS_AZA_A3N_07_INTRO_5"
+look = ""
 
 [sub_resource type="Resource" id="Resource_uxy7v"]
 script = ExtResource("2_gilu6")
-speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+speaker_name_key = "UNIT_HRK_BOSS_SAHIR_NAME"
 text_key = "CS_AZA_A3N_07_INTRO_6"
+look = ""
 
 [sub_resource type="Resource" id="Resource_3oxu3"]
-script = ExtResource("3_8nasm")
-id = "aza_a3n_07_intro_1"
-lines = Array[ExtResource("2_gilu6")]([SubResource("Resource_llc17"), SubResource("Resource_mi2x7"), SubResource("Resource_exfyd"), SubResource("Resource_48hl7"), SubResource("Resource_bdol0"), SubResource("Resource_uxy7v")])
-requires_cleared = ""
+script = ExtResource("2_gilu6")
+speaker_name_key = "HERO_AZA_IBRAHAM_NAME"
+text_key = "CS_AZA_A3N_07_INTRO_7"
+look = ""
 
 [sub_resource type="Resource" id="Resource_si2n6"]
+script = ExtResource("3_8nasm")
+id = "aza_a3n_07_intro_1"
+lines = Array[ExtResource("2_gilu6")]([SubResource("Resource_llc17"), SubResource("Resource_mi2x7"), SubResource("Resource_exfyd"), SubResource("Resource_48hl7"), SubResource("Resource_bdol0"), SubResource("Resource_uxy7v"), SubResource("Resource_3oxu3")])
+requires_cleared = ""
+
+[sub_resource type="Resource" id="Resource_t6stq"]
 script = ExtResource("1_7nh41")
 image_id = "cs_aza_a3n_07_1"
 art_from = "cs_aza_a3c_07_1"
@@ -49,7 +61,7 @@ crop = Rect2(0, 0, 1, 1)
 tint = Color(0.78, 0.9, 1, 1)
 color = Color(0.07, 0.06, 0.1, 1)
 title_key = "MAP_AZA_A3N_07_NAME"
-dialog = SubResource("Resource_3oxu3")
+dialog = SubResource("Resource_si2n6")
 if_faction = ""
 if_side = 0
 zoom = true
@@ -59,6 +71,6 @@ ambience = ""
 [resource]
 script = ExtResource("4_5ylgy")
 id = "aza_a3n_07_intro"
-panels = Array[ExtResource("1_7nh41")]([SubResource("Resource_si2n6")])
+panels = Array[ExtResource("1_7nh41")]([SubResource("Resource_t6stq")])
 music_key = ""
 music_far = false

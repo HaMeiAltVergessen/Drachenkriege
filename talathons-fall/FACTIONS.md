@@ -123,7 +123,7 @@ aber die meisten wollen ihn stürzen (`LORE.md` §2). ✅ `myr_imp`/`myr_demon_l
 |---|---|
 | Zirael | Myrkur, Dämonen in den Rückblenden, ab Akt 2 Gol'dagath-Clans |
 | Gol'dagath | Myrks an der Spalte, Feuerkopfs Leute (Gol'dagath-Roster), ab Akt 2 Zireal |
-| Azar | Harkims Erweckte und Besessene, Palastwachen, ab Akt 2 die Alar. ✅ Harkim = von Myrkur korrumpierter Splitterträger → Boss mit Drachensplitter-Phase |
+| Azar | Harkims Erweckte und Besessene, Palastwachen, ab Akt 2 die Alar. ✅ Harkim = einst Myrkurs Diener, mit dem Splitter abtrünnig, will selbst der Drache werden → Boss mit Drachensplitter-Phase (im Finale eigenes Bild) |
 
 
 ---

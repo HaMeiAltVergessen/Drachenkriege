@@ -237,10 +237,10 @@ func _art() -> void:
 	ArtLookup._cache.clear()
 
 
-# Everything that walks on a map of the finished campaigns (Zireal, Goldagath) has a real picture, also what is called, left behind or turned into.
+# Everything that walks on a map of the three campaigns has a real picture, also what is called, left behind or turned into.
 func _field_art() -> void:
 	var maps: Array = []
-	for fid in ["zireal", "goldagath"]:
+	for fid in ["zireal", "goldagath", "azar"]:
 		var f := ContentDB.get_faction(fid)
 		maps.append(f.prologue)
 		for a in f.acts:
@@ -249,30 +249,34 @@ func _field_art() -> void:
 	for ws: WaveSet in maps:
 		if ws == null:
 			continue
+		MatchWorld._preload_unit(ws.spirit_melee, met)
+		MatchWorld._preload_unit(ws.spirit_ranged, met)
 		for w in ws.waves:
 			for g in w.groups:
 				MatchWorld._preload_unit(g.unit, met)
-	for id in ["drc_surt", "myr_boss_lordling", "zir_boss_captain", "drc_boss_lorin_friend"]:
+	for id in ["drc_surt", "myr_boss_lordling", "zir_boss_captain", "drc_boss_lorin_friend", "aza_spirit_blade", "aza_spirit_spark", "hrk_alar_blade", "hrk_alar_judge", "hrk_alar_monk",
+			"hrk_harkim", "hrk_boss_prince", "drc_boss_azagor", "hrk_boss_kevthar", "hrk_boss_sahir", "hrk_boss_bone_lord", "hrk_palace_captain"]:
 		MatchWorld._preload_unit(ContentDB.get_unit(id), met)
-	expect(met.size() > 25, "the walk finds the enemies (%d)" % met.size())
+	expect_eq(ArtLookup.variants(ContentDB.get_unit("hrk_risen")).size(), 3, "three shapes of the risen")
+	expect(met.size() > 45, "the walk finds the enemies (%d)" % met.size())
 	for u: UnitData in met:
 		expect(ArtLookup.unit(u) != null, "%s has a picture" % u.id)
 		for ph in u.boss_phases:
 			if ph.form_scale > 0.0:
 				expect(ArtLookup.unit(u, "_form") != null, "%s has a picture after turning" % u.id)
 	for h: HeroData in ContentDB.heroes.values():
-		if h.faction_id in ["zireal", "goldagath"]:
+		if h.faction_id in ["zireal", "goldagath", "azar"]:
 			expect(ArtLookup.unit(h) != null, "%s has a picture" % h.id)
 	var own := 0
 	for b in ContentDB.towers.values() + ContentDB.barracks.values():
-		if b.faction_id not in ["zireal", "goldagath"]:
+		if b.faction_id not in ["zireal", "goldagath", "azar"]:
 			continue
 		own += 1
 		for level in range(1, b.upgrades.size() + 2):
 			expect(ArtLookup.find(ArtLookup.BUILDINGS + b.id + ("_%d" % level if level > 1 else "")) != null, "%s has a picture at level %d" % [b.id, level])
 		if b is BarracksData:
 			expect(ArtLookup.unit(b.unit) != null, "%s has a picture" % b.unit.id)
-	expect_eq(own, 8, "all buildings of both campaigns")
+	expect_eq(own, 12, "all buildings of the three campaigns")
 
 
 # Pictures that borrow another one: the source exists and is a key image itself, an own file wins.

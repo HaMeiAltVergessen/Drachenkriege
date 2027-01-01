@@ -53,7 +53,7 @@ Blender-Figur gebracht. Ohne `--game` landet es nur zum Vergleich in `art_source
 ```
 
 Gemeinsame Bausteine je Volk: `lib/zirael.py` (Gebäude), `lib/soldier.py` (Heer), `lib/servant.py` (Diener des Lichts), `lib/demon.py` (Dämonen), `lib/slime.py` (Myrkur),
-`lib/clan.py` (Clans des Nordens: `build` zieht einen Krieger komplett an, dazu Äxte, Rund- und Setzschild, Fell). `lib/north.py` (Gebäude des Nordens: gefrorener Fels, Balken, Felle, Schädel, Eis). Mehrere Körper in einem Bild: Muster `figures/gol_ram_crew.py`.
+`lib/clan.py` (Clans des Nordens: `build` zieht einen Krieger komplett an, dazu Äxte, Rund- und Setzschild, Fell). `lib/north.py` (Gebäude des Nordens: gefrorener Fels, Balken, Felle, Schädel, Eis). `lib/south.py` (Menschen Azars: `build`, Lamellen, Turbanhelm, Kapuze, Rock, Umhang, Waffen des Südens), `lib/alar.py` (die Alar), `lib/risen.py` (Erweckte und Gerippe), `lib/azar.py` (Gebäude Azars: roter Mauerstein, Basalt, Kupfer, Stoffdächer). Mehrere Körper in einem Bild: Muster `figures/gol_ram_crew.py`.
 
 ## Maße
 | Was | Datei | Regel |

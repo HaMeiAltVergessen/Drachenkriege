@@ -29,6 +29,7 @@ func _run() -> void:
 			GameState.after_cutscene = "base"
 		await _try_scene(SceneRouter.SCENES[key], key)
 	await _hero_form()
+	await _boss_form()
 	await _back_key()
 	await _endgame()
 	await _leads_on()
@@ -208,5 +209,34 @@ func _hero_form() -> void:
 				sim._kill(u)
 				world._process(0.0)
 		expect(not world.unit_visuals.has(u), "gone from the field (%s)" % end)
+	m.queue_free()
+	await get_tree().process_frame
+
+
+# Harkim turns into the dragon in his second phase and never turns back.
+func _boss_form() -> void:
+	GameState.start_new_game("azar")
+	GameState.pending_waveset = ContentDB.get_waveset("aza_a1_01")
+	var m: Node = load(SceneRouter.SCENES["match"]).instantiate()
+	add_child(m)
+	await get_tree().process_frame
+	m.set_process(false)   # only the test moves the clock
+	var world: MatchWorld = m.world
+	var data := ContentDB.get_unit("hrk_harkim")
+	var man := ArtLookup.unit(data)
+	var dragon := ArtLookup.unit(data, "_form")
+	expect(man != null and dragon != null and man != dragon, "Harkim has two pictures")
+	var u: SimUnit = m.sim.spawn_enemy(data)
+	world._process(0.0)
+	var v: UnitVisual = world.unit_visuals[u]
+	expect(v._sprite.texture == man, "he comes as a man")
+	var small := v.size_mult
+	m.sim._enter_boss_phase(u, 1)
+	world._process(0.0)
+	expect(v._sprite.texture == dragon and v.is_standing(), "the splinter wakes: the dragon stands there")
+	expect(v.size_mult > small, "and is bigger")
+	m.sim._enter_boss_phase(u, 2)
+	world._process(0.0)
+	expect(v._sprite.texture == dragon, "he stays the dragon to the end")
 	m.queue_free()
 	await get_tree().process_frame

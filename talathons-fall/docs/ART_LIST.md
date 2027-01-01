@@ -1,6 +1,6 @@
 # Bilderliste, nach Relevanz sortiert
 
-Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **184 von 346**.
+Erzeugt von `tools/art_report.gd`, nicht von Hand ändern. Vorhanden: **240 von 346**.
 Reihenfolge: wann man etwas im Spiel zum ersten Mal sieht, danach wie oft. Pfade und Zusätze (`_portrait`, `_form`, `_2`) stehen in `ASSETS.md`.
 
 ✅ vorhanden · 🔧 Ersatz aus Blender, das gemalte Bild fehlt noch · – fehlt
@@ -28,7 +28,7 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
 | ✅ | `assets/units/heroes/gol_arnora_portrait.png` | Arnora | 16 |
-| ✅ | `assets/units/enemies/myr_ascharam_portrait.png` | Ascharam | 13 |
+| ✅ | `assets/units/enemies/myr_ascharam_portrait.png` | Ascharam | 14 |
 | ✅ | `assets/units/enemies/drc_dragon_woman_portrait.png` | Die Frau vom Ìsnef | 5 |
 | ✅ | `assets/units/enemies/gol_boss_feuerkopf_portrait.png` | Feuerkopf | 2 |
 
@@ -57,7 +57,7 @@ Von oben nach unten. Fertige Prompts für die fehlenden Porträts stehen in `ART
 | ✅ | `assets/units/heroes/aza_nadarin_portrait.png` | Nadarin | 14 |
 | ✅ | `assets/units/enemies/hrk_harkim_portrait.png` | Harkim | 11 |
 | ✅ | `assets/units/enemies/hrk_boss_prince_portrait.png` | Der Prinz von Azar | 9 |
-| – | `assets/units/enemies/hrk_boss_sahir_portrait.png` | Sahir | 4 |
+| 🔧 | `assets/units/enemies/hrk_boss_sahir_portrait.png` | Sahir | 4 |
 
 ### Epilog und Schwellenwelt (1)
 
@@ -416,74 +416,74 @@ Prompts in derselben Reihenfolge in `ARTBOOK.md` §2.0. Die letzte Spalte zählt
 
 | | Datei | Name | Art |
 |---|---|---|---|
-| – | `assets/tiles/azar_iso.png` |  | Kachelblatt |
-| – | `assets/buildings/aza_fire_bowl.png` | Feuerschale | Stufe 1 |
-| – | `assets/buildings/aza_fire_bowl_2.png` | Feuerschale | Stufe 2 |
-| – | `assets/buildings/aza_fire_bowl_3.png` | Feuerschale | Stufe 3 |
-| – | `assets/buildings/aza_wall_bow.png` | Wallschütze | Stufe 1 |
-| – | `assets/buildings/aza_wall_bow_2.png` | Wallschütze | Stufe 2 |
-| – | `assets/buildings/aza_wall_bow_3.png` | Wallschütze | Stufe 3 |
-| – | `assets/buildings/aza_barracks_ember.png` | Lager der Glutklingen | Stufe 1 |
-| – | `assets/buildings/aza_barracks_ember_2.png` | Lager der Glutklingen | Stufe 2 |
-| – | `assets/buildings/aza_barracks_ember_3.png` | Lager der Glutklingen | Stufe 3 |
-| – | `assets/buildings/aza_barracks_regiment.png` | Regiment in Ungnade | Stufe 1 |
-| – | `assets/buildings/aza_barracks_regiment_2.png` | Regiment in Ungnade | Stufe 2 |
-| – | `assets/buildings/aza_barracks_regiment_3.png` | Regiment in Ungnade | Stufe 3 |
+| ✅ | `assets/tiles/azar_iso.png` |  | Kachelblatt |
+| ✅ | `assets/buildings/aza_fire_bowl.png` | Feuerschale | Stufe 1 |
+| ✅ | `assets/buildings/aza_fire_bowl_2.png` | Feuerschale | Stufe 2 |
+| ✅ | `assets/buildings/aza_fire_bowl_3.png` | Feuerschale | Stufe 3 |
+| ✅ | `assets/buildings/aza_wall_bow.png` | Wallschütze | Stufe 1 |
+| ✅ | `assets/buildings/aza_wall_bow_2.png` | Wallschütze | Stufe 2 |
+| ✅ | `assets/buildings/aza_wall_bow_3.png` | Wallschütze | Stufe 3 |
+| ✅ | `assets/buildings/aza_barracks_ember.png` | Lager der Glutklingen | Stufe 1 |
+| ✅ | `assets/buildings/aza_barracks_ember_2.png` | Lager der Glutklingen | Stufe 2 |
+| ✅ | `assets/buildings/aza_barracks_ember_3.png` | Lager der Glutklingen | Stufe 3 |
+| ✅ | `assets/buildings/aza_barracks_regiment.png` | Regiment in Ungnade | Stufe 1 |
+| ✅ | `assets/buildings/aza_barracks_regiment_2.png` | Regiment in Ungnade | Stufe 2 |
+| ✅ | `assets/buildings/aza_barracks_regiment_3.png` | Regiment in Ungnade | Stufe 3 |
 
 ### Helden (6)
 
 | | Datei | Name | Sprechzeilen im Spiel |
 |---|---|---|---|
-| – | `assets/units/heroes/aza_ardavan.png` | Ardavan | 75 |
-| – | `assets/units/heroes/aza_ibraham.png` | Ibraham | 41 |
-| – | `assets/units/heroes/aza_azagor.png` | Azagor | 22 |
-| – | `assets/units/heroes/aza_shanyi.png` | Shanyi | 18 |
-| – | `assets/units/heroes/aza_kevthar.png` | Kevthar | 15 |
-| – | `assets/units/heroes/aza_nadarin.png` | Nadarin | 14 |
+| ✅ | `assets/units/heroes/aza_ardavan.png` | Ardavan | 75 |
+| ✅ | `assets/units/heroes/aza_ibraham.png` | Ibraham | 41 |
+| ✅ | `assets/units/heroes/aza_azagor.png` | Azagor | 22 |
+| ✅ | `assets/units/heroes/aza_shanyi.png` | Shanyi | 18 |
+| ✅ | `assets/units/heroes/aza_kevthar.png` | Kevthar | 15 |
+| ✅ | `assets/units/heroes/aza_nadarin.png` | Nadarin | 14 |
 
 ### Gegner und Truppen (21 Modelle) (39)
 
 | | Datei | Name | Karten |
 |---|---|---|---|
-| – | `assets/units/enemies/aza_spirit_blade.png` | Feuergeist | 31 |
-| – | `assets/units/enemies/aza_spirit_blade_portrait.png` | Feuergeist | Gesicht |
-| – | `assets/units/enemies/aza_spirit_spark.png` | Funkengeist | 31 |
-| – | `assets/units/enemies/aza_spirit_spark_portrait.png` | Funkengeist | Gesicht |
-| – | `assets/units/enemies/hrk_possessed.png` | Besessener | 29 |
-| – | `assets/units/enemies/hrk_possessed_portrait.png` | Besessener | Gesicht |
-| – | `assets/units/enemies/hrk_risen.png` | Erweckter | 29 |
-| – | `assets/units/enemies/hrk_risen_portrait.png` | Erweckter | Gesicht |
-| – | `assets/units/enemies/hrk_carrion.png` | Aasvogel | 28 |
-| – | `assets/units/enemies/hrk_carrion_portrait.png` | Aasvogel | Gesicht |
-| – | `assets/units/enemies/hrk_grave_archer.png` | Grabschütze | 28 |
-| – | `assets/units/enemies/hrk_grave_archer_portrait.png` | Grabschütze | Gesicht |
-| – | `assets/units/enemies/hrk_bone_giant.png` | Knochenkoloss | 24 |
-| – | `assets/units/enemies/hrk_bone_giant_portrait.png` | Knochenkoloss | Gesicht |
-| – | `assets/units/enemies/hrk_palace_guard.png` | Palastwache | 21 |
-| – | `assets/units/enemies/hrk_palace_guard_portrait.png` | Palastwache | Gesicht |
-| – | `assets/units/enemies/hrk_necromancer.png` | Totenbeschwörer | 18 |
-| – | `assets/units/enemies/hrk_necromancer_portrait.png` | Totenbeschwörer | Gesicht |
-| – | `assets/units/enemies/hrk_alar_blade.png` | Klinge der Alar | 9 |
-| – | `assets/units/enemies/hrk_alar_blade_portrait.png` | Klinge der Alar | Gesicht |
-| – | `assets/units/enemies/hrk_alar_judge.png` | Richter der Alar | 4 |
-| – | `assets/units/enemies/hrk_alar_judge_portrait.png` | Richter der Alar | Gesicht |
-| – | `assets/units/enemies/hrk_harkim.png` | Harkim | 4, Boss |
-| – | `assets/units/enemies/hrk_alar_monk.png` | Blutmönch der Alar | 3 |
-| – | `assets/units/enemies/hrk_alar_monk_portrait.png` | Blutmönch der Alar | Gesicht |
-| – | `assets/units/enemies/hrk_boss_prince.png` | Der Prinz von Azar | 3, Boss |
-| – | `assets/units/enemies/drc_boss_azagor.png` | Azagor, nüchtern | 2, Boss |
+| ✅ | `assets/units/enemies/aza_spirit_blade.png` | Feuergeist | 31 |
+| ✅ | `assets/units/enemies/aza_spirit_blade_portrait.png` | Feuergeist | Gesicht |
+| ✅ | `assets/units/enemies/aza_spirit_spark.png` | Funkengeist | 31 |
+| ✅ | `assets/units/enemies/aza_spirit_spark_portrait.png` | Funkengeist | Gesicht |
+| ✅ | `assets/units/enemies/hrk_possessed.png` | Besessener | 29 |
+| ✅ | `assets/units/enemies/hrk_possessed_portrait.png` | Besessener | Gesicht |
+| ✅ | `assets/units/enemies/hrk_risen.png` | Erweckter | 29 |
+| ✅ | `assets/units/enemies/hrk_risen_portrait.png` | Erweckter | Gesicht |
+| ✅ | `assets/units/enemies/hrk_carrion.png` | Aasvogel | 28 |
+| ✅ | `assets/units/enemies/hrk_carrion_portrait.png` | Aasvogel | Gesicht |
+| ✅ | `assets/units/enemies/hrk_grave_archer.png` | Grabschütze | 28 |
+| ✅ | `assets/units/enemies/hrk_grave_archer_portrait.png` | Grabschütze | Gesicht |
+| ✅ | `assets/units/enemies/hrk_bone_giant.png` | Knochenkoloss | 24 |
+| ✅ | `assets/units/enemies/hrk_bone_giant_portrait.png` | Knochenkoloss | Gesicht |
+| ✅ | `assets/units/enemies/hrk_palace_guard.png` | Palastwache | 21 |
+| ✅ | `assets/units/enemies/hrk_palace_guard_portrait.png` | Palastwache | Gesicht |
+| ✅ | `assets/units/enemies/hrk_necromancer.png` | Totenbeschwörer | 18 |
+| ✅ | `assets/units/enemies/hrk_necromancer_portrait.png` | Totenbeschwörer | Gesicht |
+| ✅ | `assets/units/enemies/hrk_alar_blade.png` | Klinge der Alar | 9 |
+| ✅ | `assets/units/enemies/hrk_alar_blade_portrait.png` | Klinge der Alar | Gesicht |
+| ✅ | `assets/units/enemies/hrk_alar_judge.png` | Richter der Alar | 4 |
+| ✅ | `assets/units/enemies/hrk_alar_judge_portrait.png` | Richter der Alar | Gesicht |
+| ✅ | `assets/units/enemies/hrk_harkim.png` | Harkim | 4, Boss |
+| ✅ | `assets/units/enemies/hrk_alar_monk.png` | Blutmönch der Alar | 3 |
+| ✅ | `assets/units/enemies/hrk_alar_monk_portrait.png` | Blutmönch der Alar | Gesicht |
+| ✅ | `assets/units/enemies/hrk_boss_prince.png` | Der Prinz von Azar | 3, Boss |
+| ✅ | `assets/units/enemies/drc_boss_azagor.png` | Azagor, nüchtern | 2, Boss |
 | – | `assets/units/enemies/drc_boss_azagor_portrait.png` | Azagor, nüchtern | Gesicht |
-| – | `assets/units/enemies/hrk_boss_bone_lord.png` | Knochenfürst | 2, Boss |
-| – | `assets/units/enemies/hrk_boss_bone_lord_portrait.png` | Knochenfürst | Gesicht |
-| – | `assets/units/enemies/hrk_boss_kevthar.png` | Kevthar | 2, Boss |
+| ✅ | `assets/units/enemies/hrk_boss_bone_lord.png` | Knochenfürst | 2, Boss |
+| ✅ | `assets/units/enemies/hrk_boss_bone_lord_portrait.png` | Knochenfürst | Gesicht |
+| ✅ | `assets/units/enemies/hrk_boss_kevthar.png` | Kevthar | 2, Boss |
 | – | `assets/units/enemies/hrk_boss_kevthar_portrait.png` | Kevthar | Gesicht |
-| – | `assets/units/enemies/hrk_boss_sahir.png` | Sahir | 2, Boss |
-| – | `assets/units/enemies/hrk_palace_captain.png` | Hauptmann der Palastwache | 1, Boss |
-| – | `assets/units/enemies/hrk_palace_captain_portrait.png` | Hauptmann der Palastwache | Gesicht |
-| – | `assets/units/enemies/aza_emberblade.png` | Glutklinge | Truppe |
-| – | `assets/units/enemies/aza_emberblade_portrait.png` | Glutklinge | Gesicht |
-| – | `assets/units/enemies/aza_regiment.png` | Mann des Regiments | Truppe |
-| – | `assets/units/enemies/aza_regiment_portrait.png` | Mann des Regiments | Gesicht |
+| ✅ | `assets/units/enemies/hrk_boss_sahir.png` | Sahir | 2, Boss |
+| ✅ | `assets/units/enemies/hrk_palace_captain.png` | Hauptmann der Palastwache | 1, Boss |
+| ✅ | `assets/units/enemies/hrk_palace_captain_portrait.png` | Hauptmann der Palastwache | Gesicht |
+| ✅ | `assets/units/enemies/aza_emberblade.png` | Glutklinge | Truppe |
+| ✅ | `assets/units/enemies/aza_emberblade_portrait.png` | Glutklinge | Gesicht |
+| ✅ | `assets/units/enemies/aza_regiment.png` | Mann des Regiments | Truppe |
+| ✅ | `assets/units/enemies/aza_regiment_portrait.png` | Mann des Regiments | Gesicht |
 
 ## Epilog und Schwellenwelt
 

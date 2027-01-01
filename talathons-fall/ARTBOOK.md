@@ -124,13 +124,13 @@ Feste Textbausteine, damit Figuren über viele Bilder gleich aussehen. Immer wö
 | `[ARNORA]` | ✅ Bild | a young northern priestess with blond braids and cold blue eyes, a pale fur cloak with a fresh blood stain over a dark embroidered robe, wounds on her arms closing by themselves |
 | `[BLUTSONNE]` | ✅ Bild | a massive northern king with red war paint across his scarred face, a tall crown of iron, bone and skulls, a long braided dark beard, heavy furs |
 | `[HARKIM]` | ✅ Bild | a gaunt smiling man with long black hair, dark violet veins spreading around his eyes, rich dark embroidered robes, a golden goblet in his hand, a carved throne behind him |
-| `[ERWECKTE]` | 💡 | the risen dead living peacefully among the living, grey skin, calm vacant faces, still wearing their everyday clothes |
+| `[ERWECKTE]` | ✅ | the risen dead living peacefully among the living, grey skin, calm vacant faces, still wearing their everyday clothes (on the march they decay: exposed bone, torn grave cloths) |
 | `[ARDAVAN]` | ✅ Bild | a strikingly handsome southern man who looks thirty, short black hair, sun-dark skin, ember light deep in his eyes, a sand-colored cloak over leather, and far more weapons than he needs: a sword and a bow on his back, a curved knife in his hand |
 | `[IBRAHAM]` | ✅ Bild | an old southern commander with grey hair, a grey beard and tired eyes, scars, worn plate armor with the insignia torn off, a dented shield |
 | `[SHANYI]` | ✅ Bild | a quiet southern healer with dark hair tied back, plain undyed linen and a shawl, a calm sorrowful face, a small white flame in her cupped hands |
 | `[KEVTHAR]` | ✅ Bild | a gaunt young man with shaved head and haunted eyes, old scars on his chest, a coarse linen shirt, a plain sword |
 | `[NADARIN]` | ✅ Bild | a sharp-eyed southern woman of about thirty, captain of a smuggler ship, black wind-blown hair tied back, sun-dark skin, small scars on nose and cheek, gold hoop earrings, a worn leather sea coat full of throwing knives over a linen shirt, a mocking half smile |
-| `[ALAR]` | 💡 | blood paladins of the desert in deep red cloaks and dark ornate armor, faces calm and fanatical |
+| `[ALAR]` | ✅ Bild | blood paladins of the desert in deep red hoods and cloaks over dark ornate armor, cream prayer bands with red script, ritual cuts on calm fanatical faces, broad curved glaives |
 | `[SCHAMANE]` | ✅ Bild | Azagor, an old drunk fire-spirit shaman with dark skin, curled ram horns, wild white hair and beard, small flames flickering in his hair and shoulders, beads, bones and charms |
 
 „✅ Bild“ heißt: Der Text beschreibt das gemalte Porträt (§1.8), das bei jeder Szene als Referenz mitgegeben wird.
@@ -204,19 +204,19 @@ Rohbilder in `art_source/raw/`, den Zuschnitt fürs Spiel macht `tools/import_ar
 | Cover | `CoverTest.jpeg` | Hauptmenü |
 
 ### 1.8b Nächste Porträts: fertig zum Kopieren
-✅ 28 von 29 Porträts sind da, es fehlt nur Sahir. In Nano Banana **`Lorin.jpeg` als Stilvorlage hochladen**, Seitenverhältnis 1:1.
+✅ 28 von 29 Porträts sind da, es fehlt nur Sahir. In Nano Banana **`alar.jpeg` als Vorlage hochladen**, Seitenverhältnis 1:1.
 Fertiges Bild nach `art_source/raw/` legen, Claude schneidet es zu.
 
 **Sahir** (`hrk_boss_sahir`)
 ```
-Square 1:1 image. Match the painting style of the reference image, but this is a different person. Half-length portrait, dark empty background. A southern paladin of about fifty with a shaved head and a short black beard, a calm fanatical face, dark ornate armor under a deep red cloak, a curved sword held upright before him, blood running down the blade. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
+Square 1:1 image. Same painting style, same order of warriors as in the reference image, but this is their leader: older, about fifty, broader and taller. Half-length portrait, dark empty background. A deep red hood and scarf, many old and fresh ritual cuts across a calm fanatical face, a short black beard with grey in it, heavy dark ornate pauldrons, cream prayer bands with red script, golden insignia on the chest, a large glaive with a broad curved blade held upright before him. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
 ```
 **Wunschbild: Etrusial, die Waffe** (`myr_boss_etrusial`, Finsternis Akt 3; ohne eigenes Bild gilt sein normales Gesicht), hier **`etrusial.jpeg` als Vorlage**
 ```
 Square 1:1 image. The same man as in the reference image, same painting style, same armor and hood. His weapon has taken him over: eyes filled completely with cold violet light, black veins spreading from them, the face empty and calm, violet lightning breaking out of every crack in the black armor, black smoke rising from his shoulders, the greatsword raised in front of him. Dark oil painting on canvas, heavy impasto brushwork, visible brush strokes and canvas weave, aged varnish, dramatic chiaroscuro, a single strong light source, muted earthy palette of umber, ash grey and bone white with only a few glowing accents, epic dark fantasy, museum masterpiece quality. No lettering, no signature, no crosses.
 ```
 
-Kessa, Thora, Feuerkopf, Regin und St. Ohmear haben im Roman kein festes Aussehen, hier gelten jetzt die Bilder. 💡 Sahirs Beschreibung ist ein Vorschlag.
+Kessa, Thora, Feuerkopf, Regin und St. Ohmear haben im Roman kein festes Aussehen, hier gelten jetzt die Bilder. ✅ Sahir sieht aus wie das Alar-Bild, nur größer und mit goldenen Abzeichen.
 
 ### 1.8c Danach: Szenenbilder der Demo
 Prompt aus §2.0 nehmen, Platzhalter ersetzen und die Porträts als Referenz hochladen. An jeden Prompt anhängen: `No signature, no crosses.`

@@ -135,7 +135,7 @@ Hintergrund (Eldglodi, Surt, Vargo, Relikt): `LORE.md` §4. Umgesetzt in M10, al
 ---
 
 ## Azar — Ardavan gegen Harkim
-**Feinde:** Harkims Erweckte und Besessene, Palastwachen des Prinzen, ab Akt 2 die Alar. **Grundmotiv:** Ein Land fällt ohne
+**Feinde:** Harkims Erweckte und Besessene, Palastwachen des Prinzen, ab Akt 2 die Alar. ✅ Harkim ist Myrkur mit dem Splitter davongelaufen und will eine Welt ohne Tod. Das erfährt man auf beiden Seiten kurz (Akt-2-Ende, Finale), die Alar erfahren es nie. **Grundmotiv:** Ein Land fällt ohne
 Blutvergießen, und keiner merkt es. Dazu Ardavan, der die Rache zu lange aufgeschoben hat. Er ist nur an Schlüsselstellen Gast
 oder kommt mitten im Kampf zur Rettung. Hintergrund: `LORE.md` §5 und §6. Umgesetzt in M11, alle Texte sind 💡 bis zur Korrektur.
 Wie der Nordkrieg ausging, bleibt hier offen 💡.

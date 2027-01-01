@@ -348,11 +348,13 @@ func _gen_harkim() -> void:
 			_ph(1.0, [_ab(K.SHIELD, 16.0, 4.0, 0.2, { "duration": 6.0 }), _ab(K.SUMMON, 15.0, 6.0, 1.0, { "unit": guard, "count": 1 })]),
 			_ph(0.5, [_ab(K.SLAM, 11.0, 2.0, 1.3, { "radius": 1.6 })], "BOSS_PHASE_CAPTAIN"),
 		] })
+	# Phase 2: the dragon shard inside him awakens, the man is gone.
+	var awakened := _ph(0.5, [_ab(K.ENRAGE, 16.0, 0.5, 0.7, { "duration": 10.0 }), _ab(K.SLAM, 9.0, 2.0, 1.6, { "radius": 2.2 }), _ab(K.LEAP, 14.0, 5.0, 1.5)], "BOSS_PHASE_HARKIM_SHARD")
+	awakened.form_scale = 2.1
 	var harkim := _u("hrk_harkim", "harkim", T.RANGED, [10000, 220, 40, 1.8, 0.35, 2.0], {
 		"bounty": 20, "scale": 1.8, "traits": [_t(TK.RAISE_DEAD, 0.0, { "radius": 3.0, "interval": 8.0 })], "boss": [
 			_ph(1.0, [_ab(K.SUMMON, 13.0, 3.0, 1.0, { "unit": risen, "count": 4 }), _ab(K.SHIELD, 18.0, 6.0, 0.2, { "duration": 6.0 })]),
-			# Phase 2: the dragon shard inside him awakens.
-			_ph(0.5, [_ab(K.ENRAGE, 16.0, 0.5, 0.7, { "duration": 10.0 }), _ab(K.SLAM, 9.0, 2.0, 1.6, { "radius": 2.2 }), _ab(K.LEAP, 14.0, 5.0, 1.5)], "BOSS_PHASE_HARKIM_SHARD"),
+			awakened,
 		] })
 	_roster("harkim", Color(0.4, 0.62, 0.42),
 		[risen, archer, carrion, possessed, giant],

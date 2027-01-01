@@ -259,7 +259,10 @@ Aufteilung und Maße in `ASSETS.md`, Prompts in `ARTBOOK.md`, Musik und Klänge 
   - [x] 🤝 **Splitter-Szenen:** Illya holt ihren Splitter in der Nacht nach `gol_a1_05` vom Gipfel des Ìsnef, nur Fala weiß davon. Lorin verlor seinen an den Drachen, geblieben ist ihm die Glut (`LORE.md` §2). Neues Bild `cs_gol_a1_05_3` leiht vorerst.
   - [x] 🤖 **Feld komplett bebildert:** Illya, Iskor, Reithur, Fala, Arnora, Thora, die Bosse Blutsonne, Regin, Iskor, Reithur, Arnora und der ertrunkene Fala, Wellenbrecher und Eisbeißer samt Gesichtern, alle vier Gebäude in drei Stufen. Test `_field_art` gilt jetzt für beide Feldzüge. 🧑 Urteil offen.
   - [x] 🤖 **Dracul-Modus** als eigene Gestalt auf dem Feld (`gol_illya_form.png`, `MatchWorld._shape_hero`).
-- [ ] 🤝 **14.8 Welle 4:** Azar und Harkim.
+- [ ] 🤝 **14.8 Welle 4:** Azar und Harkim. 🧑 Offen: Urteil zu Figuren, Gebäuden und Kacheln, Porträt von Sahir, Schlüsselbilder, Karte von Azar (14.9).
+  - [x] 🤝 **Harkims Bruch mit Myrkur:** Er sagte sich los, als er im Ritus den Splitter bekam, will eine Welt ohne Tod und dafür selbst der Drache werden. Die Alar wissen nichts davon (`LORE.md` §2, §5, §9). Vier Szenen und der Bosskampf sind angepasst, Lorins Splitter wird nur angedeutet.
+  - [x] 🤖 **Feld komplett bebildert:** sechs Helden, Harkim, der Prinz, Sahir, Azagor und Kevthar als Bosse, Knochenfürst und Hauptmann, drei Alar, Erweckte in drei Gestalten, alle übrigen Gegner, beide Feuergeister, Truppen, vier Gebäude in drei Stufen und neue Kacheln `azar_iso`. Damit sind alle drei Feldzüge auf dem Feld bebildert (Test `_field_art`).
+  - [x] 🤖 **Harkim als Drache:** In Phase 2 wechselt sein Bild (`hrk_harkim_form.png`), Test in `scene_harness`.
 - [ ] 🤝 **14.9 Welle 5:** Karten von Gol'dagath und Azar im Stil der Zirael-Karte (🧑, danach 🤖 Orte für Akt 2 und 3), Gegenstände, Wappen, App-Symbol.
 
 **Danach, vor dem Release: Schicksalsschlacht** ✅ — vierte, extrem schwere Schwierigkeit für jeden Feldzug, der auf Schwer geschafft ist.
